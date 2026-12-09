@@ -2,11 +2,12 @@
   "$schema": "https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json",
   "basics": {
     "name": "Nour Aldeen Tofi",
-    "label": "Frontend & AI Engineer: React and TypeScript Interfaces, LLM Agents, Arabic Document AI, MCP · n8n Automation",
+    "label": "Frontend & AI Engineer",
     "email": "nouraldeentofi@gmail.com",
     "phone": "+966547972944",
     "url": "https://nouraldeentofi.com",
-    "summary": "I build React and TypeScript interfaces and the AI behind them: applications on large language models that take over manual work in Arabic and English.",
+    "summary": "I build React and TypeScript interfaces and the AI behind them: applications on large language models that take over manual work in Arabic and English. Open to a full-time role as a frontend and AI engineer, in Saudi Arabia or remote.",
+    "image": "https://nouraldeentofi.com/assets/img/nour.jpg",
     "location": {
       "city": "Al Khobar",
       "region": "Eastern Province",
@@ -15,32 +16,18 @@
     "profiles": [
       {
         "network": "LinkedIn",
-        "username": "Nour Aldeen Tofi",
         "url": "https://www.linkedin.com/in/nouraldeentofi/"
       },
       {
-        "network": "Smart Scanner",
-        "username": "Nour Aldeen Tofi",
-        "url": "https://receipt.nexleadtech.com"
-      },
-      {
-        "network": "Google Play",
-        "username": "Nour Aldeen Tofi",
-        "url": "https://play.google.com/store/apps/details?id=com.leadbridge.golden_tag"
-      },
-      {
         "network": "GitHub",
-        "username": "Nour Aldeen Tofi",
         "url": "https://github.com/nouraldeentofi"
       },
       {
         "network": "YouTube",
-        "username": "Nour Aldeen Tofi",
         "url": "https://www.youtube.com/@nouraldeentofi"
       },
       {
         "network": "Codeforces",
-        "username": "Nour Aldeen Tofi",
         "url": "https://codeforces.com/profile/nour.tofi.it"
       }
     ]
@@ -302,7 +289,7 @@
   "projects": [
     {
       "name": "Smart Scanner",
-      "description": "Arabic-first AI invoice management: from photo to approval, with zero manual data entry.",
+      "description": "Arabic-first AI invoice management: from photo to approval, with zero manual data entry. (Private beta)",
       "highlights": [
         "204 source files",
         "494 automated tests",
@@ -375,6 +362,7 @@
         "Webhooks",
         "JavaScript"
       ],
+      "url": "https://nouraldeentofi.com/en/projects/universal-web-scraper",
       "roles": [
         "Full build: interface and automation"
       ]
@@ -450,6 +438,7 @@
         "Laravel Echo",
         "@hello-pangea/dnd"
       ],
+      "url": "https://nouraldeentofi.com/en/projects/dfs-dashboard",
       "roles": [
         "Frontend developer"
       ]
@@ -539,6 +528,7 @@
         "Google Sheets",
         "vCard"
       ],
+      "url": "https://nouraldeentofi.com/en/projects/business-card-extractor",
       "roles": [
         "Full build: frontend and automation"
       ]
@@ -555,6 +545,7 @@
         "Claude",
         "JSON Schema"
       ],
+      "url": "https://nouraldeentofi.com/en/projects/mcp-search-server",
       "roles": [
         "Full build"
       ]

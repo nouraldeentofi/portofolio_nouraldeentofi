@@ -22,20 +22,31 @@ export function getProfile(db, { lang = 'en' } = {}) {
   const p = db.profile;
   return {
     name: p.name[lang],
+    title: p.title[lang],
     headline: p.headline[lang],
     summary: p.tagline[lang],
     location: `${p.location.city[lang]}, ${p.location.region[lang]}, ${p.location.country[lang]}`,
     email: p.email,
     phone: p.phone,
+    whatsapp: `https://wa.me/${String(p.phone).replace(/\D/g, '')}`,
+    cv: `${p.site.replace(/\/$/, '')}/${p.cv[0].file}`,
     languages: p.languages.map((l) => `${l.name[lang]} (${l.level[lang]})`),
-    links: p.sameAs.filter((s) => s.url).map((s) => ({ platform: s.platform, url: s.url })),
+    // His own profiles; a product link is not one.
+    links: p.sameAs.filter((s) => s.url && s.identity !== false).map((s) => ({ platform: s.platform, url: s.url })),
     openToWork: p.availability.openToWork,
+    lookingFor: db.copy[lang].home.availability,
+    roles: p.availability.roles?.[lang] ?? [],
+    areas: p.availability.areas?.[lang] ?? [],
     arrangements: p.availability.arrangements[lang],
+    // What a website costs, as the websites page prints it; automation is priced per project.
+    websitePrices: db.showcase.prices.items.map((i) => ({ label: i.label[lang], amount: i.amount, currency: db.showcase.prices.currency[lang] })),
+    automationPricing: db.copy[lang].automation.pricing,
+    clientsMet: db.copy[lang].showcase.where,
     skills: db.skills.map((g) => ({ category: g.category[lang], items: g.items })),
   };
 }
 
-export function searchProjects(db, { query = '', tech = null, limit = 10, lang = 'en' } = {}) {
+export function searchProjects(db, { query = '', tech = null, limit = db.projects.length, lang = 'en' } = {}) {
   assertLang(lang);
   if (!Number.isInteger(limit) || limit < 1) throw new Error('limit: expected a positive integer');
 
@@ -58,6 +69,8 @@ export function searchProjects(db, { query = '', tech = null, limit = 10, lang =
       built: p.built[lang],
       role: p.role[lang],
       metrics: (p.metrics ?? []).map((m) => `${m.value} ${m.label[lang]}`),
+      // The status of the workflow that is its engine: a product in private beta says so.
+      status: db.workflows.find((w) => w.id === p.workflow)?.status ?? null,
       stack: p.stack,
       url: p.url,
     }));
@@ -134,8 +147,9 @@ export function answerFaq(db, { question = '', lang = 'en' } = {}) {
   const faq = db.copy[lang].about.faq;
   const words = String(question)
     .toLowerCase()
-    .split(/\W+/)
-    .filter((w) => w.length > 3);
+    // Letters of any script: \W would cut an Arabic question into nothing.
+    .split(/[^\p{L}\p{N}]+/u)
+    .filter((w) => w.length > 2);
 
   const scored = faq
     .map((f) => {
@@ -154,7 +168,7 @@ export const TOOLS = [
   {
     name: 'get_profile',
     description:
-      'Get Nour Aldeen Tofi\'s identity: name, headline, location, contact details, languages, verified profile links across platforms, availability, and skills by category. Call this first for any general question about who he is.',
+      'Get Nour Aldeen Tofi\'s identity: name, headline, location, contact details, languages, his profile links, the roles he is open to, website prices and how automation is priced, and skills by category. Call this first for any general question about who he is.',
     inputSchema: {
       type: 'object',
       properties: { lang: { type: 'string', enum: ['en', 'ar'], description: 'Response language' } },
@@ -164,13 +178,13 @@ export const TOOLS = [
   {
     name: 'search_projects',
     description:
-      'Search his products and applications (Smart Scanner, DFS Dashboard, GoldenTag, Business Card Extractor, MCP Search Server). Returns the problem, what he built, his role, measured outcomes, and stack. Use an empty query to list everything.',
+      'Search his products and applications, such as Smart Scanner, CV Screener, the Universal Web Scraper, Khatm and the Umrah Guide. Returns the problem, what he built, his role, measured outcomes, stack and status. Use an empty query to list everything.',
     inputSchema: {
       type: 'object',
       properties: {
         query: { type: 'string', description: 'Free-text search across name, tagline, and stack' },
         tech: { type: 'string', description: 'Filter by a technology, e.g. "React" or "n8n"' },
-        limit: { type: 'integer', minimum: 1, description: 'Maximum results (default 10)' },
+        limit: { type: 'integer', minimum: 1, description: 'Maximum results (default: all)' },
         lang: { type: 'string', enum: ['en', 'ar'] },
       },
     },

@@ -12,8 +12,8 @@ can never disagree.
 
 | Tool | Answers |
 |---|---|
-| `get_profile` | Who he is, where he is, how to reach him, what he knows |
-| `search_projects` | Products and applications, filterable by free text or technology |
+| `get_profile` | Who he is, where he is, how to reach him (email, WhatsApp, CV), the roles he is open to, what a website costs, what he knows |
+| `search_projects` | Products and applications with their status, filterable by free text or technology |
 | `get_workflows` | n8n automations and AI agents, each with its status: running for a client, live, private beta, or built and tested |
 | `get_experience` | Employment history, optionally filtered by company |
 | `get_credentials` | Certifications, education, awards, with credential IDs |
@@ -21,6 +21,14 @@ can never disagree.
 | `answer_faq` | A natural-language question, answered from the curated FAQ |
 
 Every tool takes an optional `lang` of `en` or `ar`.
+
+## Get it
+
+It runs on your own machine, not as a hosted endpoint. Clone the public repository:
+
+```bash
+git clone https://github.com/nouraldeentofi/portofolio_nouraldeentofi.git
+```
 
 ## Install in Claude Desktop
 
@@ -46,6 +54,7 @@ Restart Claude Desktop. Then ask things like:
 - *"Show me his React projects."*
 - *"Who has recommended him, and what did they say?"*
 - *"Is he open to remote work?"*
+- *"How much does a website cost?"*
 
 ## Install in Claude Code
 

@@ -2,8 +2,13 @@
 /**
  * Tell search engines that pages changed, through IndexNow.
  *
- *   npm run indexnow            # every address in sitemap.xml
- *   npm run indexnow -- /work   # only the named paths
+ *   npm run indexnow                  # every address in sitemap.xml
+ *   npm run indexnow -- work en/work  # only the named paths
+ *
+ * Name a path without its leading slash. Git Bash on Windows rewrites an
+ * argument that starts with "/" into a Windows path ("/work" arrives as
+ * "C:/Program Files/Git/work"), and on 16 Nov 2026 that is how 77 addresses
+ * that do not exist reached Bing. A path that arrives that way is refused.
  *
  * One request reaches Bing, Yandex, Naver and Seznam; there is no account.
  * Run it after a push has deployed: the engines fetch `<key>.txt` from the
@@ -21,6 +26,11 @@ if (!key) {
 }
 
 const only = process.argv.slice(2);
+const rewritten = only.filter((path) => /^[A-Za-z]:[\\/]/.test(path));
+if (rewritten.length) {
+  console.error(`indexnow: ${rewritten.join(', ')} is a Windows path, not an address on the site. Name the path without its leading slash (work, en/about).`);
+  process.exit(1);
+}
 const urlList = only.length
   ? only.map((path) => `${site}${path.startsWith('/') ? path : `/${path}`}`)
   : [...readFileSync('sitemap.xml', 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);

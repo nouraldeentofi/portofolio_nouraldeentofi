@@ -133,7 +133,9 @@ function personFields(db, lang) {
     alternateName: [
       ...new Set([profile.name[other], ...(profile.nameVariants ?? []), ...(profile.nameMisspellings ?? [])]),
     ].filter((n) => n !== profile.name[lang]),
-    jobTitle: profile.headline[lang],
+    // The title alone: a search engine reads jobTitle as a job title, and the
+    // headline is a search line that starts with it.
+    jobTitle: profile.title[lang],
     // The words a visitor reads at the top of the home page. Google expects
     // structured data to describe what is on the page, and the tagline is
     // not rendered anywhere a visitor can see it.
@@ -151,7 +153,7 @@ function personFields(db, lang) {
           image: {
             '@type': 'ImageObject',
             contentUrl: `${base(db)}/${profile.image}`,
-            caption: `${profile.name[lang]}${lang === 'ar' ? '، ' : ', '}${profile.headline[lang]}`,
+            caption: `${profile.name[lang]}${lang === 'ar' ? '، ' : ', '}${profile.title[lang]}`,
             creator: { '@id': `${base(db)}/#nour` },
             creditText: profile.name[lang],
             copyrightNotice: `© ${profile.name[lang]}`,
@@ -191,7 +193,8 @@ function personFields(db, lang) {
       // The first role he names in the data, in the language of the page.
       name: profile.availability.roles?.[lang]?.[0] ?? profile.headline[lang],
       occupationLocation: { '@type': 'City', name: profile.location.city[lang] },
-      skills: db.skills.find((g) => g.id === 'automation-ai').items.join(', '),
+      // Both halves of the title: the frontend and the AI.
+      skills: ['frontend', 'automation-ai'].flatMap((id) => db.skills.find((g) => g.id === id).items).join(', '),
     },
     seeks: profile.availability.openToWork
       ? {

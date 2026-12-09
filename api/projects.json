@@ -83,6 +83,7 @@
         "RTL"
       ],
       "url": "https://receipt.nexleadtech.com",
+      "status": "beta",
       "page": {
         "en": "https://nouraldeentofi.com/en/projects/smart-scanner",
         "ar": "https://nouraldeentofi.com/projects/smart-scanner"
@@ -158,6 +159,7 @@
         "RTL"
       ],
       "url": "https://cv-screener.nouraldeentofi.com",
+      "status": "live",
       "page": {
         "en": "https://nouraldeentofi.com/en/projects/cv-screener",
         "ar": "https://nouraldeentofi.com/projects/cv-screener"
@@ -223,6 +225,7 @@
         "JavaScript"
       ],
       "url": null,
+      "status": "live",
       "page": {
         "en": "https://nouraldeentofi.com/en/projects/universal-web-scraper",
         "ar": "https://nouraldeentofi.com/projects/universal-web-scraper"
@@ -302,6 +305,7 @@
         "RTL"
       ],
       "url": "https://nouraldeentofi.com/motion-studio/",
+      "status": null,
       "page": {
         "en": "https://nouraldeentofi.com/en/projects/motion-studio",
         "ar": "https://nouraldeentofi.com/projects/motion-studio"
@@ -375,6 +379,7 @@
         "RTL"
       ],
       "url": "https://braille.nouraldeentofi.com/",
+      "status": null,
       "page": {
         "en": "https://nouraldeentofi.com/en/projects/braille-certificate",
         "ar": "https://nouraldeentofi.com/projects/braille-certificate"
@@ -437,6 +442,7 @@
         "@hello-pangea/dnd"
       ],
       "url": null,
+      "status": null,
       "page": {
         "en": "https://nouraldeentofi.com/en/projects/dfs-dashboard",
         "ar": "https://nouraldeentofi.com/projects/dfs-dashboard"
@@ -505,6 +511,7 @@
         "GitHub Actions"
       ],
       "url": "https://khatm.nouraldeentofi.com/",
+      "status": null,
       "page": {
         "en": "https://nouraldeentofi.com/en/projects/khatm",
         "ar": "https://nouraldeentofi.com/projects/khatm"
@@ -576,6 +583,7 @@
         "JSON-LD"
       ],
       "url": "https://nouraldeentofi.com/umrah-guide/",
+      "status": null,
       "page": {
         "en": "https://nouraldeentofi.com/en/projects/umrah-guide",
         "ar": "https://nouraldeentofi.com/projects/umrah-guide"
@@ -629,6 +637,7 @@
         "Release Management"
       ],
       "url": "https://play.google.com/store/apps/details?id=com.leadbridge.golden_tag",
+      "status": null,
       "page": {
         "en": "https://nouraldeentofi.com/en/projects/goldentag",
         "ar": "https://nouraldeentofi.com/projects/goldentag"
@@ -685,6 +694,7 @@
         "vCard"
       ],
       "url": null,
+      "status": null,
       "page": {
         "en": "https://nouraldeentofi.com/en/projects/business-card-extractor",
         "ar": "https://nouraldeentofi.com/projects/business-card-extractor"
@@ -720,7 +730,7 @@
           "value": "MCP",
           "label": {
             "en": "tools exposed to Claude",
-            "ar": "أدوات متاحة لـ Claude"
+            "ar": "أدوات يستدعيها Claude"
           }
         }
       ],
@@ -731,6 +741,7 @@
         "JSON Schema"
       ],
       "url": null,
+      "status": null,
       "page": {
         "en": "https://nouraldeentofi.com/en/projects/mcp-search-server",
         "ar": "https://nouraldeentofi.com/projects/mcp-search-server"
@@ -3580,7 +3591,7 @@
           "مُختبر على كل المقاسات، وباللغتين، وبالوضعين"
         ]
       },
-      "url": "https://nouraldeentofi.com/sites/hamad-al-thiapi/",
+      "url": null,
       "image": "https://nouraldeentofi.com/assets/img/showcase/hamad-al-thiapi-desktop.webp"
     },
     {
@@ -3642,7 +3653,7 @@
           "برنامجه القيادي مساراً مؤرّخاً، وحدةً بعد وحدة"
         ]
       },
-      "url": "https://nouraldeentofi.com/sites/ayman-alawwad/",
+      "url": null,
       "image": "https://nouraldeentofi.com/assets/img/showcase/ayman-alawwad-desktop.webp"
     },
     {

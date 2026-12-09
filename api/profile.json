@@ -1,5 +1,4 @@
 {
-  "$schema": "https://nouraldeentofi.com/api/profile.json",
   "generated": "2026-12-09T00:00:00+03:00",
   "name": {
     "en": "Nour Aldeen Tofi",
@@ -23,6 +22,11 @@
     "نور الدين الطفي",
     "نور طفي"
   ],
+  "title": {
+    "en": "Frontend & AI Engineer",
+    "ar": "مطوّر واجهات أمامية وتطبيقات ذكاء اصطناعي",
+    "_note": "The job title alone: jobTitle in the structured data and label in api/resume.json, where a search engine or a résumé parser reads a title, not a search line. The headline starts with it."
+  },
   "headline": {
     "en": "Frontend & AI Engineer: React and TypeScript Interfaces, LLM Agents, Arabic Document AI, MCP · n8n Automation",
     "ar": "مطوّر واجهات أمامية وتطبيقات ذكاء اصطناعي: واجهات React وTypeScript، ووكلاء LLM، وقراءة المستندات العربية، وخوادم MCP · أتمتة بـ n8n"
@@ -48,6 +52,7 @@
   },
   "email": "nouraldeentofi@gmail.com",
   "phone": "+966547972944",
+  "whatsapp": "https://wa.me/966547972944",
   "url": "https://nouraldeentofi.com",
   "languages": [
     {
@@ -148,6 +153,62 @@
         "عن بُعد"
       ]
     }
+  },
+  "services": {
+    "en": [
+      {
+        "title": "AI automation for repetitive work",
+        "page": "https://nouraldeentofi.com/en/automation"
+      },
+      {
+        "title": "Websites for professionals and businesses",
+        "page": "https://nouraldeentofi.com/en/showcase"
+      },
+      {
+        "title": "Frontend development for products and internal systems",
+        "page": "https://nouraldeentofi.com/en/work"
+      }
+    ],
+    "ar": [
+      {
+        "title": "أتمتة العمل المتكرّر بالذكاء الاصطناعي",
+        "page": "https://nouraldeentofi.com/automation"
+      },
+      {
+        "title": "مواقع للأفراد والشركات والمحلات",
+        "page": "https://nouraldeentofi.com/showcase"
+      },
+      {
+        "title": "تطوير الواجهات الأمامية للمنتجات والأنظمة الداخلية",
+        "page": "https://nouraldeentofi.com/work"
+      }
+    ]
+  },
+  "prices": {
+    "en": [
+      {
+        "label": "Website",
+        "price": "1,500 SAR"
+      },
+      {
+        "label": "Website linked to Google Maps, Google Search Console and Google Analytics, readable by AI assistants",
+        "price": "2,500 SAR"
+      }
+    ],
+    "ar": [
+      {
+        "label": "موقع",
+        "price": "1,500 ريال"
+      },
+      {
+        "label": "موقع مربوط بخرائط Google وGoogle Search Console وGoogle Analytics، وتقرؤه مساعدات الذكاء الاصطناعي",
+        "price": "2,500 ريال"
+      }
+    ]
+  },
+  "automationPricing": {
+    "en": "Automation is priced per project, after I have seen the work.",
+    "ar": "يُحدَّد سعر الأتمتة لكل مشروع، بعد أن أطّلع على العمل."
   },
   "skills": [
     {

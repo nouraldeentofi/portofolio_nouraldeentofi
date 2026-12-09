@@ -373,7 +373,7 @@
     },
     "role": { "en": "Full build", "ar": "البناء الكامل" },
     "metrics": [
-      { "value": "MCP", "label": { "en": "tools exposed to Claude", "ar": "أدوات متاحة لـ Claude" } }
+      { "value": "MCP", "label": { "en": "tools exposed to Claude", "ar": "أدوات يستدعيها Claude" } }
     ],
     "stack": ["Model Context Protocol", "Node.js", "Claude", "JSON Schema"],
     "url": null,

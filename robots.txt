@@ -4,7 +4,7 @@
 #   /llms.txt        : a short index of the site
 #   /llms-full.txt   : the entire profile as one markdown document
 #   /api/profile.json, /api/projects.json, /api/resume.json (JSON Resume)
-#   /mcp/README.md   : an MCP server exposing this profile as callable tools
+#   /mcp/README.md   : an MCP server, run locally from the public repository, that answers questions about this profile
 
 User-agent: *
 Allow: /

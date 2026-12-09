@@ -6,9 +6,12 @@
  * (https://jsonresume.org/schema/) so existing tooling can parse it directly.
  */
 
-import { LANGS } from './sitemap.mjs';
+import { LANGS, pagePath } from './sitemap.mjs';
 import { companyName } from './experience.mjs';
-import { projectHref, systemHref } from './details.mjs';
+import { projectHref, systemHref, productStatus } from './details.mjs';
+import { homeOffers, websitePrices } from './offers.mjs';
+import { whatsappUrl } from './contact.mjs';
+import { aiOpenUrl } from './hosting.mjs';
 
 const base = (db) => db.profile.site.replace(/\/$/, '');
 // A month becomes its first day; a bare year stays a year, since its month is not known.
@@ -28,21 +31,26 @@ const generated = (db) => db.build?.modified;
 export function buildApiProfile(db) {
   const { profile } = db;
   return {
-    $schema: `${base(db)}/api/profile.json`,
     generated: generated(db),
     name: profile.name,
     // Alternate spellings people actually use — same list as the JSON-LD
     // alternateName, so agents can match any of them to this profile.
     nameVariants: profile.nameVariants ?? [],
+    title: profile.title,
     headline: profile.headline,
     tagline: profile.tagline,
     location: profile.location,
     email: profile.email,
     phone: profile.phone,
+    whatsapp: whatsappUrl(profile),
     url: base(db),
     languages: profile.languages,
     links: profile.sameAs.filter((s) => s.url),
     availability: profile.availability,
+    // What he offers and what a website costs, as the pages print them.
+    services: Object.fromEntries(LANGS.map((lang) => [lang, homeOffers(db, lang).map((o) => ({ title: o.title, page: `${base(db)}${pagePath(o.page, lang)}` }))])),
+    prices: Object.fromEntries(LANGS.map((lang) => [lang, websitePrices(db, lang).map(({ label, price }) => ({ label, price }))])),
+    automationPricing: Object.fromEntries(LANGS.map((lang) => [lang, db.copy[lang].automation.pricing])),
     skills: db.skills,
     documents: {
       llms: `${base(db)}/llms.txt`,
@@ -70,6 +78,8 @@ export function buildApiProjects(db) {
       metrics: p.metrics ?? [],
       stack: p.stack,
       url: p.url,
+      // A product in private beta is not a live product.
+      status: productStatus(db, p) ?? null,
       // Where the project is described in full on this site.
       page: inEachLanguage(db, (lang) => projectHref(p, lang)),
     })),
@@ -97,7 +107,7 @@ export function buildApiProjects(db) {
       role: x.role,
       concept: x.concept,
       highlights: x.highlights,
-      url: x.url,
+      url: aiOpenUrl(x.url, db.hosting),
       image: `${base(db)}/${x.images.desktop}`,
     })),
     designLab: {
@@ -117,19 +127,21 @@ export function buildResumeJson(db, lang = 'en') {
     $schema: 'https://raw.githubusercontent.com/jsonresume/resume-schema/v1.0.0/schema.json',
     basics: {
       name: profile.name[lang],
-      label: profile.headline[lang],
+      label: profile.title[lang],
       email: profile.email,
       phone: profile.phone,
       url: base(db),
-      summary: profile.tagline[lang],
+      summary: `${profile.tagline[lang]} ${db.copy[lang].home.availability}`,
+      ...(profile.image ? { image: `${base(db)}/${profile.image}` } : {}),
       location: {
         city: profile.location.city[lang],
         region: profile.location.region[lang],
         countryCode: profile.location.countryCode,
       },
+      // His own profiles; a product link is not one.
       profiles: profile.sameAs
-        .filter((s) => s.url)
-        .map((s) => ({ network: s.platform, username: profile.name[lang], url: s.url })),
+        .filter((s) => s.url && s.identity !== false)
+        .map((s) => ({ network: s.platform, url: s.url })),
     },
     work: db.experience.map((e) => ({
       name: companyName(e.company, lang),
@@ -173,10 +185,10 @@ export function buildResumeJson(db, lang = 'en') {
     languages: profile.languages.map((l) => ({ language: l.name[lang], fluency: l.level[lang] })),
     projects: db.projects.map((p) => ({
       name: p.name,
-      description: p.tagline[lang],
+      description: productStatus(db, p) === 'beta' ? `${p.tagline[lang]} (${db.copy[lang].ui.status.beta})` : p.tagline[lang],
       highlights: (p.metrics ?? []).map((m) => `${m.value} ${m.label[lang]}`),
       keywords: p.stack,
-      ...(p.url ? { url: p.url } : {}),
+      url: p.url ?? `${base(db)}${projectHref(p, lang)}`,
       roles: [p.role[lang]],
     })),
     references: db.testimonials.map((t) => ({

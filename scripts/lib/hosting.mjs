@@ -163,6 +163,14 @@ export const isPending = (site) => Boolean(site.todo);
 export const aiClosedPaths = (hosting) => (hosting?.sites ?? []).filter((site) => site.aiCrawlers === false).map((site) => `/${site.path}/`);
 
 /**
+ * The address of a client site as the files written for AI agents give it:
+ * itself, or null when it lies in a folder closed to them. The llms files and
+ * the API still name such a site; they do not hand out the address.
+ */
+export const aiOpenUrl = (url, hosting) =>
+  url && !aiClosedPaths(hosting).some((p) => new URL(url).pathname.startsWith(p)) ? url : null;
+
+/**
  * The addresses the main sitemap lists for the copies: the entry address of
  * each one that is meant to be found, and never one that is not. A copy whose
  * decision is still open is left out as well: it stays as indexable as its

@@ -5,12 +5,14 @@
 **Also known as:** Nour Aldeen Tofi · Nouraldeen Tofi · Nour Al-Deen Tofi · Nour Al Deen Tofi · Nour Aldin Tofi · Nour Eddin Tofi · Noureddine Tofi · Nour El Din Tofi · Noor Aldeen Tofi · Nour Aldeen Toufi · Nour Tofi · nouraldeentofi · نور الدين طفي · نورالدين طفي · نور الدين الطفي · نور طفي
 **Location:** Al Khobar, Eastern Province, Saudi Arabia
 **Email:** nouraldeentofi@gmail.com
+**WhatsApp:** https://wa.me/966547972944
 **Phone:** +966547972944
+**Contact:** https://nouraldeentofi.com/en/contact
+**CV (PDF):** https://nouraldeentofi.com/assets/cv/Nour_Aldeen_Tofi.pdf
 **Languages:** Arabic (Native), English (Professional working proficiency)
-**Open to work:** yes (On-site, Hybrid, Remote)
 **Roles I am open to:** Frontend & AI Engineer, Frontend Developer (React, TypeScript, Next.js)
 **Locations:** Al Khobar, Dammam, Dhahran, Eastern Province, Riyadh and anywhere in Saudi Arabia (open to relocation), Remote
-**Work preferences:** Open to a full-time role
+**Work preferences:** Open to a full-time role (On-site, Hybrid, Remote)
 
 **Links:**
 - LinkedIn: https://www.linkedin.com/in/nouraldeentofi/
@@ -290,7 +292,7 @@ An automation nobody trusts gets bypassed. A dashboard nobody understands gets e
 
 ### Universal Web Scraper (2026)
 
-*AI scraping engine* · Live · 7 n8n workflow(s) · trigger: Web app (webhook) and a crawl schedule
+*AI scraping engine* · Live · 7 n8n workflows · trigger: Web app (webhook) and a crawl schedule
 
 **Flow.** Scrape job API → Crawl worker tick → Plan the job → Quick batch loop → Escalating fetch → Needs AI? → AI field extraction → Collect rows → Dedupe and merge → Excel and Sheets
 
@@ -309,7 +311,7 @@ A shared engine fetches pages and escalates only as far as it must, reads struct
 
 ### CV Screener agents (2026)
 
-*AI agents behind a product* · Live · 4 n8n workflow(s) · trigger: Server-to-server webhook
+*AI agents behind a product* · Live · 4 n8n workflows · trigger: Server-to-server webhook
 
 **Flow.** CV request webhook → Secret header check → Validate and fence → Valid request? → Profile the CV → Reject request → Structural check → Return JSON
 
@@ -328,7 +330,7 @@ The AI engine of CV Screener: sibling agents whose tasks include profiling one C
 
 ### Teacher Assistant AI Bot (2026 to present)
 
-*Telegram AI agent · client project* · Running for a client · 5 n8n workflow(s) · trigger: Telegram message
+*Telegram AI agent · client project* · Running for a client · 5 n8n workflows · trigger: Telegram message
 
 **Flow.** Telegram message → Verify the request → Shared a contact? → Capture the lead → Usage gate → Alert the owner → Limit reached → Teacher AI agent → Reply in chat
 
@@ -348,7 +350,7 @@ A natural-language Arabic assistant delivered to a private tutor in Saudi Arabia
 
 ### Smart Scanner Extraction Pipeline (2026)
 
-*Document AI pipeline* · Private beta · 1 n8n workflow(s) · trigger: Webhook (image or PDF upload)
+*Document AI pipeline* · Private beta · 1 n8n workflow · trigger: Webhook (image or PDF upload)
 
 **Flow.** Invoice upload → Secret header check → PDF or image? → Read the PDF → Read the image → Parse and validate → Valid invoice? → Reply to app → Reject and clean up → Post to backend
 
@@ -367,7 +369,7 @@ The extraction pipeline behind Smart Scanner. Every invoice, whether a photo or 
 
 ### Telegram Publishing System (2026)
 
-*Content system run from a chat* · Built and tested · 4 n8n workflow(s) · trigger: Telegram message and a scheduler
+*Content system run from a chat* · Built and tested · 4 n8n workflows · trigger: Telegram message and a scheduler
 
 **Flow.** Telegram command → Allowed chat? → Load post context → Parse intent → State machine → Save post job → Reply in chat → Review and publish scheduler → Content generator → Multi-platform publisher
 
@@ -386,7 +388,7 @@ Plan, review, approve and publish posts to LinkedIn, Instagram and Reddit from a
 
 ### Unified Inbox (2026)
 
-*Inbox with AI triage* · Built and tested · 3 n8n workflow(s) · trigger: Incoming message, webhook and schedule
+*Inbox with AI triage* · Built and tested · 3 n8n workflows · trigger: Incoming message, webhook and schedule
 
 **Flow.** Telegram inbound → New message hook → Outbox poll → Atomic ingest → Worth a model call? → Send via Telegram → Dialect-aware enrichment → Classify locally → Record send result → Save enrichment
 
@@ -405,7 +407,7 @@ Messages from every channel land in one inbox. Each one is enriched with its dia
 
 ### Google Review Reply Manager (2026)
 
-*Review management for shops* · Built and tested · 2 n8n workflow(s) · trigger: Schedule and a Telegram button
+*Review management for shops* · Built and tested · 2 n8n workflows · trigger: Schedule and a Telegram button
 
 **Flow.** Review poll → Fetch new reviews → Draft reply → Positive review? → Auto-post reply → Ask owner approval → Approval button tap → Approve or skip? → Post approved reply → Mark as skipped
 
@@ -424,7 +426,7 @@ New Google reviews are picked up on a schedule and answered in the reviewer's ow
 
 ### AI Job-Match Pipeline (2026)
 
-*Scheduled agent with human-in-the-loop* · Live · 3 n8n workflow(s) · trigger: Daily schedule
+*Scheduled agent with human-in-the-loop* · Live · 3 n8n workflows · trigger: Daily schedule
 
 **Flow.** Daily job search → Search job boards → Keep new jobs → AI fit scoring → Save to table → High score? → Has apply email? → Approve on Telegram → Manual apply alert → Send application email
 
@@ -444,7 +446,7 @@ A scheduled pipeline that runs five daily search queries across LinkedIn, Indeed
 
 ### Transfer Receipt Check (2026)
 
-*Payment check for registrations* · Running for a client · 1 n8n workflow(s) · trigger: Webhook (receipt upload)
+*Payment check for registrations* · Running for a client · 1 n8n workflow · trigger: Webhook (receipt upload)
 
 **Flow.** Receipt upload → Check the request → Request allowed? → Read receipt with vision → Shape the reply → Model failed → Send the reply
 
@@ -462,7 +464,7 @@ Behind a chess club's tournament registration: the uploaded bank-transfer receip
 
 ### WhatsApp Booking Bot (2026)
 
-*Booking bot for shops* · Built and tested · 1 n8n workflow(s) · trigger: WhatsApp message
+*Booking bot for shops* · Built and tested · 1 n8n workflow · trigger: WhatsApp message
 
 **Flow.** WhatsApp message → Normalise the message → Which step? → Service buttons → Time-slot buttons → Create the booking → Send confirmation
 
@@ -480,7 +482,7 @@ A customer taps a service, then a time slot, in WhatsApp buttons. The confirmed 
 
 ### WhatsApp Group from a Spreadsheet (2026)
 
-*Form-driven messaging tool* · Built and tested · 1 n8n workflow(s) · trigger: Form (file upload)
+*Form-driven messaging tool* · Built and tested · 1 n8n workflow · trigger: Form (file upload)
 
 **Flow.** Contacts upload form → Read the spreadsheet → Normalise phone numbers → Create WhatsApp group → Batch the contacts → Add participants → Find members not added → Send invite link
 
@@ -498,7 +500,7 @@ Upload an Excel or CSV of contacts and a group name: the group is created, every
 
 ### Social Auto-Publisher (2026)
 
-*AI social media studio* · Built and tested · 1 n8n workflow(s) · trigger: Telegram message
+*AI social media studio* · Built and tested · 1 n8n workflow · trigger: Telegram message
 
 **Flow.** Telegram post idea → Load brand kit → Plan and captions → Settings or post? → Save brand settings → Background image → Vision layout pass → Render branded image → Approve on Telegram → Schedule on Postiz
 
@@ -516,7 +518,7 @@ Send a post idea to a Telegram bot and get back captions for each platform and a
 
 ### Smart Lead Finder (2025)
 
-*Scraping and enrichment pipeline* · Built and tested · 3 n8n workflow(s) · trigger: Manual run
+*Scraping and enrichment pipeline* · Built and tested · 3 n8n workflows · trigger: Manual run
 
 **Flow.** Manual run → Build search queries → Read existing leads → Search places → Split and dedupe → Has a website? → Scrape contact details → Merge the leads → Keep only new → Append to sheet
 
@@ -535,7 +537,7 @@ Automated B2B lead generation across the Saudi and Jordanian markets: multi-quer
 
 ### Lesson Quality Evaluator (2026)
 
-*Video-to-data webhook service* · Built and tested · 1 n8n workflow(s) · trigger: Webhook (lesson video URL)
+*Video-to-data webhook service* · Built and tested · 1 n8n workflow · trigger: Webhook (lesson video URL)
 
 **Flow.** Lesson video URL → Normalise the input → Request transcript → Wait and poll → Transcript finished? → Build evaluation prompt → Transcript OK? → Analyse the lesson → Return an error → Return the scorecard
 
@@ -553,7 +555,7 @@ A webhook service that transcribes lesson videos with speaker separation and ret
 
 ### AI Email Campaigns (2026)
 
-*Personalised outreach* · Built and tested · 1 n8n workflow(s) · trigger: Form
+*Personalised outreach* · Built and tested · 1 n8n workflow · trigger: Form
 
 **Flow.** Campaign form → Excel or sheet? → Read CV text → Clean the contacts → Attach CV context → Loop over contacts → Write personal email → Email the report → Send via Gmail
 
@@ -664,8 +666,6 @@ Convergence: gold routes cross a night sky over Najd and all meet at his portrai
 - A journey whose gold line swings out with each scholarship abroad and comes home
 - Tested at every screen size, in both languages and both themes
 
-**Live.** https://nouraldeentofi.com/sites/hamad-al-thiapi/
-
 ### Mazen Alobaidi: General manager, IT and digital transformation
 
 The stack: in the hero, isometric planes float one above another, server boxes and databases below and a target on top, while gold pulses climb between the layers. On the home page his roles stack the same way, each tagged with its layer, and a light climbs from his first role to today.
@@ -683,8 +683,6 @@ Drafted on linen: behind the page a portfolio roadmap draws itself in ink, task 
 - Four engagements, each told as the mandate, the complexity, how he led and the result
 - An executive bio, short and long, ready to copy for organisers and media
 - His leadership programme as a dated path, module by module
-
-**Live.** https://nouraldeentofi.com/sites/ayman-alawwad/
 
 ### TechSpark Karam: A young creator and explorer, inspiring kids to love technology
 
@@ -774,7 +772,7 @@ Live coals: the hero opens at night, then the charcoal catches. Embers and spark
 
 ### Frontend & AI Engineer (Freelance), Self-employed
 
-2026-11 to present · Al Khobar, Saudi Arabia · Freelance · Remote
+2026-11 to present · Al Khobar, Saudi Arabia · Freelance · On-site and remote
 
 - Built Gambit Tournaments, the tournament platform of a chess club in Dammam, in Next.js, React, Prisma and MySQL: upcoming tournaments with live seats, guest registration in Arabic, English and Urdu, an archive of past tournaments, and an admin dashboard for tournaments, gallery and registrations.
 - Built its payment check in n8n: a vision model reads each uploaded bank-transfer receipt and first says whether it is a transfer at all, so registrations are confirmed without anyone opening a receipt by hand. The secret, contract version and image size are checked before any model call, and successful runs are not stored, because receipts carry personal data.

@@ -11,8 +11,25 @@ import { period } from './blocks.mjs';
 import { byCompany, companyName } from './experience.mjs';
 import { homeOffers, automationServices, websitePrices } from './offers.mjs';
 import { detailPages, detailName, detailHeadline, hasDetail, projectHref, systemHref, productStatus } from './details.mjs';
+import { whatsappUrl } from './contact.mjs';
+import { aiOpenUrl } from './hosting.mjs';
 
 const base = (db) => db.profile.site.replace(/\/$/, '');
+
+/** A client site's address, unless its repository closed it to AI crawlers. */
+const siteLink = (db, x) => aiOpenUrl(x.url, db.hosting);
+
+/** The ways to reach him, in the order a client or a recruiter uses them. */
+function contactLines(db, lang) {
+  const { profile } = db;
+  return [
+    ['Email', profile.email],
+    ['WhatsApp', whatsappUrl(profile)],
+    ['Phone', profile.phone],
+    [db.copy[lang].nav.contact, `${base(db)}${pagePath('contact', lang)}`],
+    ['CV (PDF)', `${base(db)}/${profile.cv[0].file}`],
+  ];
+}
 
 /**
  * What he is looking for and where, as plain lines. These are the words a
@@ -24,7 +41,7 @@ function lookingFor(profile, c, lang) {
   return [
     `**${c.contact.rolesTitle}:** ${a.roles[lang].join(', ')}`,
     `**${c.contact.areasTitle}:** ${a.areas[lang].join(', ')}`,
-    `**${c.contact.availabilityTitle}:** ${c.contact.availableNow}`,
+    `**${c.contact.availabilityTitle}:** ${c.contact.availableNow} (${a.arrangements[lang].join(', ')})`,
   ];
 }
 
@@ -101,7 +118,10 @@ export function buildLlmsTxt(db, lang = 'en') {
 
   L.push(`# ${profile.name[lang]}`);
   L.push('');
-  L.push(`> ${profile.headline[lang]}, based in ${profile.location.city[lang]}, ${profile.location.country[lang]}. ${profile.tagline[lang]}`);
+  // The summary a model keeps if it reads nothing else: what he does, where,
+  // what he is looking for, what a website costs and how to reach him.
+  const prices = websitePrices(db, lang).map((p) => `${p.label}, ${p.price}`).join('; ');
+  L.push(`> ${c.home.headline}. Based in ${profile.location.city[lang]}, ${profile.location.country[lang]}. ${c.home.availability} ${c.showcase.pricesTitle}: ${prices}. ${c.automation.pricing} Email ${profile.email}, WhatsApp ${whatsappUrl(profile)}.`);
   L.push('');
   // Every spelling people actually type, so a model that meets any of them
   // resolves it to this same person.
@@ -143,23 +163,26 @@ export function buildLlmsTxt(db, lang = 'en') {
   L.push('## Projects');
   L.push('');
   for (const p of db.projects) {
-    const link = p.url ? `[${p.name}](${p.url})` : p.name;
-    L.push(`- ${link} (${yearOf(p.year, lang)}): ${p.tagline[lang]}`);
+    // A product in private beta says so; one without an address of its own links to its page.
+    const status = productStatus(db, p);
+    L.push(`- [${p.name}](${p.url ?? `${b}${projectHref(p, lang)}`}) (${yearOf(p.year, lang)}${status ? `, ${c.ui.status[status]}` : ''}): ${p.tagline[lang]}`);
   }
   L.push('');
 
   L.push('## Automation systems');
   L.push('');
   for (const w of db.workflows) {
-    L.push(`- ${w.name[lang]} (${yearOf(w.year, lang)}, ${c.ui.status[w.status]}): ${w.summary[lang]}`);
+    // The search line of its page; the full summary is in llms-full.txt.
+    L.push(`- ${w.name[lang]} (${yearOf(w.year, lang)}, ${c.ui.status[w.status]}): ${w.headline?.[lang] ?? w.kind[lang]}`);
   }
   L.push('');
 
   L.push('## Websites built for clients');
   L.push('');
   for (const x of db.showcase.sites) {
-    const link = x.url ? `[${x.name[lang]}](${x.url})` : x.name[lang];
-    L.push(`- ${link}: ${x.role[lang]}. ${x.concept[lang]}`);
+    // Name and role; the visual idea of each site is told in llms-full.txt.
+    const url = siteLink(db, x);
+    L.push(`- ${url ? `[${x.name[lang]}](${url})` : x.name[lang]}: ${x.role[lang]}`);
   }
   L.push(`- [${db.showcase.lab.name[lang]}](${db.showcase.lab.url}): ${db.showcase.lab.count} ${db.showcase.lab.countLabel[lang]}. ${db.showcase.lab.tagline[lang]}`);
   L.push('');
@@ -179,16 +202,17 @@ export function buildLlmsTxt(db, lang = 'en') {
   L.push('## Machine-readable');
   L.push('');
   L.push(`- [Full profile as markdown](${b}/llms-full.txt): everything on this site in one document`);
-  L.push(`- [Profile JSON](${b}/api/profile.json): identity, links, availability`);
+  L.push(`- [Profile JSON](${b}/api/profile.json): identity, links, what he is looking for, services and prices`);
   L.push(`- [Projects JSON](${b}/api/projects.json): projects and workflows`);
   L.push(`- [Résumé (JSON Resume standard)](${b}/api/resume.json)`);
-  L.push(`- [MCP server](${b}/mcp/README.md): query this profile as tools from an AI assistant`);
+  L.push(`- [MCP server](${b}/mcp/README.md): a local MCP server (stdio), run from the public repository, that answers questions about this profile as tools`);
   L.push('');
 
   L.push('## Contact');
   L.push('');
-  L.push(`- Email: ${profile.email}`);
-  for (const s of profile.sameAs.filter((x) => x.url)) {
+  for (const [k, v] of contactLines(db, lang)) L.push(`- ${k}: ${v}`);
+  // His profiles. A product link is not a way to reach him, so it stays under Projects.
+  for (const s of profile.sameAs.filter((x) => x.url && x.contactChannel !== false)) {
     L.push(`- ${s.platform}: ${s.url}`);
   }
   L.push('');
@@ -209,10 +233,8 @@ export function buildLlmsFullTxt(db, lang = 'en') {
     L.push(`**Also known as:** ${profile.nameVariants.join(' · ')}`);
   }
   L.push(`**Location:** ${profile.location.city[lang]}, ${profile.location.region[lang]}, ${profile.location.country[lang]}`);
-  L.push(`**Email:** ${profile.email}`);
-  L.push(`**Phone:** ${profile.phone}`);
+  for (const [k, v] of contactLines(db, lang)) L.push(`**${k}:** ${v}`);
   L.push(`**Languages:** ${profile.languages.map((l) => `${l.name[lang]} (${l.level[lang]})`).join(', ')}`);
-  L.push(`**Open to work:** ${profile.availability.openToWork ? 'yes' : 'no'} (${profile.availability.arrangements[lang].join(', ')})`);
   L.push(...lookingFor(profile, c, lang));
   L.push('');
   L.push('**Links:**');
@@ -265,7 +287,7 @@ export function buildLlmsFullTxt(db, lang = 'en') {
   for (const w of db.workflows) {
     L.push(`### ${w.name[lang]} (${yearOf(w.year, lang)})`);
     L.push('');
-    L.push(`*${w.kind[lang]}* · ${c.ui.status[w.status]}${w.workflowCount ? ` · ${w.workflowCount} n8n workflow(s)` : ''} · trigger: ${w.trigger[lang]}`);
+    L.push(`*${w.kind[lang]}* · ${c.ui.status[w.status]}${w.workflowCount ? ` · ${w.workflowCount} n8n ${w.workflowCount === 1 ? c.ui.workflowUnit : c.ui.workflowsUnit}` : ''} · trigger: ${w.trigger[lang]}`);
     if (w.flow) {
       L.push('');
       L.push(`**Flow.** ${w.flow.nodes.map((n) => n.label[lang]).join(' → ')}`);
@@ -295,7 +317,8 @@ export function buildLlmsFullTxt(db, lang = 'en') {
     L.push('');
     for (const h of x.highlights[lang]) L.push(`- ${h}`);
     L.push('');
-    if (x.url) { L.push(`**Live.** ${x.url}`); L.push(''); }
+    const url = siteLink(db, x);
+    if (url) { L.push(`**Live.** ${url}`); L.push(''); }
   }
   L.push(`### ${db.showcase.lab.name[lang]}`);
   L.push('');

@@ -6,15 +6,15 @@
     "pages": {
       "home": {
         "title": "Nour Aldeen Tofi (نور الدين طفي) | Frontend & AI Engineer",
-        "description": "Nour Aldeen Tofi, frontend and AI engineer in Al Khobar, Saudi Arabia. I build React interfaces, n8n automation with AI agents, WhatsApp and Telegram bots, Arabic invoice extraction, and websites for companies and shops."
+        "description": "Frontend and AI engineer in Al Khobar, Saudi Arabia: React apps, LLM agents, n8n automation, WhatsApp and Telegram bots, Arabic invoice extraction and websites."
       },
       "about": {
         "title": "About Nour Aldeen Tofi | Frontend & AI Engineer in Al Khobar",
-        "description": "How Nour Aldeen Tofi, a frontend and AI engineer in Al Khobar, builds React interfaces and the AI behind them, how he works, and what he does off the clock, from anime and badminton to the tools he builds for himself."
+        "description": "How Nour Aldeen Tofi, a frontend and AI engineer in Al Khobar, builds React interfaces and the AI behind them, how he works, and what he does off the clock."
       },
       "work": {
-        "title": "Frontend & AI Engineer (React, TypeScript) | Nour Aldeen Tofi",
-        "description": "Experience of Nour Aldeen Tofi as Frontend Developer & Project Coordinator at DFS in Saudi Arabia and as a freelance frontend and AI engineer, with recommendations from his project manager and colleagues, certifications and education."
+        "title": "Frontend & AI Engineer CV (React, TypeScript) | Nour Aldeen Tofi",
+        "description": "Experience of Nour Aldeen Tofi: Frontend Developer & Project Coordinator at DFS, then freelance, with recommendations from his project manager and colleagues."
       },
       "projects": {
         "title": "AI Products, Web Apps and Free Browser Tools | Nour Aldeen Tofi",
@@ -22,11 +22,11 @@
       },
       "showcase": {
         "title": "Website Design in Al Khobar and Dammam | Nour Aldeen Tofi",
-        "description": "Independent web developer in Al Khobar. I design and build Arabic and English websites for professionals, companies, shops and restaurants in Dammam, Dhahran and across Saudi Arabia. See the sites I built."
+        "description": "Independent web developer in Al Khobar: websites in Arabic and English for companies, shops, restaurants and professionals, in Dammam, Dhahran and beyond."
       },
       "automation": {
         "title": "n8n Developer and AI Automation in Saudi Arabia | Nour Aldeen Tofi",
-        "description": "n8n developer in Al Khobar building AI automation for businesses in Saudi Arabia: Arabic invoice reading, WhatsApp and Telegram bots, Google review replies, CV screening and data pipelines. Real systems, each with its honest status."
+        "description": "n8n developer in Al Khobar building AI automation for Saudi businesses: Arabic invoice reading, WhatsApp and Telegram bots, Google review replies, CV screening."
       },
       "chat": {
         "title": "Chat with the Portfolio | Nour Aldeen Tofi",
@@ -34,7 +34,7 @@
       },
       "contact": {
         "title": "Contact and Hire Nour Aldeen Tofi | Frontend & AI Engineer",
-        "description": "Hire Nour Aldeen Tofi, a frontend and AI engineer in Al Khobar, for a full-time role in Saudi Arabia or remote. He also builds websites and AI automation for businesses. Email, WhatsApp, LinkedIn and CV."
+        "description": "Hire Nour Aldeen Tofi, frontend and AI engineer in Al Khobar, for a full-time role. He also builds websites and AI automation for businesses. WhatsApp and CV."
       }
     },
     "notFound": {

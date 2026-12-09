@@ -18,6 +18,11 @@
     "ar": "نور طفي"
   },
   "_shortNameNote": "The short form people use for him. Feeds WebSite.alternateName, next to the Arabic name and the host, so Google has the alternatives it may show as the site name.",
+  "title": {
+    "en": "Frontend & AI Engineer",
+    "ar": "مطوّر واجهات أمامية وتطبيقات ذكاء اصطناعي",
+    "_note": "The job title alone: jobTitle in the structured data and label in api/resume.json, where a search engine or a résumé parser reads a title, not a search line. The headline starts with it."
+  },
   "headline": {
     "en": "Frontend & AI Engineer: React and TypeScript Interfaces, LLM Agents, Arabic Document AI, MCP · n8n Automation",
     "ar": "مطوّر واجهات أمامية وتطبيقات ذكاء اصطناعي: واجهات React وTypeScript، ووكلاء LLM، وقراءة المستندات العربية، وخوادم MCP · أتمتة بـ n8n"
@@ -74,7 +79,7 @@
     "_note": "Google Analytics for nouraldeentofi.com, on the nourtofi42@gmail.com account. `tag` is the Google tag the pages load, exactly as Analytics gives it under Admin, Data streams, View tag instructions. `measurementId` is the web stream it reports to, kept for reference."
   },
   "_ogImageNote": "The 1200×630 share card, emitted as og:image / twitter:image so links unfurl with a real preview. Wider than the portrait and captioned, so it stays the share image rather than the photo. Made by `npm run og` from scripts/og/og.html, with its words taken from this file: never edit the PNG, and keep its name.",
-  "updated": "2026-11-20",
+  "updated": "2026-12-09",
   "_updatedNote": "The day the facts of his identity last changed: name, title, links, portrait, location. Set by hand, and only when one of those changes. It is the dateModified of the ProfilePage on the home page, so it must not move just because the site was rebuilt.",
   "email": "nouraldeentofi@gmail.com",
   "phone": "+966547972944",
@@ -134,11 +139,6 @@
       "platform": "Codeforces",
       "url": "https://codeforces.com/profile/nour.tofi.it",
       "note": "Corroborates the ICPC/ACPC award and George Drouj's recommendation about competitive programming."
-    },
-    {
-      "platform": "FIDE",
-      "url": null,
-      "todo": "Confirm ratings.fide.com/profile/7618166 belongs to Nour before publishing"
     }
   ],
   "availability": {

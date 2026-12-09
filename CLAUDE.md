@@ -213,5 +213,5 @@ These are not style preferences — `npm test` and `npm run validate` fail on th
 npm run check    # test → build → validate
 ```
 
-`validate` exits non-zero on errors. Warnings about pending GitHub/FIDE/portrait links
+`validate` exits non-zero on errors. Warnings about pending GitHub/portrait links
 are expected until those are supplied.
