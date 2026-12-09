@@ -67,7 +67,7 @@ export function homeOffers(db, lang) {
  * The kinds of site, the amounts and the currency live in `prices` in
  * `data/showcase.json` and nowhere else; the copy holds no figure. A price
  * printed online binds him, so it is printed as the data states it: the kind
- * of site, then the amount and the currency ("750 SAR", "750 ريال"), with
+ * of site, then the amount and the currency ("1,500 SAR", "1,500 ريال"), with
  * no "from" and no condition the data does not carry. Western digits in both
  * languages, like every other figure on the site.
  */

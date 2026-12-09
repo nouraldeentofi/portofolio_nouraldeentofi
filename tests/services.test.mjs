@@ -398,12 +398,12 @@ test('the showcase says what a client gets and where he works, above the gallery
    no free preview, no delivery time, and no figure typed into the copy. */
 test('the websites page prints the prices from the data, beside what a client gets', () => {
   assert.deepEqual(websitePrices(db, 'en').map((p) => [p.label, p.price]), [
-    ['Personal or company website', '750 SAR'],
-    ['Shop or restaurant website, linked from its Google Maps listing', '999 SAR'],
+    ['Website', '1,500 SAR'],
+    ['Website linked to Google Maps, Google Search Console and Google Analytics, readable by AI assistants', '2,500 SAR'],
   ]);
   assert.deepEqual(websitePrices(db, 'ar').map((p) => [p.label, p.price]), [
-    ['موقع شخصي أو موقع شركة', '750 ريال'],
-    ['موقع محل أو مطعم، مربوط بصفحته على خرائط Google', '999 ريال'],
+    ['موقع', '1,500 ريال'],
+    ['موقع مربوط بخرائط Google وGoogle Search Console وGoogle Analytics، وتقرؤه مساعدات الذكاء الاصطناعي', '2,500 ريال'],
   ]);
 
   for (const lang of LANGS) {

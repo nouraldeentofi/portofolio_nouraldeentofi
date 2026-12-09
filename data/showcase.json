@@ -847,20 +847,20 @@
     },
     "items": [
       {
-        "id": "personal-or-company",
+        "id": "website",
         "label": {
-          "en": "Personal or company website",
-          "ar": "موقع شخصي أو موقع شركة"
+          "en": "Website",
+          "ar": "موقع"
         },
-        "amount": 750
+        "amount": 1500
       },
       {
-        "id": "shop-or-restaurant",
+        "id": "website-google-ai",
         "label": {
-          "en": "Shop or restaurant website, linked from its Google Maps listing",
-          "ar": "موقع محل أو مطعم، مربوط بصفحته على خرائط Google"
+          "en": "Website linked to Google Maps, Google Search Console and Google Analytics, readable by AI assistants",
+          "ar": "موقع مربوط بخرائط Google وGoogle Search Console وGoogle Analytics، وتقرؤه مساعدات الذكاء الاصطناعي"
         },
-        "amount": 999
+        "amount": 2500
       }
     ]
   }

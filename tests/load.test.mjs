@@ -84,7 +84,7 @@ test('every certification records its issuer and credential id', () => {
 test('the loader refuses a price it cannot print as it stands', () => {
   const db = loadDb('data');
   assert.deepEqual(db.showcase.prices.currency, { en: 'SAR', ar: 'ريال' });
-  assert.deepEqual(db.showcase.prices.items.map((p) => p.amount), [750, 999]);
+  assert.deepEqual(db.showcase.prices.items.map((p) => p.amount), [1500, 2500]);
 
   const dir = mkdtempSync(join(tmpdir(), 'portfolio-prices-'));
   try {
@@ -99,7 +99,7 @@ test('the loader refuses a price it cannot print as it stands', () => {
     assert.throws(() => load((p, s) => { delete s.prices; }), /showcase\.json prices: missing required key "currency\.en"/);
     assert.throws(() => load((p) => { delete p.currency.ar; }), /showcase\.json prices: missing required key "currency\.ar"/);
     assert.throws(() => load((p) => { p.items = []; }), /expected "items" to be a list of prices/);
-    assert.throws(() => load((p) => { delete p.items[1].label.ar; }), /prices\.items\[1\] \(shop-or-restaurant\): missing required key "label\.ar"/);
+    assert.throws(() => load((p) => { delete p.items[1].label.ar; }), /prices\.items\[1\] \(website-google-ai\): missing required key "label\.ar"/);
     for (const amount of ['750', 0, -1, 749.5]) {
       assert.throws(() => load((p) => { p.items[0].amount = amount; }), /an amount is a whole number above zero/, String(amount));
     }
