@@ -3441,7 +3441,11 @@
         ]
       },
       "url": "https://nouraldeentofi.com/sites/aya-rady/",
-      "image": "https://nouraldeentofi.com/assets/img/showcase/aya-rady-desktop.webp"
+      "image": "https://nouraldeentofi.com/assets/img/showcase/aya-rady-desktop.webp",
+      "page": {
+        "en": "https://nouraldeentofi.com/en/showcase/aya-rady",
+        "ar": "https://nouraldeentofi.com/showcase/aya-rady"
+      }
     },
     {
       "id": "mohammed-alhabbarah",
@@ -3472,7 +3476,11 @@
         ]
       },
       "url": "https://nouraldeentofi.com/sites/mohammed-alhabbarah/",
-      "image": "https://nouraldeentofi.com/assets/img/showcase/mohammed-alhabbarah-desktop.webp"
+      "image": "https://nouraldeentofi.com/assets/img/showcase/mohammed-alhabbarah-desktop.webp",
+      "page": {
+        "en": "https://nouraldeentofi.com/en/showcase/mohammed-alhabbarah",
+        "ar": "https://nouraldeentofi.com/showcase/mohammed-alhabbarah"
+      }
     },
     {
       "id": "layal-joumaa",
@@ -3503,7 +3511,11 @@
         ]
       },
       "url": "https://nouraldeentofi.com/sites/layal-joumaa/",
-      "image": "https://nouraldeentofi.com/assets/img/showcase/layal-joumaa-desktop.webp"
+      "image": "https://nouraldeentofi.com/assets/img/showcase/layal-joumaa-desktop.webp",
+      "page": {
+        "en": "https://nouraldeentofi.com/en/showcase/layal-joumaa",
+        "ar": "https://nouraldeentofi.com/showcase/layal-joumaa"
+      }
     },
     {
       "id": "salam-aksimi",
@@ -3534,7 +3546,11 @@
         ]
       },
       "url": "https://nouraldeentofi.com/sites/salam-aksimi/",
-      "image": "https://nouraldeentofi.com/assets/img/showcase/salam-aksimi-desktop.webp"
+      "image": "https://nouraldeentofi.com/assets/img/showcase/salam-aksimi-desktop.webp",
+      "page": {
+        "en": "https://nouraldeentofi.com/en/showcase/salam-aksimi",
+        "ar": "https://nouraldeentofi.com/showcase/salam-aksimi"
+      }
     },
     {
       "id": "tawheed-malkat",
@@ -3565,7 +3581,11 @@
         ]
       },
       "url": "https://nouraldeentofi.com/sites/tawheed-malkat/",
-      "image": "https://nouraldeentofi.com/assets/img/showcase/tawheed-malkat-desktop.webp"
+      "image": "https://nouraldeentofi.com/assets/img/showcase/tawheed-malkat-desktop.webp",
+      "page": {
+        "en": "https://nouraldeentofi.com/en/showcase/tawheed-malkat",
+        "ar": "https://nouraldeentofi.com/showcase/tawheed-malkat"
+      }
     },
     {
       "id": "monther-al-ashqar",
@@ -3596,7 +3616,11 @@
         ]
       },
       "url": "https://nouraldeentofi.com/sites/monther-al-ashqar/",
-      "image": "https://nouraldeentofi.com/assets/img/showcase/monther-al-ashqar-desktop.webp"
+      "image": "https://nouraldeentofi.com/assets/img/showcase/monther-al-ashqar-desktop.webp",
+      "page": {
+        "en": "https://nouraldeentofi.com/en/showcase/monther-al-ashqar",
+        "ar": "https://nouraldeentofi.com/showcase/monther-al-ashqar"
+      }
     },
     {
       "id": "othman-almashaqba",
@@ -3627,7 +3651,11 @@
         ]
       },
       "url": "https://nouraldeentofi.com/sites/othman-almashaqba/",
-      "image": "https://nouraldeentofi.com/assets/img/showcase/othman-almashaqba-desktop.webp"
+      "image": "https://nouraldeentofi.com/assets/img/showcase/othman-almashaqba-desktop.webp",
+      "page": {
+        "en": "https://nouraldeentofi.com/en/showcase/othman-almashaqba",
+        "ar": "https://nouraldeentofi.com/showcase/othman-almashaqba"
+      }
     },
     {
       "id": "hamad-al-thiapi",
@@ -3658,7 +3686,11 @@
         ]
       },
       "url": null,
-      "image": "https://nouraldeentofi.com/assets/img/showcase/hamad-al-thiapi-desktop.webp"
+      "image": "https://nouraldeentofi.com/assets/img/showcase/hamad-al-thiapi-desktop.webp",
+      "page": {
+        "en": "https://nouraldeentofi.com/en/showcase/hamad-al-thiapi",
+        "ar": "https://nouraldeentofi.com/showcase/hamad-al-thiapi"
+      }
     },
     {
       "id": "mazen-alobaidi",
@@ -3689,7 +3721,11 @@
         ]
       },
       "url": "https://nouraldeentofi.com/sites/mazen-alobaidi/",
-      "image": "https://nouraldeentofi.com/assets/img/showcase/mazen-alobaidi-desktop.webp"
+      "image": "https://nouraldeentofi.com/assets/img/showcase/mazen-alobaidi-desktop.webp",
+      "page": {
+        "en": "https://nouraldeentofi.com/en/showcase/mazen-alobaidi",
+        "ar": "https://nouraldeentofi.com/showcase/mazen-alobaidi"
+      }
     },
     {
       "id": "ayman-alawwad",
@@ -3720,7 +3756,11 @@
         ]
       },
       "url": null,
-      "image": "https://nouraldeentofi.com/assets/img/showcase/ayman-alawwad-desktop.webp"
+      "image": "https://nouraldeentofi.com/assets/img/showcase/ayman-alawwad-desktop.webp",
+      "page": {
+        "en": "https://nouraldeentofi.com/en/showcase/ayman-alawwad",
+        "ar": "https://nouraldeentofi.com/showcase/ayman-alawwad"
+      }
     },
     {
       "id": "karam",
@@ -3751,7 +3791,11 @@
         ]
       },
       "url": "https://nouraldeentofi.com/sites/karam/",
-      "image": "https://nouraldeentofi.com/assets/img/showcase/karam-desktop.webp"
+      "image": "https://nouraldeentofi.com/assets/img/showcase/karam-desktop.webp",
+      "page": {
+        "en": "https://nouraldeentofi.com/en/showcase/karam",
+        "ar": "https://nouraldeentofi.com/showcase/karam"
+      }
     },
     {
       "id": "gambit-tournaments",
@@ -3782,7 +3826,11 @@
         ]
       },
       "url": "https://gambit.nouraldeentofi.com/",
-      "image": "https://nouraldeentofi.com/assets/img/showcase/gambit-tournaments-desktop.webp"
+      "image": "https://nouraldeentofi.com/assets/img/showcase/gambit-tournaments-desktop.webp",
+      "page": {
+        "en": "https://nouraldeentofi.com/en/showcase/gambit-tournaments",
+        "ar": "https://nouraldeentofi.com/showcase/gambit-tournaments"
+      }
     },
     {
       "id": "albader-transport",
@@ -3813,7 +3861,11 @@
         ]
       },
       "url": "https://nouraldeentofi.com/sites/albader-transport/",
-      "image": "https://nouraldeentofi.com/assets/img/showcase/albader-transport-desktop.webp"
+      "image": "https://nouraldeentofi.com/assets/img/showcase/albader-transport-desktop.webp",
+      "page": {
+        "en": "https://nouraldeentofi.com/en/showcase/albader-transport",
+        "ar": "https://nouraldeentofi.com/showcase/albader-transport"
+      }
     },
     {
       "id": "arabian-access",
@@ -3844,7 +3896,11 @@
         ]
       },
       "url": "https://nouraldeentofi.com/sites/arabian-access/",
-      "image": "https://nouraldeentofi.com/assets/img/showcase/arabian-access-desktop.webp"
+      "image": "https://nouraldeentofi.com/assets/img/showcase/arabian-access-desktop.webp",
+      "page": {
+        "en": "https://nouraldeentofi.com/en/showcase/arabian-access",
+        "ar": "https://nouraldeentofi.com/showcase/arabian-access"
+      }
     },
     {
       "id": "saudi-brothers-hajj",
@@ -3875,7 +3931,11 @@
         ]
       },
       "url": "https://nouraldeentofi.com/sites/saudi-brothers-hajj/",
-      "image": "https://nouraldeentofi.com/assets/img/showcase/saudi-brothers-hajj-desktop.webp"
+      "image": "https://nouraldeentofi.com/assets/img/showcase/saudi-brothers-hajj-desktop.webp",
+      "page": {
+        "en": "https://nouraldeentofi.com/en/showcase/saudi-brothers-hajj",
+        "ar": "https://nouraldeentofi.com/showcase/saudi-brothers-hajj"
+      }
     },
     {
       "id": "alhemaya-alkamela",
@@ -3906,7 +3966,11 @@
         ]
       },
       "url": "https://nouraldeentofi.com/sites/alhemaya-alkamela/",
-      "image": "https://nouraldeentofi.com/assets/img/showcase/alhemaya-alkamela-desktop.webp"
+      "image": "https://nouraldeentofi.com/assets/img/showcase/alhemaya-alkamela-desktop.webp",
+      "page": {
+        "en": "https://nouraldeentofi.com/en/showcase/alhemaya-alkamela",
+        "ar": "https://nouraldeentofi.com/showcase/alhemaya-alkamela"
+      }
     },
     {
       "id": "prestige-vip-tailor",
@@ -3937,7 +4001,11 @@
         ]
       },
       "url": "https://nouraldeentofi.com/sites/prestige-vip-tailor/",
-      "image": "https://nouraldeentofi.com/assets/img/showcase/prestige-vip-tailor-desktop.webp"
+      "image": "https://nouraldeentofi.com/assets/img/showcase/prestige-vip-tailor-desktop.webp",
+      "page": {
+        "en": "https://nouraldeentofi.com/en/showcase/prestige-vip-tailor",
+        "ar": "https://nouraldeentofi.com/showcase/prestige-vip-tailor"
+      }
     },
     {
       "id": "alreem-mashwi",
@@ -3968,7 +4036,11 @@
         ]
       },
       "url": "https://nouraldeentofi.com/sites/alreem-mashwi/",
-      "image": "https://nouraldeentofi.com/assets/img/showcase/alreem-mashwi-desktop.webp"
+      "image": "https://nouraldeentofi.com/assets/img/showcase/alreem-mashwi-desktop.webp",
+      "page": {
+        "en": "https://nouraldeentofi.com/en/showcase/alreem-mashwi",
+        "ar": "https://nouraldeentofi.com/showcase/alreem-mashwi"
+      }
     }
   ],
   "designLab": {

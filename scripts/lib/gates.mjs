@@ -66,14 +66,15 @@ export function parseHeaders(text) {
 }
 
 /**
- * The folders the build writes one page per project and per system into.
- * Kept here as addresses, because this module reads `_redirects`, not data.
+ * The folders the build writes one page per project, per system and per
+ * client website into. Kept here as addresses, because this module reads
+ * `_redirects`, not data.
  *
  * The language in front of the folder may be written out, or stand as a
  * placeholder or a splat (`/:lang/projects/*`, `/*` + `/automation/*`): such
  * a rule answers for every detail page just as the literal one does.
  */
-const DETAIL_ADDRESSES = /^\/(?:(?:en|ar|:[A-Za-z_]\w*|\*)\/)?(?:projects|automation)\//;
+const DETAIL_ADDRESSES = /^\/(?:(?:en|ar|:[A-Za-z_]\w*|\*)\/)?(?:projects|automation|showcase)\//;
 
 export function checkRedirects(text) {
   const problems = [];
@@ -93,7 +94,7 @@ export function checkRedirects(text) {
     if (r.from === '/mcp' || r.from.startsWith('/mcp/')) {
       problems.push(`_redirects: ${r.from} is redirected, but robots.txt and llms.txt hand out /mcp/README.md`);
     }
-    // A rule under /projects/ or /automation/ is answered before the page
+    // A rule under /projects/, /automation/ or /showcase/ is answered before the page
     // itself. One that sends an unknown id to the list page would turn every
     // mistyped address into a second copy of that list instead of a 404.
     if (DETAIL_ADDRESSES.test(r.from)) {
@@ -169,8 +170,14 @@ export const relativeAddresses = (html) =>
  * `own` is null for the 404 page, which is served at whatever address was
  * not found. It carries one robots meta, `noindex`, and names no address as
  * its own: noindex beside a canonical asks for two things at once.
+ *
+ * `listed: false` is a page with an address of its own that is kept out of
+ * search: the page of a client site whose copy is (`detailIndexable` in
+ * details.mjs). It names its own address as its one canonical, as any page
+ * does, and carries one robots meta, `noindex`. The canonical is its own,
+ * not another page's, so the two do not contradict each other.
  */
-export function searchHeadProblems(html, { own, indexable, noindex }) {
+export function searchHeadProblems(html, { own, indexable, noindex, listed = true }) {
   const problems = [];
   const robots = [...html.matchAll(/<meta name="robots" content="([^"]*)">/g)].map((m) => m[1]);
   const found = robots.length ? robots.map((r) => `"${r}"`).join(', ') : 'none';
@@ -185,6 +192,10 @@ export function searchHeadProblems(html, { own, indexable, noindex }) {
 
   const canonicals = [...html.matchAll(/<link rel="canonical" href="([^"]*)">/g)].map((m) => m[1]);
   if (canonicals.length !== 1 || canonicals[0] !== own) problems.push(`canonical must be exactly ${own}, found ${canonicals.join(', ') || 'none'}`);
+  if (!listed) {
+    if (robots.length !== 1 || robots[0] !== noindex) problems.push(`is kept out of search with its copy, so it must carry exactly one robots meta, "${noindex}", found ${found}`);
+    return problems;
+  }
   if (robots.some((r) => /noindex/.test(r))) problems.push('carries noindex, but it is a page meant to be found');
   if (robots.length !== 1 || robots[0] !== indexable) problems.push(`expected one robots meta with "${indexable}", found ${found}`);
   return problems;
@@ -236,14 +247,16 @@ export const sitemapEntries = (xml) =>
  * with the client. Each page and each entry is listed exactly once, nothing
  * under a closed or a pending copy is offered, and nothing else on this
  * host is listed at all: an address that is neither a page nor a copy sends
- * a crawler to a 404, or to a page nobody decided should be found. The host
+ * a crawler to a 404, or to a page nobody decided should be found.
+ * `unlisted` are the pages the build writes with noindex (`listedPages` in
+ * site.mjs): they are pages, and they are not listed either. The host
  * is known by its name however the address is written (`onHost`), so a
  * page listed with http, with www or with a port is not passed over as an
  * address somewhere else. An entry a crawler cannot read at all, one with
  * no `<loc>` or with something that is no address, is a problem too: it
  * would otherwise pass in silence as "somewhere else".
  */
-export function sitemapProblems(xml, { site, pages = [], hosted = [], closed = [], pending = [] }) {
+export function sitemapProblems(xml, { site, pages = [], hosted = [], closed = [], pending = [], unlisted = [] }) {
   const problems = [];
   const entries = sitemapEntries(xml);
   const locs = entries.map((entry) => entry.loc).filter((loc) => loc !== undefined);
@@ -259,8 +272,13 @@ export function sitemapProblems(xml, { site, pages = [], hosted = [], closed = [
   }
 
   const known = new Set([...pages, ...hosted]);
+  const hidden = new Set(unlisted);
   for (const loc of new Set(locs)) {
     if (known.has(loc)) continue;
+    if (hidden.has(loc)) {
+      problems.push(`sitemap.xml: lists ${loc}, a page that carries noindex because data/hosting.json keeps the copy of its site out of search`);
+      continue;
+    }
     const copy = closed.find((prefix) => loc?.startsWith(prefix));
     const open = pending.find((prefix) => loc?.startsWith(prefix));
     if (copy) problems.push(`sitemap.xml: lists ${loc}, but data/hosting.json keeps ${copy} out of search`);

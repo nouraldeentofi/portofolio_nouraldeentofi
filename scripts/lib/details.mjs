@@ -1,9 +1,11 @@
 /**
- * A page of its own for every project and every automation system.
+ * A page of its own for every project, every automation system and every
+ * client website.
  *
  * The list pages describe many things at once, so none of them can answer a
  * search for one of them. Each entry that has enough to say gets an address
- * that carries its full description: `/projects/<id>` and `/automation/<id>`.
+ * that carries its full description: `/projects/<id>`, `/automation/<id>`
+ * and `/showcase/<id>`.
  *
  * This module decides which entries those are, where each one lives, and
  * what its page is called in a search result. Everything that lists or links
@@ -14,9 +16,10 @@
  */
 
 import { pagePath } from './sitemap.mjs';
+import { siteUrl } from './hosting.mjs';
 
 /** The folders the build writes detail pages into, once per language. */
-export const DETAIL_FOLDERS = ['projects', 'automation'];
+export const DETAIL_FOLDERS = ['projects', 'automation', 'showcase'];
 
 /** On a project page, the section that shows the workflow behind the product. */
 export const ENGINE_ANCHOR = 'automation';
@@ -45,10 +48,17 @@ export const productStatus = (db, p) => engineOf(db, p)?.status;
 export const hasOwnPage = (db, w) => Boolean(w.flow && w.canvas && !productOf(db, w));
 
 /**
- * Every detail page, projects first, in the order of the data.
+ * Every detail page, projects first, then the systems, then the client
+ * sites, each in the order of the data.
  *
  * `page` is the key the rest of the generator knows a page by: handed to
  * `pagePath` it gives the address, and with `.html` it is the file.
+ *
+ * Every client site in data/showcase.json has a page: its card on the
+ * websites page is a summary, and the idea and the highlights are told
+ * there. A project placed on the websites page (`showcase` on the project)
+ * is not a site of the list and gets no second page: its card leads to its
+ * project page.
  */
 export function detailPages(db) {
   return [
@@ -56,11 +66,78 @@ export function detailPages(db) {
     ...db.workflows
       .filter((w) => hasOwnPage(db, w))
       .map((w) => ({ kind: 'system', id: w.id, parent: 'automation', page: `automation/${w.id}`, entry: w })),
+    ...db.showcase.sites.map((s) => ({ kind: 'site', id: s.id, parent: 'showcase', page: `showcase/${s.id}`, entry: s })),
   ];
 }
 
 /** Where a project is read in full. Every project has a page. */
 export const projectHref = (p, lang) => pagePath(`projects/${p.id}`, lang);
+
+/** Where a client site is read in full. Every site has a page. */
+export const siteHref = (s, lang) => pagePath(`showcase/${s.id}`, lang);
+
+/**
+ * The copy of a client site on this domain: the entry of data/hosting.json
+ * whose address (`siteUrl`) is the site's `url`. A site hosted elsewhere, on
+ * a subdomain of its own or on the client's domain, has none.
+ */
+export const copyOfSite = (db, s) => (s.url ? (db.hosting?.sites ?? []).find((entry) => siteUrl(entry, db.hosting) === s.url) : undefined);
+
+/**
+ * Whether a detail page is meant for search. This is the one place that
+ * decides: the head of the page, the sitemap, the dates, the validator and
+ * the tests all ask here.
+ *
+ * Every project and system page is. The page of a client site follows the
+ * decision on its copy: when `index` in data/hosting.json is `false`, the
+ * client has not said yes to being found on Google at this domain, and a page
+ * titled with the client's name would rank for that name all the same. Such
+ * a page carries `noindex, follow` and stays out of the sitemap; it keeps its
+ * address, its canonical and its language links, and the links to it, so a
+ * visitor and a crawler still reach it. A copy that is meant to be found
+ * (`true`, `"root-only"`) leaves its page open, and so does a site with no
+ * copy here, whose own owner decides about its own address.
+ */
+export const detailIndexable = (db, d) => d.kind !== 'site' || copyOfSite(db, d.entry)?.index !== false;
+
+/**
+ * What the websites page lists, in order: the client sites, each segment in
+ * the order of data/showcase.json, with every project placed on the page
+ * (`"showcase": "<segment>"` on the project) first in its segment, because
+ * the newest work comes first. Each item is `{ kind, segment, entry }`, its
+ * kind `site` or `project`.
+ *
+ * A project placed here is a card on the page, and the filter counts it
+ * with the others. It is work on a client's website, not one of the sites
+ * he built, so nothing that counts or lists those (the figures, the
+ * structured data, the llms files, the API) asks here.
+ */
+export function showcaseItems(db) {
+  const placed = (segment) => db.projects.filter((p) => p.showcase === segment).map((p) => ({ kind: 'project', segment, entry: p }));
+  const items = [];
+  const opened = new Set();
+  for (const s of db.showcase.sites) {
+    if (!opened.has(s.segment)) {
+      opened.add(s.segment);
+      items.push(...placed(s.segment));
+    }
+    items.push({ kind: 'site', segment: s.segment, entry: s });
+  }
+  // A segment with no site of its own yet still shows what is placed in it, last.
+  for (const p of db.projects) if (p.showcase && !opened.has(p.showcase)) items.push({ kind: 'project', segment: p.showcase, entry: p });
+  return items;
+}
+
+/**
+ * A showcase tag in the language of the page.
+ *
+ * A technology is one string, the same in both languages: "RTL", "JSON-LD",
+ * "Canvas" are what people in the field read and search for, in Arabic too.
+ * A plain-language label ("Dark mode", "Arabic + English") is an
+ * `{ en, ar }` pair, so the Arabic page does not print English words that
+ * are not names.
+ */
+export const tagsOf = (tags, lang) => (tags ?? []).map((t) => (typeof t === 'string' ? t : t[lang]));
 
 /**
  * Where a workflow is read in full: its own page, or the section of the
@@ -78,18 +155,25 @@ export const hasDetail = (db, w) => hasOwnPage(db, w) || Boolean(productOf(db, w
 
 /* ------------------------------------------------------------- the head */
 
-/** A project's name is one string in both languages; a system's is per language. */
+/** A project's name is one string in both languages; a system's and a site's are per language. */
 export const detailName = (d, lang) => (d.kind === 'project' ? d.entry.name : d.entry.name[lang]);
 
+/* What stands in for a headline the data does not give: what the card shows. */
+const HEADLINE_FALLBACK = { project: 'category', system: 'kind', site: 'role' };
+
 /**
- * The line under the heading, and the second half of the title.
+ * The second half of the title, and the line under the heading of a project
+ * or a system page.
  *
  * `headline` in the data says what the thing is in the words people search
- * for. An entry without one falls back to its category or kind, which is
- * what its card shows.
+ * for. An entry without one falls back to what its card shows: a project's
+ * category, a system's kind, and for a client site its `role`, what the
+ * person or business it belongs to does. A site carries a headline only
+ * where "<name>: <role>" would run past seventy characters, as a shorter
+ * form of that role for the title; its page prints the role in full under
+ * the heading (`detailHeroLine` in blocks.mjs).
  */
-export const detailHeadline = (d, lang) =>
-  d.entry.headline?.[lang] ?? (d.kind === 'project' ? d.entry.category[lang] : d.entry.kind[lang]);
+export const detailHeadline = (d, lang) => d.entry.headline?.[lang] ?? d.entry[HEADLINE_FALLBACK[d.kind]][lang];
 
 /** A search result shows about this much of a title before it cuts it. */
 export const TITLE_ROOM = 65;
@@ -154,8 +238,19 @@ export function clip(text, room = DESCRIPTION_ROOM) {
   return `${(cut > 0 ? words.slice(0, cut) : words).replace(/[\s,;:،؛]+$/, '')}…`;
 }
 
-/** The tagline of a project or the summary of a system, cut to fit. */
-export const detailDescription = (d, lang) => clip((d.kind === 'project' ? d.entry.tagline : d.entry.summary)[lang]);
+/* The entry's own words for what it is. */
+const SUMMARY = { project: 'tagline', system: 'summary', site: 'concept' };
+
+/**
+ * What a detail page says the thing is, in the entry's own words: the
+ * tagline of a project, the summary of a system, the idea of a client site.
+ * The description in the head is this, cut to fit, and the CreativeWork
+ * node of the page carries it whole.
+ */
+export const detailSummary = (d, lang) => d.entry[SUMMARY[d.kind]][lang];
+
+/** The summary, cut to fit a description. */
+export const detailDescription = (d, lang) => clip(detailSummary(d, lang));
 
 /**
  * A share card is shown wide. A picture much wider or much squarer than this
@@ -171,8 +266,9 @@ const SHARE_RATIO = { min: 1.5, max: 2.25 };
 export const isShareable = (path) => /\.(?:png|jpe?g)$/i.test(path ?? '');
 
 /**
- * The picture a detail page is shared with: the project's desktop
- * screenshot, or the workflow canvas when its shape suits a share card.
+ * The picture a detail page is shared with: the desktop screenshot of a
+ * project or a client site, or the workflow canvas when its shape suits a
+ * share card.
  * Returns the file with its real size, or null, and the page then falls back
  * to the site's own share card.
  *
@@ -192,18 +288,31 @@ export function detailImage(db, d) {
     return size ? { path, width: size[0], height: size[1] } : null;
   };
 
-  const shot = d.kind === 'project' ? sized(d.entry.images?.desktop) : null;
+  const shot = d.kind === 'system' ? null : sized(d.entry.images?.desktop);
   if (shot) return shot;
 
-  const canvas = sized((d.kind === 'project' ? engineOf(db, d.entry) : d.entry)?.canvas);
+  const canvas = sized(canvasOwner(db, d)?.canvas);
   if (canvas && canvas.width >= SHARE_RATIO.min * canvas.height && canvas.width <= SHARE_RATIO.max * canvas.height) return canvas;
   return null;
 }
+
+/**
+ * The workflow whose canvas a detail page shows: a system's own, or the
+ * engine of a project. A client site has none.
+ */
+export const canvasOwner = (db, d) => (d.kind === 'system' ? d.entry : d.kind === 'project' ? engineOf(db, d.entry) : undefined);
 
 /* ----------------------------------------------------------- neighbours */
 
 /** The other projects in the same group, for the foot of a project page. */
 export const relatedProjects = (db, p) => db.projects.filter((x) => x.id !== p.id && x.group === p.group);
+
+/**
+ * The other client sites of the same segment, for the foot of a site page.
+ * Only sites: a project placed on the websites page is not one he built,
+ * and the heading over these says they are websites.
+ */
+export const relatedSites = (db, s) => db.showcase.sites.filter((x) => x.id !== s.id && x.segment === s.segment);
 
 /**
  * The other systems built for the same audience, for the foot of a system

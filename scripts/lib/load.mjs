@@ -242,7 +242,18 @@ export function loadDb(dir = 'data') {
     const at = `showcase.json sites[${i}] (${row.id ?? 'no id'})`;
     requireKeys(row, ['id', 'name.en', 'name.ar', 'segment', 'role.en', 'role.ar', 'concept.en', 'concept.ar', 'highlights.en', 'highlights.ar', 'images.desktop', 'images.phone'], at);
     if (row.url === null && typeof row.todo !== 'string') throw new Error(`${at}: a null url needs a todo`);
+    // A site has a page of its own, /showcase/<id>, so its id is an address
+    // and a file name as a project's is, and a title headline, when it has
+    // one, is written in both languages.
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(row.id)) throw new Error(`${at}: an id is lowercase letters, digits and hyphens`);
+    if (RESERVED_IDS.includes(row.id)) throw new Error(`${at}: "${row.id}" is reserved by the host and cannot be an id`);
+    if (row.headline !== undefined && (typeof row.headline?.en !== 'string' || typeof row.headline?.ar !== 'string')) {
+      throw new Error(`${at}: headline needs both "en" and "ar"`);
+    }
   });
+  const siteIds = showcase.sites.map((s) => s.id);
+  const siteTwice = siteIds.find((id, i) => siteIds.indexOf(id) !== i);
+  if (siteTwice) throw new Error(`showcase.json: the id "${siteTwice}" is used twice`);
   requireKeys(showcase.lab ?? {}, ['id', 'name.en', 'name.ar', 'count', 'tagline.en', 'tagline.ar', 'url', 'images.desktop'], 'showcase.json lab');
 
   // A price printed online binds the seller, so each one is printed exactly
@@ -291,6 +302,20 @@ export function loadDb(dir = 'data') {
     en: readJson(join(dir, 'copy'), 'en.json'),
     ar: readJson(join(dir, 'copy'), 'ar.json'),
   };
+
+  // A site is filed under a segment of the websites page, and a project may
+  // be placed on that page too (`showcase` on the project), first in its
+  // segment. Either one names a segment the filter bar has a label for, and
+  // a project placed there brings the screenshots its card shows.
+  const segments = Object.keys(copy.en.showcase?.segments ?? {});
+  for (const s of showcase.sites) {
+    if (!segments.includes(s.segment)) throw new Error(`showcase.json (${s.id}): unknown segment "${s.segment}"`);
+  }
+  for (const p of projects) {
+    if (p.showcase === undefined) continue;
+    if (!segments.includes(p.showcase)) throw new Error(`projects.json (${p.id}): showcase names an unknown segment "${p.showcase}"`);
+    if (!p.images?.desktop) throw new Error(`projects.json (${p.id}): a project on the websites page needs images.desktop for its card`);
+  }
 
   // Every status is printed by its label, so each one has a label in both
   // languages, and a label for a status the data cannot carry is a leftover.

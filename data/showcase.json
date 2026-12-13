@@ -55,6 +55,10 @@
         "en": "Head of Learning & Capability Development, Riyadh Metro",
         "ar": "رئيس التعلّم وتطوير القدرات، مترو الرياض"
       },
+      "headline": {
+        "en": "Learning and capability development, Riyadh Metro",
+        "ar": "التعلّم وتطوير القدرات، مترو الرياض"
+      },
       "concept": {
         "en": "Arrival on a platform: a split-flap board flips his name, his role and his destination, operational readiness, while a small train calls at the stages of his work; then the platform doors slide open onto the page. Behind every page, a living metro map.",
         "ar": "الوصول إلى رصيف: لوحة مغادرة تقلب اسمه ودوره ووجهته «الجاهزية التشغيلية»، وقطار صغير يمرّ على محطات عمله، ثم تنفتح أبواب الرصيف على الصفحة. وخلف كل صفحة خريطة مترو حيّة."
@@ -324,6 +328,10 @@
         "en": "AI and digital transformation leader in government",
         "ar": "قائد في الذكاء الاصطناعي والتحول الرقمي بالقطاع الحكومي"
       },
+      "headline": {
+        "en": "Government AI and digital transformation leader",
+        "ar": "قائد الذكاء الاصطناعي والتحول الرقمي الحكومي"
+      },
       "concept": {
         "en": "Convergence: gold routes cross a night sky over Najd and all meet at his portrait, with light travelling along them, the way networks settle on one path, the subject of his doctorate. Najdi parapets edge every section.",
         "ar": "التقارب: مسارات ذهبية تعبر سماء نجد ليلاً وتلتقي كلها عند صورته، والضوء يسري فيها، كما تتفق الشبكات على مسار واحد، وهو موضوع الدكتوراه التي أعدّها. وشُرفات نجدية تحدّ كل قسم."
@@ -461,6 +469,10 @@
       "role": {
         "en": "A young creator and explorer, inspiring kids to love technology",
         "ar": "صانع محتوى صغير ومستكشف، يحبّب الأطفال بالتقنية"
+      },
+      "headline": {
+        "en": "Young creator inspiring kids to love technology",
+        "ar": "صانع محتوى صغير يحبّب الأطفال بالتقنية"
       },
       "concept": {
         "en": "A night sky for a young tech fan: words like HTML, JS, Robots and Gaming drift down behind the page, his TechSpark badge glows at the centre, and a typewriter spells out TechSpark Karam, coding fun, cool gadgets and future tech in turn.",
@@ -638,6 +650,10 @@
         "en": "Hajj services for domestic pilgrims, Makkah and Al-Qassim",
         "ar": "خدمات حجاج الداخل، مكة المكرمة والقصيم"
       },
+      "headline": {
+        "en": "Domestic Hajj services, Makkah and Al-Qassim",
+        "ar": "خدمات حجاج الداخل، مكة والقصيم"
+      },
       "concept": {
         "en": "From Al-Qassim to the holy sites. A gold eight-pointed star draws itself, the Talbiyah appears word by word, and the page opens from the heart of the star. The hero is a living scene of Arafat's mountains, the tents of Mina and the dunes, under a rising dawn sun in light mode and a crescent, stars and tent lights in dark.",
         "ar": "من القصيم إلى المشاعر. نجمة ذهبية ثمانية الرؤوس ترسم نفسها، وتظهر التلبية كلمة كلمة، ثم تنفتح الصفحة من قلب النجمة. والواجهة مشهد حيّ لجبال عرفات وخيام منى والكثبان، تحت شمس فجر تشرق في الوضع الفاتح، وهلال ونجوم وأضواء الخيام في الوضع الداكن."
@@ -683,6 +699,10 @@
       "role": {
         "en": "Fire alarm and fire suppression systems, Khamis Mushait",
         "ar": "أنظمة إنذار الحريق والإطفاء، خميس مشيط"
+      },
+      "headline": {
+        "en": "Fire alarm and suppression, Khamis Mushait",
+        "ar": "إنذار الحريق والإطفاء، خميس مشيط"
       },
       "concept": {
         "en": "The site is a fire alarm control panel. Each section is a zone with its own lamp, which blinks amber while it is checked and settles green as you reach it, and an LCD readout in the header names the zone. Behind the hero, flow runs through a sprinkler network past pressure gauges; the inspection request is a hanging tag, and the company's history is an engraved equipment data plate.",
@@ -857,8 +877,8 @@
       {
         "id": "website-google-ai",
         "label": {
-          "en": "Website linked to Google Maps, Google Search Console and Google Analytics, readable by AI assistants",
-          "ar": "موقع مربوط بخرائط Google وGoogle Search Console وGoogle Analytics، وتقرؤه مساعدات الذكاء الاصطناعي"
+          "en": "The same website, set up for Google and for AI assistants",
+          "ar": "الموقع نفسه، مجهّزاً لـ Google ولمساعدات الذكاء الاصطناعي"
         },
         "amount": 2500
       }

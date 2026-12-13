@@ -1,8 +1,9 @@
 /**
  * The canonical page list. Everything that walks the navigation iterates this.
  *
- * The pages that come from the data, one for each project and each
- * automation system, are listed by `detailPages` in details.mjs.
+ * The pages that come from the data, one for each project, each
+ * automation system and each client website, are listed by `detailPages`
+ * in details.mjs.
  */
 export const PAGES = ['', 'about', 'work', 'projects', 'showcase', 'automation', 'chat', 'contact'];
 
@@ -32,8 +33,9 @@ const path = pagePath;
 export const X_DEFAULT = 'en';
 
 /**
- * `pages` is every page that has an address in both languages: the
- * navigation and the detail pages.
+ * `pages` is every page meant for search that has an address in both
+ * languages: the navigation and the detail pages, less those that carry
+ * noindex (`listedPages` in site.mjs).
  *
  * `dates` maps the address of a page (`/en/about`) to the day its content
  * last changed, as `YYYY-MM-DD`. It comes from lastmod.mjs, which moves a

@@ -4,6 +4,7 @@
     "name": "Circle",
     "featured": false,
     "group": "apps",
+    "showcase": "companies",
     "year": "2026",
     "category": { "en": "Client website · Search and AI visibility", "ar": "موقع عميل · الظهور في البحث والذكاء الاصطناعي" },
     "headline": { "en": "Club website made readable to Google and AI assistants", "ar": "موقع نادٍ صار مقروءاً لـ Google ولمساعدات الذكاء الاصطناعي" },

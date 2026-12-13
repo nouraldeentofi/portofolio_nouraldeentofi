@@ -77,7 +77,7 @@ function main() {
     writeFileSync(path, content, 'utf8');
   }
 
-  // A project or a system that left the data leaves its page behind, still
+  // A project, a system or a site that left the data leaves its page behind, still
   // served and still indexed. `staleDetailFiles` only ever names an .html
   // file directly inside a generated folder that this build did not write.
   const stale = staleDetailFiles(generatedDetailFiles(), [...pending.keys()]);

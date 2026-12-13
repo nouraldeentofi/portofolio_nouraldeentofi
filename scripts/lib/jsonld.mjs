@@ -14,7 +14,7 @@
 
 import { pagePath } from './sitemap.mjs';
 import { homeOffers } from './offers.mjs';
-import { detailName, projectHref, systemHref } from './details.mjs';
+import { detailName, detailSummary, projectHref, systemHref, siteHref, tagsOf } from './details.mjs';
 
 const CTX = 'https://schema.org';
 
@@ -317,28 +317,27 @@ export function projectsLd(db, lang) {
 }
 
 /**
- * Client sites as WebSite entries. Nour is the creator; the person or shop
- * the site belongs to is named in the description, never claimed as author.
+ * The websites page as a list of the pages it leads to, in the same shape as
+ * `projectsLd`: each client site by its name and the address of its own page
+ * on this site, where the CreativeWork node says what it is and that he made
+ * it (`detailLd`). The design lab, which has no page here, is named by its
+ * own address.
+ *
+ * Only the sites he built and the lab. A project placed on the page
+ * (`showcaseItems`) is work on a client's website he did not build, and an
+ * entry in a list called "Websites I design and build" would say he did.
  */
 export function showcaseLd(db, lang) {
   const { sites, lab } = db.showcase;
+  const entries = [
+    ...sites.map((s) => ({ name: s.name[lang], url: `${base(db)}${siteHref(s, lang)}` })),
+    { name: lab.name[lang], url: lab.url },
+  ];
   return {
     '@context': CTX,
     '@type': 'ItemList',
     name: db.copy[lang].showcase.title,
-    itemListElement: [...sites, lab].map((s, i) => ({
-      '@type': 'ListItem',
-      position: i + 1,
-      item: {
-        '@type': 'WebSite',
-        name: s.name[lang],
-        description: (s.role ?? s.tagline)[lang],
-        creator: { '@id': `${base(db)}/#nour` },
-        image: `${base(db)}/${s.images.desktop}`,
-        ...(s.url ? { url: s.url } : {}),
-        ...(s.year ? { dateCreated: s.year } : {}),
-      },
-    })),
+    itemListElement: entries.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, url: x.url })),
   };
 }
 
@@ -367,15 +366,16 @@ export function workflowsLd(db, lang) {
 const yearCreated = (year) => String(typeof year === 'object' ? year.en : year).slice(0, 4);
 
 /**
- * The thing a detail page is about: one project or one automation system.
+ * The thing a detail page is about: one project, one automation system or
+ * one client website.
  *
  * A CreativeWork in both cases, on purpose. Google requires a price and a
  * rating before it accepts a SoftwareApplication, a WebApplication or a
  * MobileApplication, and the site states neither, so neither is invented to
  * make a type validate. Every value here is one the page shows: the name is
- * its heading, the description its lead, the keywords its badges, the year
- * the line under the heading, and the image the screenshot or the canvas in
- * the page.
+ * its heading, the description its lead (the idea, for a site), the keywords
+ * its badges, the year the line under the heading, and the image the
+ * screenshot or the canvas in the page.
  *
  * He is the `author` of what he built. A product he coordinated, with others
  * writing the code, carries `credit: "contributor"` in the data, and the node
@@ -385,8 +385,8 @@ const yearCreated = (year) => String(typeof year === 'object' ? year.en : year).
 export function detailLd(db, lang, d) {
   const url = pageUrl(db, d.page, lang);
   const e = d.entry;
-  const picture = d.kind === 'project' ? e.images?.desktop : e.canvas;
-  const keywords = d.kind === 'project' ? e.stack : e.services;
+  const picture = d.kind === 'system' ? e.canvas : e.images?.desktop;
+  const keywords = d.kind === 'project' ? e.stack : d.kind === 'system' ? e.services : tagsOf(e.tags, lang);
 
   return {
     '@context': CTX,
@@ -394,7 +394,7 @@ export function detailLd(db, lang, d) {
     // The address of the page's own content, the way a Service names its card.
     '@id': `${url}#main`,
     name: detailName(d, lang),
-    description: (d.kind === 'project' ? e.tagline : e.summary)[lang],
+    description: detailSummary(d, lang),
     url,
     ...(picture ? { image: `${base(db)}/${picture}` } : {}),
     [e.credit === 'contributor' ? 'contributor' : 'author']: { '@id': `${base(db)}/#nour` },

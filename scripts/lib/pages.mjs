@@ -14,10 +14,10 @@ import {
   ENGINE_ANCHOR,
   detailPages,
   detailName,
-  detailHeadline,
   detailTitle,
   detailDescription,
   detailImage,
+  detailIndexable,
   engineOf,
   productStatus,
 } from './details.mjs';
@@ -206,8 +206,8 @@ function portraitDialog(db, lang) {
 /**
  * The document around a page's content.
  *
- * `page` is the key of the page: one of `PAGES`, or `projects/<id>` and
- * `automation/<id>` for a detail page. A detail page also passes `section`,
+ * `page` is the key of the page: one of `PAGES`, or `projects/<id>`,
+ * `automation/<id>` and `showcase/<id>` for a detail page. A detail page also passes `section`,
  * the list page it belongs to, which decides the navigation mark, the
  * background and the stylesheets, and hands its own head in through
  * `opts.meta` and `opts.nodes` (see `headMeta` and `headLd` in blocks.mjs).
@@ -700,33 +700,44 @@ ${section('transcript', null, c.chat.transcriptTitle, c.chat.transcriptNote, `  
 /* ---------------------------------------------------------- detail pages */
 
 /**
- * The page of one project or one automation system (see details.mjs for
- * which entries get one).
+ * The page of one project, one automation system or one client website (see
+ * details.mjs for which entries get one).
  *
  * The heading is the name, the line under it says what the thing is in the
  * words people search for, and the lead is the entry's own tagline or
  * summary. Below that a project shows its screenshots, the problem, what he
  * built and his role, and the workflow behind it when it names one; a system
- * shows what it handles, how it works, the real canvas and the outcome. Both
- * end with their neighbours and the same call to action as the list pages.
+ * shows what it handles, how it works, the real canvas and the outcome; a
+ * site shows its screenshots, the idea, the highlights and the tags, with the
+ * button to the live site in the hero. All end with their neighbours and the
+ * same call to action as their list page.
  */
 function detailPage(db, lang, d) {
   const c = db.copy[lang];
   const x = d.entry;
   const project = d.kind === 'project';
+  const site = d.kind === 'site';
+
+  const actions = project
+    ? x.url
+      ? `        ${B.liveLink(c, x.url, 'btn', productStatus(db, x))}`
+      : null
+    : site
+      ? `        ${B.visitSite(c, x.url)}`
+      : null;
 
   const hero = heroBlock({
     crumbs: B.detailCrumbs(db, lang, d),
     heading: detailName(d, lang),
-    headline: detailHeadline(d, lang),
+    headline: B.detailHeroLine(d, lang),
     facts: B.detailFacts(db, lang, d),
-    intro: (project ? x.tagline : x.summary)[lang],
-    actions: project && x.url ? `        ${B.liveLink(c, x.url, 'btn', productStatus(db, x))}` : null,
+    intro: B.detailIntro(d, lang),
+    actions,
   });
 
   const body = `  <section class="section" id="overview">
     <div class="container">
-${project ? B.projectBody(db, lang, x) : B.systemBody(db, lang, x)}
+${project ? B.projectBody(db, lang, x) : site ? B.siteBody(db, lang, x) : B.systemBody(db, lang, x)}
     </div>
   </section>`;
 
@@ -746,8 +757,13 @@ ${B.projectEngine(db, lang, x)}
     .join('');
 
   // A system is an automation offer, so its page ends as the automation page
-  // does. A project page ends with the words of the home page, for both offers.
-  const closing = project ? {} : { title: c.automation.ctaTitle, body: c.automation.ctaBody };
+  // does, and a client site as the websites page does. A project page ends
+  // with the words of the home page, for both offers.
+  const closing = project
+    ? {}
+    : site
+      ? { title: c.showcase.ctaTitle, body: c.showcase.ctaBody }
+      : { title: c.automation.ctaTitle, body: c.automation.ctaBody };
 
   const main = `${hero}
 
@@ -757,6 +773,8 @@ ${ctaBlock(db, lang, closing)}`;
 
   return shell(db, d.page, lang, main, {
     section: d.parent,
+    // The page of a site whose copy is kept out of search follows that decision.
+    listed: detailIndexable(db, d),
     meta: B.detailHead(db, lang, d, {
       title: detailTitle(db, d, lang),
       description: detailDescription(d, lang),

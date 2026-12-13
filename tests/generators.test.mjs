@@ -10,7 +10,8 @@ import { contactCv, contactLinks, headMeta, periodWords, ROBOTS_INDEXABLE, ROBOT
 import { byCompany } from '../scripts/lib/experience.mjs';
 import { personLd } from '../scripts/lib/jsonld.mjs';
 import { homeOffers, automationServices, websitePrices } from '../scripts/lib/offers.mjs';
-import { buildSite } from '../scripts/lib/site.mjs';
+import { buildSite, pageFile } from '../scripts/lib/site.mjs';
+import { detailPages, detailIndexable } from '../scripts/lib/details.mjs';
 import { parseRedirects } from '../scripts/lib/gates.mjs';
 
 const db = loadDb('data');
@@ -407,14 +408,17 @@ test('the 404 page stays out of search and names no address as its own', () => {
 
 /* Without max-image-preview:large Google keeps to a default-sized thumbnail
    of a page's picture. One robots meta on every page, so there is one place
-   that says what a page allows. */
+   that says what a page allows. The 404 pages and the page of a site whose
+   copy is kept out of search (`detailIndexable`) say noindex in that one. */
 test('every page meant for search carries one robots meta that allows a large preview', () => {
   const pages = [...buildSite(built)].filter(([path]) => path.endsWith('.html') && !/^(cv|resume|profile)\//.test(path));
   assert.ok(pages.length > PAGES.length * LANGS.length, 'the detail pages are not in the walk');
+  const keptOut = new Set(detailPages(db).filter((d) => !detailIndexable(db, d)).flatMap((d) => LANGS.map((lang) => pageFile(d.page, lang))));
+  assert.ok(keptOut.size > 0);
   for (const [path, html] of pages) {
     const robots = [...html.matchAll(/<meta name="robots" content="([^"]*)">/g)].map((m) => m[1]);
     assert.equal(robots.length, 1, `${path}: ${robots.length} robots metas`);
-    if (/(^|\/)404\.html$/.test(path)) {
+    if (/(^|\/)404\.html$/.test(path) || keptOut.has(path)) {
       assert.equal(robots[0], ROBOTS_NOINDEX, path);
     } else {
       assert.equal(robots[0], 'max-image-preview:large, max-snippet:-1, max-video-preview:-1', path);

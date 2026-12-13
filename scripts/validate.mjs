@@ -11,7 +11,7 @@
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { loadDb } from './lib/load.mjs';
 import { PAGES, LANGS, pagePath } from './lib/sitemap.mjs';
-import { DETAIL_FOLDERS, detailPages, staleDetailFiles } from './lib/details.mjs';
+import { DETAIL_FOLDERS, detailPages, detailIndexable, staleDetailFiles } from './lib/details.mjs';
 import { pageFile } from './lib/site.mjs';
 import {
   checkRedirects,
@@ -62,14 +62,15 @@ function toFile(target) {
 
 /**
  * Every page the build writes, in both languages: the navigation, the 404
- * and one page for each project and system. `detail` is the entry from
- * details.mjs for the last kind, and undefined for the rest.
+ * and one page for each project, system and client site. `detail` is the entry from
+ * details.mjs for the last kind, and undefined for the rest. `listed` is false
+ * for a page kept out of search with the copy of its site (`detailIndexable`).
  */
 function pageFiles(db) {
   const details = detailPages(db);
   return LANGS.flatMap((lang) => [
-    ...[...PAGES, '404'].map((page) => ({ lang, page, file: pageFile(page, lang) })),
-    ...details.map((detail) => ({ lang, page: detail.page, file: pageFile(detail.page, lang), detail })),
+    ...[...PAGES, '404'].map((page) => ({ lang, page, file: pageFile(page, lang), listed: page !== '404' })),
+    ...details.map((detail) => ({ lang, page: detail.page, file: pageFile(detail.page, lang), detail, listed: detailIndexable(db, detail) })),
   ]);
 }
 
@@ -124,7 +125,7 @@ export function checkAll({ pages } = {}) {
   // The WebSite node of the first page read: every other page must match it.
   let siteNode = null;
 
-  for (const { lang, page, file, detail } of pages) {
+  for (const { lang, page, file, detail, listed: inSearch } of pages) {
     if (!existsSync(file)) { fail(`${file}: missing — run npm run build`); continue; }
     const html = readFileSync(file, 'utf8');
 
@@ -288,10 +289,11 @@ export function checkAll({ pages } = {}) {
       if (!there.includes(` id="${fragment}"`)) fail(`${file}: link "${target}#${fragment}" has nothing to land on in ${resolved}`);
     }
 
-    // 8g: a page meant for search says so plainly, and the 404 page, which
-    // has no address of its own, names none (`searchHeadProblems`).
+    // 8g: a page meant for search says so plainly, the page of a site whose
+    // copy is kept out of search says noindex under its own address, and the
+    // 404 page, which has no address of its own, names none (`searchHeadProblems`).
     const own = page === '404' ? null : `${site}${pagePath(page, lang)}`;
-    for (const problem of searchHeadProblems(html, { own, indexable: ROBOTS_INDEXABLE, noindex: ROBOTS_NOINDEX })) fail(`${file}: ${problem}`);
+    for (const problem of searchHeadProblems(html, { own, indexable: ROBOTS_INDEXABLE, noindex: ROBOTS_NOINDEX, listed: inSearch !== false })) fail(`${file}: ${problem}`);
 
     // 8h: a detail page is reachable and announced.
     if (detail) {
@@ -331,7 +333,7 @@ export function checkAll({ pages } = {}) {
   const wanted = pages.filter((p) => p.detail).map((p) => p.file);
   for (const folder of generatedDetailFolders()) {
     const entries = readdirSync(folder).map((name) => `${folder}/${name}`);
-    for (const stale of staleDetailFiles(entries, wanted)) fail(`${stale}: no project or system stands behind this page; run npm run build`);
+    for (const stale of staleDetailFiles(entries, wanted)) fail(`${stale}: no project, system or site stands behind this page; run npm run build`);
     for (const entry of entries) {
       if (statSync(entry).isDirectory()) fail(`${entry}/: a folder inside a generated folder; a detail page is <id>.html, never <id>/index.html`);
       else if (!entry.endsWith('.html')) fail(`${entry}: not a page, in a folder the build generates`);
@@ -345,10 +347,13 @@ export function checkAll({ pages } = {}) {
   // on this host is listed at all (`sitemapProblems`).
   if (existsSync('sitemap.xml')) {
     const xml = readFileSync('sitemap.xml', 'utf8');
-    const listed = pages.filter((p) => p.page !== '404');
+    // A page that carries noindex is neither listed nor dated.
+    const listed = pages.filter((p) => p.page !== '404' && p.listed !== false);
+    const unlisted = pages.filter((p) => p.page !== '404' && p.listed === false);
     for (const problem of sitemapProblems(xml, {
       site,
       pages: listed.map((p) => `${site}${pagePath(p.page, p.lang)}`),
+      unlisted: unlisted.map((p) => `${site}${pagePath(p.page, p.lang)}`),
       hosted: hostedEntries(db.hosting),
       closed: db.hosting.sites.filter((s) => s.index === false).map((s) => siteUrl(s, db.hosting)),
       pending: db.hosting.sites.filter((s) => s.index !== false && isPending(s)).map((s) => siteUrl(s, db.hosting)),

@@ -15,14 +15,20 @@ import { phoneDisplay, whatsappUrl, whatsappFirst } from './contact.mjs';
 import { STATUSES } from './load.mjs';
 import {
   detailName,
+  detailHeadline,
   engineOf,
+  canvasOwner,
   productStatus,
   productOf,
   hasDetail,
   projectHref,
   systemHref,
+  siteHref,
+  showcaseItems,
+  tagsOf,
   relatedProjects,
   relatedSystems,
+  relatedSites,
   engineNeighbours,
 } from './details.mjs';
 
@@ -111,16 +117,9 @@ const person = (db, name, lang) => entity(db, 'people', name, lang);
 const badges = (items) =>
   `<ul class="badges">${items.map((s) => `<li class="badge">${e(s)}</li>`).join('')}</ul>`;
 
-/**
- * A showcase tag in the language of the page.
- *
- * A technology is one string, the same in both languages: "RTL", "JSON-LD",
- * "Canvas" are what people in the field read and search for, in Arabic too.
- * A plain-language label ("Dark mode", "Arabic + English") is an
- * `{ en, ar }` pair, so the Arabic page does not print English words that
- * are not names.
- */
-export const tagsOf = (tags, lang) => (tags ?? []).map((t) => (typeof t === 'string' ? t : t[lang]));
+/* A showcase tag in the language of the page: see `tagsOf` in details.mjs,
+   where the page of a site and its structured data read it too. */
+export { tagsOf };
 
 /* ------------------------------------------------------------------ head */
 
@@ -155,6 +154,12 @@ export const ROBOTS_NOINDEX = 'noindex, follow';
  * picture it is shared with (`{ path, width, height, alt }`), built from the
  * data of the entry it is about.
  *
+ * `listed: false` is a page that has an address and is kept out of search:
+ * the page of a client site whose copy is (`detailIndexable` in
+ * details.mjs). It carries `noindex, follow` as its one robots meta and
+ * keeps everything else, its canonical, its language links and og:url,
+ * because it is a page of its own, in both languages, that a visitor reaches.
+ *
  * `noindex` is the 404. It is served at whatever address was not found, so
  * it has no address of its own to name: no canonical, no hreflang set and no
  * og:url. A page that says "do not index me" and "my real address is the
@@ -162,7 +167,7 @@ export const ROBOTS_NOINDEX = 'noindex, follow';
  * title and description are its own (`meta.notFound` in the copy), not the
  * home page's.
  */
-export function headMeta(db, page, lang, { noindex = false, meta = null } = {}) {
+export function headMeta(db, page, lang, { noindex = false, listed = true, meta = null } = {}) {
   const c = db.copy[lang];
   const other = lang === 'en' ? 'ar' : 'en';
   // Each page names what it is about and what people search for, rather than
@@ -198,7 +203,7 @@ export function headMeta(db, page, lang, { noindex = false, meta = null } = {}) 
     `<title>${e(title)}</title>`,
     `<meta name="description" content="${e(description)}">`,
     // Exactly one robots meta on every page, so there is one place to look.
-    `<meta name="robots" content="${noindex ? ROBOTS_NOINDEX : ROBOTS_INDEXABLE}">`,
+    `<meta name="robots" content="${noindex || !listed ? ROBOTS_NOINDEX : ROBOTS_INDEXABLE}">`,
     ...(noindex
       ? []
       : [
@@ -274,17 +279,6 @@ export function headLd(db, page, lang, { pageLd = true, nodes = null } = {}) {
 }
 
 /* ------------------------------------------------------------------ home */
-
-/**
- * The address of one item on its list page: the page plus the item's id.
- *
- * A card on the home page links its title to the item, so the words of the
- * link are the name of the thing, and the reader lands on that thing, not on
- * the top of a long list. Projects and automation systems have a page of
- * their own to land on (`projectHref` and `systemHref` in details.mjs); a
- * client site has none, so its card leads here.
- */
-const itemHref = (page, id, lang) => `${href(page, lang)}#${e(id)}`;
 
 /* A sentence with a name in it: "n8n canvas: {name}", "{name} on desktop and phone". */
 const named = (pattern, name) => pattern.replace('{name}', name);
@@ -851,34 +845,79 @@ function deviceStage(db, s, lang, { phone = true, caption = null } = {}) {
 const siteTitle = (c, name, url) =>
   url ? `<a href="${e(url)}"${extAttrs(url)}>${e(name)}${newTabHint(c.ui.opensInNewTab)}</a>` : e(name);
 
+/**
+ * The button to a client site's public address, or, for a site that has
+ * none, the line that says it is a private build shown with permission.
+ */
+export const visitSite = (c, url, cls = 'btn') =>
+  url
+    ? `<a class="${cls}" href="${e(url)}"${extAttrs(url)}>${e(c.ui.visitSite)}${newTabHint(c.ui.opensInNewTab)}</a>`
+    : `<span class="note-private">${e(c.ui.privateSite)}</span>`;
+
+/**
+ * A client site on the websites page. The card is a summary: the
+ * screenshots, the name linked to the site's own page, what its owner does,
+ * the tags, and the two ways on, to that page and to the live site. The
+ * idea and the highlights are told on `/showcase/<id>` only (`siteBody`), so
+ * the list stays short and does not compete with its own detail pages.
+ */
 function siteCard(db, s, lang) {
   const c = db.copy[lang];
-  const foot = s.url
-    ? `<a class="btn btn--ghost" href="${e(s.url)}"${extAttrs(s.url)}>${e(c.ui.visitSite)}${newTabHint(c.ui.opensInNewTab)}</a>`
-    : `<span class="note-private">${e(c.ui.privateSite)}</span>`;
+  const to = siteHref(s, lang);
   return `<li class="show" data-filter-item data-group="${e(s.segment)}" id="${e(s.id)}" data-reveal>
   ${deviceStage(db, s, lang)}
   <div class="show__body">
     <p class="card__meta"><span>${e(c.showcase.segments[s.segment])}</span><span>${e(yearOf(s.year, lang))}</span></p>
-    <h3 class="card__title">${siteTitle(c, s.name[lang], s.url)}</h3>
+    <h3 class="card__title"><a href="${to}">${e(s.name[lang])}</a></h3>
     <p class="show__role">${e(s.role[lang])}</p>
-    <dl class="card__body"><dt>${e(c.ui.idea)}</dt><dd>${e(s.concept[lang])}</dd></dl>
-    ${list(s.highlights[lang].map(e), 'card__list')}
     ${badges(tagsOf(s.tags, lang))}
-    <div class="card__foot">${foot}</div>
+    <div class="card__foot">${visitSite(c, s.url)}${detailsLink(c, to, s.name[lang])}</div>
   </div>
 </li>`;
 }
 
+/**
+ * A project placed on the websites page (`showcase` on the project): work on
+ * a client's website that he did not build. Its card has the shape of a
+ * site's, and says what he did in the project's own words, its role and its
+ * tagline, and nothing more. It leads to the project's page, where the work
+ * is told in full, so one thing is not described at two addresses.
+ */
+function placedProjectCard(db, p, segment, lang) {
+  const c = db.copy[lang];
+  const to = projectHref(p, lang);
+  return `<li class="show" data-filter-item data-group="${e(segment)}" id="${e(p.id)}" data-reveal>
+  ${deviceStage(db, p, lang)}
+  <div class="show__body">
+    <p class="card__meta"><span>${e(c.showcase.segments[segment])}</span><span>${e(yearOf(p.year, lang))}</span></p>
+    <h3 class="card__title"><a href="${to}">${e(p.name)}</a></h3>
+    <p class="show__role">${e(p.role[lang])}</p>
+    <p class="card__body">${e(p.tagline[lang])}</p>
+    <div class="card__foot">${p.url ? visitSite(c, p.url) : ''}${detailsLink(c, to, p.name)}</div>
+  </div>
+</li>`;
+}
+
+/**
+ * The gallery of the websites page, in the order of `showcaseItems`: the
+ * client sites, with a project placed on the page first in its segment.
+ *
+ * The filter counts the cards it shows, a placed project among them: a
+ * button that said five over six cards would read as a fault. The count of
+ * the sites he built is `db.showcase.sites`, and the figures read that.
+ */
 export function showcaseList(db, lang) {
   const c = db.copy[lang];
-  const { sites } = db.showcase;
+  const items = showcaseItems(db);
   const counts = {};
-  for (const s of sites) counts[s.segment] = (counts[s.segment] ?? 0) + 1;
+  for (const item of items) counts[item.segment] = (counts[item.segment] ?? 0) + 1;
 
-  return `${filterBar(c, Object.entries(c.showcase.segments), counts, sites.length)}
+  const cards = items.map((item) =>
+    item.kind === 'site' ? siteCard(db, item.entry, lang) : placedProjectCard(db, item.entry, item.segment, lang),
+  );
+  return `${filterBar(c, Object.entries(c.showcase.segments), counts, items.length)}
 <ul class="shows" data-filter-list>
-${sites.map((s) => siteCard(db, s, lang)).join('\n')}
+${cards.join('\n')}
 </ul>`;
 }
 
@@ -930,7 +969,10 @@ ${prices}
 </div>`;
 }
 
-/** Three sites on the home page — one of each kind where possible. */
+/**
+ * Three sites on the home page, one of each kind where possible. Each title
+ * leads to the site's own page, where it is told in full.
+ */
 export function homeShowcase(db, lang) {
   const c = db.copy[lang];
   const { sites } = db.showcase;
@@ -945,7 +987,7 @@ export function homeShowcase(db, lang) {
   ${deviceStage(db, s, lang)}
   <div class="show__body">
     <p class="card__meta"><span>${e(c.showcase.segments[s.segment])}</span><span>${e(yearOf(s.year, lang))}</span></p>
-    <h3 class="card__title"><a href="${itemHref('showcase', s.id, lang)}">${e(s.name[lang])}</a></h3>
+    <h3 class="card__title"><a href="${siteHref(s, lang)}">${e(s.name[lang])}</a></h3>
     <p class="show__role">${e(s.role[lang])}</p>
   </div>
 </article>`,
@@ -1197,10 +1239,12 @@ export function detailCrumbs(db, lang, d) {
 
 /**
  * The quiet line under the headline: for a system its honest status and who
- * it is for, then what kind of thing this is and the year.
+ * it is for, for a client site the segment of the websites page it is filed
+ * under, then what kind of thing this is and the year.
  *
  * The category or kind is left out when the entry has no search headline,
- * because the line above it is then already the category.
+ * because the line above it is then already the category. A site's line
+ * above is always its role (`detailHeroLine`), so nothing stands in for it here.
  */
 export function detailFacts(db, lang, d) {
   const c = db.copy[lang];
@@ -1210,10 +1254,27 @@ export function detailFacts(db, lang, d) {
     parts.push(`<span class="status status--${e(x.status)}">${e(c.ui.status[x.status])}</span>`);
     for (const a of x.audience ?? []) parts.push(`<span>${e(c.automation.audiences[a])}</span>`);
   }
-  if (x.headline) parts.push(`<span>${e((d.kind === 'project' ? x.category : x.kind)[lang])}</span>`);
+  if (d.kind === 'site') parts.push(`<span>${e(c.showcase.segments[x.segment])}</span>`);
+  else if (x.headline) parts.push(`<span>${e((d.kind === 'project' ? x.category : x.kind)[lang])}</span>`);
   parts.push(`<span>${e(yearOf(x.year, lang))}</span>`);
   return `<p class="card__meta detail__meta">${parts.join('')}</p>`;
 }
+
+/**
+ * The line under the heading of a detail page: the search headline of a
+ * project or a system (`detailHeadline`), and for a client site its role in
+ * full, what its owner does, in the words of its card. A site's `headline`
+ * is only the shorter form of that role its title needs; under the heading
+ * the two would say one thing twice.
+ */
+export const detailHeroLine = (d, lang) => (d.kind === 'site' ? d.entry.role[lang] : detailHeadline(d, lang));
+
+/**
+ * The lead under that line: a project's tagline, a system's summary. A
+ * client site has none in the hero: its idea is told in the body, under the
+ * label its card used to give it.
+ */
+export const detailIntro = (d, lang) => (d.kind === 'project' ? d.entry.tagline[lang] : d.kind === 'system' ? d.entry.summary[lang] : null);
 
 /**
  * What the head of a detail page says: the title and description from
@@ -1223,9 +1284,9 @@ export function detailFacts(db, lang, d) {
 export function detailHead(db, lang, d, { title, description, image }) {
   if (!image) return { title, description, image: null };
   const alt =
-    d.kind === 'project' && image.path === d.entry.images?.desktop
+    d.kind !== 'system' && image.path === d.entry.images?.desktop
       ? shotAlt(db, d.entry, 'shotDesktop', lang)
-      : canvasAlt(d.kind === 'project' ? engineOf(db, d.entry) : d.entry, lang, db.copy[lang]);
+      : canvasAlt(canvasOwner(db, d), lang, db.copy[lang]);
   return { title, description, image: { ...image, alt } };
 }
 
@@ -1381,6 +1442,36 @@ export function projectBody(db, lang, p) {
 }
 
 /**
+ * The body of a client site's page: the screenshots, then the idea, under
+ * the label the old card gave it, and the highlights as headed text, with
+ * the tags beside them. Everything the card on the websites page no longer
+ * says is said here.
+ *
+ * The caption names the site as a website ("The website of Aya Rady on
+ * desktop and phone"): the name alone is a person's or a business's, and the
+ * picture is of their site.
+ */
+export function siteBody(db, lang, s) {
+  const c = db.copy[lang];
+  const name = s.name[lang];
+  return `<div class="detail">
+  ${deviceStage(db, s, lang, { caption: named(c.detail.siteShots, name) })}
+  <div class="card card--row" data-reveal>
+    <div class="card__main">
+      <h2 class="detail__title">${e(c.ui.idea)}</h2>
+      <p class="detail__text">${e(s.concept[lang])}</p>
+      <h2 class="detail__title">${e(c.detail.highlights)}</h2>
+      ${list(s.highlights[lang].map(e), 'card__list')}
+    </div>
+    <aside class="card__aside">
+      <h2 class="detail__title">${e(c.detail.siteTags)}</h2>
+      ${badges(tagsOf(s.tags, lang))}
+    </aside>
+  </div>
+</div>`;
+}
+
+/**
  * "The automation behind it": the workflow a product names as its engine,
  * shown in full on the product's page. That workflow has no page of its own,
  * so this is where its card on the automation page leads.
@@ -1399,8 +1490,9 @@ ${systemBody(db, lang, w, { level: 3 })}`;
 
 /**
  * The foot of a detail page, as groups of cards, each `{ id, title, cards }`:
- * the other projects of the same group, or the other systems built for the
- * same audience. A project that shows an engine adds the systems built for
+ * the other projects of the same group, the other systems built for the
+ * same audience, or the other client sites of the same segment. A project
+ * that shows an engine adds the systems built for
  * the audience of that engine (`engineNeighbours`), so a system page is
  * reached from more than its list page. A group with nothing in it is left
  * out, and the list is empty when there are none.
@@ -1417,6 +1509,11 @@ export function detailRelated(db, lang, d) {
   <h3 class="card__title"><a href="${systemHref(db, w, lang)}">${e(w.name[lang])}</a></h3>
   <p class="card__body">${e(w.headline?.[lang] ?? w.kind[lang])}</p>
 </article>`;
+  const siteCardShort = (s) => `<article data-reveal class="card">
+  <p class="card__meta"><span>${e(c.showcase.segments[s.segment])}</span><span>${e(yearOf(s.year, lang))}</span></p>
+  <h3 class="card__title"><a href="${siteHref(s, lang)}">${e(s.name[lang])}</a></h3>
+  <p class="card__body">${e(s.role[lang])}</p>
+</article>`;
 
   const groups =
     d.kind === 'project'
@@ -1424,7 +1521,9 @@ export function detailRelated(db, lang, d) {
           { id: 'more', title: c.detail.moreProjects, cards: relatedProjects(db, d.entry).map(projectCard) },
           { id: 'more-systems', title: c.detail.moreSystems, cards: engineNeighbours(db, d.entry).map(systemCardShort) },
         ]
-      : [{ id: 'more', title: c.detail.moreSystems, cards: relatedSystems(db, d.entry).map(systemCardShort) }];
+      : d.kind === 'system'
+        ? [{ id: 'more', title: c.detail.moreSystems, cards: relatedSystems(db, d.entry).map(systemCardShort) }]
+        : [{ id: 'more', title: c.detail.moreSites, cards: relatedSites(db, d.entry).map(siteCardShort) }];
 
   return groups.filter((g) => g.cards.length).map((g) => ({ ...g, cards: g.cards.join('\n') }));
 }

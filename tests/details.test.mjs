@@ -1,5 +1,6 @@
 /**
- * A page of its own for every project and every automation system.
+ * A page of its own for every project, every automation system and every
+ * client website.
  *
  * The list pages describe many things at once, so none of them can answer a
  * search for one of them. These tests hold the detail pages to what makes
@@ -17,7 +18,7 @@ import { join } from 'node:path';
 import vm from 'node:vm';
 import { loadDb } from '../scripts/lib/load.mjs';
 import { PAGES, LANGS, pagePath, X_DEFAULT } from '../scripts/lib/sitemap.mjs';
-import { buildSite, sitePages, pageFile } from '../scripts/lib/site.mjs';
+import { buildSite, sitePages, listedPages, pageFile } from '../scripts/lib/site.mjs';
 import {
   DETAIL_FOLDERS,
   ENGINE_ANCHOR,
@@ -29,17 +30,25 @@ import {
   detailHeadline,
   detailTitle,
   detailDescription,
+  detailSummary,
   detailImage,
+  detailIndexable,
+  copyOfSite,
   isShareable,
   clip,
   engineOf,
+  canvasOwner,
   productOf,
   productStatus,
   hasOwnPage,
   projectHref,
   systemHref,
+  siteHref,
+  showcaseItems,
+  tagsOf,
   relatedProjects,
   relatedSystems,
+  relatedSites,
   engineNeighbours,
   staleDetailFiles,
 } from '../scripts/lib/details.mjs';
@@ -50,7 +59,7 @@ import { checkRedirects } from '../scripts/lib/gates.mjs';
 import { buildLlmsTxt, buildLlmsFullTxt } from '../scripts/lib/llms.mjs';
 import { buildApiProjects } from '../scripts/lib/api.mjs';
 import { whatsappUrl } from '../scripts/lib/contact.mjs';
-import { yearOf, liveLabel } from '../scripts/lib/blocks.mjs';
+import { yearOf, liveLabel, homeProofFigures, ROBOTS_INDEXABLE, ROBOTS_NOINDEX } from '../scripts/lib/blocks.mjs';
 import { STATUSES } from '../scripts/lib/load.mjs';
 
 const loaded = loadDb('data');
@@ -66,6 +75,9 @@ const html = (page, lang) => files.get(pageFile(page, lang));
 const everyPage = LANGS.flatMap((lang) =>
   sitePages(db).map((page) => ({ lang, page, address: `${site}${pagePath(page, lang)}`, html: html(page, lang) })),
 );
+
+/** The pages that carry noindex: a site whose copy is kept out of search. */
+const unlisted = new Set(details.filter((d) => !detailIndexable(db, d)).map((d) => d.page));
 
 /** Every JSON-LD node on a page, flattened out of its @graph. */
 function ldNodes(doc) {
@@ -187,6 +199,59 @@ test('the loader refuses a pairing or a headline it cannot use', () => {
   }
 });
 
+/* Every client site has a page of its own, and the websites page shows a
+   summary of it. A project placed on that page (Circle) is work on a client's
+   website he did not build: it has its card there and its project page, and
+   no second page under /showcase/. */
+test('every client site has a page, and a project placed on the websites page keeps its one page', () => {
+  assert.deepEqual(details.filter((d) => d.kind === 'site').map((d) => d.id), db.showcase.sites.map((s) => s.id));
+  for (const d of details.filter((x) => x.kind === 'site')) {
+    assert.equal(d.parent, 'showcase');
+    assert.equal(d.page, `showcase/${d.id}`);
+    for (const lang of LANGS) assert.equal(pagePath(d.page, lang), siteHref(d.entry, lang));
+  }
+
+  const placed = db.projects.filter((p) => p.showcase);
+  assert.deepEqual(placed.map((p) => [p.id, p.showcase]), [['circle', 'companies']]);
+  for (const p of placed) {
+    assert.ok(!db.showcase.sites.some((s) => s.id === p.id), `${p.id} is one of the sites as well`);
+    assert.ok(!details.some((d) => d.page === `showcase/${p.id}`), `${p.id}: a second page under /showcase/`);
+    for (const lang of LANGS) assert.ok(!files.has(pageFile(`showcase/${p.id}`, lang)), `${lang}: showcase/${p.id} was written`);
+    assert.ok(details.some((d) => d.page === `projects/${p.id}`), `${p.id}: no project page to lead to`);
+  }
+  // He built eighteen websites, and placing a project on the page adds none.
+  assert.equal(db.showcase.sites.length, 18);
+});
+
+/* The site entries and the field that places a project on the websites page
+   are typed by hand. A wrong one stops the build, the way a wrong project does. */
+test('the loader refuses a site or a placement it cannot use', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'portfolio-data-'));
+  try {
+    const load = (change) => {
+      cpSync('data', dir, { recursive: true });
+      const showcase = JSON.parse(readFileSync('data/showcase.json', 'utf8'));
+      const projects = JSON.parse(readFileSync('data/projects.json', 'utf8'));
+      change(showcase.sites, projects);
+      writeFileSync(join(dir, 'showcase.json'), JSON.stringify(showcase));
+      writeFileSync(join(dir, 'projects.json'), JSON.stringify(projects));
+      return loadDb(dir);
+    };
+    const at = (rows, id) => rows.find((x) => x.id === id);
+    assert.doesNotThrow(() => load(() => {}));
+    assert.throws(() => load((s) => { at(s, 'aya-rady').id = 'Aya Rady'; }), /an id is lowercase letters, digits and hyphens/);
+    assert.throws(() => load((s) => { at(s, 'aya-rady').id = 'index'; }), /"index" is reserved by the host/);
+    assert.throws(() => load((s) => { at(s, 'karam').id = 'aya-rady'; }), /showcase\.json: the id "aya-rady" is used twice/);
+    assert.throws(() => load((s) => { delete at(s, 'karam').headline.ar; }), /headline needs both "en" and "ar"/);
+    assert.throws(() => load((s) => { at(s, 'karam').segment = 'friends'; }), /unknown segment "friends"/);
+    assert.throws(() => load((s, p) => { at(p, 'circle').showcase = 'clubs'; }), /showcase names an unknown segment "clubs"/);
+    assert.throws(() => load((s, p) => { at(p, 'khatm').showcase = 'companies'; delete at(p, 'khatm').images; }), /needs images\.desktop/);
+    assert.doesNotThrow(() => load((s, p) => { delete at(p, 'circle').showcase; }));
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 /* ---------------------------------------------------------- the files */
 
 /* `projects/<id>.html` is served at /projects/<id>. `projects/<id>/index.html`
@@ -205,7 +270,8 @@ test('every detail page is written once per language, as <id>.html and never <id
 
   const generated = [...files.keys()].filter((f) => new RegExp(`^(en/)?(${DETAIL_FOLDERS.join('|')})/`).test(f));
   assert.equal(generated.length, details.length * LANGS.length);
-  for (const f of generated) assert.match(f, /^(en\/)?(projects|automation)\/[a-z0-9-]+\.html$/, `${f}: not <id>.html`);
+  for (const f of generated) assert.match(f, /^(en\/)?(projects|automation|showcase)\/[a-z0-9-]+\.html$/, `${f}: not <id>.html`);
+  assert.deepEqual(DETAIL_FOLDERS, ['projects', 'automation', 'showcase']);
 
   // The list pages still sit beside the folders that share their name.
   for (const parent of DETAIL_FOLDERS) for (const lang of LANGS) assert.ok(files.has(pageFile(parent, lang)));
@@ -213,24 +279,35 @@ test('every detail page is written once per language, as <id>.html and never <id
 
 /* An entry that leaves the data leaves a page behind, still served and still
    in the index. The build removes it, and must never remove anything else. */
-test('a stale detail page is removed, and only inside the four generated folders', () => {
-  const staged = ['projects/khatm.html', 'en/projects/khatm.html', 'automation/unified-inbox.html', 'index.html'];
+test('a stale detail page is removed, and only inside the six generated folders', () => {
+  const staged = ['projects/khatm.html', 'en/projects/khatm.html', 'automation/unified-inbox.html', 'showcase/aya-rady.html', 'index.html', 'showcase.html'];
   const onDisk = [
     ...staged,
     'projects/gone.html',
     'en/projects/gone.html',
     'automation/gone.html',
     'en/automation/gone.html',
+    'showcase/gone.html',
+    'en/showcase/gone.html',
     // Not pages of ours to delete, wherever they are.
     'projects/notes.txt',
     'projects/gone/index.html',
     'en/gone.html',
     'about.html',
     'sites/projects/gone.html',
+    'sites/showcase/gone.html',
     'motion-studio/projects/gone.html',
     'assets/projects/gone.html',
+    'assets/img/showcase/gone.html',
   ];
-  assert.deepEqual(staleDetailFiles(onDisk, staged), ['projects/gone.html', 'en/projects/gone.html', 'automation/gone.html', 'en/automation/gone.html']);
+  assert.deepEqual(staleDetailFiles(onDisk, staged), [
+    'projects/gone.html',
+    'en/projects/gone.html',
+    'automation/gone.html',
+    'en/automation/gone.html',
+    'showcase/gone.html',
+    'en/showcase/gone.html',
+  ]);
   assert.deepEqual(staleDetailFiles(staged, staged), []);
   assert.deepEqual(staleDetailFiles([], staged), []);
 });
@@ -248,7 +325,7 @@ test('no generated page names an asset or a page relative to itself', () => {
   // The stylesheets, the script and the icons, from the root, at every depth.
   // A stylesheet and a script carry a fingerprint; a picture has one address.
   for (const lang of LANGS) {
-    for (const page of ['', 'projects', 'projects/smart-scanner', 'automation/unified-inbox', '404']) {
+    for (const page of ['', 'projects', 'projects/smart-scanner', 'automation/unified-inbox', 'showcase/aya-rady', '404']) {
       const doc = files.get(pageFile(page, lang));
       for (const asset of ['/assets/css/base.css?v=', '/assets/js/main.js?v=', '/assets/img/icon-32.png"', '/assets/img/icon-180.png"', '/assets/img/nour-96.png"']) {
         assert.ok(doc.includes(`="${asset}`), `${lang}/${page}: ${asset}`);
@@ -301,10 +378,29 @@ test('no detail title is longer than a search result shows, and a headline does 
         assert.ok(name.length >= 30, `${lang}/${d.page}: ${title.length} characters, and the name is not what makes it long: ${title}`);
       }
       // The headline adds to the name; it does not open by saying it again.
-      assert.ok(!d.entry.headline[lang].startsWith(name), `${lang}/${d.page}: the headline opens with the name`);
+      assert.ok(!detailHeadline(d, lang).startsWith(name), `${lang}/${d.page}: the headline opens with the name`);
     }
   }
   assert.ok(long.length <= 4, `more titles than before run past seventy characters: ${long}`);
+
+  // A client site is titled "<name>: <role>". Where that would run past
+  // seventy characters, a headline in the data says the role in fewer words,
+  // and only there: a headline that is not needed is a second wording of a
+  // fact that has one already.
+  for (const d of details.filter((x) => x.kind === 'site')) {
+    const s = d.entry;
+    const long = LANGS.some((lang) => `${s.name[lang]}: ${s.role[lang]}`.length > 70);
+    assert.equal(Boolean(s.headline), long, `${d.page}: ${s.headline ? 'a headline it does not need' : 'a title past seventy characters'}`);
+    if (!s.headline) continue;
+    for (const lang of LANGS) {
+      assert.ok(s.headline[lang].length < s.role[lang].length, `${lang}/${d.page}: the headline is not shorter than the role`);
+      assert.ok(!/\d/.test(s.headline[lang]) && !s.headline[lang].includes('—'), `${lang}/${d.page}: ${s.headline[lang]}`);
+    }
+  }
+  assert.deepEqual(
+    db.showcase.sites.filter((s) => s.headline).map((s) => s.id),
+    ['mohammed-alhabbarah', 'hamad-al-thiapi', 'karam', 'saudi-brothers-hajj', 'alhemaya-alkamela'],
+  );
 });
 
 /* A product keeps its name in both languages: Smart Scanner is Smart Scanner
@@ -356,7 +452,7 @@ test('a description is cut at a sentence end, or at a word with an ellipsis, and
 
   for (const d of details) {
     for (const lang of LANGS) {
-      const source = (d.kind === 'project' ? d.entry.tagline : d.entry.summary)[lang];
+      const source = detailSummary(d, lang);
       const description = descriptionOf(html(d.page, lang));
       assert.equal(description, detailDescription(d, lang), `${lang}/${d.page}`);
       assert.ok(description.length > 40 && description.length <= DESCRIPTION_ROOM, `${lang}/${d.page}: ${description.length}`);
@@ -371,11 +467,13 @@ test('a description is cut at a sentence end, or at a word with an ellipsis, and
 
 /* Several pages under one title is the boilerplate Google warns about: it
    cannot tell them apart in a result, and neither can a reader. The 404
-   pages are left out: they carry noindex and are in no result. */
+   pages are left out: they carry noindex and are in no result. The page of a
+   site kept out of search is held to it all the same: the day its copy is
+   opened, it is in a result. */
 test('no two pages share a title or a description', () => {
   const seen = { title: new Map(), description: new Map() };
   for (const { lang, page, html: doc } of everyPage) {
-    assert.ok(!/<meta name="robots" content="[^"]*noindex/.test(doc), `${lang}/${page}: a page with an address carries noindex`);
+    assert.equal(/<meta name="robots" content="[^"]*noindex/.test(doc), unlisted.has(page), `${lang}/${page}: noindex where its copy's decision does not ask for it, or none where it does`);
     for (const [kind, value] of [['title', titleOf(doc)], ['description', descriptionOf(doc)]]) {
       const at = `${lang}/${page || 'index'}`;
       assert.ok(value.trim().length > 0, `${at}: empty ${kind}`);
@@ -407,7 +505,10 @@ test('every page lists itself, the other language and x-default, the counterpart
       ])
       .filter(([address]) => !copies.has(address)),
   );
-  assert.deepEqual([...inSitemap.keys()].sort(), [...written.keys()].sort(), 'the sitemap and the pages written are not the same set');
+  // Every page written, but those that carry noindex with the copy of their site.
+  const listed = everyPage.filter((p) => !unlisted.has(p.page)).map((p) => p.address);
+  assert.deepEqual([...inSitemap.keys()].sort(), listed.sort(), 'the sitemap and the pages meant for search are not the same set');
+  assert.equal(listed.length, listedPages(db).length * LANGS.length);
 
   for (const { lang, page, address, html: doc } of everyPage) {
     const at = `${lang}/${page || 'index'}`;
@@ -423,7 +524,8 @@ test('every page lists itself, the other language and x-default, the counterpart
       assert.ok(!target.includes('.html'), `${at}: ${target}`);
     }
     assert.deepEqual(alternatesOf(written.get(set[other]).html), set, `${at}: the counterpart does not list the same set back`);
-    assert.deepEqual(inSitemap.get(address), set, `${at}: the sitemap gives a different set`);
+    if (unlisted.has(page)) assert.ok(!inSitemap.has(address), `${at}: carries noindex and is in the sitemap`);
+    else assert.deepEqual(inSitemap.get(address), set, `${at}: the sitemap gives a different set`);
 
     assert.deepEqual([...doc.matchAll(/<link rel="canonical" href="([^"]*)">/g)].map((m) => m[1]), [address], `${at}: canonical`);
     assert.equal(metaOf(doc, 'og:url'), address, `${at}: og:url`);
@@ -657,7 +759,7 @@ test('the main node of a detail page is a CreativeWork made of what the page sho
       assert.ok(doc.includes('<main id="main">'), `${at}: the node points at content that is not there`);
       assert.equal(node.url, url);
       assert.equal(node.name, detailName(d, lang));
-      assert.equal(node.description, (d.kind === 'project' ? x.tagline : x.summary)[lang]);
+      assert.equal(node.description, detailSummary(d, lang));
       // He is the author of what he built, and a contributor to a product he
       // coordinated: the key follows the role the page prints, never both.
       const credit = x.credit === 'contributor' ? 'contributor' : 'author';
@@ -665,7 +767,7 @@ test('the main node of a detail page is a CreativeWork made of what the page sho
       assert.ok(!((credit === 'author' ? 'contributor' : 'author') in node), `${at}: the node names him twice`);
       assert.equal(node.inLanguage, lang);
       assert.match(node.dateCreated, /^\d{4}$/);
-      assert.equal(node.keywords, (d.kind === 'project' ? x.stack : x.services).join(', '));
+      assert.equal(node.keywords, (d.kind === 'project' ? x.stack : d.kind === 'system' ? x.services : tagsOf(x.tags, lang)).join(', '));
 
       // Nothing in the markup that a visitor cannot read on the page.
       assert.ok(text.includes(node.name), `${at}: name`);
@@ -673,7 +775,7 @@ test('the main node of a detail page is a CreativeWork made of what the page sho
       assert.ok(text.includes(node.dateCreated) && yearOf(x.year, lang).startsWith(node.dateCreated), `${at}: the year`);
       for (const word of node.keywords.split(', ')) assert.ok(text.includes(word), `${at}: keyword "${word}" is not on the page`);
 
-      const picture = d.kind === 'project' ? x.images?.desktop : x.canvas;
+      const picture = d.kind === 'system' ? x.canvas : x.images?.desktop;
       assert.equal(node.image, picture ? `${site}/${picture}` : undefined, `${at}: image`);
       if (picture) assert.ok(mainOf(doc).includes(`<img src="/${picture}`), `${at}: the image in the markup is not shown in the page`);
 
@@ -716,19 +818,35 @@ test('a detail page has one heading, the name, with the search headline and the 
 
       const hero = unescape(doc.match(/<section class="hero">[\s\S]*?<\/section>/)[0]);
       assert.ok(hero.includes(`<h1>${detailName(d, lang)}</h1>`), at);
-      assert.ok(hero.includes(`<p class="hero__headline">${x.headline[lang]}</p>`), `${at}: headline`);
-      assert.ok(hero.includes(`<p class="hero__intro">${(d.kind === 'project' ? x.tagline : x.summary)[lang]}</p>`), `${at}: lead`);
-      assert.ok(hero.indexOf('<h1>') < hero.indexOf('hero__headline') && hero.indexOf('hero__headline') < hero.indexOf('hero__intro'), `${at}: order`);
+      assert.ok(hero.includes(`<span>${yearOf(x.year, lang)}</span>`), `${at}: year`);
+
+      if (d.kind === 'site') {
+        // A site's line under its heading is what its owner does, in full, as
+        // its card says it. A headline in the data is the shorter form its
+        // title needs, and is not printed beside the role it shortens.
+        assert.ok(hero.includes(`<p class="hero__headline">${x.role[lang]}</p>`), `${at}: the role`);
+        assert.ok(hero.indexOf('<h1>') < hero.indexOf('hero__headline'), `${at}: order`);
+        if (x.headline) assert.ok(!hero.replaceAll(x.role[lang], '').includes(x.headline[lang]), `${at}: the role said twice`);
+        else assert.equal(detailHeadline(d, lang), x.role[lang], at);
+        assert.ok(hero.includes(`<span>${db.copy[lang].showcase.segments[x.segment]}</span>`), `${at}: segment`);
+        assert.ok(!hero.includes('hero__intro') && !hero.includes(x.concept[lang]), `${at}: the idea is told in the body, under its label`);
+        continue;
+      }
+      assert.ok(hero.includes(`<p class="hero__headline">${detailHeadline(d, lang)}</p>`), `${at}: headline`);
+      assert.ok(hero.indexOf('<h1>') < hero.indexOf('hero__headline'), `${at}: order`);
+      assert.ok(hero.includes(`<p class="hero__intro">${detailSummary(d, lang)}</p>`), `${at}: lead`);
+      assert.ok(hero.indexOf('hero__headline') < hero.indexOf('hero__intro'), `${at}: order`);
       // What kind of thing it is, and the year, stay on the page beside the headline.
       assert.ok(hero.includes(`<span>${(d.kind === 'project' ? x.category : x.kind)[lang]}</span>`), `${at}: category`);
-      assert.ok(hero.includes(`<span>${yearOf(x.year, lang)}</span>`), `${at}: year`);
       // The headline is for this page: the card on the list keeps its category.
       assert.ok(!html(d.parent, lang).includes(doc.match(/<p class="hero__headline">([^<]*)<\/p>/)[1]), `${at}: the headline leaked onto the list`);
     }
   }
-  // Every entry with a page has a headline in both languages, and it holds no figure.
+  // Every project and system has a headline in both languages, a site may
+  // stand on its role, and none of them holds a figure.
   for (const d of details) {
-    for (const lang of LANGS) assert.ok(d.entry.headline?.[lang] && !/\d/.test(d.entry.headline[lang].replace(/n8n|B2B/g, '')), `${d.page}: headline (${lang})`);
+    if (d.kind !== 'site') for (const lang of LANGS) assert.ok(d.entry.headline?.[lang], `${d.page}: headline (${lang})`);
+    for (const lang of LANGS) assert.ok(!/\d/.test(detailHeadline(d, lang).replace(/n8n|B2B/g, '')), `${d.page}: headline (${lang})`);
   }
 });
 
@@ -874,6 +992,138 @@ test('a card on the projects list is a summary: the problem and what he built ar
   assert.equal(css.split('.card--summary').length - 1, rules.split('.card--summary').length - 1, 'a rule for the summary card outside the wide-screen block');
 });
 
+/* The page of a client site tells what its card on the websites page no
+   longer does: the idea, under the label the card used to give it, the
+   highlights and the tags, under the screenshots. */
+test('a site page shows the screenshots, the idea, the highlights and the tags', () => {
+  for (const d of details.filter((x) => x.kind === 'site')) {
+    for (const lang of LANGS) {
+      const doc = html(d.page, lang);
+      const main = unescape(mainOf(doc));
+      const text = visibleText(doc);
+      const c = db.copy[lang];
+      const s = d.entry;
+      const at = `${lang}/${d.page}`;
+
+      const order = [c.ui.idea, c.detail.highlights, c.detail.siteTags].map((label) => main.indexOf(`<h2 class="detail__title">${label}</h2>`));
+      assert.ok(order.every((i) => i > 0) && order[0] < order[1] && order[1] < order[2], `${at}: the three headings`);
+      assert.ok(main.indexOf('<figure class="shots"') < order[0], `${at}: the screenshots come first`);
+      assert.ok(text.includes(squash(s.concept[lang])), `${at}: the idea`);
+      for (const h of s.highlights[lang]) assert.ok(main.includes(`<li>${h}</li>`), `${at}: ${h}`);
+      for (const tag of tagsOf(s.tags, lang)) assert.ok(main.includes(`<li class="badge">${tag}</li>`), `${at}: ${tag}`);
+      // The alt text is the one the list gives the same picture: it names the site, not him.
+      for (const view of ['shotDesktop', 'shotPhone']) {
+        const alt = c.ui.shotOfSite.replace('{name}', s.name[lang]).replace('{role}', s.role[lang]).replace('{view}', c.ui[view]);
+        assert.ok(main.includes(` alt="${alt}"`), `${at}: ${view}`);
+        assert.ok(!alt.includes(db.profile.name[lang]), `${at}: ${alt}`);
+      }
+      assert.ok(!main.includes('href="null"') && !text.includes('undefined'), at);
+    }
+  }
+  for (const lang of LANGS) {
+    const c = db.copy[lang];
+    for (const label of [c.detail.siteShots, c.detail.highlights, c.detail.siteTags, c.detail.moreSites]) {
+      assert.ok(label && !/\d/.test(label) && !label.includes('—'), `${lang}: "${label}"`);
+    }
+    assert.match(c.detail.siteShots, /\{name\}/);
+  }
+});
+
+/* The websites page ran to some nine hundred lines: every card told the idea
+   of its site and listed its highlights. A card is now a summary, and the
+   rest is told once, on the page of the site, so the list does not compete
+   with its own detail pages for the same sentences. The home page cards
+   keep to the same rule. */
+test('a card on the websites page is a summary: the idea and the highlights are told on the site page only', () => {
+  for (const lang of LANGS) {
+    const c = db.copy[lang];
+    const list = html('showcase', lang);
+    const listText = visibleText(list);
+    const homeText = visibleText(html('', lang));
+    for (const s of db.showcase.sites) {
+      const at = `${lang}/${s.id}`;
+      const pageText = visibleText(html(`showcase/${s.id}`, lang));
+      for (const said of [squash(s.concept[lang]), ...s.highlights[lang].map(squash)]) {
+        assert.ok(pageText.includes(said), `${at}: missing from its own page: ${said.slice(0, 60)}`);
+        assert.ok(!listText.includes(said), `${at}: told on the websites page as well: ${said.slice(0, 60)}`);
+        assert.ok(!homeText.includes(said), `${at}: told on the home page as well: ${said.slice(0, 60)}`);
+      }
+
+      // What a summary keeps: the screenshots, the name, what its owner does, the tags, both ways on.
+      const card = unescape(list.split(` id="${s.id}" data-reveal>`)[1].split('\n</li>')[0]);
+      assert.ok(!card.includes(`<dt>${c.ui.idea}</dt>`) && !card.includes('card__list'), `${at}: a part that moved`);
+      assert.ok(card.includes(`<p class="show__role">${s.role[lang]}</p>`), `${at}: role`);
+      for (const tag of tagsOf(s.tags, lang)) assert.ok(card.includes(`<li class="badge">${tag}</li>`), `${at}: ${tag}`);
+      assert.ok(card.includes(`<img src="/${s.images.desktop}"`) && card.includes(`<img src="/${s.images.phone}"`), `${at}: screenshots`);
+      // Every id and data attribute the page's script and links rely on is as it was.
+      assert.ok(list.includes(`<li class="show" data-filter-item data-group="${s.segment}" id="${s.id}" data-reveal>`), `${at}: the card's own tag`);
+    }
+  }
+});
+
+/* Circle is work on a client's website: search and AI visibility, not a site
+   he built. The owner asked for it on the websites page too, first among the
+   companies as the newest work. Its card has the shape of a site's, says what
+   he did in the project's own words and no more, and leads to the one page
+   that tells it. It is shown, not counted: the eighteen sites stay eighteen in
+   every count and every list that says he built them. */
+test('a project placed on the websites page comes first in its segment, leads to its page and is not counted', () => {
+  const circle = db.projects.find((p) => p.id === 'circle');
+  const items = showcaseItems(db);
+  assert.equal(items.length, db.showcase.sites.length + 1);
+  assert.deepEqual(items.filter((i) => i.kind === 'site').map((i) => i.entry), db.showcase.sites, 'the sites keep their order');
+  const companies = items.filter((i) => i.segment === 'companies');
+  assert.deepEqual(companies[0], { kind: 'project', segment: 'companies', entry: circle });
+  // A segment is one run of cards: the filter hides the others, and the order reads as written.
+  const runs = items.map((i) => i.segment).filter((seg, i, all) => seg !== all[i - 1]);
+  assert.equal(new Set(runs).size, runs.length, `a segment is split: ${runs}`);
+  // A segment with no site yet still shows what is placed in it, after the rest.
+  const lonely = showcaseItems({ ...db, projects: db.projects.map((p) => (p.id === 'khatm' ? { ...p, showcase: 'restaurants' } : p)) });
+  assert.equal(lonely.at(-1).entry.id, 'khatm');
+
+  for (const lang of LANGS) {
+    const c = db.copy[lang];
+    const list = unescape(html('showcase', lang));
+    const firstCompany = db.showcase.sites.find((s) => s.segment === 'companies');
+    assert.ok(list.indexOf(' id="circle"') > 0 && list.indexOf(' id="circle"') < list.indexOf(` id="${firstCompany.id}"`), `${lang}: Circle is not first among the companies`);
+    const card = list.split('<li class="show" data-filter-item data-group="companies" id="circle" data-reveal>')[1]?.split('\n</li>')[0];
+    assert.ok(card, `${lang}: no card for Circle in the companies segment`);
+    const to = projectHref(circle, lang);
+    assert.ok(card.includes(`<h3 class="card__title"><a href="${to}">${circle.name}</a></h3>`), `${lang}: the title`);
+    assert.ok(card.includes(`<a class="btn btn--ghost" href="${to}">${c.ui.details}<span class="visually-hidden">: ${circle.name}</span></a>`), `${lang}: the way to its page`);
+    assert.ok(card.includes(`<a class="btn" href="${circle.url}" target="_blank" rel="noopener noreferrer">${c.ui.visitSite}<`), `${lang}: the live site`);
+    for (const view of [circle.images.desktop, circle.images.phone]) assert.ok(card.includes(`<img src="/${view}"`), `${lang}: ${view}`);
+    // What he did, in the project's own words, and nothing that says he built or designed the site.
+    // Compared without spaces: the two buttons sit side by side with none between their words.
+    const said = visibleText(`<body>${card.split('<div class="show__body">')[1]}`).replace(/\s+/g, '');
+    const own = [c.showcase.segments.companies, yearOf(circle.year, lang), circle.name, circle.role[lang], circle.tagline[lang], c.ui.visitSite, c.ui.details].join('');
+    assert.equal(said, own.replace(/\s+/g, ''), `${lang}: the card says more than the project's own words`);
+    assert.ok(!card.includes('class="badges"'), `${lang}: the stack of the club's site is not a list of what he built`);
+
+    // The filter counts the cards it shows, Circle among them; the figures
+    // and every list of the sites he built count the sites alone.
+    const bar = list.match(/<div class="filters"[\s\S]*?<\/div>/)[0];
+    assert.ok(bar.includes(`data-filter="all" aria-pressed="true">${c.ui.filterAll} <span class="filter__count">${items.length}</span>`), `${lang}: the count of all cards`);
+    for (const seg of Object.keys(c.showcase.segments)) {
+      const shown = (list.match(new RegExp(`<li class="show" data-filter-item data-group="${seg}" `, 'g')) ?? []).length;
+      assert.ok(bar.includes(`data-filter="${seg}" aria-pressed="false">${c.showcase.segments[seg]} <span class="filter__count">${shown}</span>`), `${lang}: the count of ${seg} is not the number of its cards`);
+    }
+    assert.equal((list.match(/<li class="show" data-filter-item /g) ?? []).length, items.length, `${lang}: the cards`);
+    const listLd = ldNodes(html('showcase', lang)).find((n) => n['@type'] === 'ItemList');
+    assert.equal(listLd.itemListElement.length, db.showcase.sites.length + 1, `${lang}: the sites and the lab`);
+    assert.ok(!JSON.stringify(listLd).includes(circle.name) && !JSON.stringify(listLd).includes('/circle'), `${lang}: Circle in a list of websites he builds`);
+  }
+  // The figure on the home page is the sites he built.
+  assert.equal(homeProofFigures(db)[0].value, String(db.showcase.sites.length));
+  const api = buildApiProjects(db);
+  assert.equal(api.showcase.length, db.showcase.sites.length);
+  assert.ok(!api.showcase.some((x) => x.id === 'circle'));
+  for (const text of [buildLlmsTxt(db), buildLlmsFullTxt(db)]) {
+    const built = text.split('## Websites built for clients')[1].split('\n## ')[0];
+    assert.ok(!built.includes(circle.name), 'llms: Circle among the websites built for clients');
+  }
+});
+
 /* The picture is in the page, in a figure, beside words that say what it
    is: that is what Google Images reads. A canvas is far wider than a page,
    so it scrolls inside its own frame and the page does not. */
@@ -887,11 +1137,13 @@ test('screenshots and canvases are shown in the page, captioned, with their real
       const c = db.copy[lang];
       const at = `${lang}/${d.page}`;
 
-      const shots = d.kind === 'project' ? d.entry.images : null;
+      const shots = d.kind === 'system' ? null : d.entry.images;
       assert.equal(doc.includes('<figure class="shots"'), Boolean(shots), `${at}: screenshots figure`);
       if (shots) {
         const figure = unescape(doc.match(/<figure class="shots"[\s\S]*?<\/figure>/)[0]);
-        assert.ok(figure.includes(`<figcaption class="shots__caption">${c.detail.shots.replace('{name}', d.entry.name)}</figcaption>`), `${at}: caption`);
+        // A site is named as a website: the name alone is a person's or a business's.
+        const caption = d.kind === 'site' ? c.detail.siteShots : c.detail.shots;
+        assert.ok(figure.includes(`<figcaption class="shots__caption">${caption.replace('{name}', detailName(d, lang))}</figcaption>`), `${at}: caption`);
         for (const path of [shots.desktop, shots.phone]) {
           const [w, h] = sizeOf(path);
           const tag = imgTag(figure, path);
@@ -903,7 +1155,7 @@ test('screenshots and canvases are shown in the page, captioned, with their real
         assert.ok(doc.indexOf('<figure class="shots"') < doc.indexOf('class="detail__title"'), `${at}: order`);
       }
 
-      const w = d.kind === 'project' ? engineOf(db, d.entry) : d.entry;
+      const w = canvasOwner(db, d);
       assert.equal(doc.includes('<figure class="canvas-shot'), Boolean(w?.canvas), `${at}: canvas figure`);
       if (!w?.canvas) continue;
 
@@ -1099,8 +1351,9 @@ test('a product page shows the automation behind it, and only a product with an 
 });
 
 test('a detail page ends with its neighbours and the call to action', () => {
+  const NEIGHBOURS = { project: relatedProjects, system: relatedSystems, site: relatedSites };
   for (const d of details) {
-    const neighbours = d.kind === 'project' ? relatedProjects(db, d.entry) : relatedSystems(db, d.entry);
+    const neighbours = NEIGHBOURS[d.kind](db, d.entry);
     for (const lang of LANGS) {
       const doc = unescape(html(d.page, lang));
       const c = db.copy[lang];
@@ -1109,13 +1362,15 @@ test('a detail page ends with its neighbours and the call to action', () => {
       assert.equal(doc.includes('<section class="section" id="more">'), neighbours.length > 0, `${at}: the neighbours section`);
       if (neighbours.length) {
         const block = doc.split('<section class="section" id="more">')[1].split('</section>')[0];
-        assert.ok(block.includes(`<h2>${d.kind === 'project' ? c.detail.moreProjects : c.detail.moreSystems}</h2>`), at);
+        const heading = { project: c.detail.moreProjects, system: c.detail.moreSystems, site: c.detail.moreSites }[d.kind];
+        assert.ok(block.includes(`<h2>${heading}</h2>`), at);
         const links = [...block.matchAll(/<h3 class="card__title"><a href="([^"]*)">([^<]*)<\/a><\/h3>/g)].map((m) => [m[1], m[2]]);
-        assert.deepEqual(
-          links,
-          neighbours.map((x) => (d.kind === 'project' ? [projectHref(x, lang), x.name] : [systemHref(db, x, lang), x.name[lang]])),
-          at,
-        );
+        const linkOf = {
+          project: (x) => [projectHref(x, lang), x.name],
+          system: (x) => [systemHref(db, x, lang), x.name[lang]],
+          site: (x) => [siteHref(x, lang), x.name[lang]],
+        }[d.kind];
+        assert.deepEqual(links, neighbours.map(linkOf), at);
         assert.ok(!links.some(([to]) => to === pagePath(d.page, lang)), `${at}: links to itself`);
       }
 
@@ -1131,10 +1386,11 @@ test('a detail page ends with its neighbours and the call to action', () => {
         assert.ok(doc.indexOf('id="more"') < doc.indexOf('id="more-systems"') && doc.indexOf('id="more-systems"') < doc.indexOf('<div class="cta">'), `${at}: order`);
       }
 
-      // A system is an automation offer and ends as the automation page does;
-      // a project ends with the words of the home page, for both offers.
+      // A system is an automation offer and ends as the automation page does,
+      // a client site as the websites page does; a project ends with the
+      // words of the home page, for both offers.
       const last = doc.slice(doc.lastIndexOf('<section'), doc.indexOf('</main>'));
-      const closing = d.kind === 'project' ? c.home : c.automation;
+      const closing = { project: c.home, system: c.automation, site: c.showcase }[d.kind];
       assert.ok(last.includes('<div class="cta">') && last.includes(`<h2>${closing.ctaTitle}</h2>`) && last.includes(`<p>${closing.ctaBody}</p>`), `${at}: does not end with the call to action`);
       assert.match(last, new RegExp(`<a class="btn(?: btn--ghost)?" href="${pagePath('contact', lang)}">${c.home.ctaButton}</a>`), `${at}: no button to the contact page`);
       assert.ok(last.includes(`href="${whatsappUrl(db.profile, c.contact.whatsappText)}"`), `${at}: no WhatsApp button`);
@@ -1142,6 +1398,13 @@ test('a detail page ends with its neighbours and the call to action', () => {
     }
   }
 
+  // Same segment, never itself, and only the sites he built: a project placed
+  // on the websites page is not offered under "More websites".
+  for (const s of db.showcase.sites) {
+    const others = relatedSites(db, s);
+    assert.ok(others.length > 0, `${s.id}: alone in its segment`);
+    assert.ok(others.every((x) => x.segment === s.segment && x.id !== s.id && db.showcase.sites.includes(x)), s.id);
+  }
   // Same group, never itself; same audience, and only what a reader can open.
   const scanner = db.projects.find((p) => p.id === 'smart-scanner');
   assert.ok(relatedProjects(db, scanner).length > 0 && relatedProjects(db, scanner).every((p) => p.group === 'ai' && p.id !== 'smart-scanner'));
@@ -1264,6 +1527,16 @@ test('every card on the list pages leads to its detail page, by its name and by 
         assert.equal(systemHref(db, w, lang), `${pagePath('automation', lang)}#${w.id}`);
       }
     }
+
+    const showcase = unescape(html('showcase', lang));
+    for (const s of db.showcase.sites) {
+      const card = showcase.split(` id="${s.id}" data-reveal>`)[1]?.split('\n</li>')[0];
+      assert.ok(card, `${lang}: the card of ${s.id} lost its id`);
+      const to = pagePath(`showcase/${s.id}`, lang);
+      assert.equal(siteHref(s, lang), to);
+      assert.ok(card.includes(`<h3 class="card__title"><a href="${to}">${s.name[lang]}</a></h3>`), `${lang}: ${s.id} title`);
+      assert.ok(card.includes(`<a class="btn btn--ghost" href="${to}">${c.ui.details}<span class="visually-hidden">: ${s.name[lang]}</span></a>`), `${lang}: ${s.id} details link`);
+    }
   }
 });
 
@@ -1273,26 +1546,34 @@ test('the sitemap, the llms files and the API all name every detail page', () =>
   const full = buildLlmsFullTxt(db);
   const api = buildApiProjects(db);
 
-  // Every page in both languages, then the copies of other sites that are meant to be found.
-  assert.equal((sitemap.match(/<url>/g) ?? []).length, (PAGES.length + details.length) * LANGS.length + hostedEntries(db.hosting).length);
+  // Every page meant for search in both languages, then the copies of other sites that are meant to be found.
+  assert.equal((sitemap.match(/<url>/g) ?? []).length, (PAGES.length + details.length - unlisted.size) * LANGS.length + hostedEntries(db.hosting).length);
   assert.ok(!sitemap.includes('.html'));
 
-  const section = short.slice(short.indexOf('## A page for each project and system'), short.indexOf('## Projects'));
-  assert.ok(short.indexOf('## Start here') < short.indexOf('## A page for each project and system'));
+  const section = short.slice(short.indexOf('## A page for each project, system and website'), short.indexOf('## Projects'));
+  assert.ok(short.indexOf('## Start here') < short.indexOf('## A page for each project, system and website'));
   assert.equal(section.split('\n').filter((l) => l.startsWith('- [')).length, details.length);
 
   for (const d of details) {
     for (const lang of LANGS) {
       const address = `${site}${pagePath(d.page, lang)}`;
-      assert.equal(sitemap.split(`<loc>${address}</loc>`).length - 1, 1, `sitemap: ${address}`);
+      assert.equal(sitemap.split(`<loc>${address}</loc>`).length - 1, unlisted.has(d.page) ? 0 : 1, `sitemap: ${address}`);
     }
     // The file agents are sent to names the English address, the name and what it is.
     const en = `${site}${pagePath(d.page, 'en')}`;
     assert.ok(section.includes(`- [${detailName(d, 'en')}](${en}): ${detailHeadline(d, 'en')}\n`), `llms.txt: ${d.page}`);
     assert.ok(full.includes(`**Page.** ${en}\n`), `llms-full.txt: ${d.page}`);
 
-    const row = (d.kind === 'project' ? api.projects : api.workflows).find((x) => x.id === d.id);
+    const row = { project: api.projects, system: api.workflows, site: api.showcase }[d.kind].find((x) => x.id === d.id);
     assert.deepEqual(row.page, { en, ar: `${site}${pagePath(d.page, 'ar')}` }, `api: ${d.page}`);
+  }
+  // A site's page is its own, on this domain, whatever its copy asked of AI
+  // crawlers: the files hand out the page, and the address of a closed copy stays out.
+  const closed = db.showcase.sites.filter((s) => api.showcase.find((x) => x.id === s.id).url === null);
+  assert.ok(closed.length > 0, 'no copy is closed to AI crawlers, so that part is not exercised');
+  for (const s of closed) {
+    assert.ok(full.includes(`**Page.** ${site}${pagePath(`showcase/${s.id}`, 'en')}\n`), s.id);
+    assert.ok(!full.includes(s.url) && !short.includes(s.url), `${s.id}: the address of a closed copy is handed out`);
   }
   // No priority: Google ignores it. A detail page is dated like any other.
   assert.ok(!sitemap.includes('<priority>'));
@@ -1325,25 +1606,91 @@ test('no redirect, noindex or borrowed canonical stands between a detail page an
     '/:lang/automation/:id  /:lang/automation  302',
     '/*/automation/*  /automation  301',
     '/*/projects/khatm  /projects  301',
+    '/showcase/*  /showcase  301',
+    '/en/showcase/aya-rady  /en/showcase  302',
+    '/:lang/showcase/:id  /:lang/showcase  302',
   ];
   for (const rule of rules) {
     const problems = checkRedirects(`${rule}\n${redirects}`);
     assert.ok(problems.some((p) => p.includes(rule.split(/\s+/)[0])), `"${rule}" went unnoticed`);
   }
   // The list pages themselves, and the old /ar/ tree, are not under a generated folder.
-  assert.deepEqual(checkRedirects(`${redirects}\n/projects  /en/projects  302\n`), []);
+  assert.deepEqual(checkRedirects(`${redirects}\n/projects  /en/projects  302\n/showcase  /en/showcase  302\n`), []);
+  assert.deepEqual(checkRedirects(`${redirects}\n/assets/img/showcase/*  /  301\n`), []);
   assert.deepEqual(checkRedirects(`${redirects}\n/:lang/projects  /projects  302\n/sites/x/projects/*  /sites/x  301\n`), []);
 
   for (const d of details) {
     for (const lang of LANGS) {
       const doc = html(d.page, lang);
-      assert.ok(!/noindex/.test(doc), `${lang}/${d.page}: noindex`);
+      // Only the page of a site whose copy is kept out of search carries noindex (see below).
+      assert.equal(/noindex/.test(doc), unlisted.has(d.page), `${lang}/${d.page}: noindex`);
       const canonical = doc.match(/<link rel="canonical" href="([^"]*)">/)[1];
       assert.equal(canonical, `${site}${pagePath(d.page, lang)}`);
       assert.notEqual(canonical, `${site}${pagePath(d.parent, lang)}`, `${lang}/${d.page}: the canonical is the list page`);
       assert.ok(!doc.includes('http-equiv="refresh"'), `${lang}/${d.page}: redirects away`);
     }
   }
+});
+
+/* A copy kept out of search (`index: false` in data/hosting.json) is a client
+   who has not said yes to being found on Google at this domain. The page
+   about that site, titled with the client's name, would rank for the name
+   all the same, so it follows the copy: noindex, follow, and no sitemap
+   entry. It stays a page of its own, reached from the list. Both ways are
+   held: a copy meant to be found, or no copy here at all, leaves the page open. */
+test('a site page follows the indexing decision of its copy, in both directions', () => {
+  const sitemap = files.get('sitemap.xml');
+  for (const d of details.filter((x) => x.kind === 'site')) {
+    const copy = copyOfSite(db, d.entry);
+    const open = copy?.index !== false;
+    assert.equal(detailIndexable(db, d), open, d.page);
+    if (copy) assert.equal(`${db.hosting.domain.replace(/\/$/, '')}/${copy.path}/`, d.entry.url, `${d.page}: matched to the wrong copy`);
+    for (const lang of LANGS) {
+      const doc = html(d.page, lang);
+      const at = `${lang}/${d.page}`;
+      const address = `${site}${pagePath(d.page, lang)}`;
+      const robots = [...doc.matchAll(/<meta name="robots" content="([^"]*)">/g)].map((m) => m[1]);
+      assert.deepEqual(robots, [open ? ROBOTS_INDEXABLE : ROBOTS_NOINDEX], `${at}: copy ${copy ? `index ${copy.index}` : 'none'}`);
+      assert.equal(sitemap.includes(`<loc>${address}</loc>`), open, `${at}: the sitemap`);
+      // Everything else stays: its address, its language links, og:url, and the way to it from the list.
+      assert.deepEqual([...doc.matchAll(/<link rel="canonical" href="([^"]*)">/g)].map((m) => m[1]), [address], `${at}: canonical`);
+      assert.deepEqual(Object.keys(alternatesOf(doc)).sort(), ['ar', 'en', 'x-default'], `${at}: hreflang`);
+      assert.equal(metaOf(doc, 'og:url'), address, `${at}: og:url`);
+      assert.ok(html('showcase', lang).includes(`href="${pagePath(d.page, lang)}"`), `${at}: the list no longer links to it`);
+    }
+  }
+  assert.deepEqual([...unlisted].sort(), [
+    'showcase/alhemaya-alkamela',
+    'showcase/arabian-access',
+    'showcase/ayman-alawwad',
+    'showcase/hamad-al-thiapi',
+    'showcase/karam',
+    'showcase/mazen-alobaidi',
+    'showcase/othman-almashaqba',
+    'showcase/prestige-vip-tailor',
+    'showcase/salam-aksimi',
+    'showcase/saudi-brothers-hajj',
+    'showcase/tawheed-malkat',
+  ]);
+  // A site with no copy here (its own subdomain) is open, and so is a copy whose decision is still to be confirmed.
+  const gambit = details.find((d) => d.id === 'gambit-tournaments');
+  assert.equal(copyOfSite(db, gambit.entry), undefined);
+  assert.ok(detailIndexable(db, gambit));
+  assert.ok(details.some((d) => d.kind === 'site' && copyOfSite(db, d.entry)?.todo && detailIndexable(db, d)), 'a pending copy that is meant to be found');
+
+  // The rule on every value of the decision, and on a project or a system, which no copy decides.
+  const aya = details.find((d) => d.id === 'aya-rady');
+  const decided = (index) => ({ ...db, hosting: { ...db.hosting, sites: db.hosting.sites.map((s) => (s.path === 'sites/aya-rady' ? { ...s, index } : s)) } });
+  assert.equal(detailIndexable(decided(false), aya), false);
+  assert.equal(detailIndexable(decided(true), aya), true);
+  assert.equal(detailIndexable(decided('root-only'), aya), true);
+  assert.equal(detailIndexable({ ...db, hosting: { ...db.hosting, sites: [] } }, aya), true);
+  for (const d of details.filter((x) => x.kind !== 'site')) assert.ok(detailIndexable(decided(false), d), d.page);
+  // Opening a copy opens its page, closing one closes it: the head and the sitemap follow one answer.
+  const closed = buildSite({ ...decided(false), build: db.build });
+  assert.ok(closed.get(pageFile('showcase/aya-rady', 'en')).includes(`<meta name="robots" content="${ROBOTS_NOINDEX}">`));
+  assert.ok(!closed.get('sitemap.xml').includes(`<loc>${site}${pagePath('showcase/aya-rady', 'en')}</loc>`));
+  assert.ok(!(pagePath('showcase/aya-rady', 'en') in JSON.parse(closed.get('scripts/lastmod.json'))), 'a page out of search is dated');
 });
 
 test('a detail page keeps the content rules of the whole site', () => {
@@ -1376,16 +1723,20 @@ test('link text names the thing it leads to', () => {
   for (const lang of LANGS) {
     const c = db.copy[lang];
 
-    // A client site is linked by its name; the new-tab hint stays for a screen reader.
+    // A client site is linked by its name to its own page, and its live
+    // address by the button, whose new-tab hint stays for a screen reader.
     const showcase = unescape(html('showcase', lang));
     for (const s of db.showcase.sites) {
-      const card = showcase.split(` id="${s.id}" data-reveal>`)[1].split('</li>')[0];
+      const card = showcase.split(` id="${s.id}" data-reveal>`)[1].split('\n</li>')[0];
       const title = card.match(/<h3 class="card__title">([\s\S]*?)<\/h3>/)[1];
+      assert.equal(title, `<a href="${siteHref(s, lang)}">${s.name[lang]}</a>`, `${lang}: ${s.id}`);
+      const visit = `<a class="btn" href="${s.url}" target="_blank" rel="noopener noreferrer">${c.ui.visitSite}<span class="visually-hidden"> (${c.ui.opensInNewTab})</span></a>`;
       if (s.url) {
-        assert.equal(title, `<a href="${s.url}" target="_blank" rel="noopener noreferrer">${s.name[lang]}<span class="visually-hidden"> (${c.ui.opensInNewTab})</span></a>`, `${lang}: ${s.id}`);
-      } else {
-        assert.equal(title, s.name[lang], `${lang}: ${s.id} has no public address to link`);
+        assert.ok(card.includes(visit), `${lang}: ${s.id}: the button to the site on its card`);
+        const hero = unescape(html(`showcase/${s.id}`, lang).match(/<section class="hero">[\s\S]*?<\/section>/)[0]);
+        assert.ok(hero.includes(visit), `${lang}: ${s.id}: the button to the site on its page`);
       }
+      else assert.ok(card.includes(`<span class="note-private">${c.ui.privateSite}</span>`), `${lang}: ${s.id} has no public address to link`);
     }
     const lab = db.showcase.lab;
     assert.ok(showcase.includes(`<h3 class="card__title"><a href="${lab.url}" target="_blank" rel="noopener noreferrer">${lab.name[lang]}<span class="visually-hidden">`), `${lang}: the lab`);

@@ -48,7 +48,8 @@ npm run check    # test → build → validate
 
 ```
 data/*.json ──► scripts/build.mjs ──► *.html, en/*.html
-                                      projects/<id>.html, automation/<id>.html
+                                      projects/<id>.html, automation/<id>.html,
+                                      showcase/<id>.html
                                       llms.txt, llms-full.txt
                                       sitemap.xml, api/*.json
                                       scripts/lastmod.json (page dates)
@@ -77,7 +78,7 @@ the whole point of the architecture — there is no second place to remember.
 ## Editing content
 
 **Never edit the `.html` files**, including everything in `projects/`, `automation/`,
-`en/projects/` and `en/automation/`. They are generated and your changes will be
+`showcase/`, `en/projects/`, `en/automation/` and `en/showcase/`. They are generated and your changes will be
 overwritten on the next build. Edit these instead:
 
 | To change… | Edit |
@@ -123,14 +124,15 @@ scripts and the CV still do), so a search engine sees one address per picture; `
 has browsers revalidate `/assets/img/*` instead, so a re-shot screenshot still shows at
 once. Alt text says what the picture shows.
 
-### A page for each project and system
+### A page for each project, system and website
 
-Every project gets a page of its own at `/projects/<id>`, and every automation system
-that has both a curated `flow` and a `canvas` screenshot gets one at `/automation/<id>`
-(Arabic at the root, English under `/en/`). To add one, add the entry to
-`data/projects.json` or `data/workflows.json` and build: the page, its links from the
-list page and the home page, the sitemap entry and the line in `llms.txt` all follow.
-Remove the entry and the next build deletes its page.
+Every project gets a page of its own at `/projects/<id>`, every client website in
+`data/showcase.json` one at `/showcase/<id>`, and every automation system that has both a
+curated `flow` and a `canvas` screenshot one at `/automation/<id>` (Arabic at the root,
+English under `/en/`). To add one, add the entry to `data/projects.json`,
+`data/workflows.json` or the `sites` of `data/showcase.json` and build: the page, its
+links from the list page and the home page, the sitemap entry and the line in `llms.txt`
+all follow. Remove the entry and the next build deletes its page.
 
 Three optional fields shape the page:
 

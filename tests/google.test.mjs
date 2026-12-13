@@ -15,8 +15,8 @@ import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { loadDb } from '../scripts/lib/load.mjs';
 import { PAGES, LANGS, pagePath } from '../scripts/lib/sitemap.mjs';
-import { buildSite, sitePages, pageFile } from '../scripts/lib/site.mjs';
-import { detailPages } from '../scripts/lib/details.mjs';
+import { buildSite, sitePages, listedPages, pageFile } from '../scripts/lib/site.mjs';
+import { detailPages, detailIndexable } from '../scripts/lib/details.mjs';
 import { shotAlt, tagsOf, aboutPortrait, ROBOTS_INDEXABLE, ROBOTS_NOINDEX } from '../scripts/lib/blocks.mjs';
 import { LASTMOD_FILE, pageFingerprint, parseState, stampPages, pageDates, latestChange, serializeState } from '../scripts/lib/lastmod.mjs';
 import { ogCardFields, renderOgCard } from '../scripts/lib/og.mjs';
@@ -471,9 +471,11 @@ const lastmods = (built) =>
 test('the first build dates every page with its day, and writes down what it saw', () => {
   const first = build(DAY);
   const state = stateOf(first);
-  const addresses = LANGS.flatMap((lang) => sitePages(db).map((page) => pagePath(page, lang)));
+  const addresses = LANGS.flatMap((lang) => listedPages(db).map((page) => pagePath(page, lang)));
 
   assert.deepEqual(Object.keys(state).sort(), [...addresses].sort(), 'one entry for every page in the sitemap, and no other');
+  // A page that carries noindex with the copy of its site is in neither.
+  assert.ok(listedPages(db).length < sitePages(db).length);
   for (const address of addresses) {
     assert.match(state[address].hash, /^[0-9a-f]{16}$/);
     assert.equal(state[address].date, DAY);
@@ -680,10 +682,22 @@ test('the gate for relative addresses passes the pages and catches each kind', (
 
 test('the gate for the head of a page passes the pages and catches each way of leaving search', () => {
   const rules = { indexable: ROBOTS_INDEXABLE, noindex: ROBOTS_NOINDEX };
+  const listed = new Set(listedPages(db));
   for (const { lang, page, at, doc } of everyPage) {
     const own = page === '404' ? null : `${site}${pagePath(page, lang)}`;
-    assert.deepEqual(searchHeadProblems(doc, { own, ...rules }), [], at);
+    assert.deepEqual(searchHeadProblems(doc, { own, ...rules, listed: page === '404' || listed.has(page) }), [], at);
   }
+
+  // The page of a site kept out of search with its copy: its own canonical, and one noindex.
+  const hidden = detailPages(db).find((d) => !detailIndexable(db, d));
+  const hiddenOwn = `${site}${pagePath(hidden.page, 'en')}`;
+  const hiddenDoc = html(hidden.page, 'en');
+  const brokenHidden = (change) => searchHeadProblems(change(hiddenDoc), { own: hiddenOwn, ...rules, listed: false });
+  assert.deepEqual(brokenHidden((d) => d), []);
+  assert.match(brokenHidden((d) => d.replace(`content="${ROBOTS_NOINDEX}"`, `content="${ROBOTS_INDEXABLE}"`))[0], /kept out of search with its copy, so it must carry exactly one robots meta, "noindex, follow"/);
+  assert.match(brokenHidden((d) => d.replace(`<link rel="canonical" href="${hiddenOwn}">`, ''))[0], /canonical must be exactly/);
+  // Held to the rule of an open page, it fails: the two cannot be confused.
+  assert.ok(searchHeadProblems(hiddenDoc, { own: hiddenOwn, ...rules }).some((p) => p.includes('carries noindex')));
 
   const own = `${site}/en/projects/khatm`;
   const good = html('projects/khatm', 'en');
@@ -717,12 +731,18 @@ test('the gate for the head of a page passes the pages and catches each way of l
 
 test('the gate for the sitemap passes the build and catches a page missing, listed twice, or not a page', () => {
   const xml = files.get('sitemap.xml');
-  const pages = LANGS.flatMap((lang) => sitePages(db).map((page) => `${site}${pagePath(page, lang)}`));
+  const pages = LANGS.flatMap((lang) => listedPages(db).map((page) => `${site}${pagePath(page, lang)}`));
+  const listedSet = new Set(listedPages(db));
+  const unlisted = LANGS.flatMap((lang) => sitePages(db).filter((page) => !listedSet.has(page)).map((page) => `${site}${pagePath(page, lang)}`));
   const hosted = hostedEntries(db.hosting);
   const closed = [`${site}/sites/kept-out/`];
-  const check = (text, over = {}) => sitemapProblems(text, { site, pages, hosted, closed, ...over });
+  const check = (text, over = {}) => sitemapProblems(text, { site, pages, hosted, closed, unlisted, ...over });
   assert.deepEqual(check(xml), []);
   assert.equal(sitemapEntries(xml).length, pages.length + hosted.length);
+  // A page that carries noindex with the copy of its site, listed after all.
+  assert.ok(unlisted.length > 0);
+  const listedHidden = xml.replace('</urlset>', `  <url>\n    <loc>${unlisted[0]}</loc>\n  </url>\n</urlset>`);
+  assert.deepEqual(check(listedHidden), [`sitemap.xml: lists ${unlisted[0]}, a page that carries noindex because data/hosting.json keeps the copy of its site out of search`]);
 
   const url = (loc) => `  <url>\n    <loc>${loc}</loc>\n  </url>\n`;
   const add = (loc) => xml.replace('</urlset>', `${url(loc)}</urlset>`);
@@ -788,7 +808,7 @@ test('the gate for the dates passes the build and catches a page, a state or a s
   const first = build(DAY);
   const xml = first.get('sitemap.xml');
   const state = stateOf(first);
-  const pages = LANGS.flatMap((lang) => sitePages(db).map((page) => ({ address: pagePath(page, lang), html: first.get(pageFile(page, lang)) })));
+  const pages = LANGS.flatMap((lang) => listedPages(db).map((page) => ({ address: pagePath(page, lang), html: first.get(pageFile(page, lang)) })));
   assert.deepEqual(lastmodProblems(xml, state, pages, site), []);
 
   const about = pages.find((p) => p.address === '/en/about');

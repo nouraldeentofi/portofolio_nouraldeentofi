@@ -10,7 +10,7 @@ import { PAGES, pagePath } from './sitemap.mjs';
 import { period } from './blocks.mjs';
 import { byCompany, companyName } from './experience.mjs';
 import { homeOffers, automationServices, websitePrices } from './offers.mjs';
-import { detailPages, detailName, detailHeadline, hasDetail, projectHref, systemHref, productStatus } from './details.mjs';
+import { detailPages, detailName, detailHeadline, hasDetail, projectHref, systemHref, siteHref, productStatus } from './details.mjs';
 import { whatsappUrl } from './contact.mjs';
 import { aiOpenUrl } from './hosting.mjs';
 
@@ -151,9 +151,10 @@ export function buildLlmsTxt(db, lang = 'en') {
   L.push(`- [النسخة العربية](${b}/): the same site, Arabic-first, served at the root`);
   L.push('');
 
-  // Each project and each automation system has an address of its own, with
-  // its full description. One line each: the name, linked, and what it is.
-  L.push('## A page for each project and system');
+  // Each project, each automation system and each client website has an
+  // address of its own, with its full description. One line each: the name,
+  // linked, and what it is.
+  L.push('## A page for each project, system and website');
   L.push('');
   for (const d of detailPages(db)) {
     L.push(`- [${detailName(d, lang)}](${b}${pagePath(d.page, lang)}): ${detailHeadline(d, lang)}`);
@@ -319,6 +320,10 @@ export function buildLlmsFullTxt(db, lang = 'en') {
     L.push('');
     const url = siteLink(db, x);
     if (url) { L.push(`**Live.** ${url}`); L.push(''); }
+    // Its page on this site. A copy closed to AI crawlers keeps its own
+    // address out of these files; the page about it is not that copy.
+    L.push(`**Page.** ${base(db)}${siteHref(x, lang)}`);
+    L.push('');
   }
   L.push(`### ${db.showcase.lab.name[lang]}`);
   L.push('');

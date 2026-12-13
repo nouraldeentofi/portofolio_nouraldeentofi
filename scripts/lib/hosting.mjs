@@ -98,7 +98,7 @@ export const ENTRY = 'index.html';
  * the main site owns.
  */
 const COPY_PATH = /^(?:sites\/)?[a-z0-9][a-z0-9-]*$/;
-const OWN_FOLDERS = new Set(['sites', 'assets', 'api', 'en', 'projects', 'automation', 'cv', 'resume', 'profile', 'data', 'scripts', 'tests', 'mcp', 'docs']);
+const OWN_FOLDERS = new Set(['sites', 'assets', 'api', 'en', 'projects', 'automation', 'showcase', 'cv', 'resume', 'profile', 'data', 'scripts', 'tests', 'mcp', 'docs']);
 /* The folder of a repository the site is read from: plain names, going down. */
 const PLAIN_DIR = /^[\w.-]+(?:\/[\w.-]+)*$/;
 const plainDir = (dir) => PLAIN_DIR.test(dir) && !dir.split('/').some((part) => /^\.+$/.test(part));

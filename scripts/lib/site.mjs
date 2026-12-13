@@ -16,7 +16,7 @@
 
 import { PAGES, LANGS, buildSitemap, pagePath } from './sitemap.mjs';
 import { LASTMOD_FILE, stampPages, pageDates, latestChange, serializeState } from './lastmod.mjs';
-import { detailPages } from './details.mjs';
+import { detailPages, detailIndexable } from './details.mjs';
 import { hostedEntries } from './hosting.mjs';
 import { buildLlmsTxt, buildLlmsFullTxt } from './llms.mjs';
 import { buildApiProfile, buildApiProjects, buildResumeJson } from './api.mjs';
@@ -36,9 +36,17 @@ export const pageFile = (page, lang) => `${lang === 'ar' ? '' : 'en/'}${page ===
 
 /**
  * Every page that has an address in both languages: the navigation, then
- * the detail pages. The sitemap lists exactly these.
+ * the detail pages. The sitemap lists those of them meant for search
+ * (`listedPages`).
  */
 export const sitePages = (db) => [...PAGES, ...detailPages(db).map((d) => d.page)];
+
+/**
+ * The pages meant for search, which the sitemap lists and the dates follow:
+ * every page of `sitePages` but the page of a client site whose copy is kept
+ * out of search (`detailIndexable`). That page carries noindex instead.
+ */
+export const listedPages = (db) => [...PAGES, ...detailPages(db).filter((d) => detailIndexable(db, d)).map((d) => d.page)];
 
 export function buildSite(db) {
   const files = new Map();
@@ -48,11 +56,13 @@ export function buildSite(db) {
     files.set(path, content);
   };
 
-  // Every page the sitemap lists, with the address it lists it at.
+  // Every page the sitemap lists, with the address it lists it at. A page
+  // that carries noindex is written, but neither listed nor dated.
   const listed = [];
+  const inSearch = new Set(listedPages(db));
   const stagePage = (page, lang, html) => {
     stage(pageFile(page, lang), html);
-    listed.push({ address: pagePath(page, lang), html });
+    if (inSearch.has(page)) listed.push({ address: pagePath(page, lang), html });
   };
 
   for (const lang of LANGS) {
@@ -67,7 +77,7 @@ export function buildSite(db) {
       stagePage(page, lang, html);
     }
 
-    // A page for every project and every automation system that has one.
+    // A page for every project, every automation system that has one, and every client site.
     for (const { page, html } of buildDetailPages(db, lang)) stagePage(page, lang, html);
 
     stage(pageFile('404', lang), notFound(db, lang));
@@ -90,7 +100,7 @@ export function buildSite(db) {
   // After the site's own pages, the entry address of each copy of another
   // site that data/hosting.json says is meant to be found, unless a todo
   // beside the decision says the client has still to confirm it.
-  stage('sitemap.xml', buildSitemap(sitePages(db), db.profile.site, pageDates(stamps), hostedEntries(db.hosting)));
+  stage('sitemap.xml', buildSitemap(listedPages(db), db.profile.site, pageDates(stamps), hostedEntries(db.hosting)));
   // Not part of the site: what the next build compares against. It is
   // written with the rest so that it is committed with the rest.
   stage(LASTMOD_FILE, serializeState(stamps));

@@ -1,6 +1,6 @@
 # Nour Aldeen Tofi
 
-> Frontend & AI Engineer: web apps, websites and AI automation for professionals, companies and shops. Based in Al Khobar, Saudi Arabia. Open to a full-time role as a frontend and AI engineer, in Saudi Arabia or remote. Prices: Website, 1,500 SAR; Website linked to Google Maps, Google Search Console and Google Analytics, readable by AI assistants, 2,500 SAR. Automation is priced per project, after I have seen the work. Email nouraldeentofi@gmail.com, WhatsApp https://wa.me/966547972944.
+> Frontend & AI Engineer: web apps, websites and AI automation for professionals, companies and shops. Based in Al Khobar, Saudi Arabia. Open to a full-time role as a frontend and AI engineer, in Saudi Arabia or remote. Prices: Website, 1,500 SAR; The same website, set up for Google and for AI assistants, 2,500 SAR. Automation is priced per project, after I have seen the work. Email nouraldeentofi@gmail.com, WhatsApp https://wa.me/966547972944.
 
 Also known as: Nour Aldeen Tofi · Nouraldeen Tofi · Nour Al-Deen Tofi · Nour Al Deen Tofi · Nour Aldin Tofi · Nour Eddin Tofi · Noureddine Tofi · Nour El Din Tofi · Noor Aldeen Tofi · Nour Aldeen Toufi · Nour Tofi · nouraldeentofi · نور الدين طفي · نورالدين طفي · نور الدين الطفي · نور طفي
 
@@ -28,7 +28,7 @@ I build the interface people use and the AI behind it, in Arabic and English. Sm
 - [Contact](https://nouraldeentofi.com/en/contact)
 - [النسخة العربية](https://nouraldeentofi.com/): the same site, Arabic-first, served at the root
 
-## A page for each project and system
+## A page for each project, system and website
 
 - [Circle](https://nouraldeentofi.com/en/projects/circle): Club website made readable to Google and AI assistants
 - [Smart Scanner](https://nouraldeentofi.com/en/projects/smart-scanner): AI invoice scanner for Arabic and English invoices
@@ -54,6 +54,24 @@ I build the interface people use and the AI behind it, in Arabic and English. Sm
 - [Smart Lead Finder](https://nouraldeentofi.com/en/automation/smart-lead-finder): B2B lead generation for Saudi Arabia and Jordan
 - [Lesson Quality Evaluator](https://nouraldeentofi.com/en/automation/lesson-quality-evaluator): Lesson videos scored for teaching quality
 - [AI Email Campaigns](https://nouraldeentofi.com/en/automation/ai-email-campaign): Personal emails written by AI for every contact
+- [Aya Rady](https://nouraldeentofi.com/en/showcase/aya-rady): Personal branding strategist for experts and consultants
+- [Mohammed Alhabbarah](https://nouraldeentofi.com/en/showcase/mohammed-alhabbarah): Learning and capability development, Riyadh Metro
+- [Layal Joumaa](https://nouraldeentofi.com/en/showcase/layal-joumaa): CV writer, LinkedIn optimisation and personal branding
+- [Salam Aksimi](https://nouraldeentofi.com/en/showcase/salam-aksimi): Personal branding and content on LinkedIn
+- [Tawheed Malkat](https://nouraldeentofi.com/en/showcase/tawheed-malkat): Product designer (UI/UX)
+- [Monther Al-Ashqar](https://nouraldeentofi.com/en/showcase/monther-al-ashqar): Senior project manager and owner's representative
+- [Othman Almashaqba](https://nouraldeentofi.com/en/showcase/othman-almashaqba): Technology leader, ERP and IT governance, Riyadh
+- [Dr. Hamad Al-Thiapi](https://nouraldeentofi.com/en/showcase/hamad-al-thiapi): Government AI and digital transformation leader
+- [Mazen Alobaidi](https://nouraldeentofi.com/en/showcase/mazen-alobaidi): General manager, IT and digital transformation
+- [Ayman Alawwad](https://nouraldeentofi.com/en/showcase/ayman-alawwad): PMO manager, portfolio and program governance
+- [TechSpark Karam](https://nouraldeentofi.com/en/showcase/karam): Young creator inspiring kids to love technology
+- [Gambit Tournaments](https://nouraldeentofi.com/en/showcase/gambit-tournaments): Tournaments platform for a chess club in Dammam
+- [Al-Bader Transport](https://nouraldeentofi.com/en/showcase/albader-transport): Transport, logistics and contracting, Madinah
+- [Arabian Access](https://nouraldeentofi.com/en/showcase/arabian-access): Business setup consultancy, Riyadh
+- [Saudi Brothers](https://nouraldeentofi.com/en/showcase/saudi-brothers-hajj): Domestic Hajj services, Makkah and Al-Qassim
+- [Al-Hemaya Al-Kamela](https://nouraldeentofi.com/en/showcase/alhemaya-alkamela): Fire alarm and suppression, Khamis Mushait
+- [Prestige VIP Tailor](https://nouraldeentofi.com/en/showcase/prestige-vip-tailor): Men's tailor, Al Khobar
+- [Al-Reem Grilled Lamb](https://nouraldeentofi.com/en/showcase/alreem-mashwi): Charcoal-grilled lamb, Al Khobar
 
 ## Projects
 

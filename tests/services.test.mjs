@@ -399,11 +399,11 @@ test('the showcase says what a client gets and where he works, above the gallery
 test('the websites page prints the prices from the data, beside what a client gets', () => {
   assert.deepEqual(websitePrices(db, 'en').map((p) => [p.label, p.price]), [
     ['Website', '1,500 SAR'],
-    ['Website linked to Google Maps, Google Search Console and Google Analytics, readable by AI assistants', '2,500 SAR'],
+    ['The same website, set up for Google and for AI assistants', '2,500 SAR'],
   ]);
   assert.deepEqual(websitePrices(db, 'ar').map((p) => [p.label, p.price]), [
     ['موقع', '1,500 ريال'],
-    ['موقع مربوط بخرائط Google وGoogle Search Console وGoogle Analytics، وتقرؤه مساعدات الذكاء الاصطناعي', '2,500 ريال'],
+    ['الموقع نفسه، مجهّزاً لـ Google ولمساعدات الذكاء الاصطناعي', '2,500 ريال'],
   ]);
 
   for (const lang of LANGS) {
@@ -775,8 +775,7 @@ test('every card title on the home page is a link to that item, named by its nam
     const block = (id) => html.split(`<section class="section" id="${id}">`)[1].split('</section>')[0];
     const featured = db.projects.find((p) => p.featured);
 
-    // A project and a system each have a page to land on (details.mjs); a
-    // client site has none, so its card still leads to its place on the list.
+    // A project, a system and a client site each have a page to land on (details.mjs).
     assert.ok(block('featured').includes(`<h3 class="card__title"><a href="${projectHref(featured, lang)}">${featured.name}</a></h3>`));
     assert.equal(projectHref(featured, lang), pagePath(`projects/${featured.id}`, lang));
     for (const w of db.workflows.slice(0, 3)) {
@@ -786,7 +785,8 @@ test('every card title on the home page is a link to that item, named by its nam
     assert.ok(projectTitles.length > 0);
     for (const t of projectTitles) assert.match(t, new RegExp(`^<a href="${pagePath('projects', lang)}/[a-z0-9-]+">[^<]+</a>$`), `${lang}: ${t}`);
     const siteTitles = [...block('showcase').matchAll(/<h3 class="card__title">([\s\S]*?)<\/h3>/g)].map((m) => m[1]);
-    for (const t of siteTitles) assert.match(t, new RegExp(`^<a href="${pagePath('showcase', lang)}#[a-z0-9-]+">[^<]+</a>$`), `${lang}: ${t}`);
+    assert.ok(siteTitles.length > 0);
+    for (const t of siteTitles) assert.match(t, new RegExp(`^<a href="${pagePath('showcase', lang)}/[a-z0-9-]+">[^<]+</a>$`), `${lang}: ${t}`);
   }
 });
 

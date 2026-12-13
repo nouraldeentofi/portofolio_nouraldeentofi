@@ -8,7 +8,7 @@
 
 import { LANGS, pagePath } from './sitemap.mjs';
 import { companyName } from './experience.mjs';
-import { projectHref, systemHref, productStatus } from './details.mjs';
+import { projectHref, systemHref, siteHref, productStatus } from './details.mjs';
 import { homeOffers, websitePrices } from './offers.mjs';
 import { whatsappUrl } from './contact.mjs';
 import { aiOpenUrl } from './hosting.mjs';
@@ -109,6 +109,8 @@ export function buildApiProjects(db) {
       highlights: x.highlights,
       url: aiOpenUrl(x.url, db.hosting),
       image: `${base(db)}/${x.images.desktop}`,
+      // Where the site is described in full on this site: its own page.
+      page: inEachLanguage(db, (lang) => siteHref(x, lang)),
     })),
     designLab: {
       name: db.showcase.lab.name,
