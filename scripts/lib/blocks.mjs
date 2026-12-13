@@ -10,7 +10,7 @@ import * as ld from './jsonld.mjs';
 import { flowDiagram, flowOrder } from './diagram.mjs';
 import { pagePath, X_DEFAULT } from './sitemap.mjs';
 import { byCompany, companyName } from './experience.mjs';
-import { homeOffers as offersOf, automationServices as servicesOf, websitePrices, PRICES_ANCHOR, WEBSITE_EXAMPLE } from './offers.mjs';
+import { homeOffers as offersOf, automationServices as servicesOf, websitePrices, PRICES_ANCHOR } from './offers.mjs';
 import { phoneDisplay, whatsappUrl, whatsappFirst } from './contact.mjs';
 import { STATUSES } from './load.mjs';
 import {
@@ -912,14 +912,10 @@ export function showcaseOffer(db, lang) {
   const prices = websitePrices(db, lang)
     .map((p) => `        <div class="prices__item"><dt>${e(p.label)}</dt><dd>${e(p.price)}</dd></div>`)
     .join('\n');
-  // The second option, done for a real client: one line that leads to its page.
-  const example = db.projects.find((p) => p.id === WEBSITE_EXAMPLE);
-  if (!example) throw new Error(`offers.mjs: the website example "${WEBSITE_EXAMPLE}" is not in projects.json`);
   return `<div class="card card--row" data-reveal>
   <div class="card__main">
     <h2 class="card__title">${e(c.offerTitle)}</h2>
     ${list(c.offer.map(e), 'card__list')}
-    <p class="card__body"><a href="${projectHref(example, lang)}">${e(c.offerExample)}</a></p>
   </div>
   <div class="card__aside">
     <div class="prices" id="${PRICES_ANCHOR}">

@@ -99,6 +99,26 @@ An automation nobody trusts gets bypassed. A dashboard nobody understands gets e
 
 ## Projects
 
+### Circle (2026)
+
+*Client website · Search and AI visibility*: The website of Circle, a sports club in Al Khobar, reworked so Google and AI assistants read every page: finished HTML, structured data and llms.txt.
+
+**Problem.** Circle is a combat, fitness and recovery club in Al Khobar, with Circle Generations programmes for children. To a visitor its website was complete, but its pages reached search engines without their text, because the content appeared only after JavaScript ran. Every page carried the same title and description, the Arabic pages were described in English, and there was no sitemap and no structured data. An AI assistant asked about the club had nothing to read.
+
+**What he built.** I audited the club's site, planned the fixes in phases and shipped each phase to the live site. I rebuilt what a search engine and an AI assistant receive, working inside the club's own project on Replit, where the site is built and hosted. Every page, in Arabic and English, is now built ahead of time as finished HTML, with its own title, description, canonical address and language links, and a sitemap lists them all. Structured data states the club's address, phone, opening hours and programme prices, read from the same source as the page, so the two cannot disagree. Two files, llms.txt and llms-full.txt, give AI assistants the club's facts and its frequently asked questions, and robots.txt lets their crawlers in. The images on the home page and the opening video became several times lighter. Analytics and the advertising pixel now load only after a visitor agrees. Outside the code, I submitted the sitemap to Google Search Console and Bing Webmaster Tools, linked Google Analytics to Search Console, and completed the club's Google Maps listing: categories, services, hours and links. Automated tests guard the work, so a later edit cannot undo it unnoticed. I handed over a written report and a guide, so the club can change a price or add a question without me.
+
+**Role.** Search and AI visibility, from audit to handover
+
+**Numbers.** 16 pages in Google's index, up from four before the work · 20 pages delivered as finished HTML, each with its own title and description · 1 MB of images on the home page, down from eight
+
+**Stack.** React 19, Replit, Prerendering, JSON-LD, llms.txt, Google Search Console, Google Analytics, Google Business Profile, Bing Webmaster Tools
+
+**Live.** https://www.movewithcircle.com/
+
+**Context.** The owner of the club told me he found me because ChatGPT recommended me, and he asked for the same for his own site.
+
+**Page.** https://nouraldeentofi.com/en/projects/circle
+
 ### Smart Scanner (2026)
 
 *AI SaaS product*: Arabic-first AI invoice management: from photo to approval, with zero manual data entry.
@@ -188,26 +208,6 @@ An automation nobody trusts gets bypassed. A dashboard nobody understands gets e
 **Live.** https://braille.nouraldeentofi.com/
 
 **Page.** https://nouraldeentofi.com/en/projects/braille-certificate
-
-### Circle (2026)
-
-*Client website · Search and AI visibility*: The website of Circle, a sports club in Al Khobar, reworked so Google and AI assistants read every page: finished HTML, structured data and llms.txt.
-
-**Problem.** Circle is a combat, fitness and recovery club in Al Khobar, with Circle Generations programmes for children. To a visitor its website was complete, but its pages reached search engines without their text, because the content appeared only after JavaScript ran. Every page carried the same title and description, the Arabic pages were described in English, and there was no sitemap and no structured data. An AI assistant asked about the club had nothing to read.
-
-**What he built.** I did not build the site and I did not redesign it: the design and the club's own words stayed as they were. I changed what a search engine and an AI assistant receive. The site is built and hosted on Replit, and I worked inside the club's own project there. Every page, in Arabic and English, is now built ahead of time as finished HTML, with its own title, description, canonical address and language links, and a sitemap lists them all. Structured data states the club's address, phone, opening hours and programme prices, read from the same source as the page, so the two cannot disagree. Two files, llms.txt and llms-full.txt, give AI assistants the club's facts and its frequently asked questions, and robots.txt lets their crawlers in. The images on the home page and the opening video became several times lighter. Analytics and the advertising pixel now load only after a visitor agrees. Outside the code, I submitted the sitemap to Google Search Console and Bing Webmaster Tools, linked Google Analytics to Search Console, and completed the club's Google Maps listing: categories, services, hours and links. Automated tests guard the work, so a later edit cannot undo it unnoticed.
-
-**Role.** Search and AI visibility for an existing site. I did not build the site
-
-**Numbers.** 16 pages in Google's index, up from four before the work · 20 pages delivered as finished HTML, each with its own title and description · 1 MB of images on the home page, down from eight
-
-**Stack.** React 19, Replit, Prerendering, JSON-LD, llms.txt, Google Search Console, Google Analytics, Google Business Profile, Bing Webmaster Tools
-
-**Live.** https://www.movewithcircle.com/
-
-**Context.** The owner of the club told me he found me because ChatGPT recommended me, and he asked for the same for his own site.
-
-**Page.** https://nouraldeentofi.com/en/projects/circle
 
 ### DFS Dashboard (2025 to 2026)
 

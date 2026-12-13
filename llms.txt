@@ -30,12 +30,12 @@ I build the interface people use and the AI behind it, in Arabic and English. Sm
 
 ## A page for each project and system
 
+- [Circle](https://nouraldeentofi.com/en/projects/circle): Club website made readable to Google and AI assistants
 - [Smart Scanner](https://nouraldeentofi.com/en/projects/smart-scanner): AI invoice scanner for Arabic and English invoices
 - [CV Screener](https://nouraldeentofi.com/en/projects/cv-screener): AI CV screening for Arabic and English CVs
 - [Universal Web Scraper](https://nouraldeentofi.com/en/projects/universal-web-scraper): A whole website into an Excel file
 - [Nour Motion Studio](https://nouraldeentofi.com/en/projects/motion-studio): Free motion-graphics video maker in the browser
 - [Braille Certificate Maker](https://nouraldeentofi.com/en/projects/braille-certificate): Training certificates with Arabic Braille
-- [Circle](https://nouraldeentofi.com/en/projects/circle): Club website made readable to Google and AI assistants
 - [DFS Dashboard](https://nouraldeentofi.com/en/projects/dfs-dashboard): Internal CRM and quotation platform
 - [Khatm · ختم](https://nouraldeentofi.com/en/projects/khatm): Open-source e-invoicing for businesses in Saudi Arabia
 - [The Complete Umrah Guide](https://nouraldeentofi.com/en/projects/umrah-guide): Step-by-step Umrah guide that works offline
@@ -57,12 +57,12 @@ I build the interface people use and the AI behind it, in Arabic and English. Sm
 
 ## Projects
 
+- [Circle](https://www.movewithcircle.com/) (2026): The website of Circle, a sports club in Al Khobar, reworked so Google and AI assistants read every page: finished HTML, structured data and llms.txt.
 - [Smart Scanner](https://receipt.nexleadtech.com) (2026, Private beta): Arabic-first AI invoice management: from photo to approval, with zero manual data entry.
 - [CV Screener](https://cv-screener.nouraldeentofi.com) (2026, Live): Upload a folder of CVs and every one is read, classified, and scored by AI, with each point traced to a quote from the CV.
 - [Universal Web Scraper](https://nouraldeentofi.com/en/projects/universal-web-scraper) (2026, Live): One link in, the whole site out: every page discovered, the data classified, and an Excel file with a tab for each kind of data.
 - [Nour Motion Studio](https://nouraldeentofi.com/motion-studio/) (2026): Pick a size and a style, add ready-made scenes, and export a motion video for free, in the browser, with no account and no server.
 - [Braille Certificate Maker](https://braille.nouraldeentofi.com/) (2026): Fill in a training certificate and get a print-ready PDF. It comes with a full Arabic Braille version a blind trainee can read by touch, and a file for Braille embossers.
-- [Circle](https://www.movewithcircle.com/) (2026): The website of Circle, a sports club in Al Khobar, reworked so Google and AI assistants read every page: finished HTML, structured data and llms.txt.
 - [DFS Dashboard](https://nouraldeentofi.com/en/projects/dfs-dashboard) (2025 to 2026): A unified CRM and quotation platform that replaced scattered manual processes across every department.
 - [Khatm · ختم](https://khatm.nouraldeentofi.com/) (2026): An open-source e-invoicing program for businesses in Saudi Arabia, with a public demo that issues and signs invoices entirely in the browser.
 - [The Complete Umrah Guide](https://nouraldeentofi.com/umrah-guide/) (2026): An interactive Umrah checklist in the order the rites are performed, in ten languages, and built to be used one-handed and offline inside the Haram.

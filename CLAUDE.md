@@ -61,6 +61,14 @@ Every fact appears in `data/` exactly once:
 | `data/skills.json` | Skills by category |
 | `data/copy/{en,ar}.json` | All prose, both languages, identical key sets |
 
+**The newest work goes first.** A new entry is added at the top of its list: the first
+object in `data/projects.json` and in `data/workflows.json`, and the first site of its
+segment in `data/showcase.json`. The pages, the llms files and the API all print the lists
+in the order of the data, so the latest thing he did is the first thing a visitor reads.
+
+**A page about work on something he did not build says what he did.** It does not dwell on
+what he did not do, it never says he built it, and its entry carries `"credit": "contributor"`.
+
 Three things in `data/profile.json` that are easy to get wrong:
 
 - `updated` is the day his identity facts last changed (name, title, links, portrait,

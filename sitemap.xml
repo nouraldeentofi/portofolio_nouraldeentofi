@@ -58,6 +58,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nouraldeentofi.com/en/contact"/>
   </url>
   <url>
+    <loc>https://nouraldeentofi.com/en/projects/circle</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nouraldeentofi.com/en/projects/circle"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nouraldeentofi.com/projects/circle"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nouraldeentofi.com/en/projects/circle"/>
+  </url>
+  <url>
     <loc>https://nouraldeentofi.com/en/projects/smart-scanner</loc>
     <lastmod>2026-12-09</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://nouraldeentofi.com/en/projects/smart-scanner"/>
@@ -91,13 +98,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://nouraldeentofi.com/en/projects/braille-certificate"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nouraldeentofi.com/projects/braille-certificate"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nouraldeentofi.com/en/projects/braille-certificate"/>
-  </url>
-  <url>
-    <loc>https://nouraldeentofi.com/en/projects/circle</loc>
-    <lastmod>2026-12-13</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://nouraldeentofi.com/en/projects/circle"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://nouraldeentofi.com/projects/circle"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://nouraldeentofi.com/en/projects/circle"/>
   </url>
   <url>
     <loc>https://nouraldeentofi.com/en/projects/dfs-dashboard</loc>
@@ -282,6 +282,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nouraldeentofi.com/en/contact"/>
   </url>
   <url>
+    <loc>https://nouraldeentofi.com/projects/circle</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nouraldeentofi.com/en/projects/circle"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nouraldeentofi.com/projects/circle"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nouraldeentofi.com/en/projects/circle"/>
+  </url>
+  <url>
     <loc>https://nouraldeentofi.com/projects/smart-scanner</loc>
     <lastmod>2026-12-09</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://nouraldeentofi.com/en/projects/smart-scanner"/>
@@ -315,13 +322,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://nouraldeentofi.com/en/projects/braille-certificate"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nouraldeentofi.com/projects/braille-certificate"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nouraldeentofi.com/en/projects/braille-certificate"/>
-  </url>
-  <url>
-    <loc>https://nouraldeentofi.com/projects/circle</loc>
-    <lastmod>2026-12-13</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="https://nouraldeentofi.com/en/projects/circle"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://nouraldeentofi.com/projects/circle"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://nouraldeentofi.com/en/projects/circle"/>
   </url>
   <url>
     <loc>https://nouraldeentofi.com/projects/dfs-dashboard</loc>

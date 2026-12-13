@@ -166,19 +166,22 @@ test('the loader refuses a pairing or a headline it cannot use', () => {
       return loadDb(dir);
     };
 
+    // By name, not by position: a new entry is added at the top of the list.
+    const at = (p, id) => p.find((x) => x.id === id);
+    const scanner = (p) => at(p, 'smart-scanner');
     assert.doesNotThrow(() => load(() => {}));
-    assert.throws(() => load((p) => { p[0].workflow = 'no-such-workflow'; }), /workflow "no-such-workflow" is not in workflows\.json/);
-    assert.throws(() => load((p) => { p[3].workflow = p[0].workflow; }), /already belongs to smart-scanner/);
-    assert.throws(() => load((p) => { delete p[0].headline.ar; }), /headline needs both "en" and "ar"/);
+    assert.throws(() => load((p) => { scanner(p).workflow = 'no-such-workflow'; }), /workflow "no-such-workflow" is not in workflows\.json/);
+    assert.throws(() => load((p) => { at(p, 'motion-studio').workflow = scanner(p).workflow; }), /already belongs to smart-scanner/);
+    assert.throws(() => load((p) => { delete scanner(p).headline.ar; }), /headline needs both "en" and "ar"/);
     assert.throws(() => load((p, w) => { delete w[2].headline.en; }), /headline needs both "en" and "ar"/);
-    assert.throws(() => load((p) => { p[0].id = 'Smart Scanner'; }), /an id is lowercase letters, digits and hyphens/);
+    assert.throws(() => load((p) => { scanner(p).id = 'Smart Scanner'; }), /an id is lowercase letters, digits and hyphens/);
     assert.throws(() => load((p, w) => { w[1].id = w[0].id; }), /is used twice/);
     // The host gives these two file names a meaning of their own: projects/404.html
     // would answer every missing address under /projects/, and projects/index.html
     // would be a second address for the list page.
-    assert.throws(() => load((p) => { p[0].id = 'index'; }), /"index" is reserved by the host/);
+    assert.throws(() => load((p) => { scanner(p).id = 'index'; }), /"index" is reserved by the host/);
     assert.throws(() => load((p, w) => { w[2].id = '404'; }), /"404" is reserved by the host/);
-    assert.doesNotThrow(() => load((p) => { p[0].id = 'index-page'; }));
+    assert.doesNotThrow(() => load((p) => { scanner(p).id = 'index-page'; }));
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
@@ -1522,12 +1525,12 @@ test('every status has a chip style and a place in the legend, in order', () => 
 test('only work on something he did not build names him as a contributor', () => {
   assert.deepEqual(db.projects.filter((p) => p.credit).map((p) => [p.id, p.credit]), [['circle', 'contributor'], ['goldentag', 'contributor']]);
   assert.equal(db.projects.find((p) => p.id === 'goldentag').role.en, 'Project coordinator');
-  // The page of a site he did not build says so in its role and in its text.
+  // The page of a site he did not build says what he did, and never says
+  // he built or designed the site.
   const circle = db.projects.find((p) => p.id === 'circle');
-  assert.match(circle.role.en, /I did not build the site/);
-  assert.match(circle.built.en, /^I did not build the site/);
-  assert.match(circle.role.ar, /ليس من بنائي/);
-  assert.match(circle.built.ar, /^لم أبنِ الموقع/);
+  const said = [circle.headline, circle.tagline, circle.role, circle.built, circle.problem];
+  for (const x of said) assert.ok(!/\bI (?:built|designed|made|created) (?:the|its|this|their) (?:web)?site\b/i.test(x.en), `en: ${x.en}`);
+  for (const x of said) assert.ok(!/(?:بنيت|صمّمت|أنشأت) (?:الموقع|موقع النادي|موقعهم)/.test(x.ar), `ar: ${x.ar}`);
   assert.ok(db.workflows.every((w) => !w.credit), 'a system is his own build');
 });
 
