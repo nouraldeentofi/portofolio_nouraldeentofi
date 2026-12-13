@@ -16,7 +16,7 @@ import { TEMPLATES, notFound } from '../scripts/lib/pages.mjs';
 import { headMeta, monthYear, periodWords, tagsOf, homeProofFigures, quoteExcerpt } from '../scripts/lib/blocks.mjs';
 import { phoneDigits, phoneDisplay, whatsappUrl, whatsappFirst } from '../scripts/lib/contact.mjs';
 import { servicesLd } from '../scripts/lib/jsonld.mjs';
-import { OFFERS, OFFER_PARTS, SERVICE_SYSTEMS, PRICES_ANCHOR, homeOffers, automationServices, websitePrices } from '../scripts/lib/offers.mjs';
+import { OFFERS, OFFER_PARTS, SERVICE_SYSTEMS, PRICES_ANCHOR, WEBSITE_EXAMPLE, homeOffers, automationServices, websitePrices } from '../scripts/lib/offers.mjs';
 import { PAGES, LANGS, pagePath } from '../scripts/lib/sitemap.mjs';
 import { byCompany } from '../scripts/lib/experience.mjs';
 import { buildSite, sitePages, pageFile } from '../scripts/lib/site.mjs';
@@ -414,6 +414,10 @@ test('the websites page prints the prices from the data, beside what a client ge
     assert.ok(prices.includes(`<h2 class="card__title">${c.showcase.pricesTitle}</h2>`), `${lang}: the prices have no heading`);
     const shown = [...prices.matchAll(/<dt>([^<]*)<\/dt><dd>([^<]*)<\/dd>/g)].map((m) => [m[1], m[2]]);
     assert.deepEqual(shown, websitePrices(db, lang).map((p) => [p.label, p.price]), `${lang}: the prices on the page`);
+    // Under the list, one line leads to the project that shows the second option done.
+    const example = db.projects.find((p) => p.id === WEBSITE_EXAMPLE);
+    assert.ok(block.includes(`<p class="card__body"><a href="${pagePath(`projects/${example.id}`, lang)}">${c.showcase.offerExample}</a></p>`), `${lang}: the example does not lead to its page`);
+    assert.ok(c.showcase.offerExample.includes(example.name) && !/\d/.test(c.showcase.offerExample), `${lang}: ${c.showcase.offerExample}`);
     // In the same card as the list: what a client gets, what it costs, where he works.
     const at = (s) => block.indexOf(`<h2 class="card__title">${s}</h2>`);
     assert.ok(at(c.showcase.offerTitle) < at(c.showcase.pricesTitle) && at(c.showcase.pricesTitle) < at(c.showcase.whereTitle), `${lang}: order`);

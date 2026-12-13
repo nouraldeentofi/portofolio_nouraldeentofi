@@ -1514,12 +1514,20 @@ test('every status has a chip style and a place in the legend, in order', () => 
   }
 });
 
-/* GoldenTag is the one product he coordinated while others wrote the code. Its
-   page prints that role, so its node says "contributor"; every other entry is
-   his own build. A second entry of the kind is a decision, made here. */
-test('only a product he coordinated names him as a contributor', () => {
-  assert.deepEqual(db.projects.filter((p) => p.credit).map((p) => [p.id, p.credit]), [['goldentag', 'contributor']]);
+/* GoldenTag is a product he coordinated while others wrote the code, and
+   Circle is a client's website he made readable to search engines and AI
+   assistants without building it. Each page prints that role, so its node says
+   "contributor"; every other entry is his own build. Another entry of the
+   kind is a decision, made here. */
+test('only work on something he did not build names him as a contributor', () => {
+  assert.deepEqual(db.projects.filter((p) => p.credit).map((p) => [p.id, p.credit]), [['circle', 'contributor'], ['goldentag', 'contributor']]);
   assert.equal(db.projects.find((p) => p.id === 'goldentag').role.en, 'Project coordinator');
+  // The page of a site he did not build says so in its role and in its text.
+  const circle = db.projects.find((p) => p.id === 'circle');
+  assert.match(circle.role.en, /I did not build the site/);
+  assert.match(circle.built.en, /^I did not build the site/);
+  assert.match(circle.role.ar, /ليس من بنائي/);
+  assert.match(circle.built.ar, /^لم أبنِ الموقع/);
   assert.ok(db.workflows.every((w) => !w.credit), 'a system is his own build');
 });
 

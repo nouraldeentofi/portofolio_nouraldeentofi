@@ -3,7 +3,7 @@
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://nouraldeentofi.com/en/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://nouraldeentofi.com/en/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nouraldeentofi.com/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nouraldeentofi.com/en/"/>
@@ -24,14 +24,14 @@
   </url>
   <url>
     <loc>https://nouraldeentofi.com/en/projects</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://nouraldeentofi.com/en/projects"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nouraldeentofi.com/projects"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nouraldeentofi.com/en/projects"/>
   </url>
   <url>
     <loc>https://nouraldeentofi.com/en/showcase</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://nouraldeentofi.com/en/showcase"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nouraldeentofi.com/showcase"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nouraldeentofi.com/en/showcase"/>
@@ -93,15 +93,22 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nouraldeentofi.com/en/projects/braille-certificate"/>
   </url>
   <url>
+    <loc>https://nouraldeentofi.com/en/projects/circle</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nouraldeentofi.com/en/projects/circle"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nouraldeentofi.com/projects/circle"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nouraldeentofi.com/en/projects/circle"/>
+  </url>
+  <url>
     <loc>https://nouraldeentofi.com/en/projects/dfs-dashboard</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://nouraldeentofi.com/en/projects/dfs-dashboard"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nouraldeentofi.com/projects/dfs-dashboard"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nouraldeentofi.com/en/projects/dfs-dashboard"/>
   </url>
   <url>
     <loc>https://nouraldeentofi.com/en/projects/khatm</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://nouraldeentofi.com/en/projects/khatm"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nouraldeentofi.com/projects/khatm"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nouraldeentofi.com/en/projects/khatm"/>
@@ -115,7 +122,7 @@
   </url>
   <url>
     <loc>https://nouraldeentofi.com/en/projects/goldentag</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://nouraldeentofi.com/en/projects/goldentag"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nouraldeentofi.com/projects/goldentag"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nouraldeentofi.com/en/projects/goldentag"/>
@@ -220,7 +227,7 @@
   </url>
   <url>
     <loc>https://nouraldeentofi.com/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://nouraldeentofi.com/en/"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nouraldeentofi.com/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nouraldeentofi.com/en/"/>
@@ -241,14 +248,14 @@
   </url>
   <url>
     <loc>https://nouraldeentofi.com/projects</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://nouraldeentofi.com/en/projects"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nouraldeentofi.com/projects"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nouraldeentofi.com/en/projects"/>
   </url>
   <url>
     <loc>https://nouraldeentofi.com/showcase</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://nouraldeentofi.com/en/showcase"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nouraldeentofi.com/showcase"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nouraldeentofi.com/en/showcase"/>
@@ -310,15 +317,22 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nouraldeentofi.com/en/projects/braille-certificate"/>
   </url>
   <url>
+    <loc>https://nouraldeentofi.com/projects/circle</loc>
+    <lastmod>2026-12-13</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nouraldeentofi.com/en/projects/circle"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nouraldeentofi.com/projects/circle"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nouraldeentofi.com/en/projects/circle"/>
+  </url>
+  <url>
     <loc>https://nouraldeentofi.com/projects/dfs-dashboard</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://nouraldeentofi.com/en/projects/dfs-dashboard"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nouraldeentofi.com/projects/dfs-dashboard"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nouraldeentofi.com/en/projects/dfs-dashboard"/>
   </url>
   <url>
     <loc>https://nouraldeentofi.com/projects/khatm</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://nouraldeentofi.com/en/projects/khatm"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nouraldeentofi.com/projects/khatm"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nouraldeentofi.com/en/projects/khatm"/>
@@ -332,7 +346,7 @@
   </url>
   <url>
     <loc>https://nouraldeentofi.com/projects/goldentag</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://nouraldeentofi.com/en/projects/goldentag"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nouraldeentofi.com/projects/goldentag"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nouraldeentofi.com/en/projects/goldentag"/>

@@ -432,6 +432,30 @@
       ]
     },
     {
+      "name": "Circle",
+      "description": "The website of Circle, a sports club in Al Khobar, reworked so Google and AI assistants read every page: finished HTML, structured data and llms.txt.",
+      "highlights": [
+        "16 pages in Google's index, up from four before the work",
+        "20 pages delivered as finished HTML, each with its own title and description",
+        "1 MB of images on the home page, down from eight"
+      ],
+      "keywords": [
+        "React 19",
+        "Replit",
+        "Prerendering",
+        "JSON-LD",
+        "llms.txt",
+        "Google Search Console",
+        "Google Analytics",
+        "Google Business Profile",
+        "Bing Webmaster Tools"
+      ],
+      "url": "https://www.movewithcircle.com/",
+      "roles": [
+        "Search and AI visibility for an existing site. I did not build the site"
+      ]
+    },
+    {
       "name": "DFS Dashboard",
       "description": "A unified CRM and quotation platform that replaced scattered manual processes across every department.",
       "highlights": [

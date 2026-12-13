@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Circle: Club website made readable to Google and AI assistants</title>
+<meta name="description" content="The website of Circle, a sports club in Al Khobar, reworked so Google and AI assistants read every page: finished HTML, structured data and llms.txt.">
+<meta name="robots" content="max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<link rel="canonical" href="https://nouraldeentofi.com/en/projects/circle">
+<link rel="alternate" hreflang="en" href="https://nouraldeentofi.com/en/projects/circle">
+<link rel="alternate" hreflang="ar" href="https://nouraldeentofi.com/projects/circle">
+<link rel="alternate" hreflang="x-default" href="https://nouraldeentofi.com/en/projects/circle">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nour Aldeen Tofi">
+<meta property="og:title" content="Circle: Club website made readable to Google and AI assistants">
+<meta property="og:description" content="The website of Circle, a sports club in Al Khobar, reworked so Google and AI assistants read every page: finished HTML, structured data and llms.txt.">
+<meta property="og:url" content="https://nouraldeentofi.com/en/projects/circle">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ar_SA">
+<meta property="og:image" content="https://nouraldeentofi.com/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nour Aldeen Tofi | Frontend &amp; AI Engineer: React and TypeScript Interfaces, LLM Agents, Arabic Document AI, MCP · n8n Automation">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://nouraldeentofi.com/assets/img/og.png">
+<meta name="author" content="Nour Aldeen Tofi">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5FG7CGJF"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script>
+<script>
+/* Set before first paint so reveals never flash, and the stored theme never
+   flickers. Also tells CSS that JavaScript is available: without this class
+   nothing is ever hidden. It is set only where module scripts can run, and
+   taken back when main.js cannot load (its onerror) or when one of the
+   site's own scripts fails as it is read or run (the listener below), so a
+   reveal that will never come leaves the content shown. */
+(function(){var r=document.documentElement;if(typeof HTMLScriptElement!=='undefined'&&'noModule' in HTMLScriptElement.prototype)r.classList.add('js');
+if(typeof addEventListener==='function')addEventListener('error',function(e){if(((e&&e.filename)||'').indexOf('/assets/js/')!==-1)r.classList.remove('js');});
+try{var t=localStorage.getItem('nt-theme');if(t==='light'||t==='dark')r.dataset.theme=t;}catch(e){}
+/* honour the visitor's last language choice on every arrival. The query and
+   the fragment travel with it: ids are the same in both languages, so a link
+   to one item still lands on that item. */
+try{var L=localStorage.getItem('nt-lang');var p=location.pathname;var q=location.search+location.hash;
+var en=p==='/en'||p.slice(0,4)==='/en/';
+if(L==='en'&&!en){location.replace((p==='/'?'/en/':'/en'+p)+q);}
+else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}catch(e){}})();
+</script>
+<link rel="icon" type="image/png" sizes="180x180" href="/assets/img/icon-180.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/icon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/img/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/tokens.css?v=9e291487">
+<link rel="stylesheet" href="/assets/css/base.css?v=52040e91">
+<link rel="stylesheet" href="/assets/css/layout.css?v=d1c0cf80">
+<link rel="stylesheet" href="/assets/css/components.css?v=39ccc3a9">
+<link rel="stylesheet" href="/assets/css/motion.css?v=0828308a">
+<link rel="stylesheet" href="/assets/css/gallery.css?v=e488b1cb">
+<link rel="stylesheet" href="/assets/css/detail.css?v=9862b87e">
+<link rel="stylesheet" href="/assets/css/responsive.css?v=a7c809d0">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://nouraldeentofi.com/#nour",
+      "name": "Nour Aldeen Tofi",
+      "jobTitle": "Frontend & AI Engineer",
+      "url": "https://nouraldeentofi.com",
+      "image": {
+        "@type": "ImageObject",
+        "contentUrl": "https://nouraldeentofi.com/assets/img/nour.jpg",
+        "caption": "Nour Aldeen Tofi, Frontend & AI Engineer",
+        "creator": {
+          "@id": "https://nouraldeentofi.com/#nour"
+        },
+        "creditText": "Nour Aldeen Tofi",
+        "copyrightNotice": "© Nour Aldeen Tofi"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Al Khobar",
+        "addressRegion": "Eastern Province",
+        "addressCountry": "SA"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/nouraldeentofi/",
+        "https://github.com/nouraldeentofi",
+        "https://www.youtube.com/@nouraldeentofi",
+        "https://www.instagram.com/nouraldeentofi/",
+        "https://x.com/nouraldeentofi",
+        "https://www.tiktok.com/@nouraldeen.tofi",
+        "https://codeforces.com/profile/nour.tofi.it"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://nouraldeentofi.com/#website",
+      "url": "https://nouraldeentofi.com/",
+      "name": "Nour Aldeen Tofi",
+      "alternateName": [
+        "نور الدين طفي",
+        "Nour Tofi",
+        "nouraldeentofi.com"
+      ],
+      "inLanguage": [
+        "ar",
+        "en"
+      ],
+      "publisher": {
+        "@id": "https://nouraldeentofi.com/#nour"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://nouraldeentofi.com/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Projects",
+          "item": "https://nouraldeentofi.com/en/projects"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Circle",
+          "item": "https://nouraldeentofi.com/en/projects/circle"
+        }
+      ]
+    },
+    {
+      "@type": "CreativeWork",
+      "@id": "https://nouraldeentofi.com/en/projects/circle#main",
+      "name": "Circle",
+      "description": "The website of Circle, a sports club in Al Khobar, reworked so Google and AI assistants read every page: finished HTML, structured data and llms.txt.",
+      "url": "https://nouraldeentofi.com/en/projects/circle",
+      "image": "https://nouraldeentofi.com/assets/img/projects/circle-desktop.webp",
+      "contributor": {
+        "@id": "https://nouraldeentofi.com/#nour"
+      },
+      "dateCreated": "2026",
+      "keywords": "React 19, Replit, Prerendering, JSON-LD, llms.txt, Google Search Console, Google Analytics, Google Business Profile, Bing Webmaster Tools",
+      "inLanguage": "en"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<canvas class="site-bg" data-workflow data-variant="grid" aria-hidden="true"></canvas>
+<a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <div class="brand">
+        <a class="brand__mark portrait-open" href="/assets/img/nour.jpg" aria-label="View the portrait full size">
+          <img src="/assets/img/nour-96.png" alt="Nour Aldeen Tofi" width="36" height="36" decoding="async">
+        </a>
+        <a class="brand__name" href="/en/">Nour Aldeen Tofi</a>
+      </div>
+      <nav class="site-nav" aria-label="Main menu">
+          <a href="/en/">Home</a>
+          <a href="/en/about">About</a>
+          <a href="/en/work">Experience</a>
+          <a href="/en/projects" aria-current="true">Projects</a>
+          <a href="/en/showcase">Websites</a>
+          <a href="/en/automation">Automation</a>
+          <a href="/en/chat">Chat</a>
+          <a href="/en/contact">Contact</a>
+      </nav>
+      <div class="header__tools">
+        <a class="lang-switch" href="/projects/circle" lang="ar" hreflang="ar">العربية</a>
+        <button class="theme-toggle" type="button" aria-label="Toggle colour theme" aria-pressed="false"><span class="theme-toggle__icon" aria-hidden="true">☀</span></button>
+      </div>
+    </div>
+  </header>
+<main id="main">
+<div class="page-spine" aria-hidden="true"><span class="page-spine__fill"></span></div>
+  <section class="hero">
+    <div class="container">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/en/">Home</a></li>
+          <li><a href="/en/projects">Projects</a></li>
+          <li aria-current="page">Circle</li>
+        </ol>
+      </nav>
+      <h1>Circle</h1>
+      <p class="hero__headline">Club website made readable to Google and AI assistants</p>
+      <p class="card__meta detail__meta"><span>Client website · Search and AI visibility</span><span>2026</span></p>
+      <p class="hero__intro">The website of Circle, a sports club in Al Khobar, reworked so Google and AI assistants read every page: finished HTML, structured data and llms.txt.</p>
+      <div class="hero__actions">
+        <a class="btn" href="https://www.movewithcircle.com/" target="_blank" rel="noopener noreferrer">Visit live site<span class="visually-hidden"> (opens in a new tab)</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="overview">
+    <div class="container">
+<div class="detail">
+  <figure class="shots" data-reveal>
+  <div class="show__media">
+    <span class="browser">
+      <span class="browser__bar" aria-hidden="true"><i></i><i></i><i></i><span class="browser__url">www.movewithcircle.com</span></span>
+      <img src="/assets/img/projects/circle-desktop.webp" alt="Screenshot of Circle, desktop view" width="1200" height="750" loading="lazy" decoding="async">
+    </span>
+    <span class="phone"><img src="/assets/img/projects/circle-phone.webp" alt="Screenshot of Circle, phone view" width="390" height="844" loading="lazy" decoding="async"></span>
+  </div>
+  <figcaption class="shots__caption">Circle on desktop and phone</figcaption>
+</figure>
+  <div class="card card--row" data-reveal>
+    <div class="card__main">
+      <h2 class="detail__title">The problem</h2>
+      <p class="detail__text">Circle is a combat, fitness and recovery club in Al Khobar, with Circle Generations programmes for children. To a visitor its website was complete, but its pages reached search engines without their text, because the content appeared only after JavaScript ran. Every page carried the same title and description, the Arabic pages were described in English, and there was no sitemap and no structured data. An AI assistant asked about the club had nothing to read.</p>
+      <p class="detail__text"><em>The owner of the club told me he found me because ChatGPT recommended me, and he asked for the same for his own site.</em></p>
+      <h2 class="detail__title">What I built</h2>
+      <p class="detail__text">I did not build the site and I did not redesign it: the design and the club&#39;s own words stayed as they were. I changed what a search engine and an AI assistant receive. The site is built and hosted on Replit, and I worked inside the club&#39;s own project there. Every page, in Arabic and English, is now built ahead of time as finished HTML, with its own title, description, canonical address and language links, and a sitemap lists them all. Structured data states the club&#39;s address, phone, opening hours and programme prices, read from the same source as the page, so the two cannot disagree. Two files, llms.txt and llms-full.txt, give AI assistants the club&#39;s facts and its frequently asked questions, and robots.txt lets their crawlers in. The images on the home page and the opening video became several times lighter. Analytics and the advertising pixel now load only after a visitor agrees. Outside the code, I submitted the sitemap to Google Search Console and Bing Webmaster Tools, linked Google Analytics to Search Console, and completed the club&#39;s Google Maps listing: categories, services, hours and links. Automated tests guard the work, so a later edit cannot undo it unnoticed.</p>
+      <h2 class="detail__title">My role</h2>
+      <p class="detail__text">Search and AI visibility for an existing site. I did not build the site</p>
+    </div>
+    <aside class="card__aside">
+      <h2 class="detail__title">In numbers</h2>
+      <ul class="proof proof--inline"><li class="proof__item"><span class="proof__value" data-count>16</span><span class="proof__label">pages in Google&#39;s index, up from four before the work</span></li><li class="proof__item"><span class="proof__value" data-count>20</span><span class="proof__label">pages delivered as finished HTML, each with its own title and description</span></li><li class="proof__item"><span class="proof__value" data-count>1 MB</span><span class="proof__label">of images on the home page, down from eight</span></li></ul>
+      <h2 class="detail__title">Stack</h2>
+      <ul class="badges"><li class="badge">React 19</li><li class="badge">Replit</li><li class="badge">Prerendering</li><li class="badge">JSON-LD</li><li class="badge">llms.txt</li><li class="badge">Google Search Console</li><li class="badge">Google Analytics</li><li class="badge">Google Business Profile</li><li class="badge">Bing Webmaster Tools</li></ul>
+    </aside>
+  </div>
+</div>
+    </div>
+  </section>
+
+  <section class="section" id="more">
+    <div class="container">
+      <div class="section__head" data-reveal>
+        
+        <div class="section__titlebar">
+          <h2>More projects</h2>
+          
+        </div>
+        
+      </div>
+      <div class="grid grid--3">
+<article data-reveal class="card">
+  <p class="card__meta"><span>Internal platform</span><span>2025 to 2026</span></p>
+  <h3 class="card__title"><a href="/en/projects/dfs-dashboard">DFS Dashboard</a></h3>
+  <p class="card__body">Internal CRM and quotation platform</p>
+</article>
+<article data-reveal class="card">
+  <p class="card__meta"><span>E-invoicing platform · open source</span><span>2026</span></p>
+  <h3 class="card__title"><a href="/en/projects/khatm">Khatm · ختم</a></h3>
+  <p class="card__body">Open-source e-invoicing for businesses in Saudi Arabia</p>
+</article>
+<article data-reveal class="card">
+  <p class="card__meta"><span>Mobile app · Google Play</span><span>2025</span></p>
+  <h3 class="card__title"><a href="/en/projects/goldentag">GoldenTag</a></h3>
+  <p class="card__body">Jewellery store management app on Google Play</p>
+</article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="cta">
+        <h2>Need a website, or have work that should run itself?</h2>
+        <p>For a website, send me your LinkedIn profile, your company&#39;s current site or your shop&#39;s Google Maps listing. For automation, describe the work your team repeats by hand. I will tell you what I would build.</p>
+        <div class="cta__actions">
+        <a class="btn" href="/en/contact">Contact me</a>
+        <a class="btn btn--ghost" href="https://wa.me/966547972944?text=Hello%20Nour%2C%20I%20am%20writing%20from%20your%20website%20about%20" target="_blank" rel="noopener noreferrer">Message me on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <div>
+        <p>Built as a static site with no framework, so every word is readable by people and machines alike.</p>
+        <p>© 2026 Nour Aldeen Tofi · <span lang="ar" dir="rtl">نور الدين طفي</span> · Hand-written HTML, CSS, and ES modules</p>
+      </div>
+      <ul class="footer__links">
+        <li><a href="/llms.txt" target="_blank" rel="noopener">llms.txt<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        <li><a href="/api/resume.json" target="_blank" rel="noopener">resume.json<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        <li><a href="mailto:nouraldeentofi@gmail.com">Email me</a></li>
+      </ul>
+    </div>
+  </footer>
+  <nav class="mobile-tabs" aria-label="Page tabs">
+    <a href="/en/"><span>Home</span></a>
+    <a href="/en/about"><span>About</span></a>
+    <a href="/en/work"><span>Work</span></a>
+    <a href="/en/projects" aria-current="true"><span>Projects</span></a>
+    <a href="/en/showcase"><span>Sites</span></a>
+    <a href="/en/automation"><span>Auto</span></a>
+    <a href="/en/chat"><span>Chat</span></a>
+    <a href="/en/contact"><span>Contact</span></a>
+  </nav>
+  <dialog class="portrait" id="portrait" aria-label="Nour Aldeen Tofi">
+    <form method="dialog">
+      <button class="portrait__close" aria-label="Close">&times;</button>
+    </form>
+    <img src="/assets/img/nour.jpg" alt="Nour Aldeen Tofi" width="720" height="720" loading="lazy" decoding="async">
+  </dialog>
+<script src="/assets/js/main.js?v=b9907de3" type="module" onerror="document.documentElement.classList.remove('js')"></script>
+</body>
+</html>

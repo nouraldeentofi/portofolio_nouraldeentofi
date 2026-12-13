@@ -77,6 +77,14 @@ export function websitePrices(db, lang) {
   return items.map((item) => ({ id: item.id, label: item.label[lang], price: `${amount.format(item.amount)} ${currency[lang]}` }));
 }
 
+/**
+ * The project that shows the second price done for a real client: a site
+ * linked to Google Maps, Search Console and Analytics and readable by AI
+ * assistants. The websites page links to its page under the list of what a
+ * client gets, so the claim can be checked one click away.
+ */
+export const WEBSITE_EXAMPLE = 'circle';
+
 /** The id of the prices on the websites page, which the websites card on the home page links to. */
 export const PRICES_ANCHOR = 'prices';
 
