@@ -80,10 +80,19 @@ test('the llms files say what he offers, in the words of the pages', () => {
       for (const w of s.systems) assert.ok(line.includes(`${w.name[lang]} (${c.ui.status[w.status]})`), `${lang}: ${s.id} does not name ${w.id}`);
     }
     c.automation.process.forEach((step, i) => assert.ok(section.includes(`\n${i + 1}. ${step}\n`), `${lang}: step ${i + 1}`));
-    for (const line of c.showcase.offer) assert.ok(section.includes(`\n- ${line}\n`), `${lang}: ${line}`);
     assert.ok(section.includes(c.showcase.where), `${lang}: where he works is missing`);
-    // The prices as the websites page prints them, and the sentence on how automation is priced.
-    for (const p of websitePrices(db, lang)) assert.ok(section.includes(`\n- ${p.label}: ${p.price}\n`), `${lang}: the price of "${p.label}"`);
+    // Each plan as the websites page prints it: the price beside the kind of
+    // site, then what it buys, the second opening with the line that says it
+    // builds on the first. In the page's order, between what a client gets
+    // and where he works.
+    const plans = websitePrices(db, lang).map((p) =>
+      [`**${p.label}: ${p.price}**`, '', ...(p.opens ? [p.opens, ''] : []), ...p.includes.map((line) => `- ${line}`), ''].join('\n'),
+    );
+    const at = plans.map((plan) => section.indexOf(`\n${plan}\n`));
+    assert.ok(at.every((i) => i > 0), `${lang}: a plan is missing or out of shape`);
+    assert.ok(section.indexOf(`**${c.showcase.offerTitle}**`) < at[0] && at.every((i, k) => k === 0 || i > at[k - 1]) && at.at(-1) < section.indexOf(c.showcase.where), `${lang}: order`);
+    assert.equal(websitePrices(db, lang)[1].opens, c.showcase.plusFirst);
+    // And the sentence on how automation is priced.
     assert.ok(section.includes(`\n${c.automation.pricing}\n`), `${lang}: how automation is priced`);
   }
 

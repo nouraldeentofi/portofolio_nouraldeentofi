@@ -376,6 +376,9 @@ test('an unknown service or offer stops the build instead of rendering a dead ca
 
 /* ------------------------------------------------------------ showcase page */
 
+/* The offer is told as plans, one per price, so what a price buys is read
+   with the price. The section is headed by what a client gets, the plans
+   follow, and where he works closes it as a short block of its own. */
 test('the showcase says what a client gets and where he works, above the gallery', () => {
   for (const lang of LANGS) {
     const html = page('showcase', lang);
@@ -383,10 +386,17 @@ test('the showcase says what a client gets and where he works, above the gallery
     assert.deepEqual(sectionIds(html).slice(0, 3), [null, 'offer', 'sites'], `${lang}: section order`);
 
     const block = unescape(html.split('id="offer"')[1].split('</section>')[0]);
-    assert.ok(block.includes(`<h2 class="card__title">${c.offerTitle}</h2>`));
-    assert.ok(block.includes(`<h2 class="card__title">${c.whereTitle}</h2>`));
-    assert.deepEqual([...block.matchAll(/<li>([^<]*)<\/li>/g)].map((m) => m[1]), c.offer);
-    assert.ok(block.includes(c.where));
+    const at = (s) => block.indexOf(s);
+    const heading = at(`<h2>${c.offerTitle}</h2>`);
+    const plans = at(`<div class="plans" id="${PRICES_ANCHOR}">`);
+    const where = at(`<h3 class="card__title">${c.whereTitle}</h3>`);
+    assert.ok(heading > 0 && heading < plans && plans < where, `${lang}: the heading, the plans, then where he works`);
+    assert.equal((block.match(/<h2[ >]/g) ?? []).length, 1, `${lang}: one heading for the section`);
+    assert.ok(block.slice(where).includes(`<p class="card__body">${c.where}</p>`), `${lang}: where he works`);
+    // Every line of the offer is in a plan now: no list stands outside them.
+    const outside = block.slice(0, plans) + block.slice(block.indexOf('</div>', block.lastIndexOf('</article>')));
+    assert.ok(!outside.includes('<li>'), `${lang}: a list outside the plans`);
+    assert.ok(!('offer' in c), `${lang}: showcase.offer is back in the copy`);
   }
   for (const city of ['Al Khobar', 'Dammam', 'Dhahran']) assert.ok(db.copy.en.showcase.where.includes(city));
   for (const city of ['الخبر', 'الدمام', 'الظهران']) assert.ok(db.copy.ar.showcase.where.includes(city));
@@ -394,9 +404,12 @@ test('the showcase says what a client gets and where he works, above the gallery
 
 /* A price printed online binds the seller in Saudi Arabia, so the page
    prints what he said and nothing around it: each kind of site with its
-   amount in riyals, read from data/showcase.json. No "from", no discount,
-   no free preview, no delivery time, and no figure typed into the copy. */
-test('the websites page prints the prices from the data, beside what a client gets', () => {
+   amount in riyals and what that amount buys, all read from
+   data/showcase.json. No "from", no discount, no free preview, no delivery
+   time, and no figure typed into the copy. A price used to stand alone in a
+   column of its own, and nobody knew what it bought until they read the list
+   on the other side; now each plan carries its own. */
+test('the websites page prints each price with what it buys, from the data', () => {
   assert.deepEqual(websitePrices(db, 'en').map((p) => [p.label, p.price]), [
     ['Website', '1,500 SAR'],
     ['The same website, set up for Google and for AI assistants', '2,500 SAR'],
@@ -406,23 +419,46 @@ test('the websites page prints the prices from the data, beside what a client ge
     ['الموقع نفسه، مجهّزاً لـ Google ولمساعدات الذكاء الاصطناعي', '2,500 ريال'],
   ]);
 
+  // What each price buys is held too: the second plan builds on the first, and says so.
+  assert.deepEqual(websitePrices(db, 'en').map((p) => [p.opens, p.includes.length]), [[null, 4], ['Everything in the first option, and:', 4]]);
+  assert.deepEqual(websitePrices(db, 'ar').map((p) => p.opens), [null, 'كل ما في الخيار الأول، ومعه:']);
+  for (const lang of LANGS) assert.deepEqual(websitePrices(db, lang).map((p) => p.includes), db.showcase.prices.items.map((i) => i.includes[lang]));
+
   for (const lang of LANGS) {
     const c = db.copy[lang];
     const block = unescape(page('showcase', lang).split('id="offer"')[1].split('</section>')[0]);
-    const prices = block.split(`<div class="prices" id="${PRICES_ANCHOR}">`)[1]?.split('</dl>')[0];
-    assert.ok(prices, `${lang}: no prices beside the list`);
-    assert.ok(prices.includes(`<h2 class="card__title">${c.showcase.pricesTitle}</h2>`), `${lang}: the prices have no heading`);
-    const shown = [...prices.matchAll(/<dt>([^<]*)<\/dt><dd>([^<]*)<\/dd>/g)].map((m) => [m[1], m[2]]);
-    assert.deepEqual(shown, websitePrices(db, lang).map((p) => [p.label, p.price]), `${lang}: the prices on the page`);
-    // In the same card as the list: what a client gets, what it costs, where he works.
-    const at = (s) => block.indexOf(`<h2 class="card__title">${s}</h2>`);
-    assert.ok(at(c.showcase.offerTitle) < at(c.showcase.pricesTitle) && at(c.showcase.pricesTitle) < at(c.showcase.whereTitle), `${lang}: order`);
-    // Nothing around the amounts that he would have to honour too: each one is
-    // a bare amount and the currency, and the block says nothing else.
-    for (const [, price] of shown) assert.match(price, lang === 'en' ? /^\d[\d,]* SAR$/ : /^\d[\d,]* ريال$/, `${lang}: ${price}`);
-    const rest = shown.flat().reduce((text, s) => text.replace(s, ''), prices.replace(/<[^>]+>/g, ' ')).replace(c.showcase.pricesTitle, '');
-    assert.equal(rest.trim(), '', `${lang}: something beside the prices: ${rest.trim()}`);
+    const wrapper = block.split(`<div class="plans" id="${PRICES_ANCHOR}">`)[1]?.split('<div class="plans__where"')[0];
+    assert.ok(wrapper, `${lang}: no plans under the id the home card links to`);
+    const plans = [...wrapper.matchAll(/<article class="card plan" data-reveal>([\s\S]*?)<\/article>/g)].map((m) => m[1]);
+    const data = websitePrices(db, lang);
+    assert.equal(plans.length, data.length, `${lang}: one plan per price`);
+    plans.forEach((plan, i) => {
+      const p = data[i];
+      const at = `${lang}: plan ${i + 1}`;
+      // Exactly this, in this order: the label as the heading, the price, the
+      // line a plan that builds on the first opens with, and what it includes.
+      const parts = [...plan.matchAll(/<(h3|p|li)\b[^>]*>([^<]*)<\/\1>/g)].map((m) => [m[1], m[2]]);
+      assert.deepEqual(parts, [['h3', p.label], ['p', p.price], ...(p.opens ? [['p', p.opens]] : []), ...p.includes.map((line) => ['li', line])], at);
+      assert.ok(plan.includes(`<p class="plan__price">${p.price}</p>`), `${at}: the price is not set as one`);
+      // Nothing around the amount that he would have to honour too: a bare amount and the currency.
+      assert.match(p.price, lang === 'en' ? /^\d[\d,]* SAR$/ : /^\d[\d,]* ريال$/, `${at}: ${p.price}`);
+      // And nothing else in the plan: every word of it is one of those.
+      const rest = parts.reduce((text, [, s]) => text.replace(s, ''), plan.replace(/<[^>]+>/g, ' '));
+      assert.equal(rest.trim(), '', `${at}: something else in the plan: ${rest.trim()}`);
+      for (const line of p.includes) assert.ok(!/\d/.test(line) && !line.includes('—'), `${at}: a figure or a dash in "${line}"`);
+    });
+    assert.equal(plans.filter((plan) => plan.includes('class="plan__opens"')).length, data.length - 1, `${lang}: only a plan after the first opens with the line`);
+    assert.ok(!/\d/.test(c.showcase.plusFirst) && !c.showcase.plusFirst.includes('—'), `${lang}: ${c.showcase.plusFirst}`);
   }
+
+  // Two plans side by side on a wide screen, one column on the touch range,
+  // in logical properties only.
+  const css = readFileSync('assets/css/components.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+  const rules = css.slice(css.indexOf('.plans {'), css.indexOf('.card__links {'));
+  assert.match(rules, /\.plans \{[^}]*grid-template-columns: repeat\(2, minmax\(0, 1fr\)\);/);
+  assert.match(rules, /@media \(max-width: 860px\) \{\s*\.plans \{ grid-template-columns: minmax\(0, 1fr\); \}/);
+  assert.ok(!/(^|[\s;{])(left|right|margin-left|margin-right|padding-left|padding-right|border-left|border-right)\s*:/m.test(rules), 'a physical property');
+  assert.ok(!css.includes('.prices'), 'the old price column is still styled');
 });
 
 /* The home page leads to the prices instead of printing them a second time:
@@ -469,12 +505,14 @@ test('the showcase does not promise two languages on every site while some have 
 
   const en = db.copy.en;
   const ar = db.copy.ar;
-  for (const s of [en.showcase.lead, en.showcase.offer.join(' '), en.meta.pages.showcase.description, en.meta.pages.showcase.title]) {
+  // What the plans include is what a client is promised.
+  const includes = (lang) => db.showcase.prices.items.flatMap((i) => i.includes[lang]);
+  for (const s of [en.showcase.lead, includes('en').join(' '), en.meta.pages.showcase.description, en.meta.pages.showcase.title]) {
     assert.ok(!/bilingual|from the first day/i.test(s), `en: promises both languages on every site: ${s}`);
   }
   assert.match(en.showcase.lead, /Arabic, English or both/);
-  assert.ok(en.showcase.offer.some((line) => /Arabic, English or both/.test(line)));
-  for (const s of [ar.showcase.lead, ar.showcase.offer.join(' ')]) {
+  assert.ok(includes('en').some((line) => /Arabic, English or both/.test(line)));
+  for (const s of [ar.showcase.lead, includes('ar').join(' ')]) {
     assert.ok(!/ثنائي|من اليوم الأول/.test(s), `ar: promises both languages on every site: ${s}`);
     assert.match(s, /بالعربية أو الإنجليزية أو باللغتين معاً/);
   }
@@ -489,7 +527,8 @@ test('the showcase lead says the phrase its title is built on, once', () => {
     const c = db.copy[lang];
     assert.match(titleOf(headMeta(db, 'showcase', lang)), new RegExp(phrase[lang].source, 'i'));
     assert.equal(c.showcase.lead.match(phrase[lang])?.length, 1, `${lang}: the lead`);
-    const body = [c.showcase.title, ...c.showcase.offer, c.showcase.where, c.showcase.labLead, c.showcase.ctaTitle, c.showcase.ctaBody].join(' ');
+    const plans = websitePrices(db, lang).flatMap((p) => [p.label, p.opens ?? '', ...p.includes]);
+    const body = [c.showcase.title, c.showcase.offerTitle, ...plans, c.showcase.where, c.showcase.labLead, c.showcase.ctaTitle, c.showcase.ctaBody].join(' ');
     assert.equal(body.match(phrase[lang]), null, `${lang}: the phrase is repeated outside the lead`);
   }
 });
@@ -497,6 +536,10 @@ test('the showcase lead says the phrase its title is built on, once', () => {
 /* The line for shops promises ordering or booking through WhatsApp. That is
    only honest while a real shop site in the gallery does it. */
 test('the offer to shops is true of real sites in the gallery', () => {
+  // The promise, in what the first plan includes, in both languages.
+  const first = db.showcase.prices.items[0].includes;
+  assert.ok(first.en.some((line) => /^For shops and restaurants:.*ordering or booking through WhatsApp/.test(line)), 'en: the first plan no longer promises shops ordering through WhatsApp');
+  assert.ok(first.ar.some((line) => /للمحلات والمطاعم:.*الطلب أو الحجز عبر واتساب/.test(line)), 'ar: the first plan no longer promises shops ordering through WhatsApp');
   const shops = db.showcase.sites.filter((s) => s.segment === 'shops' && s.url);
   const onWhatsApp = shops.filter((s) => s.tags.includes('WhatsApp'));
   assert.ok(onWhatsApp.some((s) => /order/i.test(JSON.stringify([s.concept.en, s.highlights.en]))), 'no shop site takes orders through WhatsApp');

@@ -191,14 +191,39 @@
 
 .card__list { color: var(--dim); font-size: 0.95rem; display: grid; gap: var(--space-2); }
 
-/* The prices on the websites page: each kind of site, then its amount, set
-   larger and in the colour of the headings, so an owner finds it at a glance. */
-.prices { display: grid; gap: var(--space-3); }
-.prices__list { display: grid; gap: var(--space-3); margin: 0; }
-.prices__item { display: grid; gap: var(--space-1); }
-.prices__item dt { color: var(--dim); font-size: 0.95rem; }
-.prices__item dd { margin: 0; color: var(--fg); font-size: 1.25rem; font-weight: 800; }
-.prices + .card__title { margin-block-start: var(--space-3); }
+/* The prices on the websites page, one card per plan, side by side: the kind
+   of site as its heading, the amount set large in the colour of the headings
+   so an owner finds it at a glance, then what that price buys. The cards are
+   as tall as each other, and stack on the touch range as every row card does.
+   Where he works follows under them as a short block of its own. */
+.plans {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+  align-items: stretch;
+}
+.plan__price {
+  color: var(--fg);
+  font-size: clamp(1.6rem, 1.35rem + 1vw, 2.1rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+:lang(ar) .plan__price { letter-spacing: 0; }
+.plan__opens { color: var(--fg); font-weight: 600; font-size: 0.95rem; }
+.plan__list { margin: 0; padding-block-start: var(--space-3); border-block-start: 1px solid var(--line); }
+.plan__opens + .plan__list { padding-block-start: 0; border-block-start: 0; }
+.plan__price + .plan__opens { padding-block-start: var(--space-3); border-block-start: 1px solid var(--line); }
+.plans__where {
+  display: grid;
+  gap: var(--space-2);
+  max-inline-size: var(--measure);
+  margin-block-start: var(--space-6);
+}
+
+@media (max-width: 860px) {
+  .plans { grid-template-columns: minmax(0, 1fr); }
+}
 
 /* Where a card's claim can be checked: the items it is about, further down
    the same page. The arrow points the way the link goes. */

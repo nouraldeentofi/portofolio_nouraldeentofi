@@ -200,21 +200,45 @@
     "en": [
       {
         "label": "Website",
-        "price": "1,500 SAR"
+        "price": "1,500 SAR",
+        "includes": [
+          "Designed around you or your business, not a template with your name on it.",
+          "Arabic, English or both, each reading in its own direction.",
+          "Fast on phones, where most of your visitors are.",
+          "For shops and restaurants: what you sell or serve shown in photos, the location on the map, and ordering or booking through WhatsApp."
+        ]
       },
       {
         "label": "The same website, set up for Google and for AI assistants",
-        "price": "2,500 SAR"
+        "price": "2,500 SAR",
+        "includes": [
+          "Your site linked to your listing on Google Maps.",
+          "Google Search Console, so you can follow how the site appears in search.",
+          "Google Analytics, so you know who visits it.",
+          "Files that AI assistants such as ChatGPT read, so people who ask about you find you."
+        ]
       }
     ],
     "ar": [
       {
         "label": "موقع",
-        "price": "1,500 ريال"
+        "price": "1,500 ريال",
+        "includes": [
+          "يُصمَّم لك ولنشاطك خصيصاً، لا قالب جاهز عليه اسمك.",
+          "بالعربية أو الإنجليزية أو باللغتين معاً، وكل لغة باتجاهها الصحيح.",
+          "سريع على الجوال، ومنه يأتي أغلب زوّارك.",
+          "وللمحلات والمطاعم: ما تبيعه أو تقدّمه معروضاً بالصور، ومكان المحل على الخريطة، والطلب أو الحجز عبر واتساب."
+        ]
       },
       {
         "label": "الموقع نفسه، مجهّزاً لـ Google ولمساعدات الذكاء الاصطناعي",
-        "price": "2,500 ريال"
+        "price": "2,500 ريال",
+        "includes": [
+          "ربط موقعك بملفّ نشاطك على خرائط Google.",
+          "Google Search Console، لتتابع ظهور موقعك في البحث.",
+          "Google Analytics، لتعرف من يزور موقعك.",
+          "ملفات تقرؤها مساعدات الذكاء الاصطناعي مثل ChatGPT، ليجدك من يسأل عنك."
+        ]
       }
     ]
   },

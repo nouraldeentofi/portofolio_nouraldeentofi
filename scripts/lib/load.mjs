@@ -265,6 +265,14 @@ export function loadDb(dir = 'data') {
     const at = `showcase.json prices.items[${i}] (${row.id ?? 'no id'})`;
     requireKeys(row, ['id', 'label.en', 'label.ar', 'amount'], at);
     if (!Number.isInteger(row.amount) || row.amount <= 0) throw new Error(`${at}: an amount is a whole number above zero`);
+    // What a price buys is printed beside it, and binds him as the amount
+    // does: a list in each language, line for line, with no empty line.
+    const lines = (lang) => row.includes?.[lang];
+    for (const lang of ['en', 'ar']) {
+      if (!Array.isArray(lines(lang)) || lines(lang).length === 0) throw new Error(`${at}: "includes.${lang}" must list what the price buys`);
+      if (lines(lang).some((line) => typeof line !== 'string' || !line.trim())) throw new Error(`${at}: "includes.${lang}" holds an empty line`);
+    }
+    if (lines('en').length !== lines('ar').length) throw new Error(`${at}: "includes" lists ${lines('en').length} lines in English and ${lines('ar').length} in Arabic`);
   });
 
   // A tag is the name of a technology, one string for both languages, or a

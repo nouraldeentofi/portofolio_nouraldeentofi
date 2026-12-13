@@ -100,6 +100,11 @@ test('the loader refuses a price it cannot print as it stands', () => {
     assert.throws(() => load((p) => { delete p.currency.ar; }), /showcase\.json prices: missing required key "currency\.ar"/);
     assert.throws(() => load((p) => { p.items = []; }), /expected "items" to be a list of prices/);
     assert.throws(() => load((p) => { delete p.items[1].label.ar; }), /prices\.items\[1\] \(website-google-ai\): missing required key "label\.ar"/);
+    // What a price buys is printed beside it: in both languages, line for line, no empty line.
+    assert.throws(() => load((p) => { delete p.items[0].includes; }), /prices\.items\[0\] \(website\): "includes\.en" must list what the price buys/);
+    assert.throws(() => load((p) => { p.items[1].includes.ar = []; }), /"includes\.ar" must list what the price buys/);
+    assert.throws(() => load((p) => { p.items[0].includes.en[2] = ' '; }), /"includes\.en" holds an empty line/);
+    assert.throws(() => load((p) => { p.items[1].includes.ar.pop(); }), /"includes" lists 4 lines in English and 3 in Arabic/);
     for (const amount of ['750', 0, -1, 749.5]) {
       assert.throws(() => load((p) => { p.items[0].amount = amount; }), /an amount is a whole number above zero/, String(amount));
     }
@@ -164,7 +169,7 @@ test('copy arrays are the same length in both languages', () => {
     ['automation.caseBody', db.copy.en.automation.caseBody, db.copy.ar.automation.caseBody],
     ['automation.services', db.copy.en.automation.services, db.copy.ar.automation.services],
     ['automation.process', db.copy.en.automation.process, db.copy.ar.automation.process],
-    ['showcase.offer', db.copy.en.showcase.offer, db.copy.ar.showcase.offer],
+    ...db.showcase.prices.items.map((i) => [`showcase.json prices ${i.id} includes`, i.includes.en, i.includes.ar]),
     ['home.offers', db.copy.en.home.offers, db.copy.ar.home.offers],
   ];
   for (const [name, en, ar] of pairs) {

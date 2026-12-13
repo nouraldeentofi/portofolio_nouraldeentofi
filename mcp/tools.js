@@ -39,7 +39,7 @@ export function getProfile(db, { lang = 'en' } = {}) {
     areas: p.availability.areas?.[lang] ?? [],
     arrangements: p.availability.arrangements[lang],
     // What a website costs, as the websites page prints it; automation is priced per project.
-    websitePrices: db.showcase.prices.items.map((i) => ({ label: i.label[lang], amount: i.amount, currency: db.showcase.prices.currency[lang] })),
+    websitePrices: db.showcase.prices.items.map((i) => ({ label: i.label[lang], amount: i.amount, currency: db.showcase.prices.currency[lang], includes: i.includes[lang] })),
     automationPricing: db.copy[lang].automation.pricing,
     clientsMet: db.copy[lang].showcase.where,
     skills: db.skills.map((g) => ({ category: g.category[lang], items: g.items })),

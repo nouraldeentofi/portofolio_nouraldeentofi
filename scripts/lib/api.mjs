@@ -49,7 +49,7 @@ export function buildApiProfile(db) {
     availability: profile.availability,
     // What he offers and what a website costs, as the pages print them.
     services: Object.fromEntries(LANGS.map((lang) => [lang, homeOffers(db, lang).map((o) => ({ title: o.title, page: `${base(db)}${pagePath(o.page, lang)}` }))])),
-    prices: Object.fromEntries(LANGS.map((lang) => [lang, websitePrices(db, lang).map(({ label, price }) => ({ label, price }))])),
+    prices: Object.fromEntries(LANGS.map((lang) => [lang, websitePrices(db, lang).map(({ label, price, includes }) => ({ label, price, includes }))])),
     automationPricing: Object.fromEntries(LANGS.map((lang) => [lang, db.copy[lang].automation.pricing])),
     skills: db.skills,
     documents: {

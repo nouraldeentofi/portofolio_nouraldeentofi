@@ -937,36 +937,36 @@ export function showcaseLab(db, lang) {
 }
 
 /**
- * What a client gets, what it costs and where he works, in plain words above
- * the gallery.
+ * What a client gets, what it costs and where he works, above the gallery,
+ * under the heading of the section (`showcase.offerTitle`).
  *
- * One card in two parts: the list on one side; the prices and the place on
- * the other. Every heading is a real heading, so the page says what is on
- * offer before it shows a single screenshot. Each price is a pair, the kind
- * of site and its amount (`websitePrices` in offers.mjs), and the block
- * carries the id the websites card on the home page links to.
+ * One card per price, side by side, each a plan: the kind of site as its
+ * heading, the amount under it, and what that price buys (`websitePrices` in
+ * offers.mjs). A price that stood alone in a column of its own was read
+ * before anyone knew what it bought, so each one carries its list. A plan
+ * that builds on the first opens its list with the line that says so. The
+ * wrapper of the plans carries the id the websites card on the home page
+ * links to, and where he works follows as a short block of its own.
  */
 export function showcaseOffer(db, lang) {
   const c = db.copy[lang].showcase;
-  const prices = websitePrices(db, lang)
-    .map((p) => `        <div class="prices__item"><dt>${e(p.label)}</dt><dd>${e(p.price)}</dd></div>`)
+  const plans = websitePrices(db, lang)
+    .map(
+      (p) => `        <article class="card plan" data-reveal>
+          <h3 class="card__title">${e(p.label)}</h3>
+          <p class="plan__price">${e(p.price)}</p>${p.opens ? `
+          <p class="plan__opens">${e(p.opens)}</p>` : ''}
+          ${list(p.includes.map(e), 'card__list plan__list')}
+        </article>`,
+    )
     .join('\n');
-  return `<div class="card card--row" data-reveal>
-  <div class="card__main">
-    <h2 class="card__title">${e(c.offerTitle)}</h2>
-    ${list(c.offer.map(e), 'card__list')}
-  </div>
-  <div class="card__aside">
-    <div class="prices" id="${PRICES_ANCHOR}">
-      <h2 class="card__title">${e(c.pricesTitle)}</h2>
-      <dl class="prices__list">
-${prices}
-      </dl>
-    </div>
-    <h2 class="card__title">${e(c.whereTitle)}</h2>
-    <p class="card__body">${e(c.where)}</p>
-  </div>
-</div>`;
+  return `      <div class="plans" id="${PRICES_ANCHOR}">
+${plans}
+      </div>
+      <div class="plans__where" data-reveal>
+        <h3 class="card__title">${e(c.whereTitle)}</h3>
+        <p class="card__body">${e(c.where)}</p>
+      </div>`;
 }
 
 /**

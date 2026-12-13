@@ -66,16 +66,21 @@ I am an independent web developer in Al Khobar. I offer website design and devel
 
 **What you get**
 
-- A site designed around you or your business, not a template with your name on it.
+**Website: 1,500 SAR**
+
+- Designed around you or your business, not a template with your name on it.
 - Arabic, English or both, each reading in its own direction.
 - Fast on phones, where most of your visitors are.
-- The second option adds to the site: a link to your listing on Google Maps, Google Search Console so you can follow how the site appears in search, Google Analytics so you know who visits it, and files that AI assistants such as ChatGPT read, so people who ask about you find you.
 - For shops and restaurants: what you sell or serve shown in photos, the location on the map, and ordering or booking through WhatsApp.
 
-**Prices**
+**The same website, set up for Google and for AI assistants: 2,500 SAR**
 
-- Website: 1,500 SAR
-- The same website, set up for Google and for AI assistants: 2,500 SAR
+Everything in the first option, and:
+
+- Your site linked to your listing on Google Maps.
+- Google Search Console, so you can follow how the site appears in search.
+- Google Analytics, so you know who visits it.
+- Files that AI assistants such as ChatGPT read, so people who ask about you find you.
 
 **Where I work.** I meet clients in person in Al Khobar, Dammam and Dhahran. For clients elsewhere in Saudi Arabia and abroad, the whole project runs remotely.
 

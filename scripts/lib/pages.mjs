@@ -548,11 +548,7 @@ function showcase(db, lang) {
 
   const main = `${heroBlock({ eyebrow: eyebrowOf(db, lang, 'showcase'), heading: c.showcase.title, lead: c.showcase.lead, actions: contactActions(db, lang) })}
 
-  <section class="section" id="offer">
-    <div class="container">
-${B.showcaseOffer(db, lang)}
-    </div>
-  </section>
+${section('offer', null, c.showcase.offerTitle, null, B.showcaseOffer(db, lang))}
 
   <section class="section" id="sites">
     <div class="container">

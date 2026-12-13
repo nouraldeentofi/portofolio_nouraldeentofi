@@ -62,19 +62,31 @@ export function homeOffers(db, lang) {
 }
 
 /**
- * What a website costs, as the websites page prints it.
+ * What a website costs and what each price buys, as the websites page
+ * prints it: one plan per price.
  *
- * The kinds of site, the amounts and the currency live in `prices` in
- * `data/showcase.json` and nowhere else; the copy holds no figure. A price
- * printed online binds him, so it is printed as the data states it: the kind
- * of site, then the amount and the currency ("1,500 SAR", "1,500 ريال"), with
- * no "from" and no condition the data does not carry. Western digits in both
- * languages, like every other figure on the site.
+ * The kinds of site, the amounts, the currency and what each price includes
+ * live in `prices` in `data/showcase.json` and nowhere else; the copy holds
+ * no figure. A price printed online binds him, so it is printed as the data
+ * states it: the kind of site, then the amount and the currency ("1,500
+ * SAR", "1,500 ريال"), then what it includes, with no "from" and no
+ * condition the data does not carry. Western digits in both languages, like
+ * every other figure on the site.
+ *
+ * `opens` is the line a plan's list opens with: every plan after the first
+ * builds on it, and says so in the words of `showcase.plusFirst`; the first
+ * plan has none. A plan that did not include the first would need its own line.
  */
 export function websitePrices(db, lang) {
   const { currency, items } = db.showcase.prices;
   const amount = new Intl.NumberFormat('en-US');
-  return items.map((item) => ({ id: item.id, label: item.label[lang], price: `${amount.format(item.amount)} ${currency[lang]}` }));
+  return items.map((item, i) => ({
+    id: item.id,
+    label: item.label[lang],
+    price: `${amount.format(item.amount)} ${currency[lang]}`,
+    opens: i > 0 ? db.copy[lang].showcase.plusFirst : null,
+    includes: item.includes[lang],
+  }));
 }
 
 /** The id of the prices on the websites page, which the websites card on the home page links to. */

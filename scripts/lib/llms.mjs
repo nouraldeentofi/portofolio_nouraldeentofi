@@ -94,13 +94,19 @@ function offerSection(db, lang) {
   L.push('');
   L.push(`**${c.showcase.offerTitle}**`);
   L.push('');
-  for (const line of c.showcase.offer) L.push(`- ${line}`);
-  L.push('');
-  // The prices exactly as the websites page prints them, each beside the kind of site it buys.
-  L.push(`**${c.showcase.pricesTitle}**`);
-  L.push('');
-  for (const p of websitePrices(db, lang)) L.push(`- ${p.label}: ${p.price}`);
-  L.push('');
+  // Each plan as the websites page prints it: the kind of site and its price,
+  // then what that price buys, and for a plan that builds on the first, the
+  // line that says so above its list.
+  for (const p of websitePrices(db, lang)) {
+    L.push(`**${p.label}: ${p.price}**`);
+    L.push('');
+    if (p.opens) {
+      L.push(p.opens);
+      L.push('');
+    }
+    for (const line of p.includes) L.push(`- ${line}`);
+    L.push('');
+  }
   L.push(`**${c.showcase.whereTitle}.** ${c.showcase.where}`);
   L.push('');
 
