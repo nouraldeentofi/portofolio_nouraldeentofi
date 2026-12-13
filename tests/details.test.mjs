@@ -1062,30 +1062,25 @@ test('a card on the websites page is a summary: the idea and the highlights are 
 });
 
 /* Circle is work on a client's website: search and AI visibility, not a site
-   he built. The owner asked for it on the websites page too, first among the
-   companies as the newest work. Its card has the shape of a site's, says what
+   he built. The owner asked for it on the websites page too, as the very first
+   card: whatever is added last is shown first, whatever its segment. Its card has the shape of a site's, says what
    he did in the project's own words and no more, and leads to the one page
    that tells it. It is shown, not counted: the eighteen sites stay eighteen in
    every count and every list that says he built them. */
-test('a project placed on the websites page comes first in its segment, leads to its page and is not counted', () => {
+test('a project placed on the websites page is the first card, leads to its page and is not counted', () => {
   const circle = db.projects.find((p) => p.id === 'circle');
   const items = showcaseItems(db);
   assert.equal(items.length, db.showcase.sites.length + 1);
   assert.deepEqual(items.filter((i) => i.kind === 'site').map((i) => i.entry), db.showcase.sites, 'the sites keep their order');
-  const companies = items.filter((i) => i.segment === 'companies');
-  assert.deepEqual(companies[0], { kind: 'project', segment: 'companies', entry: circle });
-  // A segment is one run of cards: the filter hides the others, and the order reads as written.
-  const runs = items.map((i) => i.segment).filter((seg, i, all) => seg !== all[i - 1]);
-  assert.equal(new Set(runs).size, runs.length, `a segment is split: ${runs}`);
-  // A segment with no site yet still shows what is placed in it, after the rest.
-  const lonely = showcaseItems({ ...db, projects: db.projects.map((p) => (p.id === 'khatm' ? { ...p, showcase: 'restaurants' } : p)) });
-  assert.equal(lonely.at(-1).entry.id, 'khatm');
+  assert.deepEqual(items[0], { kind: 'project', segment: 'companies', entry: circle }, 'the newest work is the first card');
+  // Placed projects lead the list in the order of the data, newest first, and the sites follow.
+  const two = showcaseItems({ ...db, projects: db.projects.map((p) => (p.id === 'khatm' ? { ...p, showcase: 'shops' } : p)) });
+  assert.deepEqual(two.slice(0, 3).map((i) => i.entry.id), ['circle', 'khatm', db.showcase.sites[0].id]);
 
   for (const lang of LANGS) {
     const c = db.copy[lang];
     const list = unescape(html('showcase', lang));
-    const firstCompany = db.showcase.sites.find((s) => s.segment === 'companies');
-    assert.ok(list.indexOf(' id="circle"') > 0 && list.indexOf(' id="circle"') < list.indexOf(` id="${firstCompany.id}"`), `${lang}: Circle is not first among the companies`);
+    assert.ok(list.indexOf(' id="circle"') > 0 && list.indexOf(' id="circle"') < list.indexOf(` id="${db.showcase.sites[0].id}"`), `${lang}: Circle is not the first card`);
     const card = list.split('<li class="show" data-filter-item data-group="companies" id="circle" data-reveal>')[1]?.split('\n</li>')[0];
     assert.ok(card, `${lang}: no card for Circle in the companies segment`);
     const to = projectHref(circle, lang);

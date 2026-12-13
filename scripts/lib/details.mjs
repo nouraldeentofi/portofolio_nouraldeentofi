@@ -101,11 +101,12 @@ export const copyOfSite = (db, s) => (s.url ? (db.hosting?.sites ?? []).find((en
 export const detailIndexable = (db, d) => d.kind !== 'site' || copyOfSite(db, d.entry)?.index !== false;
 
 /**
- * What the websites page lists, in order: the client sites, each segment in
- * the order of data/showcase.json, with every project placed on the page
- * (`"showcase": "<segment>"` on the project) first in its segment, because
- * the newest work comes first. Each item is `{ kind, segment, entry }`, its
- * kind `site` or `project`.
+ * What the websites page lists, in order: every project placed on the page
+ * (`"showcase": "<segment>"` on the project) at the very start, in the order
+ * of data/projects.json, then the client sites in the order of
+ * data/showcase.json. The newest work is the first card a visitor sees,
+ * whatever its segment; the filter still shows each card under its segment.
+ * Each item is `{ kind, segment, entry }`, its kind `site` or `project`.
  *
  * A project placed here is a card on the page, and the filter counts it
  * with the others. It is work on a client's website, not one of the sites
@@ -113,19 +114,10 @@ export const detailIndexable = (db, d) => d.kind !== 'site' || copyOfSite(db, d.
  * structured data, the llms files, the API) asks here.
  */
 export function showcaseItems(db) {
-  const placed = (segment) => db.projects.filter((p) => p.showcase === segment).map((p) => ({ kind: 'project', segment, entry: p }));
-  const items = [];
-  const opened = new Set();
-  for (const s of db.showcase.sites) {
-    if (!opened.has(s.segment)) {
-      opened.add(s.segment);
-      items.push(...placed(s.segment));
-    }
-    items.push({ kind: 'site', segment: s.segment, entry: s });
-  }
-  // A segment with no site of its own yet still shows what is placed in it, last.
-  for (const p of db.projects) if (p.showcase && !opened.has(p.showcase)) items.push({ kind: 'project', segment: p.showcase, entry: p });
-  return items;
+  return [
+    ...db.projects.filter((p) => p.showcase).map((p) => ({ kind: 'project', segment: p.showcase, entry: p })),
+    ...db.showcase.sites.map((s) => ({ kind: 'site', segment: s.segment, entry: s })),
+  ];
 }
 
 /**

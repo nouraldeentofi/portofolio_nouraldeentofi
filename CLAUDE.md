@@ -53,7 +53,7 @@ Every fact appears in `data/` exactly once:
 |---|---|
 | `data/profile.json` | Identity, contact, the `sameAs` link graph, availability |
 | `data/experience.json` | Employment, newest first; roles at one employer stay adjacent. Freelance work under his own name carries `selfEmployed: true` and a `{ en, ar }` label as its `company`: it names no employer in the structured data (`companyName` in `scripts/lib/experience.mjs`) |
-| `data/projects.json` | Products and applications; `headline` is the search line of its page, `workflow` names the n8n workflow that is its engine, `showcase` names a segment of the websites page (`people`, `companies` or `shops`) to show the project there as well, first in that segment, as a card that leads to its project page (Circle today). The filter of that page counts it with the other cards, but it adds no site: `db.showcase.sites` stays eighteen, and so does every figure and every list of sites he built |
+| `data/projects.json` | Products and applications; `headline` is the search line of its page, `workflow` names the n8n workflow that is its engine, `showcase` names a segment of the websites page (`people`, `companies` or `shops`) to show the project there as well, as the first card of the page and under that segment in the filter, as a card that leads to its project page (Circle today). The filter of that page counts it with the other cards, but it adds no site: `db.showcase.sites` stays eighteen, and so does every figure and every list of sites he built |
 | `data/workflows.json` | n8n automation systems: status, audience, curated flow, canvas screenshot, `headline` |
 | `data/showcase.json` | Client websites (with the owner's permission), the design lab, and the prices of a website: each plan's label, amount and what it `includes` (both languages, line for line), printed together as one plan on the websites page, so a price is never read without what it buys. Each site has a page, `/showcase/<id>`, titled `<name>: <role>`; a `headline` is a shorter form of the role for that title only, given only where it would run past seventy characters (the page prints the role in full) |
 | `data/hosting.json` | Which repository and branch each site on the domain is copied from, whether search engines may list it (`index`), and the hosts the portfolio used to live on |
@@ -62,10 +62,13 @@ Every fact appears in `data/` exactly once:
 | `data/skills.json` | Skills by category |
 | `data/copy/{en,ar}.json` | All prose, both languages, identical key sets |
 
-**The newest work goes first.** A new entry is added at the top of its list: the first
-object in `data/projects.json` and in `data/workflows.json`, and the first site of its
-segment in `data/showcase.json`. The pages, the llms files and the API all print the lists
-in the order of the data, so the latest thing he did is the first thing a visitor reads.
+**The newest work goes first, always.** Anything new is added at the very start of its
+list: the first object in `data/projects.json` and in `data/workflows.json`, and the first
+site in `sites` of `data/showcase.json`, whatever its segment. A project placed on the
+websites page (`"showcase"`) is shown before every site. The pages, the llms files and the
+API print the lists in the order of the data, so the latest thing he did is the first thing
+a visitor sees. The same holds outside the site: a new item on his LinkedIn services page,
+or in any list written for him, goes first.
 
 **A page about work on something he did not build says what he did.** It does not dwell on
 what he did not do, it never says he built it, and its entry carries `"credit": "contributor"`.

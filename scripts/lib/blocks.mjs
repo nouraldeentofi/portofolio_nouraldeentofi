@@ -900,7 +900,7 @@ function placedProjectCard(db, p, segment, lang) {
 
 /**
  * The gallery of the websites page, in the order of `showcaseItems`: the
- * client sites, with a project placed on the page first in its segment.
+ * client sites, with every project placed on the page before them.
  *
  * The filter counts the cards it shows, a placed project among them: a
  * button that said five over six cards would read as a fault. The count of
