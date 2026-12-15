@@ -1,0 +1,443 @@
+/**
+ * The cookie choice and the privacy page.
+ *
+ * Google Analytics used to load from the head of every page, for every
+ * visitor, before any choice. Now no page names a Google script: the bar is
+ * in the HTML of every page with `hidden`, the id of the tag rides on it as
+ * data, and assets/js/consent.js loads the tag only for a visitor who has
+ * accepted. The privacy page says what the site does, and only that.
+ */
+
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+import { loadDb } from '../scripts/lib/load.mjs';
+import { PAGES, FOOTER_PAGES, LANGS, pagePath } from '../scripts/lib/sitemap.mjs';
+import { buildSite, sitePages, listedPages, pageFile } from '../scripts/lib/site.mjs';
+import { TEMPLATES, notFound } from '../scripts/lib/pages.mjs';
+import { PRIVACY_SECTIONS, monthYear } from '../scripts/lib/blocks.mjs';
+import { TITLE_ROOM, DESCRIPTION_ROOM } from '../scripts/lib/details.mjs';
+import { googleBeforeConsent } from '../scripts/lib/gates.mjs';
+import { buildLlmsTxt } from '../scripts/lib/llms.mjs';
+import { CONSENT_KEY, ACCEPTED, DECLINED, choiceOf, decide, tagSource, loadTag, initConsent } from '../assets/js/consent.js';
+
+const loaded = loadDb('data');
+const db = { ...loaded, build: { modified: '2026-11-15T00:00:00+03:00' } };
+const site = db.profile.site;
+const tag = db.profile.analytics.tag;
+
+/** Every file the build writes, by its path from the site root. */
+const files = buildSite(db);
+const html = (page, lang) => files.get(pageFile(page, lang));
+/** Every page of the main site a visitor can open: every page with an address, and the 404. */
+const everyPage = LANGS.flatMap((lang) => [...sitePages(db), '404'].map((page) => ({ lang, page, at: `${lang}/${page || 'index'}`, doc: html(page, lang) })));
+
+const unescape = (s) => s.replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
+const headOf = (doc) => doc.slice(0, doc.indexOf('</head>'));
+const barOf = (doc) => doc.match(/<div class="consent"[\s\S]*?\n<\/div>/)?.[0];
+const footerOf = (doc) => doc.match(/<footer[\s\S]*?<\/footer>/)[0];
+const textOf = (markup) => unescape(markup.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+
+/** Every JSON-LD node on a page, flattened out of its @graph. */
+const ldNodes = (doc) =>
+  [...doc.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(([, json]) => {
+    const parsed = JSON.parse(json.replaceAll('<\\/', '</'));
+    return parsed['@graph'] ?? [parsed];
+  });
+
+/* ------------------------------------------------------- nothing before */
+
+test('no page loads Google before the visitor accepts: the head names no Google script and starts no dataLayer', () => {
+  assert.ok(tag, 'the data carries no tag, so this proves nothing');
+  assert.ok(everyPage.length > (PAGES.length + FOOTER_PAGES.length + 1) * LANGS.length, 'the detail and service pages are not in the walk');
+  for (const { at, doc } of everyPage) {
+    assert.deepEqual(googleBeforeConsent(doc), [], at);
+    const head = headOf(doc);
+    assert.ok(!head.includes('googletagmanager') && !head.includes('google-analytics'), `${at}: the head names a Google tag host`);
+    assert.ok(!/dataLayer|gtag\(/.test(head), `${at}: the head starts the tag`);
+    // Nowhere in the page, either: the id travels as data only.
+    assert.ok(!doc.includes('googletagmanager.com'), `${at}: the page names googletagmanager.com`);
+  }
+});
+
+/* The gate validate runs on every page, fed the head the site used to ship and the other ways a tag gets in. */
+test('the gate fails a page that would reach Google before the visitor accepts', () => {
+  const page = (head, body = '') => `<!DOCTYPE html><html><head><title>T</title>${head}</head><body>${body}</body></html>`;
+  const old = page(
+    '<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5FG7CGJF"></script>\n<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag(\'js\',new Date());</script>',
+  );
+  assert.deepEqual(googleBeforeConsent(old), ['a script from https://www.googletagmanager.com/gtm.js?id=GTM-5FG7CGJF', 'an inline script that starts dataLayer or gtag']);
+  // The gtag.js form, the frame GTM offers for a browser without scripts, a preconnect, the old Analytics host.
+  assert.equal(googleBeforeConsent(page('<script async src="https://www.googletagmanager.com/gtag/js?id=G-TEST1234"></script>')).length, 1);
+  assert.equal(googleBeforeConsent(page('', '<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-X" height="0" width="0"></iframe></noscript>')).length, 1);
+  assert.equal(googleBeforeConsent(page('<link rel="preconnect" href="https://www.googletagmanager.com">')).length, 1);
+  assert.equal(googleBeforeConsent(page('<script src="https://www.google-analytics.com/analytics.js"></script>')).length, 1);
+  assert.equal(googleBeforeConsent(page('<script>gtag("config", "G-X")</script>')).length, 1);
+  // Not an address and not a start: the words, the id as data, a link a visitor clicks, the structured data, a script of the site's own.
+  const clean = page(
+    '<script type="application/ld+json">{"name":"dataLayer"}</script><script src="/assets/js/main.js" type="module"></script>',
+    `<p>Google Tag Manager loads Google Analytics.</p><div id="consent" data-tag="${tag}" hidden></div><a href="https://tagmanager.google.com/">GTM</a>`,
+  );
+  assert.deepEqual(googleBeforeConsent(clean), []);
+  // validate runs it on every page it reads.
+  const validate = readFileSync('scripts/validate.mjs', 'utf8');
+  assert.ok(validate.includes('for (const hit of googleBeforeConsent(html)) fail('), 'validate does not run the gate');
+});
+
+/* ----------------------------------------------------------------- the bar */
+
+test('every page of the main site carries the cookie bar, hidden, with both buttons and the way to the privacy page', () => {
+  for (const { lang, at, doc } of everyPage) {
+    const c = db.copy[lang];
+    assert.equal(doc.split('id="consent"').length - 1, 1, `${at}: one bar`);
+    const bar = barOf(doc);
+    assert.ok(bar, `${at}: no bar`);
+    // In the HTML, hidden until the script decides, a labelled region, the tag as data.
+    const open = bar.match(/^<div [^>]*>/)[0];
+    assert.match(open, / hidden>$/, `${at}: the bar is not hidden`);
+    assert.ok(open.includes(` role="region" aria-label="${c.consent.label}"`), `${at}: the bar is not a labelled region`);
+    assert.ok(open.includes(` data-tag="${tag}"`), `${at}: the tag does not ride on the bar`);
+    assert.ok(open.includes(' tabindex="-1"'), `${at}: the footer control could not move focus to the bar`);
+    // Both buttons, in one weight, neither chosen.
+    const buttons = [...bar.matchAll(/<button class="([^"]*)" type="button" data-consent-choice="([^"]*)">([^<]*)<\/button>/g)].map((m) => ({ cls: m[1], choice: m[2], label: m[3] }));
+    assert.deepEqual(buttons.map((b) => [b.choice, b.label]), [[ACCEPTED, c.consent.accept], [DECLINED, c.consent.decline]], at);
+    assert.equal(new Set(buttons.map((b) => b.cls)).size, 1, `${at}: the two buttons differ in weight`);
+    assert.ok(!/autofocus|aria-pressed|checked|×|&times;/.test(bar), `${at}: a choice is made for the visitor, or a close mark stands in for one`);
+    // The sentence, then the privacy page in the language of the page.
+    assert.ok(bar.includes(`<p class="consent__text">${c.consent.text} <a href="${pagePath('privacy', lang)}">${c.nav.privacy}</a></p>`), `${at}: the sentence or the link`);
+    // Outside the page's content, straight after the skip link: met first, before the header.
+    assert.ok(doc.indexOf('id="consent"') < doc.indexOf('<header') && doc.indexOf('id="consent"') > doc.indexOf('class="skip-link"'), `${at}: the bar is not right after the skip link`);
+    assert.ok(doc.indexOf('id="consent"') < doc.indexOf('<main'), `${at}: the bar is inside the content`);
+  }
+});
+
+test('the bar says one short sentence, with no figure and no em dash, in both languages', () => {
+  for (const lang of LANGS) {
+    const c = db.copy[lang].consent;
+    assert.equal((c.text.match(/[.!?؟]/g) ?? []).length, 1, `${lang}: "${c.text}" is not one sentence`);
+    assert.ok(c.text.endsWith('.') && c.text.length <= 120, `${lang}: "${c.text}"`);
+    for (const words of Object.values(c)) assert.ok(!/\d/.test(words) && !words.includes('—'), `${lang}: "${words}"`);
+    assert.ok(c.text.includes('Google Analytics'), `${lang}: the bar does not name what it asks about`);
+  }
+  // Two buttons that say what they do, and an Arabic bar written in Arabic but for the name of the tool.
+  assert.deepEqual([db.copy.en.consent.accept, db.copy.en.consent.decline], ['Accept', 'Decline']);
+  for (const key of ['label', 'accept', 'decline', 'settings']) assert.ok(!/[A-Za-z]/.test(db.copy.ar.consent[key]), `ar: ${key}`);
+});
+
+test('every footer links the privacy page and carries the control that reopens the bar, hidden until the script runs', () => {
+  for (const { lang, page, at, doc } of everyPage) {
+    const c = db.copy[lang];
+    const footer = footerOf(doc);
+    const mark = page === 'privacy' ? ' aria-current="page"' : '';
+    assert.ok(footer.includes(`<li><a href="${pagePath('privacy', lang)}"${mark}>${c.nav.privacy}</a></li>`), `${at}: no link to the privacy page`);
+    assert.ok(
+      footer.includes(`<li data-consent-settings hidden><button class="footer__button" type="button" data-consent-open aria-controls="consent">${c.consent.settings}</button></li>`),
+      `${at}: no cookie settings control`,
+    );
+  }
+});
+
+test('without a tag in the data there is nothing to ask about: no bar and no control', () => {
+  const none = { ...db, profile: { ...db.profile, analytics: { tag: null } } };
+  for (const lang of LANGS) {
+    for (const doc of [TEMPLATES[''](none, lang), TEMPLATES.privacy(none, lang), notFound(none, lang)]) {
+      assert.ok(!doc.includes('id="consent"') && !doc.includes('data-consent-open'), lang);
+      // The privacy page is still linked from the footer.
+      assert.ok(footerOf(doc).includes(`href="${pagePath('privacy', lang)}"`), lang);
+    }
+  }
+});
+
+/* -------------------------------------------------------- the script */
+
+test('the decision loads the tag only for an accepted choice, and asks while there is none', () => {
+  assert.equal(CONSENT_KEY, 'nt-analytics-consent');
+  assert.deepEqual(decide(null, tag), { ask: true, load: false });
+  assert.deepEqual(decide(ACCEPTED, tag), { ask: false, load: true });
+  assert.deepEqual(decide(DECLINED, tag), { ask: false, load: false });
+  // Anything else under the key is no choice at all: the bar asks again and nothing loads.
+  for (const value of ['', 'yes', 'true', 'Accepted', 'accepted ', undefined]) assert.deepEqual(decide(value, tag), { ask: true, load: false }, String(value));
+  // An accepted choice loads only a tag that is really an id.
+  for (const id of [undefined, '', 'GTM-', 'gtm-abc123', 'UA-1234-1', 'GTM-X"><script>']) assert.equal(decide(ACCEPTED, id).load, false, String(id));
+  assert.equal(choiceOf('declined'), DECLINED);
+  assert.equal(choiceOf('no'), null);
+  // The two forms Analytics hands out.
+  assert.equal(tagSource('GTM-TEST123'), 'https://www.googletagmanager.com/gtm.js?id=GTM-TEST123');
+  assert.equal(tagSource('G-TEST1234'), 'https://www.googletagmanager.com/gtag/js?id=G-TEST1234');
+});
+
+/* A stand-in for the page, with what consent.js touches and nothing more. */
+function fakePage({ stored = null, id = tag, storage = true } = {}) {
+  const values = new Map(stored === null ? [] : [[CONSENT_KEY, stored]]);
+  let focused = null;
+  const node = (extra = {}) => {
+    const listeners = [];
+    const n = {
+      hidden: false,
+      dataset: {},
+      addEventListener: (type, fn) => listeners.push([type, fn]),
+      click: () => listeners.filter(([type]) => type === 'click').forEach(([, fn]) => fn()),
+      focus: () => {
+        focused = n;
+      },
+      ...extra,
+    };
+    return n;
+  };
+  const accept = node({ dataset: { consentChoice: ACCEPTED } });
+  const decline = node({ dataset: { consentChoice: DECLINED } });
+  const bar = node({ hidden: true, dataset: { tag: id }, offsetHeight: 96, querySelectorAll: (q) => (q === '[data-consent-choice]' ? [accept, decline] : []) });
+  const opener = node({ dataset: { consentOpen: '' } });
+  const item = node({ hidden: true });
+  const scripts = [];
+  const vars = new Map();
+  const doc = {
+    getElementById: (name) => (name === 'consent' ? bar : null),
+    querySelectorAll: (q) => ({ '[data-consent-settings]': [item], '[data-consent-open]': [opener] })[q] ?? [],
+    createElement: (name) => ({ name }),
+    head: { appendChild: (el) => scripts.push(el) },
+    documentElement: { style: { setProperty: (k, v) => vars.set(k, v), removeProperty: (k) => vars.delete(k) } },
+  };
+  const refuse = () => {
+    throw new Error('storage is off');
+  };
+  const win = { localStorage: storage ? { getItem: (k) => values.get(k) ?? null, setItem: (k, v) => values.set(k, v) } : { getItem: refuse, setItem: refuse } };
+  initConsent(doc, win);
+  return { win, bar, accept, decline, opener, item, scripts, vars, values, focused: () => focused };
+}
+
+test('on a page, the bar shows while no choice is stored, and the tag loads only once it is accepted', () => {
+  // No choice yet: the bar shows and takes its room at the foot of the page, nothing loads.
+  const fresh = fakePage();
+  assert.equal(fresh.bar.hidden, false);
+  assert.equal(fresh.vars.get('--consent-space'), '96px');
+  assert.equal(fresh.scripts.length, 0);
+  assert.equal(fresh.win.dataLayer, undefined, 'the tag was started before any choice');
+  assert.equal(fresh.item.hidden, false, 'the footer control stays hidden with the script running');
+
+  // Declined on an earlier page: no bar, nothing loads.
+  const declined = fakePage({ stored: DECLINED });
+  assert.equal(declined.bar.hidden, true);
+  assert.deepEqual([declined.scripts.length, declined.win.dataLayer], [0, undefined]);
+
+  // Accepted on an earlier page: no bar, the container loads once, told when the page started.
+  const accepted = fakePage({ stored: ACCEPTED });
+  assert.equal(accepted.bar.hidden, true);
+  assert.deepEqual(accepted.scripts.map((s) => [s.name, s.src, s.async]), [['script', tagSource(tag), true]]);
+  assert.equal(accepted.win.dataLayer.length, 1);
+  assert.equal(accepted.win.dataLayer[0].event, 'gtm.js');
+  assert.equal(typeof accepted.win.dataLayer[0]['gtm.start'], 'number');
+
+  // Something else stored is no choice: the bar asks, nothing loads.
+  const odd = fakePage({ stored: 'yes' });
+  assert.deepEqual([odd.bar.hidden, odd.scripts.length], [false, 0]);
+});
+
+test('declining stores the choice and loads nothing; accepting stores it and loads the tag once', () => {
+  const no = fakePage();
+  no.decline.click();
+  assert.equal(no.values.get(CONSENT_KEY), DECLINED);
+  assert.equal(no.bar.hidden, true);
+  assert.ok(!no.vars.has('--consent-space'), 'the page keeps the room of a bar that is gone');
+  assert.deepEqual([no.scripts.length, no.win.dataLayer], [0, undefined]);
+
+  const yes = fakePage();
+  yes.accept.click();
+  assert.equal(yes.values.get(CONSENT_KEY), ACCEPTED);
+  assert.equal(yes.bar.hidden, true);
+  assert.equal(yes.scripts.length, 1);
+  // Reopened and accepted again: still one tag on the page.
+  yes.opener.click();
+  yes.accept.click();
+  assert.equal(yes.scripts.length, 1);
+});
+
+test('the footer control reopens the bar, takes focus to it and back, and a change to decline holds on the next page', () => {
+  const page = fakePage({ stored: ACCEPTED });
+  page.opener.click();
+  assert.equal(page.bar.hidden, false);
+  assert.equal(page.focused(), page.bar, 'focus does not move to the reopened bar');
+  page.decline.click();
+  assert.equal(page.values.get(CONSENT_KEY), DECLINED);
+  assert.equal(page.bar.hidden, true);
+  assert.equal(page.focused(), page.opener, 'focus does not return to the control that opened the bar');
+  // The next page reads the new choice: no tag again.
+  const next = fakePage({ stored: page.values.get(CONSENT_KEY) });
+  assert.deepEqual([next.bar.hidden, next.scripts.length], [true, 0]);
+});
+
+test('with storage refused, the bar asks on every page and an acceptance holds for the page it was made on', () => {
+  const page = fakePage({ storage: false });
+  assert.equal(page.bar.hidden, false);
+  page.accept.click();
+  assert.deepEqual([page.bar.hidden, page.scripts.length], [true, 1]);
+  assert.equal(fakePage({ storage: false }).scripts.length, 0);
+});
+
+test('a G- stream loads gtag.js and is named, the way Analytics gives it', () => {
+  const doc = { createElement: (name) => ({ name }), head: { appendChild: (el) => doc.added.push(el) }, added: [] };
+  const win = {};
+  assert.equal(loadTag(doc, win, 'G-TEST1234'), true);
+  assert.equal(doc.added[0].src, 'https://www.googletagmanager.com/gtag/js?id=G-TEST1234');
+  // gtag.js reads the arguments objects themselves.
+  assert.deepEqual(win.dataLayer.map((entry) => Object.prototype.toString.call(entry)), ['[object Arguments]', '[object Arguments]']);
+  assert.equal(win.dataLayer[0][0], 'js');
+  assert.deepEqual([...win.dataLayer[1]], ['config', 'G-TEST1234']);
+  // Once per page, and never for something that is not an id.
+  assert.equal(loadTag(doc, win, 'G-TEST1234'), false);
+  assert.equal(loadTag(doc, {}, 'not-an-id'), false);
+  assert.equal(doc.added.length, 1);
+});
+
+test('the markup and the script agree on every name between them', () => {
+  const script = readFileSync('assets/js/consent.js', 'utf8');
+  const doc = html('', 'en');
+  for (const name of ['id="consent"', 'data-tag=', 'data-consent-choice=', 'data-consent-open', 'data-consent-settings']) assert.ok(doc.includes(name), name);
+  for (const query of ["getElementById('consent')", 'dataset.tag', "'[data-consent-choice]'", 'dataset.consentChoice', "'[data-consent-open]'", "'[data-consent-settings]'"]) assert.ok(script.includes(query), query);
+  // main.js starts it, through run(), as every other part.
+  const main = readFileSync('assets/js/main.js', 'utf8');
+  assert.match(main, /import \{\n {2}initConsent,\n\} from '\.\/consent\.js';/);
+  assert.match(main, /\[initConsent, [^\]]*\]\.forEach\(run\);/);
+});
+
+/* The privacy page names what the site keeps in the browser. A new thing kept
+   there, or anything sent from the browser, must reach that page first. */
+test('what the scripts keep in the browser is what the privacy page names, and they send nothing anywhere', () => {
+  const scripts = [];
+  const walk = (dir) => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const path = `${dir}/${entry.name}`;
+      if (entry.isDirectory()) walk(path);
+      else if (entry.name.endsWith('.js')) scripts.push(readFileSync(path, 'utf8'));
+    }
+  };
+  walk('assets/js');
+  const all = [...scripts, ...everyPage.slice(0, 1).map(({ doc }) => headOf(doc))].join('\n');
+  assert.equal((all.match(/localStorage\.setItem\(/g) ?? []).length, 3, 'something new is kept in the browser: say so on the privacy page, then here');
+  for (const key of ["'nt-theme'", "'nt-lang'", `'${CONSENT_KEY}'`]) assert.ok(all.includes(key), key);
+  assert.ok(!/document\.cookie|sessionStorage|indexedDB|sendBeacon|XMLHttpRequest|fetch\(/.test(all), 'a script keeps or sends something the privacy page does not name');
+  // And the page names all three, in both languages.
+  const device = { en: ['light or dark', 'language', 'cookie choice'], ar: ['الفاتح أو الداكن', 'اللغة', 'اختيارك بشأن ملفات تعريف الارتباط'] };
+  for (const lang of LANGS) {
+    const text = db.copy[lang].privacy.sections.device.body.join(' ');
+    for (const word of device[lang]) assert.ok(text.includes(word), `${lang}: ${word}`);
+  }
+});
+
+/* --------------------------------------------------------- the page */
+
+test('the privacy page is a page of the site in both languages, in the sitemap, and in no navigation', () => {
+  assert.deepEqual(FOOTER_PAGES, ['privacy']);
+  assert.ok(!PAGES.includes('privacy'));
+  assert.ok(sitePages(db).includes('privacy') && listedPages(db).includes('privacy'));
+  const sitemap = files.get('sitemap.xml');
+  const llms = buildLlmsTxt(db);
+  for (const lang of LANGS) {
+    const doc = html('privacy', lang);
+    const own = `${site}${pagePath('privacy', lang)}`;
+    assert.ok(doc, `${lang}: not written`);
+    assert.equal(pageFile('privacy', lang), lang === 'ar' ? 'privacy.html' : 'en/privacy.html');
+    assert.ok(sitemap.includes(`<loc>${own}</loc>`), `${lang}: not in the sitemap`);
+    // The head of any page meant for search.
+    assert.ok(doc.includes(`<link rel="canonical" href="${own}">`), `${lang}: canonical`);
+    assert.deepEqual([...doc.matchAll(/<meta name="robots" content="([^"]*)">/g)].map((m) => m[1]), ['max-image-preview:large, max-snippet:-1, max-video-preview:-1']);
+    for (const l of LANGS) assert.ok(doc.includes(`<link rel="alternate" hreflang="${l}" href="${site}${pagePath('privacy', l)}">`), `${lang}: hreflang ${l}`);
+    assert.ok(doc.includes(`<link rel="alternate" hreflang="x-default" href="${site}${pagePath('privacy', 'en')}">`));
+    // Neither the header nor the tab bar names it, on any page; the footer does.
+    for (const page of [...PAGES, 'privacy']) {
+      const other = html(page, lang);
+      for (const nav of other.match(/<nav class="(?:site-nav|mobile-tabs)"[\s\S]*?<\/nav>/g)) assert.ok(!nav.includes(`href="${pagePath('privacy', lang)}"`), `${lang}/${page}: in a navigation`);
+    }
+    // It is about the site, not about him.
+    assert.ok(doc.includes('<meta property="og:type" content="website">'));
+  }
+  // llms.txt walks the navigation in "Start here", and the privacy page is not part of it.
+  assert.ok(!llms.includes('/privacy)'), 'llms.txt lists the privacy page');
+});
+
+test('the privacy page is titled and described in its own words, and headed "Privacy"', () => {
+  assert.equal(db.copy.en.privacy.title, 'Privacy');
+  assert.equal(db.copy.ar.privacy.title, 'الخصوصية');
+  for (const lang of LANGS) {
+    const doc = html('privacy', lang);
+    const c = db.copy[lang];
+    assert.deepEqual([...doc.matchAll(/<h1[^>]*>([^<]*)<\/h1>/g)].map((m) => m[1]), [c.privacy.title]);
+    // The heading is its one name, so there is no line above it.
+    assert.equal(c.nav.privacy, c.privacy.title);
+    assert.ok(!doc.includes('class="hero__eyebrow"'), `${lang}: a line above the heading says it again`);
+    const title = unescape(doc.match(/<title>([^<]*)<\/title>/)[1]);
+    const description = unescape(doc.match(/<meta name="description" content="([^"]*)">/)[1]);
+    assert.equal(title, c.meta.pages.privacy.title);
+    assert.ok(title.length <= TITLE_ROOM && title.endsWith(`| ${db.profile.name[lang]}`), `${lang}: "${title}" (${title.length})`);
+    assert.ok(description.length > 40 && description.length <= DESCRIPTION_ROOM && description.includes(db.profile.name[lang]), `${lang}: ${description.length}`);
+    for (const text of [title, description]) assert.ok(!/\d/.test(text) && !text.includes('—'), `${lang}: ${text}`);
+  }
+});
+
+test('the privacy page says its facts from the data: his name, his city, the address to write to and the day it changed', () => {
+  for (const lang of LANGS) {
+    const doc = html('privacy', lang);
+    const p = db.profile;
+    const main = doc.slice(doc.indexOf('<main'), doc.indexOf('</main>'));
+    const said = textOf(main);
+    for (const fact of [p.name[lang], p.location.city[lang], p.location.country[lang], db.copy[lang].consent.settings]) assert.ok(said.includes(fact), `${lang}: ${fact}`);
+    // The address is a link, read from the data, and in no paragraph of the copy.
+    assert.equal(main.split(`<a href="mailto:${p.email}" dir="ltr">${p.email}</a>`).length - 1, 2, `${lang}: the address to write to`);
+    assert.ok(!JSON.stringify(db.copy[lang].privacy).includes(p.email), `${lang}: the address is typed into the copy`);
+    // Every placeholder was filled.
+    assert.ok(!/[{}]/.test(said), `${lang}: a placeholder is left: ${said.match(/.{0,20}[{}].{0,20}/)?.[0]}`);
+    // The day it changed, as the site shows a date.
+    assert.ok(main.includes(`<p class="hero__intro hero__updated">${db.copy[lang].privacy.updated} <time datetime="${p.privacyUpdated}">${monthYear(p.privacyUpdated, lang)}</time></p>`), `${lang}: the date`);
+  }
+});
+
+test('the privacy page is short parts with headings, the same parts in both languages, in plain words', () => {
+  for (const lang of LANGS) {
+    const parts = db.copy[lang].privacy.sections;
+    assert.deepEqual(Object.keys(parts), PRIVACY_SECTIONS, `${lang}: the parts`);
+    const doc = html('privacy', lang);
+    assert.deepEqual([...doc.matchAll(/<section class="policy__part" id="([^"]*)" data-reveal>\s*<h2>([^<]*)<\/h2>/g)].map((m) => [m[1], unescape(m[2])]), PRIVACY_SECTIONS.map((id) => [id, parts[id].title]), lang);
+    for (const id of PRIVACY_SECTIONS) {
+      assert.equal(parts[id].body.length, db.copy.en.privacy.sections[id].body.length, `${lang}: ${id} has a different number of paragraphs`);
+      assert.ok(parts[id].body.length <= 3, `${lang}: ${id} is not short`);
+    }
+  }
+  // No figure and no em dash anywhere in its words or the bar's.
+  for (const lang of LANGS) {
+    for (const text of JSON.stringify([db.copy[lang].privacy, db.copy[lang].consent, db.copy[lang].meta.pages.privacy]).match(/"(?:[^"\\]|\\.)*"/g).map((s) => JSON.parse(s))) {
+      assert.ok(!/\d/.test(text) && !text.includes('—'), `${lang}: "${text}"`);
+    }
+  }
+});
+
+/* He is one person, and the page claims nothing the site does not do. */
+test('the privacy page speaks as one person and promises no more than the site does', () => {
+  const words = (lang) => JSON.stringify([db.copy[lang].privacy, db.copy[lang].consent]);
+  // No "we": first person singular, as the rest of the site.
+  assert.ok(!/\b(?:we|our|ours|us)\b/i.test(words('en')), 'en: "we"');
+  assert.ok(!/نحن|لدينا|نستخدم|نحتفظ|نجمع/.test(words('ar')), 'ar: "we"');
+  assert.match(words('en'), /\bI use it\b/);
+  // No law, no retention period, no officer, no reply time.
+  for (const lang of LANGS) {
+    assert.ok(!/GDPR|PDPL|CCPA|comply|complian|regulation|law\b|retain|retention|data protection officer|\bDPO\b|within|business days|hours|days|weeks|months|years/i.test(words(lang)), `${lang}: a promise or a law`);
+    assert.ok(!/قانون|نظام حماية|الامتثال|متوافق|مسؤول حماية|خلال|يوم|ساعة|أسبوع|شهر|سنة/.test(words(lang)), `${lang}: a promise or a law`);
+  }
+  // The tools by their names, in Latin letters in both languages.
+  for (const name of ['Google Analytics', 'Google Tag Manager', 'Cloudflare', 'Google Fonts']) {
+    for (const lang of LANGS) assert.ok(words(lang).includes(name), `${lang}: ${name}`);
+  }
+});
+
+test('the privacy page carries the slim Person node and its trail, and nothing more', () => {
+  for (const lang of LANGS) {
+    const nodes = ldNodes(html('privacy', lang));
+    assert.deepEqual(nodes.map((n) => n['@type']).sort(), ['BreadcrumbList', 'Person', 'WebSite']);
+    const person = nodes.find((n) => n['@type'] === 'Person');
+    assert.deepEqual(Object.keys(person).sort(), Object.keys(ldNodes(html('chat', lang)).find((n) => n['@type'] === 'Person')).sort(), `${lang}: not the slim node`);
+    const trail = nodes.find((n) => n['@type'] === 'BreadcrumbList').itemListElement;
+    assert.deepEqual(trail.map((i) => [i.name, i.item]), [
+      [db.copy[lang].nav.home, `${site}${pagePath('', lang)}`],
+      [db.copy[lang].nav.privacy, `${site}${pagePath('privacy', lang)}`],
+    ]);
+  }
+});

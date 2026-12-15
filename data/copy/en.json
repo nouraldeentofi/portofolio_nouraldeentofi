@@ -35,6 +35,10 @@
       "contact": {
         "title": "Contact and Hire Nour Aldeen Tofi | Frontend & AI Engineer",
         "description": "Hire Nour Aldeen Tofi, frontend and AI engineer in Al Khobar, for a full-time role. He also builds websites and AI automation for businesses. WhatsApp and CV."
+      },
+      "privacy": {
+        "title": "Privacy and Cookies | Nour Aldeen Tofi",
+        "description": "How the site of Nour Aldeen Tofi uses Google Analytics only after you accept, what it keeps in your browser, and how to change your cookie choice."
       }
     },
     "notFound": {
@@ -51,7 +55,8 @@
     "showcase": "Websites",
     "automation": "Automation",
     "chat": "Chat",
-    "contact": "Contact"
+    "contact": "Contact",
+    "privacy": "Privacy"
   },
   "navShort": {
     "home": "Home",
@@ -61,7 +66,8 @@
     "showcase": "Sites",
     "automation": "Auto",
     "chat": "Chat",
-    "contact": "Contact"
+    "contact": "Contact",
+    "privacy": "Privacy"
   },
   "ui": {
     "skipToContent": "Skip to content",
@@ -531,6 +537,80 @@
     "whatsappText": "Hello Nour, I am writing from your website about ",
     "mcpTitle": "For AI assistants",
     "mcpBody": "This site publishes a machine-readable profile and ships an MCP server, so an AI assistant can query my experience, projects, and workflows directly instead of scraping the page."
+  },
+  "privacy": {
+    "title": "Privacy",
+    "lead": "What this site learns about your visit, what it keeps in your browser, and the choices you have.",
+    "updated": "Last changed:",
+    "sections": {
+      "who": {
+        "title": "Who runs this site",
+        "body": [
+          "This is my personal site. I am {name}, an individual, not a company, based in {city}, {country}.",
+          "For any question about your data, write to me at {email}."
+        ]
+      },
+      "analytics": {
+        "title": "Google Analytics, only if you accept",
+        "body": [
+          "If you accept in the cookie bar, the site loads Google Analytics through Google Tag Manager. It tells me which pages are opened, roughly where visitors are (country and city), the kind of device and browser, the page or site you came from, and actions such as a click on a link or a download.",
+          "Google Analytics sets its own cookies in your browser. Google processes this data as the provider of the service.",
+          "I use it to see which pages are useful. I do not sell it, and I do not use it for advertising."
+        ]
+      },
+      "without": {
+        "title": "If you do not accept",
+        "body": [
+          "Until you accept, no analytics script is loaded and no analytics cookie is set. If you decline, it stays that way on every page.",
+          "With scripts turned off in your browser, the cookie bar does not appear and Google Analytics is never loaded."
+        ]
+      },
+      "device": {
+        "title": "What stays in your browser",
+        "body": [
+          "The site remembers a few choices in your browser's local storage: light or dark mode, the language you picked with the language switch, and your cookie choice. They stay on your device and are never sent to me."
+        ]
+      },
+      "hosting": {
+        "title": "Hosting",
+        "body": [
+          "The site is served by Cloudflare. Like any host, Cloudflare processes your IP address and the technical data of each request in order to deliver the pages."
+        ]
+      },
+      "fonts": {
+        "title": "Fonts",
+        "body": [
+          "The typefaces come from Google Fonts, so your browser asks Google's servers for them. Like any server, they receive your IP address and the technical data of that request."
+        ]
+      },
+      "contact": {
+        "title": "When you write to me",
+        "body": [
+          "When you write to me on WhatsApp or by email, or call me, I receive what you choose to send or say, and I use it to reply to you."
+        ]
+      },
+      "copies": {
+        "title": "Client websites on this domain",
+        "body": [
+          "The client websites shown at addresses under this domain are their owners' websites, with their own practices. This page covers the pages of my portfolio only."
+        ]
+      },
+      "choices": {
+        "title": "Your choices",
+        "body": [
+          "You can change your cookie choice at any time with the {settings} button at the foot of every page.",
+          "If you accepted and later decline, the analytics script is not loaded again on the pages you open next. The cookies it has already set can be cleared in your browser's settings.",
+          "You can also write to me at {email} to ask what I hold about you, or to have it deleted."
+        ]
+      }
+    }
+  },
+  "consent": {
+    "label": "Cookie choice",
+    "text": "If you accept, Google Analytics shows me which pages of this site are useful, and sets cookies to do so.",
+    "accept": "Accept",
+    "decline": "Decline",
+    "settings": "Cookie settings"
   },
   "footer": {
     "tagline": "Built as a static site with no framework, so every word is readable by people and machines alike.",

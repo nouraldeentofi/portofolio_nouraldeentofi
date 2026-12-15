@@ -3,7 +3,8 @@
  *
  * This file never renders content — every word on the site is already in the
  * HTML before JavaScript runs. Everything here is enhancement: theme, motion,
- * and the workflow background.
+ * the workflow background, and the cookie choice, which shows a bar that is
+ * already in the page and loads Google Analytics only once it is accepted.
  *
  * Navigation is deliberately absent: the phone tab bar and the desktop nav are
  * both plain links, so they work with scripts disabled.
@@ -16,6 +17,9 @@ import {
   initHeader,
   initTranscript,
 } from './motion.js';
+import {
+  initConsent,
+} from './consent.js';
 import { createWorkflowBackground } from './workflow-bg.js';
 
 /* ----------------------------------------------------------------- theme */
@@ -206,7 +210,8 @@ const run = (part) => {
   }
 };
 
-[initTheme, initLang, initPortrait, initFilters, initDialogs, initDiagrams, initHeader, initReveal, initCounters, initSpine, initTranscript].forEach(run);
+// The cookie choice first, so an accepted tag starts as early as it can.
+[initConsent, initTheme, initLang, initPortrait, initFilters, initDialogs, initDiagrams, initHeader, initReveal, initCounters, initSpine, initTranscript].forEach(run);
 
 // Every hero carries a variant of the workflow animation, the page's own
 // metaphor in the shared visual language. One instance per canvas.

@@ -401,6 +401,9 @@
 
 .hero__stack span { unicode-bidi: isolate; }
 
+/* The day the privacy page last changed: a quiet line under its lead. */
+.hero__updated { font-size: 0.92rem; }
+
 /* The note belongs to the paragraph above it, so the gap between them closes. */
 .hero__intro:has(+ .hero__note) { margin-block-end: var(--space-4); }
 
@@ -459,6 +462,100 @@
   padding: 0;
 }
 
+/* The control that reopens the cookie bar reads as one more footer link. */
+.footer__button {
+  font: inherit;
+  color: var(--dim);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+.footer__button:hover { text-decoration-thickness: 2px; }
+
+/* ---------- the cookie choice ---------- */
+
+/* The bar is in the HTML of every page with `hidden`; consent.js shows it
+   while no choice is stored. It floats at the foot of the screen, above the
+   phone tab bar and never over it (responsive.css), and is not modal: the
+   page behind it stays usable and focus is never held in it. While it is
+   shown the script sets `--consent-space` to its height, and the page gains
+   that much room at its foot, so the bar never covers the last lines or a
+   link that has focus. */
+.consent {
+  position: fixed;
+  inset-inline: 0;
+  inset-block-end: 0;
+  z-index: 49;
+  padding-inline: var(--gutter);
+  padding-block: var(--space-3) calc(var(--space-3) + env(safe-area-inset-bottom, 0px));
+  /* Only the card takes clicks; the strip around it lets them through. */
+  pointer-events: none;
+}
+
+.consent[hidden] { display: none; }
+
+.consent__inner {
+  pointer-events: auto;
+  max-inline-size: 760px;
+  margin-inline: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+  padding: var(--space-4) var(--space-5);
+  background: var(--panel);
+  color: var(--fg);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+/* Focus moves to the bar when the footer's control reopens it: the ring is
+   drawn on the card, not on the invisible strip around it. */
+.consent:focus { outline: none; }
+.consent:focus-visible .consent__inner { outline: 3px solid var(--lime); outline-offset: 3px; }
+
+.consent__text {
+  flex: 1 1 20rem;
+  font-size: 0.92rem;
+}
+
+.consent__text a { font-weight: 700; white-space: nowrap; }
+
+.consent__actions {
+  display: flex;
+  gap: var(--space-3);
+  flex: 0 0 auto;
+}
+
+/* Accept and decline in one weight, one colour and one size: neither is
+   the button the eye is led to. */
+.consent__button {
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  min-block-size: 44px;
+  padding-block: var(--space-2);
+  padding-inline: var(--space-5);
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--line-strong);
+  background: var(--glass);
+  color: var(--fg);
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .consent__button:hover { border-color: var(--lime); color: var(--lime); }
+}
+
+html { scroll-padding-block-end: var(--consent-space, 0px); }
+body { padding-block-end: var(--consent-space, 0px); }
+
 /* =====================================================================
    Responsive
    ===================================================================== */
@@ -495,8 +592,8 @@
   /* The header nav would only repeat the tab bar. */
   .site-nav { display: none; }
 
-  /* leave room for the tab bar */
-  body { padding-block-end: calc(56px + env(safe-area-inset-bottom, 0px)); }
+  /* leave room for the tab bar, and for the cookie bar above it while it is shown */
+  body { padding-block-end: calc(56px + env(safe-area-inset-bottom, 0px) + var(--consent-space, 0px)); }
   .site-footer { margin-block-end: 0; }
 }
 

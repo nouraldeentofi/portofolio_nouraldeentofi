@@ -211,9 +211,15 @@ export function loadDb(dir = 'data') {
   if (!isCalendarDay(profile.updated)) {
     throw new Error('profile.json: "updated" must be a real day written as YYYY-MM-DD');
   }
+  // The day the privacy page last changed what it says, set by hand. The
+  // page prints it under its heading.
+  if (!isCalendarDay(profile.privacyUpdated)) {
+    throw new Error('profile.json: "privacyUpdated" must be a real day written as YYYY-MM-DD');
+  }
 
-  // The Google tag ID is pasted straight into a script tag, so it has to be
-  // exactly an ID and nothing else.
+  // The Google tag ID travels on the cookie bar of every page, and the
+  // browser builds the address of a Google script from it once the visitor
+  // accepts (assets/js/consent.js), so it has to be exactly an ID.
   const tag = profile.analytics?.tag;
   if (tag != null && !/^(G|GTM)-[A-Z0-9]{4,}$/.test(tag)) {
     throw new Error(`profile.json: analytics.tag "${tag}" is not a Google tag ID (GTM-XXXXXXX or G-XXXXXXXXXX)`);

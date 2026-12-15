@@ -7,6 +7,18 @@
  */
 export const PAGES = ['', 'about', 'work', 'projects', 'showcase', 'automation', 'chat', 'contact'];
 
+/**
+ * The pages that are built like the pages of the navigation, in both
+ * languages, with the same head and the same place in the sitemap, but have
+ * no place in the navigation or in the phone tab bar: each is linked from the
+ * footer of every page instead. The privacy page.
+ *
+ * Kept apart from `PAGES` because the header, the tab bar and the "Start
+ * here" list of llms.txt walk that list, and none of them should carry it.
+ * The build, the sitemap and validate walk both (`sitePages` in site.mjs).
+ */
+export const FOOTER_PAGES = ['privacy'];
+
 export const LANGS = ['en', 'ar'];
 
 /**

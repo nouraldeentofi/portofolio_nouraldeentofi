@@ -58,6 +58,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nouraldeentofi.com/en/contact"/>
   </url>
   <url>
+    <loc>https://nouraldeentofi.com/en/privacy</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nouraldeentofi.com/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nouraldeentofi.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nouraldeentofi.com/en/privacy"/>
+  </url>
+  <url>
     <loc>https://nouraldeentofi.com/en/projects/circle</loc>
     <lastmod>2026-12-13</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://nouraldeentofi.com/en/projects/circle"/>
@@ -350,6 +357,13 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://nouraldeentofi.com/en/contact"/>
     <xhtml:link rel="alternate" hreflang="ar" href="https://nouraldeentofi.com/contact"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://nouraldeentofi.com/en/contact"/>
+  </url>
+  <url>
+    <loc>https://nouraldeentofi.com/privacy</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://nouraldeentofi.com/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://nouraldeentofi.com/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://nouraldeentofi.com/en/privacy"/>
   </url>
   <url>
     <loc>https://nouraldeentofi.com/projects/circle</loc>

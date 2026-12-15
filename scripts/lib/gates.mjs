@@ -329,6 +329,31 @@ export function lastmodProblems(xml, state, pages, site) {
 export const fingerprintedImages = (html) => [...html.matchAll(/\/assets\/img\/[^"'\s<>)?]*\?[^"'\s<>)]*/g)].map(([hit]) => hit);
 
 /**
+ * What in a page of the main site would reach Google before the visitor has
+ * accepted the cookie bar, as short descriptions: empty when there is nothing.
+ *
+ * A script, a frame, an image or a link (a preconnect, say) whose address is
+ * on Google Tag Manager or Google Analytics, and an inline script that starts
+ * the tag's `dataLayer` or `gtag`. The id of the tag may travel in the page
+ * as data (`data-tag` on the bar); only assets/js/consent.js turns it into a
+ * script, and only for a visitor who has accepted. The words "Google Tag
+ * Manager" in a sentence are not an address and do not count.
+ */
+const GOOGLE_TAG_HOSTS = /(?:www\.)?(?:googletagmanager\.com|google-analytics\.com)/i;
+
+export function googleBeforeConsent(html) {
+  const hits = [];
+  for (const [, name, address] of html.matchAll(/<(script|iframe|img|link)\b[^>]*?\b(?:src|href)="([^"]*)"[^>]*>/gi)) {
+    if (GOOGLE_TAG_HOSTS.test(address)) hits.push(`a ${name.toLowerCase()} from ${address}`);
+  }
+  for (const [, attrs, body] of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
+    if (/\bsrc=|application\/ld\+json/i.test(attrs)) continue;
+    if (/\bdataLayer\b|\bgtag\s*\(/.test(body)) hits.push('an inline script that starts dataLayer or gtag');
+  }
+  return hits;
+}
+
+/**
  * The family name misspelled, as a whole word.
  *
  * The lookarounds matter: "توفير" (saving) is an ordinary word in the copy

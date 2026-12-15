@@ -14,7 +14,7 @@
  * from the same data and the state it wrote, every file comes out the same.
  */
 
-import { PAGES, LANGS, buildSitemap, pagePath } from './sitemap.mjs';
+import { PAGES, FOOTER_PAGES, LANGS, buildSitemap, pagePath } from './sitemap.mjs';
 import { LASTMOD_FILE, stampPages, pageDates, latestChange, serializeState } from './lastmod.mjs';
 import { detailPages, detailIndexable, servicePages } from './details.mjs';
 import { hostedEntries } from './hosting.mjs';
@@ -35,20 +35,27 @@ import { buildTranscript } from './transcript.mjs';
 export const pageFile = (page, lang) => `${lang === 'ar' ? '' : 'en/'}${page === '' ? 'index' : page}.html`;
 
 /**
- * Every page that has an address in both languages: the navigation, then
- * the detail pages, then the service pages. The sitemap lists those of them
- * meant for search (`listedPages`).
+ * The pages written from a template of their own (`TEMPLATES` in pages.mjs):
+ * the navigation, then the pages linked from the footer (the privacy page).
  */
-export const sitePages = (db) => [...PAGES, ...detailPages(db).map((d) => d.page), ...servicePages(db).map((d) => d.page)];
+export const fixedPages = () => [...PAGES, ...FOOTER_PAGES];
+
+/**
+ * Every page that has an address in both languages: the navigation, the
+ * pages linked from the footer, then the detail pages, then the service
+ * pages. The sitemap lists those of them meant for search (`listedPages`).
+ */
+export const sitePages = (db) => [...fixedPages(), ...detailPages(db).map((d) => d.page), ...servicePages(db).map((d) => d.page)];
 
 /**
  * The pages meant for search, which the sitemap lists and the dates follow:
  * every page of `sitePages` but the page of a client site whose copy is kept
  * out of search (`detailIndexable`). That page carries noindex instead.
- * Every service page is meant to be found: it is about his own work.
+ * Every service page is meant to be found: it is about his own work. So is
+ * the privacy page: someone who looks for how the site treats a visit finds it.
  */
 export const listedPages = (db) => [
-  ...PAGES,
+  ...fixedPages(),
   ...detailPages(db).filter((d) => detailIndexable(db, d)).map((d) => d.page),
   ...servicePages(db).map((d) => d.page),
 ];
@@ -71,7 +78,7 @@ export function buildSite(db) {
   };
 
   for (const lang of LANGS) {
-    for (const page of PAGES) {
+    for (const page of fixedPages()) {
       let html = TEMPLATES[page](db, lang);
 
       // The chat page carries a crawlable transcript of the conversation.

@@ -16,7 +16,7 @@ import { buildApiProfile, buildApiProjects, buildResumeJson } from '../scripts/l
 import { TEMPLATES, notFound, buildRedirects } from '../scripts/lib/pages.mjs';
 import { headMeta, aboutFaq, contactLinks } from '../scripts/lib/blocks.mjs';
 import { buildTranscript } from '../scripts/lib/transcript.mjs';
-import { PAGES, LANGS } from '../scripts/lib/sitemap.mjs';
+import { PAGES, FOOTER_PAGES, LANGS } from '../scripts/lib/sitemap.mjs';
 import { GENERATED_FOLDERS } from '../scripts/lib/details.mjs';
 import { buildDetailPages } from '../scripts/lib/pages.mjs';
 import { toScriptTag, profileModified } from '../scripts/lib/jsonld.mjs';
@@ -114,8 +114,9 @@ test('every file and folder at the root of the repository is either the site or 
 
   const hosting = JSON.parse(readFileSync('data/hosting.json', 'utf8'));
   const site = new Set([
-    // The pages, in both languages, and what the build writes beside them.
-    ...PAGES.map((p) => `${p === '' ? 'index' : p}.html`),
+    // The pages, in both languages, the privacy page among them, and what
+    // the build writes beside them.
+    ...[...PAGES, ...FOOTER_PAGES].map((p) => `${p === '' ? 'index' : p}.html`),
     '404.html', 'en', 'api', 'cv', 'resume', 'profile', 'llms.txt', 'llms-full.txt', 'sitemap.xml',
     // One page for each project, each automation system and each client site,
     // and one for each service.

@@ -26,7 +26,7 @@ import {
 } from './details.mjs';
 
 const e = escapeHtml;
-const PAGE_KEY = { '': 'home', about: 'about', work: 'work', projects: 'projects', showcase: 'showcase', automation: 'automation', chat: 'chat', contact: 'contact' };
+const PAGE_KEY = { '': 'home', about: 'about', work: 'work', projects: 'projects', showcase: 'showcase', automation: 'automation', chat: 'chat', contact: 'contact', privacy: 'privacy' };
 
 /* Which whole-page background each page runs — one visual family, one
    metaphor per page. */
@@ -144,11 +144,17 @@ ${nav}
  * The year comes from the build's own date (`db.build.modified`, see
  * scripts/build.mjs), not from the clock, so the same data always gives the
  * same page. Rendered without a build date, the line simply has no year.
+ *
+ * The last two links are the privacy page, which is in no navigation and is
+ * reached from here on every page, and the control that reopens the cookie
+ * bar (`consentSettings` in blocks.mjs). `here` marks the privacy link on
+ * the privacy page itself, and nothing on the 404.
  */
-function footer(db, lang) {
+function footer(db, lang, here = {}) {
   const c = db.copy[lang];
   const year = db.build?.modified?.slice(0, 4);
   const alt = otherName(db, lang);
+  const settings = B.consentSettings(db, lang);
 
   return `  <footer class="site-footer">
     <div class="container site-footer__inner">
@@ -160,6 +166,7 @@ function footer(db, lang) {
         <li><a href="${asset('llms.txt')}" target="_blank" rel="noopener">llms.txt${newTabHint(c.ui.opensInNewTab)}</a></li>
         <li><a href="${asset('api/resume.json')}" target="_blank" rel="noopener">resume.json${newTabHint(c.ui.opensInNewTab)}</a></li>
         <li><a href="mailto:${e(db.profile.email)}">${e(c.ui.emailMe)}</a></li>
+        <li><a href="${rel('privacy', lang)}"${here.page === 'privacy' ? ' aria-current="page"' : ''}>${e(c.nav.privacy)}</a></li>${settings ? `\n        ${settings}` : ''}
       </ul>
     </div>
   </footer>`;
@@ -215,6 +222,10 @@ function portraitDialog(db, lang) {
  * the list page it belongs to, which decides the navigation mark, the
  * background and the stylesheets, and hands its own head in through
  * `opts.meta` and `opts.nodes` (see `headMeta` and `headLd` in blocks.mjs).
+ *
+ * The cookie bar (`consentBar` in blocks.mjs) comes straight after the skip
+ * link, outside `<main>`: a keyboard or screen reader user meets it before
+ * the header, while on screen it floats at the foot. It ships hidden.
  */
 function shell(db, page, lang, main, opts = {}) {
   const c = db.copy[lang];
@@ -278,12 +289,13 @@ ${B.headLd(db, page, lang, opts)}
 <body>
 <canvas class="site-bg" data-workflow data-variant="${PAGE_VARIANT[section] ?? 'drift'}" aria-hidden="true"></canvas>
 <a class="skip-link" href="#main">${e(c.ui.skipToContent)}</a>
+${B.consentBar(db, lang)}
 ${header(db, page, lang, here)}
 <main id="main">
 <div class="page-spine" aria-hidden="true"><span class="page-spine__fill"></span></div>
 ${main}
 </main>
-${footer(db, lang)}
+${footer(db, lang, here)}
 ${mobileTabs(db, lang, here)}
 ${portraitDialog(db, lang)}
 <script src="${assetV(db, 'assets/js/main.js')}" type="module" onerror="document.documentElement.classList.remove('js')"></script>${
@@ -707,6 +719,33 @@ ${section('transcript', null, c.chat.transcriptTitle, c.chat.transcriptNote, `  
   return shell(db, 'chat', lang, main);
 }
 
+/**
+ * The privacy page: what the site learns about a visit, what stays in the
+ * browser, and the choices a visitor has. In no navigation: the footer of
+ * every page and the cookie bar link to it. Its heading is its nav label, so
+ * there is no line above it, and under the lead is the day it last changed
+ * (`privacyUpdated` in data/profile.json). Every fact it names about him,
+ * his name, his city and the address to write to, is read from the data.
+ */
+function privacy(db, lang) {
+  const c = db.copy[lang];
+
+  const main = `${heroBlock({
+    eyebrow: eyebrowOf(db, lang, 'privacy'),
+    heading: c.privacy.title,
+    headline: c.privacy.lead,
+    facts: B.privacyUpdated(db, lang),
+  })}
+
+  <section class="section">
+    <div class="container">
+${B.privacyBody(db, lang)}
+    </div>
+  </section>`;
+
+  return shell(db, 'privacy', lang, main);
+}
+
 /* ---------------------------------------------------------- detail pages */
 
 /**
@@ -923,5 +962,5 @@ export function buildRedirects(db) {
   ].map((r) => ({ ...r, html: redirectStub(r.target, r.label, r.canonical) }));
 }
 
-export const TEMPLATES = { '': home, about, work, projects, showcase, automation, chat, contact };
+export const TEMPLATES = { '': home, about, work, projects, showcase, automation, chat, contact, privacy };
 export { notFound };

@@ -53,7 +53,7 @@ Every fact appears in `data/` exactly once:
 
 | File | Holds |
 |---|---|
-| `data/profile.json` | Identity, contact, the `sameAs` link graph, availability |
+| `data/profile.json` | Identity, contact, the `sameAs` link graph, availability, the Google tag (`analytics.tag`) and the day the privacy page last changed (`privacyUpdated`, set by hand) |
 | `data/experience.json` | Employment, newest first; roles at one employer stay adjacent. Freelance work under his own name carries `selfEmployed: true` and a `{ en, ar }` label as its `company`: it names no employer in the structured data (`companyName` in `scripts/lib/experience.mjs`) |
 | `data/projects.json` | Products and applications; `headline` is the search line of its page, `workflow` names the n8n workflow that is its engine, `showcase` names a segment of the websites page (`people`, `companies` or `shops`) to show the project there as well, as the first card of the page and under that segment in the filter, as a card that leads to its project page (Circle today). The filter of that page counts it with the other cards, but it adds no site: `db.showcase.sites` stays eighteen, and so does every figure and every list of sites he built |
 | `data/workflows.json` | n8n automation systems: status, audience, curated flow, canvas screenshot, `headline` |
@@ -156,6 +156,26 @@ These are not style preferences — `npm test` and `npm run validate` fail on th
   `validate` fails on any it finds outside inline code comments.
 - The same goes for the public files written by hand, `robots.txt`, `humans.txt` and
   `mcp/README.md`: `validate` reads them for em dashes as it reads the pages.
+- **No page loads Google before the visitor accepts.** No head names a Google script or
+  starts a `dataLayer`: the tag id (`analytics.tag`) rides on the cookie bar as `data-tag`,
+  and `assets/js/consent.js` loads it only when the choice stored in localStorage under
+  `nt-analytics-consent` is `accepted`. The bar is `consentBar` in `scripts/lib/blocks.mjs`,
+  written into every page of the main site (the 404 pages included) with `hidden`, right
+  after the skip link: its sentence, the link to the privacy page and both buttons (one
+  weight, neither chosen) are in the HTML, and the script only shows it while no choice is
+  stored. The footer's "Cookie settings" control reopens it, and ships hidden too. The
+  copies under `sites/`, `gallery/`, `motion-studio/` and `umrah-guide/` carry no bar.
+  `validate` fails on a page with a script, frame or link from Google Tag Manager or
+  Google Analytics, or an inline `dataLayer` or `gtag` start (`googleBeforeConsent` in
+  `scripts/lib/gates.mjs`).
+- **The privacy page says only what the site does.** `/privacy` and `/en/privacy` are in
+  `FOOTER_PAGES` (`scripts/lib/sitemap.mjs`): built, listed and dated like the pages of
+  the navigation, linked from every footer and from the bar, and in no navigation, tab
+  bar or llms "Start here". Its words are `privacy` in the copy; his name, city and email
+  are put in from the profile, never typed; its date is `privacyUpdated`. It claims no
+  law, no retention period, no officer and no reply time. Anything new the site keeps in
+  the browser, sends, or loads from another host goes on that page first: a test counts
+  what the scripts keep in localStorage.
 - **Structured data says only what its page shows.** The Person node is slim on every page
   (name, title, address, portrait, profiles) and a page adds only what a visitor can read
   there: the phone number on contact, the certificates on experience, the skills on about

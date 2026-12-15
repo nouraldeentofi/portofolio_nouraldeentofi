@@ -127,6 +127,20 @@
     background: linear-gradient(90deg, var(--lime), var(--mint));
   }
 
+  /* ---------- the cookie choice ---------- */
+
+  /* Above the tab bar, never over it: the bar is its tallest tab (above)
+     and its top border, then the safe area. The two buttons share the
+     width, one as wide as the other. */
+  .consent {
+    inset-block-end: calc(61px + env(safe-area-inset-bottom, 0px));
+    padding-block: var(--space-2);
+  }
+
+  .consent__inner { padding: var(--space-4); }
+  .consent__actions { flex: 1 1 100%; }
+  .consent__button { flex: 1 1 0; }
+
   /* ---------- chat ---------- */
 
   /* The chat is the page on a phone — give it real height. `svh` measures the

@@ -1396,3 +1396,22 @@
   color: var(--accent-ink);
   background: linear-gradient(135deg, var(--lime), var(--mint));
 }
+
+/* ---------- the privacy page ---------- */
+
+/* Short parts, each a heading and a paragraph or two, at the measure of
+   running text. The headings are smaller than a section's: they are parts
+   of one page, not sections of the site. */
+.policy {
+  display: grid;
+  gap: var(--space-7);
+  max-inline-size: var(--measure);
+}
+
+.policy__part h2 {
+  font-size: clamp(1.2rem, 1.1rem + 0.6vw, 1.5rem);
+  margin-block-end: var(--space-3);
+}
+
+.policy__part p { color: var(--dim); font-size: 1.02rem; }
+.policy__part p + p { margin-block-start: var(--space-3); }

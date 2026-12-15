@@ -81,6 +81,8 @@
   "_ogImageNote": "The 1200×630 share card, emitted as og:image / twitter:image so links unfurl with a real preview. Wider than the portrait and captioned, so it stays the share image rather than the photo. Made by `npm run og` from scripts/og/og.html, with its words taken from this file: never edit the PNG, and keep its name.",
   "updated": "2026-12-09",
   "_updatedNote": "The day the facts of his identity last changed: name, title, links, portrait, location. Set by hand, and only when one of those changes. It is the dateModified of the ProfilePage on the home page, so it must not move just because the site was rebuilt.",
+  "privacyUpdated": "2026-12-15",
+  "_privacyUpdatedNote": "The day the privacy page (/privacy, /en/privacy) last changed what it says: what the site collects, who processes it, what stays in the browser and the choices a visitor has. Set by hand when one of those changes, never because of a rebuild. The page prints it under its heading.",
   "email": "nouraldeentofi@gmail.com",
   "phone": "+966547972944",
   "site": "https://nouraldeentofi.com",

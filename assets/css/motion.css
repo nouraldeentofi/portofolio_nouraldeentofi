@@ -212,6 +212,10 @@ main { position: relative; }
   to { opacity: 1; transform: none; }
 }
 
+/* The cookie bar rises into place once, each time it is shown. With reduced
+   motion it simply appears (below). */
+.consent__inner { animation: nt-rise 0.45s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+
 /* ------------------------------------------------------- reduced motion */
 
 @media (prefers-reduced-motion: reduce) {
@@ -228,7 +232,8 @@ main { position: relative; }
   .js .hero__actions,
   .js .hero__eyebrow,
   .timeline__item--current::before,
-  .proof__value {
+  .proof__value,
+  .consent__inner {
     animation: none;
   }
   .page-spine__fill { transition: none; }

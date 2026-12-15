@@ -10,7 +10,7 @@
 
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { loadDb } from './lib/load.mjs';
-import { PAGES, LANGS, pagePath } from './lib/sitemap.mjs';
+import { PAGES, FOOTER_PAGES, LANGS, pagePath } from './lib/sitemap.mjs';
 import { GENERATED_FOLDERS, detailPages, detailIndexable, staleDetailFiles, servicePages } from './lib/details.mjs';
 import { pageFile } from './lib/site.mjs';
 import {
@@ -28,6 +28,7 @@ import {
   lastmodProblems,
   robotsProblems,
   serviceMarkupProblems,
+  googleBeforeConsent,
 } from './lib/gates.mjs';
 import { ROBOTS_INDEXABLE, ROBOTS_NOINDEX } from './lib/blocks.mjs';
 import { LASTMOD_FILE, parseState } from './lib/lastmod.mjs';
@@ -62,9 +63,10 @@ function toFile(target) {
 }
 
 /**
- * Every page the build writes, in both languages: the navigation, the 404,
- * one page for each project, system and client site, and one for each
- * service. `detail` is the entry from details.mjs for a project, a system or
+ * Every page the build writes, in both languages: the navigation, the pages
+ * linked from the footer (the privacy page), the 404, one page for each
+ * project, system and client site, and one for each service. `detail` is
+ * the entry from details.mjs for a project, a system or
  * a site, and `service` the entry for a service; both are undefined for the
  * rest. `listed` is false for a page kept out of search with the copy of its
  * site (`detailIndexable`).
@@ -73,7 +75,7 @@ function pageFiles(db) {
   const details = detailPages(db);
   const services = servicePages(db);
   return LANGS.flatMap((lang) => [
-    ...[...PAGES, '404'].map((page) => ({ lang, page, file: pageFile(page, lang), listed: page !== '404' })),
+    ...[...PAGES, ...FOOTER_PAGES, '404'].map((page) => ({ lang, page, file: pageFile(page, lang), listed: page !== '404' })),
     ...details.map((detail) => ({ lang, page: detail.page, file: pageFile(detail.page, lang), detail, listed: detailIndexable(db, detail) })),
     ...services.map((service) => ({ lang, page: service.page, file: pageFile(service.page, lang), service, listed: true })),
   ]);
@@ -230,6 +232,11 @@ export function checkAll({ pages } = {}) {
 
     // 8i: a picture has one address, with no fingerprint (see load.mjs).
     for (const hit of fingerprintedImages(html)) fail(`${file}: the image "${hit}" carries a query string: a picture has one address`);
+
+    // 8k: nothing reaches Google before the visitor accepts. The tag id rides
+    // on the cookie bar as data, and assets/js/consent.js loads it only for
+    // "accepted" (`googleBeforeConsent`).
+    for (const hit of googleBeforeConsent(html)) fail(`${file}: ${hit} loads Google before the visitor has accepted the cookie bar`);
 
     // 8a — pages are named by their clean address, never the .html one.
     //

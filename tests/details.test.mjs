@@ -17,7 +17,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import vm from 'node:vm';
 import { loadDb } from '../scripts/lib/load.mjs';
-import { PAGES, LANGS, pagePath, X_DEFAULT } from '../scripts/lib/sitemap.mjs';
+import { PAGES, FOOTER_PAGES, LANGS, pagePath, X_DEFAULT } from '../scripts/lib/sitemap.mjs';
 import { buildSite, sitePages, listedPages, pageFile } from '../scripts/lib/site.mjs';
 import {
   DETAIL_FOLDERS,
@@ -494,7 +494,7 @@ test('no two pages share a title or a description', () => {
       seen[kind].set(value, at);
     }
   }
-  assert.equal(seen.title.size, (PAGES.length + details.length + services.length) * LANGS.length);
+  assert.equal(seen.title.size, (PAGES.length + FOOTER_PAGES.length + details.length + services.length) * LANGS.length);
 });
 
 /* One address per page, everywhere a crawler looks, and each language
@@ -1555,7 +1555,7 @@ test('the sitemap, the llms files and the API all name every detail page', () =>
   const api = buildApiProjects(db);
 
   // Every page meant for search in both languages, then the copies of other sites that are meant to be found.
-  assert.equal((sitemap.match(/<url>/g) ?? []).length, (PAGES.length + details.length + services.length - unlisted.size) * LANGS.length + hostedEntries(db.hosting).length);
+  assert.equal((sitemap.match(/<url>/g) ?? []).length, (PAGES.length + FOOTER_PAGES.length + details.length + services.length - unlisted.size) * LANGS.length + hostedEntries(db.hosting).length);
   assert.ok(!sitemap.includes('.html'));
 
   const section = short.slice(short.indexOf('## A page for each project, system and website'), short.indexOf('## Projects'));

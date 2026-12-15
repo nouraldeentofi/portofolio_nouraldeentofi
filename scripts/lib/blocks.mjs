@@ -8,7 +8,7 @@
 import { escapeHtml, extAttrs, newTabHint, linkifyPeople } from './render.mjs';
 import * as ld from './jsonld.mjs';
 import { flowDiagram, flowOrder } from './diagram.mjs';
-import { pagePath, X_DEFAULT } from './sitemap.mjs';
+import { PAGES, pagePath, X_DEFAULT } from './sitemap.mjs';
 import { byCompany, companyName } from './experience.mjs';
 import { homeOffers as offersOf, automationServices as servicesOf, websitePrices, PRICES_ANCHOR } from './offers.mjs';
 import { phoneDisplay, whatsappUrl, whatsappFirst } from './contact.mjs';
@@ -45,7 +45,7 @@ const href = pagePath;
  */
 export const yearOf = (y, lang) => (y && typeof y === 'object' ? y[lang] : y);
 
-const PAGE_KEY = { '': 'home', about: 'about', work: 'work', projects: 'projects', showcase: 'showcase', automation: 'automation', chat: 'chat', contact: 'contact' };
+const PAGE_KEY = { '': 'home', about: 'about', work: 'work', projects: 'projects', showcase: 'showcase', automation: 'automation', chat: 'chat', contact: 'contact', privacy: 'privacy' };
 
 /* Words, not a dash: "2025-01 to 2026-11", and "حتى الآن" with no "إلى" in front of it. */
 export function period(start, end, c) {
@@ -126,19 +126,10 @@ export { tagsOf };
 /* ------------------------------------------------------------------ head */
 
 /*
- * Google Analytics, once a measurement ID is set in profile.json. The tag
- * only measures; it renders nothing, so every page reads the same without it.
+ * Google Analytics is not in the head. No page names a Google script: the
+ * id of the tag rides on the cookie bar (`consentBar`), and
+ * assets/js/consent.js loads it only once the visitor has accepted.
  */
-const analyticsTags = (db) => {
-  const id = db.profile.analytics?.tag;
-  if (!id) return [];
-  const boot = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());`;
-  // Analytics hands out one of two snippets. A GTM- tag is a container that
-  // already knows which stream it reports to; a bare G- ID has to be named.
-  return id.startsWith('GTM-')
-    ? [`<script async src="https://www.googletagmanager.com/gtm.js?id=${id}"></script>`, `<script>${boot}</script>`]
-    : [`<script async src="https://www.googletagmanager.com/gtag/js?id=${id}"></script>`, `<script>${boot}gtag('config','${id}');</script>`];
-};
 
 /**
  * What a page that may be shown in search allows Google to show of it: a
@@ -217,8 +208,8 @@ export function headMeta(db, page, lang, { noindex = false, listed = true, meta 
           `<link rel="alternate" hreflang="x-default" href="${base(db)}${href(page, X_DEFAULT)}">`,
         ]),
     // The pages of the navigation are about him. A detail page is about a
-    // thing he made.
-    `<meta property="og:type" content="${meta ? 'website' : 'profile'}">`,
+    // thing he made, and the privacy page about the site itself.
+    `<meta property="og:type" content="${meta || !PAGES.includes(page) ? 'website' : 'profile'}">`,
     // One site name on every page in both languages, the same one the WebSite
     // node gives: Google reads it from here and will not choose between two.
     `<meta property="og:site_name" content="${e(db.profile.name.en)}">`,
@@ -242,7 +233,6 @@ export function headMeta(db, page, lang, { noindex = false, listed = true, meta 
         ]
       : [`<meta name="twitter:card" content="summary">`]),
     `<meta name="author" content="${e(db.profile.name[lang])}">`,
-    ...analyticsTags(db),
   ].join('\n');
 }
 
@@ -275,6 +265,8 @@ export function headLd(db, page, lang, { pageLd = true, nodes = null } = {}) {
     automation: [ld.workflowsLd(db, lang)],
     contact: [ld.contactPageLd(db, lang)],
     chat: [],
+    // The privacy page: the slim Person node and the trail, nothing more.
+    privacy: [],
   }[page] ?? [];
 
   return ld.toScriptTag(...site, ld.breadcrumbLd(page, lang, db), ...extra);
@@ -1802,3 +1794,96 @@ ${row('/api/resume.json', 'resume.json', 'JSON Resume standard')}
 </ul>
 <pre><code>${e(snippet)}</code></pre>`;
 }
+
+/* ---------------------------------------------------------- cookie choice */
+
+/**
+ * The cookie bar, written into every page of the main site with `hidden`.
+ *
+ * No JavaScript renders a word of it: its sentence, the link to the privacy
+ * page and both buttons are in the HTML, and assets/js/consent.js only
+ * removes `hidden` while no choice is stored, keeps the choice, and loads the
+ * Google tag for "accepted". The id of the tag travels here as data
+ * (`data-tag`), so the page itself names no Google script. With scripts off
+ * the bar stays hidden and nothing is loaded, which is the right outcome.
+ *
+ * The two buttons are of one weight, and neither is the default: nothing is
+ * chosen until the visitor chooses. The bar is a labelled region, not a
+ * dialog: it holds no focus, and `tabindex="-1"` only lets the footer's
+ * control move focus to it when it reopens it.
+ *
+ * Without a tag in the data there is nothing to ask about, so there is no bar.
+ */
+export function consentBar(db, lang) {
+  const tag = db.profile.analytics?.tag;
+  if (!tag) return '';
+  const c = db.copy[lang];
+  return `<div class="consent" id="consent" role="region" aria-label="${e(c.consent.label)}" tabindex="-1" data-tag="${e(tag)}" hidden>
+  <div class="consent__inner">
+    <p class="consent__text">${e(c.consent.text)} <a href="${href('privacy', lang)}">${e(c.nav.privacy)}</a></p>
+    <div class="consent__actions">
+      <button class="consent__button" type="button" data-consent-choice="accepted">${e(c.consent.accept)}</button>
+      <button class="consent__button" type="button" data-consent-choice="declined">${e(c.consent.decline)}</button>
+    </div>
+  </div>
+</div>`;
+}
+
+/**
+ * The control in the footer that reopens the bar, so a choice can be changed
+ * on any page. It ships `hidden` as the bar does: without the script it
+ * would be a button that does nothing. Nothing when there is no bar.
+ */
+export function consentSettings(db, lang) {
+  if (!db.profile.analytics?.tag) return '';
+  return `<li data-consent-settings hidden><button class="footer__button" type="button" data-consent-open aria-controls="consent">${e(db.copy[lang].consent.settings)}</button></li>`;
+}
+
+/* ---------------------------------------------------------------- privacy */
+
+/**
+ * The parts of the privacy page, in their order. The words of each are
+ * `privacy.sections.<id>` in the copy, in both languages: a heading and its
+ * paragraphs. The id is the anchor of the part on the page.
+ */
+export const PRIVACY_SECTIONS = ['who', 'analytics', 'without', 'device', 'hosting', 'fonts', 'contact', 'copies', 'choices'];
+
+/**
+ * A paragraph of the privacy page, with the facts it names put in from the
+ * data: `{name}`, `{city}` and `{country}` from the profile, `{email}` as a
+ * link to the address in the profile, and `{settings}` as the label of the
+ * footer's control. The copy says where each one goes and never types one.
+ * A placeholder this does not know is left as it is, for a test to find.
+ */
+function privacyParagraph(db, lang, text) {
+  const p = db.profile;
+  const facts = {
+    name: e(p.name[lang]),
+    city: e(p.location.city[lang]),
+    country: e(p.location.country[lang]),
+    email: `<a href="mailto:${e(p.email)}" dir="ltr">${e(p.email)}</a>`,
+    settings: e(db.copy[lang].consent.settings),
+  };
+  return e(text).replace(/\{(\w+)\}/g, (all, key) => facts[key] ?? all);
+}
+
+/** The body of the privacy page: one short part per heading. */
+export function privacyBody(db, lang) {
+  const parts = db.copy[lang].privacy.sections;
+  return `      <div class="policy">
+${PRIVACY_SECTIONS.map(
+  (id) => `        <section class="policy__part" id="${id}" data-reveal>
+          <h2>${e(parts[id].title)}</h2>
+${parts[id].body.map((text) => `          <p>${privacyParagraph(db, lang, text)}</p>`).join('\n')}
+        </section>`,
+).join('\n')}
+      </div>`;
+}
+
+/**
+ * The day the privacy page last changed, under its heading, as every date on
+ * the site is shown (`monthYear`), with the day itself kept in `datetime`.
+ * It is `privacyUpdated` in data/profile.json, set by hand.
+ */
+export const privacyUpdated = (db, lang) =>
+  `<p class="hero__intro hero__updated">${e(db.copy[lang].privacy.updated)} ${dateHtml(db.profile.privacyUpdated, lang)}</p>`;
