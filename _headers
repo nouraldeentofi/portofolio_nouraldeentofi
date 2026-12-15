@@ -21,6 +21,11 @@ https://nouraldeentofi.pages.dev/*
 /assets/css/*
   Cache-Control: public, max-age=604800
 
+# The typefaces, served from the site itself. A font file never changes under
+# its name, so the browser may keep it for a year.
+/assets/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
 # Scripts import one another by bare address (main.js imports ./motion.js),
 # so a fingerprint on the first one cannot refresh the rest. They are small:
 # the browser asks each time and is told "not modified".

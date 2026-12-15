@@ -577,12 +577,6 @@
           "The site is served by Cloudflare. Like any host, Cloudflare processes your IP address and the technical data of each request in order to deliver the pages."
         ]
       },
-      "fonts": {
-        "title": "Fonts",
-        "body": [
-          "The typefaces come from Google Fonts, so your browser asks Google's servers for them. Like any server, they receive your IP address and the technical data of that request."
-        ]
-      },
       "contact": {
         "title": "When you write to me",
         "body": [

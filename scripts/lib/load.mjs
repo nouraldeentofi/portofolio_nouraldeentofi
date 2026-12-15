@@ -31,6 +31,7 @@ import { SERVICE_PARENTS, SERVICE_PRICING, PROOF_KINDS } from './details.mjs';
  * way: `_headers` has browsers revalidate `/assets/img/*` on every visit.
  */
 const VERSIONED_ASSETS = [
+  'assets/css/fonts.css',
   'assets/css/tokens.css',
   'assets/css/base.css',
   'assets/css/layout.css',

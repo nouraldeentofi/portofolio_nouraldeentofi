@@ -1846,7 +1846,7 @@ export function consentSettings(db, lang) {
  * `privacy.sections.<id>` in the copy, in both languages: a heading and its
  * paragraphs. The id is the anchor of the part on the page.
  */
-export const PRIVACY_SECTIONS = ['who', 'analytics', 'without', 'device', 'hosting', 'fonts', 'contact', 'copies', 'choices'];
+export const PRIVACY_SECTIONS = ['who', 'analytics', 'without', 'device', 'hosting', 'contact', 'copies', 'choices'];
 
 /**
  * A paragraph of the privacy page, with the facts it names put in from the

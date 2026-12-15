@@ -332,14 +332,16 @@ export const fingerprintedImages = (html) => [...html.matchAll(/\/assets\/img\/[
  * What in a page of the main site would reach Google before the visitor has
  * accepted the cookie bar, as short descriptions: empty when there is nothing.
  *
- * A script, a frame, an image or a link (a preconnect, say) whose address is
- * on Google Tag Manager or Google Analytics, and an inline script that starts
+ * A script, a frame, an image or a link (a preconnect or a stylesheet, say)
+ * whose address is on Google Tag Manager, Google Analytics or Google Fonts
+ * (the typefaces are served from /assets/fonts/, so no page asks Google for
+ * one), and an inline script that starts
  * the tag's `dataLayer` or `gtag`. The id of the tag may travel in the page
  * as data (`data-tag` on the bar); only assets/js/consent.js turns it into a
  * script, and only for a visitor who has accepted. The words "Google Tag
  * Manager" in a sentence are not an address and do not count.
  */
-const GOOGLE_TAG_HOSTS = /(?:www\.)?(?:googletagmanager\.com|google-analytics\.com)/i;
+const GOOGLE_TAG_HOSTS = /(?:www\.)?(?:googletagmanager\.com|google-analytics\.com|fonts\.googleapis\.com|fonts\.gstatic\.com)/i;
 
 export function googleBeforeConsent(html) {
   const hits = [];

@@ -165,9 +165,13 @@ These are not style preferences — `npm test` and `npm run validate` fail on th
   weight, neither chosen) are in the HTML, and the script only shows it while no choice is
   stored. The footer's "Cookie settings" control reopens it, and ships hidden too. The
   copies under `sites/`, `gallery/`, `motion-studio/` and `umrah-guide/` carry no bar.
-  `validate` fails on a page with a script, frame or link from Google Tag Manager or
-  Google Analytics, or an inline `dataLayer` or `gtag` start (`googleBeforeConsent` in
-  `scripts/lib/gates.mjs`).
+  The typefaces are served from the site too (`assets/fonts/`, named by
+  `assets/css/fonts.css`, with root addresses and a year's cache in `_headers`), so no page
+  asks Google Fonts for one: add a weight or a family by adding its WOFF2 file and its
+  `@font-face` rule there, never a link to another host.
+  `validate` fails on a page with a script, frame or link from Google Tag Manager,
+  Google Analytics or Google Fonts, or an inline `dataLayer` or `gtag` start
+  (`googleBeforeConsent` in `scripts/lib/gates.mjs`).
 - **The privacy page says only what the site does.** `/privacy` and `/en/privacy` are in
   `FOOTER_PAGES` (`scripts/lib/sitemap.mjs`): built, listed and dated like the pages of
   the navigation, linked from every footer and from the bar, and in no navigation, tab

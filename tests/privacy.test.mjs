@@ -70,6 +70,9 @@ test('the gate fails a page that would reach Google before the visitor accepts',
   // The gtag.js form, the frame GTM offers for a browser without scripts, a preconnect, the old Analytics host.
   assert.equal(googleBeforeConsent(page('<script async src="https://www.googletagmanager.com/gtag/js?id=G-TEST1234"></script>')).length, 1);
   assert.equal(googleBeforeConsent(page('', '<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-X" height="0" width="0"></iframe></noscript>')).length, 1);
+  // The typefaces too: a stylesheet or a preconnect to Google Fonts reaches Google before any choice.
+  assert.equal(googleBeforeConsent(page('<link href="https://fonts.googleapis.com/css2?family=Figtree&display=swap" rel="stylesheet">')).length, 1);
+  assert.equal(googleBeforeConsent(page('<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>')).length, 1);
   assert.equal(googleBeforeConsent(page('<link rel="preconnect" href="https://www.googletagmanager.com">')).length, 1);
   assert.equal(googleBeforeConsent(page('<script src="https://www.google-analytics.com/analytics.js"></script>')).length, 1);
   assert.equal(googleBeforeConsent(page('<script>gtag("config", "G-X")</script>')).length, 1);
@@ -423,7 +426,7 @@ test('the privacy page speaks as one person and promises no more than the site d
     assert.ok(!/قانون|نظام حماية|الامتثال|متوافق|مسؤول حماية|خلال|يوم|ساعة|أسبوع|شهر|سنة/.test(words(lang)), `${lang}: a promise or a law`);
   }
   // The tools by their names, in Latin letters in both languages.
-  for (const name of ['Google Analytics', 'Google Tag Manager', 'Cloudflare', 'Google Fonts']) {
+  for (const name of ['Google Analytics', 'Google Tag Manager', 'Cloudflare']) {
     for (const lang of LANGS) assert.ok(words(lang).includes(name), `${lang}: ${name}`);
   }
 });
@@ -439,5 +442,29 @@ test('the privacy page carries the slim Person node and its trail, and nothing m
       [db.copy[lang].nav.home, `${site}${pagePath('', lang)}`],
       [db.copy[lang].nav.privacy, `${site}${pagePath('privacy', lang)}`],
     ]);
+  }
+});
+
+/* The typefaces are served from the site itself, so no page asks Google for
+   one before a visitor has chosen. The stylesheet names only files that are
+   there, by addresses that start at the site root, and every page links it. */
+test('the fonts come from the site: every file the stylesheet names exists, and no page asks another host', async () => {
+  const fs = await import('node:fs');
+  const css = fs.readFileSync('assets/css/fonts.css', 'utf8');
+  const urls = [...css.matchAll(/url\('([^']+)'\)/g)].map((m) => m[1]);
+  assert.ok(urls.length > 0, 'the stylesheet names no file');
+  for (const url of urls) {
+    assert.match(url, /^\/assets\/fonts\/[a-z0-9-]+\.woff2$/, url);
+    const file = fs.readFileSync(url.slice(1));
+    assert.equal(file.subarray(0, 4).toString(), 'wOF2', `${url} is not a WOFF2 file`);
+  }
+  // Nothing left over in the folder, and both families of tokens.css are covered.
+  assert.deepEqual(fs.readdirSync('assets/fonts').sort(), [...new Set(urls)].map((u) => u.split('/').pop()).sort());
+  for (const family of ['Figtree', 'IBM Plex Sans Arabic']) assert.ok(css.includes(`font-family: '${family}';`), family);
+  assert.ok(!/https?:/.test(css.replace(/\/\*[\s\S]*?\*\//g, '')), 'the stylesheet names another host');
+  for (const name of ['index.html', 'en/index.html', 'privacy.html', 'en/showcase.html', '404.html']) {
+    const doc = fs.readFileSync(name, 'utf8');
+    assert.match(doc, /<link rel="stylesheet" href="\/assets\/css\/fonts\.css\?v=[0-9a-f]+">/, `${name}: the fonts stylesheet`);
+    assert.ok(!/fonts\.googleapis\.com|fonts\.gstatic\.com/.test(doc), `${name}: asks Google for a font`);
   }
 });

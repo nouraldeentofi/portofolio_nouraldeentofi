@@ -234,11 +234,6 @@ function shell(db, page, lang, main, opts = {}) {
   const detail = section !== page;
   // The 404 is served wherever an address was not found: no link is "here".
   const here = opts.noindex ? {} : { page, section };
-  const fonts =
-    lang === 'ar'
-      ? 'family=Figtree:wght@300;400;600;800&family=IBM+Plex+Sans+Arabic:wght@300;400;600;700'
-      : 'family=Figtree:wght@300;400;600;800';
-
   return `<!DOCTYPE html>
 <html lang="${lang}" dir="${dir}">
 <head>
@@ -267,9 +262,7 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
 <link rel="icon" type="image/png" sizes="180x180" href="${asset('assets/img/icon-180.png')}">
 <link rel="icon" type="image/png" sizes="32x32" href="${asset('assets/img/icon-32.png')}">
 <link rel="apple-touch-icon" sizes="180x180" href="${asset('assets/img/icon-180.png')}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?${fonts}&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="${assetV(db, 'assets/css/fonts.css')}">
 <link rel="stylesheet" href="${assetV(db, 'assets/css/tokens.css')}">
 <link rel="stylesheet" href="${assetV(db, 'assets/css/base.css')}">
 <link rel="stylesheet" href="${assetV(db, 'assets/css/layout.css')}">
