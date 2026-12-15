@@ -13,7 +13,7 @@ import { readFileSync, writeFileSync, mkdirSync, readdirSync, unlinkSync } from 
 import { dirname } from 'node:path';
 import { loadDb } from './lib/load.mjs';
 import { LANGS } from './lib/sitemap.mjs';
-import { DETAIL_FOLDERS, staleDetailFiles } from './lib/details.mjs';
+import { GENERATED_FOLDERS, staleDetailFiles } from './lib/details.mjs';
 import { buildSite } from './lib/site.mjs';
 import { LASTMOD_FILE, parseState } from './lib/lastmod.mjs';
 
@@ -34,11 +34,11 @@ function buildStamp(now = new Date()) {
 }
 
 /**
- * What is on disk in the folders the detail pages are generated into, in
- * both languages. A folder that does not exist yet simply holds nothing.
+ * What is on disk in the folders the detail and service pages are generated
+ * into, in both languages. A folder that does not exist yet simply holds nothing.
  */
 function generatedDetailFiles() {
-  const folders = LANGS.flatMap((lang) => DETAIL_FOLDERS.map((folder) => `${lang === 'ar' ? '' : 'en/'}${folder}`));
+  const folders = LANGS.flatMap((lang) => GENERATED_FOLDERS.map((folder) => `${lang === 'ar' ? '' : 'en/'}${folder}`));
   return folders.flatMap((folder) => {
     try {
       return readdirSync(folder).map((name) => `${folder}/${name}`);
@@ -77,7 +77,7 @@ function main() {
     writeFileSync(path, content, 'utf8');
   }
 
-  // A project, a system or a site that left the data leaves its page behind, still
+  // A project, a system, a site or a service that left the data leaves its page behind, still
   // served and still indexed. `staleDetailFiles` only ever names an .html
   // file directly inside a generated folder that this build did not write.
   const stale = staleDetailFiles(generatedDetailFiles(), [...pending.keys()]);

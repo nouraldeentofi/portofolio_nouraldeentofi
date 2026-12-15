@@ -243,6 +243,21 @@
 .card__links a::before { content: '↓'; margin-inline-end: var(--space-1); }
 .card__links a:hover { color: var(--lime); text-decoration: underline; }
 
+/* From a page that sells a kind of work to the page of each service it
+   covers: a short label, then the services by name, wrapping as they need. */
+.service-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-4);
+  margin-block-start: var(--space-6);
+  font-size: 0.95rem;
+}
+
+.service-links span { color: var(--dim); font-weight: 600; }
+.service-links a { color: var(--mint); font-weight: 700; }
+.service-links a:hover { color: var(--lime); }
+
 .card__foot {
   margin-block-start: auto;
   padding-block-start: var(--space-4);

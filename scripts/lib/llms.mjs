@@ -9,8 +9,8 @@
 import { PAGES, pagePath } from './sitemap.mjs';
 import { period } from './blocks.mjs';
 import { byCompany, companyName } from './experience.mjs';
-import { homeOffers, automationServices, websitePrices } from './offers.mjs';
-import { detailPages, detailName, detailHeadline, hasDetail, projectHref, systemHref, siteHref, productStatus } from './details.mjs';
+import { homeOffers, automationServices, websitePrices, PRICES_ANCHOR } from './offers.mjs';
+import { detailPages, detailName, detailHeadline, hasDetail, projectHref, systemHref, siteHref, productStatus, servicePages, serviceProofs } from './details.mjs';
 import { whatsappUrl } from './contact.mjs';
 import { aiOpenUrl } from './hosting.mjs';
 
@@ -57,7 +57,8 @@ function offerLines(db, lang) {
 /**
  * What he offers, in full: the offers, each automation service with the
  * systems that back it, how a project runs and how it is priced, what a
- * website client gets, what a website costs and where he works.
+ * website client gets, what a website costs and where he works, then the
+ * page of each service as that page says it.
  *
  * robots.txt sends AI agents to these files instead of the pages, so what the
  * service pages say has to be said here too. Every sentence is the pages' own
@@ -110,6 +111,85 @@ function offerSection(db, lang) {
   L.push(`**${c.showcase.whereTitle}.** ${c.showcase.where}`);
   L.push('');
 
+  for (const d of servicePages(db)) L.push(...serviceSection(db, lang, d));
+
+  return L;
+}
+
+/**
+ * One line for each piece of work behind a service, as its card prints it:
+ * the name linked to its page, then for a system its status, its kind and
+ * what starts it, for a client site what its owner does, and for a project
+ * the role he had and its figures.
+ */
+function proofLine(db, lang, d) {
+  const c = db.copy[lang];
+  const x = d.entry;
+  const link = `[${detailName(d, lang)}](${base(db)}${pagePath(d.page, lang)})`;
+  if (d.kind === 'system') return `- ${link} (${c.ui.status[x.status]}, ${x.kind[lang]}): ${detailHeadline(d, lang)}. ${c.ui.trigger}: ${x.trigger[lang]}.`;
+  if (d.kind === 'site') return `- ${link}: ${x.role[lang]}`;
+  const figures = (x.metrics ?? []).map((m) => `${m.value} ${m.label[lang]}`).join(' · ');
+  return `- ${link} (${x.category[lang]}): ${x.role[lang]}${figures ? `. ${figures}` : ''}`;
+}
+
+/**
+ * A service, as its page says it: the lead and the address, what a client
+ * gets, how it goes, the work behind it, the questions and how it is priced.
+ * A plan is printed with what it buys, as on the page.
+ */
+function serviceSection(db, lang, d) {
+  const c = db.copy[lang];
+  const s = c.services;
+  const t = d.text[lang];
+  const L = [];
+  L.push(`### ${t.name}`);
+  L.push('');
+  L.push(t.lead);
+  L.push('');
+  L.push(`**Page.** ${base(db)}${pagePath(d.page, lang)}`);
+  L.push('');
+  L.push(`**${s.getsTitle}**`);
+  L.push('');
+  for (const line of t.gets) L.push(`- ${line}`);
+  L.push('');
+  if (t.getsNote) {
+    L.push(t.getsNote);
+    L.push('');
+  }
+  L.push(`**${s.stepsTitle}**`);
+  L.push('');
+  t.steps.forEach((step, i) => L.push(`${i + 1}. ${step}`));
+  L.push('');
+  L.push(`**${s.workTitle}**`);
+  L.push('');
+  L.push(t.workLead);
+  L.push('');
+  for (const proof of serviceProofs(db, d)) L.push(proofLine(db, lang, proof));
+  if (t.example) L.push(`- **${t.example.title}.** ${t.example.body}`);
+  L.push('');
+  L.push(`**${s.faqTitle}**`);
+  L.push('');
+  for (const f of t.faq) {
+    L.push(`**${f.q}**`);
+    L.push('');
+    L.push(f.a);
+    L.push('');
+  }
+  L.push(`**${s.pricingTitle}**`);
+  L.push('');
+  if (d.entry.pricing === 'plans') {
+    for (const p of websitePrices(db, lang)) L.push(`- **${p.label}: ${p.price}.** ${[p.opens, ...p.includes].filter(Boolean).join(' ')}`);
+  } else if (d.entry.pricing === 'automation') {
+    L.push(c.automation.pricing);
+  } else {
+    L.push(...t.pricing);
+    // "words" is priced in its own sentences alone; "link" also leads to the prices.
+    if (d.entry.pricing === 'link') {
+      const words = homeOffers(db, lang).find((o) => o.page === 'showcase' && o.prices)?.prices;
+      L.push(`${words} ${base(db)}${pagePath('showcase', lang)}#${PRICES_ANCHOR}`);
+    }
+  }
+  L.push('');
   return L;
 }
 
@@ -147,6 +227,16 @@ export function buildLlmsTxt(db, lang = 'en') {
   L.push('');
   L.push(...offerLines(db, lang));
   L.push('');
+
+  // A page for each service, named the way a buyer asks for it, in the order
+  // of data/services.json. Its lists and questions are in llms-full.txt.
+  const services = servicePages(db);
+  if (services.length) {
+    L.push('## A page for each service');
+    L.push('');
+    for (const d of services) L.push(`- [${detailName(d, lang)}](${b}${pagePath(d.page, lang)}): ${d.text[lang].lead}`);
+    L.push('');
+  }
 
   L.push('## Start here');
   L.push('');

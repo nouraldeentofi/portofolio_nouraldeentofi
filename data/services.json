@@ -1,0 +1,29 @@
+[
+  {
+    "id": "whatsapp-ai-assistant",
+    "parent": "automation",
+    "proofs": [
+      { "kind": "system", "id": "whatsapp-booking" },
+      { "kind": "system", "id": "teacher-assistant-bot" },
+      { "kind": "system", "id": "unified-inbox" }
+    ],
+    "pricing": "automation"
+  },
+  {
+    "id": "restaurant-website",
+    "parent": "showcase",
+    "proofs": [
+      { "kind": "site", "id": "alreem-mashwi" },
+      { "kind": "site", "id": "prestige-vip-tailor" }
+    ],
+    "pricing": "plans"
+  },
+  {
+    "id": "search-and-ai-visibility",
+    "parent": "showcase",
+    "proofs": [
+      { "kind": "project", "id": "circle" }
+    ],
+    "pricing": "words"
+  }
+]

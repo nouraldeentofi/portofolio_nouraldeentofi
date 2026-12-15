@@ -376,6 +376,132 @@
     "siteTags": "Languages and technology",
     "moreSites": "More websites"
   },
+  "services": {
+    "linksLabel": "In detail:",
+    "getsTitle": "What you get",
+    "stepsTitle": "How it goes",
+    "workTitle": "Work behind it",
+    "faqTitle": "Questions",
+    "pricingTitle": "How it is priced",
+    "pages": {
+      "whatsapp-ai-assistant": {
+        "name": "WhatsApp AI Assistant for Businesses in Saudi Arabia",
+        "lead": "An AI assistant on your business's WhatsApp number answers the questions customers repeat and takes bookings and orders, in the Saudi dialect and in English. When a customer asks for a person, it hands the chat to your staff and goes quiet.",
+        "gets": [
+          "An assistant on your business's own WhatsApp number, replying in Arabic in the Saudi dialect and in English.",
+          "Answers to the questions your customers ask every day, such as prices, opening hours, location and services, taken from your own information.",
+          "A booking or an order taken in the chat.",
+          "A hand-over to your staff when a customer asks for a person, or when the matter is a complaint, a payment or anything it should not answer; the assistant then goes quiet in that chat.",
+          "An assistant that says it is automated whenever a customer asks."
+        ],
+        "steps": [
+          "We go through the questions your customers ask today, and the information the answers come from: prices, hours, location and services.",
+          "I connect the assistant to your WhatsApp Business number and test it on those questions until the answers are right.",
+          "It goes live, and every chat it hands over reaches a member of your staff.",
+          "I stay on to monitor it, fix it and add to what it knows."
+        ],
+        "workLead": "Systems of the same kind that I have built, each with its real status and what starts it.",
+        "faq": [
+          {
+            "q": "Does it reply in my customers' dialect?",
+            "a": "It replies in Arabic in the Saudi dialect, and in English to a customer who writes in English. Whenever a customer asks, it says it is an automated assistant."
+          },
+          {
+            "q": "What happens when a customer wants to talk to a person?",
+            "a": "The assistant hands the chat to a member of your staff and stops replying in it. It does the same on its own when the matter is a complaint, a payment or anything it should not answer."
+          },
+          {
+            "q": "What do I need to start?",
+            "a": "A WhatsApp Business number and a Meta business account, both in your business's own name. Meta's fees for messages and the cost of using the AI model are paid by your business directly."
+          },
+          {
+            "q": "Can it run on the number I use today?",
+            "a": "It depends on how that number is used now. I check it with you before we start."
+          }
+        ]
+      },
+      "restaurant-website": {
+        "name": "Restaurant and Shop Websites with WhatsApp Ordering in Al Khobar",
+        "lead": "A website for your restaurant or shop in Al Khobar, built from your Google Maps listing, where an order or a booking arrives on your WhatsApp. It opens on a phone like an app, and you see it working before you agree to anything.",
+        "gets": [
+          "What you sell or serve, shown in photos.",
+          "Your opening hours, and your place on the map.",
+          "Ordering or booking that arrives ready on your WhatsApp.",
+          "A site that opens on a phone like an app.",
+          "Arabic, English or both."
+        ],
+        "steps": [
+          "Send me your restaurant's or shop's Google Maps listing.",
+          "I build the site from it: what you sell or serve, your hours, your location, and ordering or booking through WhatsApp.",
+          "You see it working, and only then do you decide."
+        ],
+        "workLead": "From the sites I built for restaurants and shops in Al Khobar.",
+        "faq": [
+          {
+            "q": "What do I need to send?",
+            "a": "Your restaurant's or shop's Google Maps listing. The site is built from what it holds: the photos, the opening hours and the location."
+          },
+          {
+            "q": "Can my customers order through WhatsApp?",
+            "a": "Yes. An order or a booking made on the site arrives ready on your WhatsApp."
+          },
+          {
+            "q": "Do I see the site before I agree?",
+            "a": "Yes. You see it working first, and then you decide."
+          },
+          {
+            "q": "Do you work with shops outside the Eastern Province?",
+            "a": "Yes. I meet clients in person in Al Khobar, Dammam and Dhahran; with a restaurant or shop elsewhere in Saudi Arabia, the whole project runs remotely."
+          }
+        ]
+      },
+      "search-and-ai-visibility": {
+        "name": "Search and AI Visibility: a Website Google and ChatGPT Can Read",
+        "lead": "For a website you already have: I make every page readable to Google and to AI assistants such as ChatGPT, with your business's real details. Then I set up the tools that show you how people find it.",
+        "gets": [
+          "An audit of what Google and AI assistants receive from your site today.",
+          "Every page delivered as finished HTML, with its own title and description.",
+          "A sitemap, and structured data with your business's real details.",
+          "llms.txt files, which give AI assistants your facts and common questions.",
+          "Your Google Maps listing completed, and Google Search Console, Google Analytics and Bing Webmaster Tools set up.",
+          "A written report at handover."
+        ],
+        "getsNote": "Nobody can promise a place in Google's results or a recommendation from an AI assistant. What I deliver is the list above.",
+        "steps": [
+          "I audit the site as Google and AI assistants receive it, and look at how it is built.",
+          "I plan the fixes in phases and ship each one to the live site.",
+          "I set up Google Search Console, Google Analytics and Bing Webmaster Tools, and complete your Google Maps listing.",
+          "I hand over a written report of what was done."
+        ],
+        "workLead": "A client site where I did this work, with its figures, and this site, which is built the same way.",
+        "example": {
+          "title": "This website",
+          "body": "Every page is finished HTML with its own title and description, in Arabic and English. The site publishes llms.txt files and a machine-readable profile that AI assistants read."
+        },
+        "faq": [
+          {
+            "q": "Do I need a new website for this?",
+            "a": "No. This is work on the site you already have. How it is done depends on how the site is built, which is why I look at it first."
+          },
+          {
+            "q": "What is llms.txt?",
+            "a": "A file at your site's address that gives AI assistants your business's facts and common questions in one place."
+          },
+          {
+            "q": "How will I see what changed?",
+            "a": "Google Search Console shows which pages Google has indexed and the searches they appear in, and Google Analytics shows who visits. The written report at handover says what was done."
+          },
+          {
+            "q": "Does it work for a site in Arabic?",
+            "a": "Yes. Arabic pages get their titles and descriptions in Arabic, and a site in both languages gets language links, so search engines know which page is in which language."
+          }
+        ],
+        "pricing": [
+          "The price depends on how your site is built, so I look at it first."
+        ]
+      }
+    }
+  },
   "chat": {
     "title": "Talk to the portfolio",
     "lead": "The same information as the rest of this site, in the form of a conversation. Pick a question to begin.",

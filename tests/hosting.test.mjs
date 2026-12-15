@@ -117,7 +117,7 @@ test('a copy lives in a folder of its own: a path the sync must not replace is r
     assert.match(check({ path })[0] ?? '', /"path" must be sites\/<name> or one plain folder name/, path);
   }
   // A folder the main site owns is not a copy's to take.
-  for (const path of ['sites', 'assets', 'api', 'en', 'projects', 'automation', 'cv', 'resume', 'profile', 'data', 'scripts', 'tests', 'mcp', 'docs']) {
+  for (const path of ['sites', 'assets', 'api', 'en', 'projects', 'automation', 'showcase', 'services', 'cv', 'resume', 'profile', 'data', 'scripts', 'tests', 'mcp', 'docs']) {
     assert.match(check({ path })[0] ?? '', new RegExp(`"path" names ${path}/, a folder the main site owns`), path);
   }
   // Two entries with one path: the second sync would delete the first copy.

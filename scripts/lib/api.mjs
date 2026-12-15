@@ -8,7 +8,7 @@
 
 import { LANGS, pagePath } from './sitemap.mjs';
 import { companyName } from './experience.mjs';
-import { projectHref, systemHref, siteHref, productStatus } from './details.mjs';
+import { projectHref, systemHref, siteHref, productStatus, servicePages, detailName } from './details.mjs';
 import { homeOffers, websitePrices } from './offers.mjs';
 import { whatsappUrl } from './contact.mjs';
 import { aiOpenUrl } from './hosting.mjs';
@@ -47,8 +47,18 @@ export function buildApiProfile(db) {
     languages: profile.languages,
     links: profile.sameAs.filter((s) => s.url),
     availability: profile.availability,
-    // What he offers and what a website costs, as the pages print them.
-    services: Object.fromEntries(LANGS.map((lang) => [lang, homeOffers(db, lang).map((o) => ({ title: o.title, page: `${base(db)}${pagePath(o.page, lang)}` }))])),
+    // What he offers and what a website costs, as the pages print them: the
+    // page of each service first, newest work first as everywhere, then the
+    // three offers of the home page.
+    services: Object.fromEntries(
+      LANGS.map((lang) => [
+        lang,
+        [
+          ...servicePages(db).map((d) => ({ title: detailName(d, lang), page: `${base(db)}${pagePath(d.page, lang)}` })),
+          ...homeOffers(db, lang).map((o) => ({ title: o.title, page: `${base(db)}${pagePath(o.page, lang)}` })),
+        ],
+      ]),
+    ),
     prices: Object.fromEntries(LANGS.map((lang) => [lang, websitePrices(db, lang).map(({ label, price, includes }) => ({ label, price, includes }))])),
     automationPricing: Object.fromEntries(LANGS.map((lang) => [lang, db.copy[lang].automation.pricing])),
     skills: db.skills,

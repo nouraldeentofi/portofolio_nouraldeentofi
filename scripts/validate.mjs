@@ -11,7 +11,7 @@
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { loadDb } from './lib/load.mjs';
 import { PAGES, LANGS, pagePath } from './lib/sitemap.mjs';
-import { DETAIL_FOLDERS, detailPages, detailIndexable, staleDetailFiles } from './lib/details.mjs';
+import { GENERATED_FOLDERS, detailPages, detailIndexable, staleDetailFiles, servicePages } from './lib/details.mjs';
 import { pageFile } from './lib/site.mjs';
 import {
   checkRedirects,
@@ -27,6 +27,7 @@ import {
   sitemapProblems,
   lastmodProblems,
   robotsProblems,
+  serviceMarkupProblems,
 } from './lib/gates.mjs';
 import { ROBOTS_INDEXABLE, ROBOTS_NOINDEX } from './lib/blocks.mjs';
 import { LASTMOD_FILE, parseState } from './lib/lastmod.mjs';
@@ -61,22 +62,26 @@ function toFile(target) {
 }
 
 /**
- * Every page the build writes, in both languages: the navigation, the 404
- * and one page for each project, system and client site. `detail` is the entry from
- * details.mjs for the last kind, and undefined for the rest. `listed` is false
- * for a page kept out of search with the copy of its site (`detailIndexable`).
+ * Every page the build writes, in both languages: the navigation, the 404,
+ * one page for each project, system and client site, and one for each
+ * service. `detail` is the entry from details.mjs for a project, a system or
+ * a site, and `service` the entry for a service; both are undefined for the
+ * rest. `listed` is false for a page kept out of search with the copy of its
+ * site (`detailIndexable`).
  */
 function pageFiles(db) {
   const details = detailPages(db);
+  const services = servicePages(db);
   return LANGS.flatMap((lang) => [
     ...[...PAGES, '404'].map((page) => ({ lang, page, file: pageFile(page, lang), listed: page !== '404' })),
     ...details.map((detail) => ({ lang, page: detail.page, file: pageFile(detail.page, lang), detail, listed: detailIndexable(db, detail) })),
+    ...services.map((service) => ({ lang, page: service.page, file: pageFile(service.page, lang), service, listed: true })),
   ]);
 }
 
-/** What is on disk in the folders the detail pages are generated into. */
+/** What is on disk in the folders the detail and service pages are generated into. */
 function generatedDetailFolders() {
-  return LANGS.flatMap((lang) => DETAIL_FOLDERS.map((folder) => `${lang === 'ar' ? '' : 'en/'}${folder}`)).filter((folder) => existsSync(folder));
+  return LANGS.flatMap((lang) => GENERATED_FOLDERS.map((folder) => `${lang === 'ar' ? '' : 'en/'}${folder}`)).filter((folder) => existsSync(folder));
 }
 
 /** Every file under a folder, as paths from that folder, `/`-separated. */
@@ -125,7 +130,7 @@ export function checkAll({ pages } = {}) {
   // The WebSite node of the first page read: every other page must match it.
   let siteNode = null;
 
-  for (const { lang, page, file, detail, listed: inSearch } of pages) {
+  for (const { lang, page, file, detail, service, listed: inSearch } of pages) {
     if (!existsSync(file)) { fail(`${file}: missing — run npm run build`); continue; }
     const html = readFileSync(file, 'utf8');
 
@@ -313,6 +318,19 @@ export function checkAll({ pages } = {}) {
       }
     }
 
+    // 8j: a service page is reached from the page it belongs to, and its
+    // markup is the trail, the service it offers and the questions it
+    // prints, word for word. No price, no Offer and no rating: the plans a
+    // page prints are not repeated in the markup, and the site states no rating.
+    if (service) {
+      const address = pagePath(page, lang);
+      const parentFile = pageFile(service.parent, lang);
+      if (existsSync(parentFile) && !readFileSync(parentFile, 'utf8').includes(`href="${address}"`)) {
+        fail(`${file}: ${parentFile} has no link to ${address}`);
+      }
+      for (const problem of serviceMarkupProblems(html, `${site}${address}`)) fail(`${file}: ${problem}`);
+    }
+
     sectionCounts[`${page}:${lang}`] = (html.match(/<section/g) ?? []).length;
   }
 
@@ -325,15 +343,15 @@ export function checkAll({ pages } = {}) {
     }
   }
 
-  // 9a: the generated folders hold the detail pages and nothing else.
+  // 9a: the generated folders hold the detail and service pages and nothing else.
   //
   // A page whose entry left the data is deleted by the build; one that is
   // still here was put there by hand or by an older build. And a page is
   // always <id>.html: <id>/index.html would be served at a second address.
-  const wanted = pages.filter((p) => p.detail).map((p) => p.file);
+  const wanted = pages.filter((p) => p.detail || p.service).map((p) => p.file);
   for (const folder of generatedDetailFolders()) {
     const entries = readdirSync(folder).map((name) => `${folder}/${name}`);
-    for (const stale of staleDetailFiles(entries, wanted)) fail(`${stale}: no project, system or site stands behind this page; run npm run build`);
+    for (const stale of staleDetailFiles(entries, wanted)) fail(`${stale}: no project, system, site or service stands behind this page; run npm run build`);
     for (const entry of entries) {
       if (statSync(entry).isDirectory()) fail(`${entry}/: a folder inside a generated folder; a detail page is <id>.html, never <id>/index.html`);
       else if (!entry.endsWith('.html')) fail(`${entry}: not a page, in a folder the build generates`);

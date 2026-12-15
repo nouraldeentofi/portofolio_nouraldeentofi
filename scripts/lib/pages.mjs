@@ -20,6 +20,9 @@ import {
   detailIndexable,
   engineOf,
   productStatus,
+  servicePages,
+  serviceTitle,
+  serviceDescription,
 } from './details.mjs';
 
 const e = escapeHtml;
@@ -207,7 +210,8 @@ function portraitDialog(db, lang) {
  * The document around a page's content.
  *
  * `page` is the key of the page: one of `PAGES`, or `projects/<id>`,
- * `automation/<id>` and `showcase/<id>` for a detail page. A detail page also passes `section`,
+ * `automation/<id>` and `showcase/<id>` for a detail page, and
+ * `services/<id>` for a service page. Either also passes `section`,
  * the list page it belongs to, which decides the navigation mark, the
  * background and the stylesheets, and hands its own head in through
  * `opts.meta` and `opts.nodes` (see `headMeta` and `headLd` in blocks.mjs).
@@ -417,6 +421,16 @@ ${actions}
   </section>`;
 }
 
+/**
+ * The row of links from a page that sells a kind of work to the page of each
+ * service it covers (`serviceLinks` in blocks.mjs), on a line of its own
+ * after what precedes it. Nothing when the page covers none.
+ */
+const serviceRow = (db, parent, lang) => {
+  const row = B.serviceLinks(db, parent, lang);
+  return row ? `\n${row}` : '';
+};
+
 /* ------------------------------------------------------------------ pages */
 
 function home(db, lang) {
@@ -548,7 +562,7 @@ function showcase(db, lang) {
 
   const main = `${heroBlock({ eyebrow: eyebrowOf(db, lang, 'showcase'), heading: c.showcase.title, lead: c.showcase.lead, actions: contactActions(db, lang) })}
 
-${section('offer', null, c.showcase.offerTitle, null, B.showcaseOffer(db, lang))}
+${section('offer', null, c.showcase.offerTitle, null, `${B.showcaseOffer(db, lang)}${serviceRow(db, 'showcase', lang)}`)}
 
   <section class="section" id="sites">
     <div class="container">
@@ -573,7 +587,7 @@ function automation(db, lang) {
 
 ${section('services', null, c.automation.servicesTitle, null, `      <div class="grid grid--3">
 ${B.automationServices(db, lang)}
-      </div>
+      </div>${serviceRow(db, 'automation', lang)}
       <div class="process">
         <h3 class="process__title" data-reveal>${e(c.automation.processTitle)}</h3>
 ${B.automationProcess(db, lang)}
@@ -783,6 +797,55 @@ ${ctaBlock(db, lang, closing)}`;
 /** Every detail page in one language, as `{ page, html }`. */
 export function buildDetailPages(db, lang) {
   return detailPages(db).map((d) => ({ page: d.page, html: detailPage(db, lang, d) }));
+}
+
+/**
+ * The page of one service (see `servicePages` in details.mjs), laid out as a
+ * detail page is: the trail back through the page it belongs to, the
+ * service named in the words a buyer uses as the heading, its lead and the
+ * two ways to write to him. Then what a client gets, how it goes, the work
+ * on this site behind it, the questions, how it is priced, and the closing
+ * block of the page it belongs to. The line above the heading is the one
+ * the home page opens with: where he is and in which languages he works.
+ *
+ * Its markup is the trail, the service as the home page describes each
+ * offer, and the questions as they are printed. Nothing states a price.
+ */
+function servicePage(db, lang, d) {
+  const c = db.copy[lang];
+  const s = c.services;
+  const t = d.text[lang];
+
+  const main = `${heroBlock({
+    crumbs: B.detailCrumbs(db, lang, d),
+    eyebrow: c.home.eyebrow,
+    heading: t.name,
+    lead: t.lead,
+    actions: contactActions(db, lang),
+  })}
+
+${section('what-you-get', null, s.getsTitle, null, B.serviceGets(db, lang, d))}
+
+${section('how-it-goes', null, s.stepsTitle, null, B.serviceSteps(db, lang, d))}
+
+${section('work', null, s.workTitle, t.workLead, `      <div class="grid grid--3">\n${B.serviceWork(db, lang, d)}\n      </div>`)}
+
+${section('questions', null, s.faqTitle, null, `      <div class="stack">\n${B.serviceFaq(db, lang, d)}\n      </div>`)}
+
+${section('pricing', null, s.pricingTitle, null, B.servicePricing(db, lang, d))}
+
+${ctaBlock(db, lang, { title: c[d.parent].ctaTitle, body: c[d.parent].ctaBody })}`;
+
+  return shell(db, d.page, lang, main, {
+    section: d.parent,
+    meta: { title: serviceTitle(db, d, lang), description: serviceDescription(d, lang), image: null },
+    nodes: [ld.detailBreadcrumbLd(db, lang, d), ld.serviceLd(db, lang, d), ld.faqPageLd(t.faq, lang)],
+  });
+}
+
+/** Every service page in one language, as `{ page, html }`. */
+export function buildServicePages(db, lang) {
+  return servicePages(db).map((d) => ({ page: d.page, html: servicePage(db, lang, d) }));
 }
 
 function notFound(db, lang) {

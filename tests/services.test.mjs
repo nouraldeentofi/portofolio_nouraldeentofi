@@ -140,9 +140,10 @@ test('the work description claims no more managers than the recommendations show
 /* He is one person. A page that calls him a company or an agency promises
    something a client will not find. */
 test('nothing calls him a company or an agency', () => {
+  const files = buildSite(db);
   for (const lang of LANGS) {
-    for (const name of PAGES) {
-      const html = page(name, lang);
+    for (const name of sitePages(db)) {
+      const html = files.get(pageFile(name, lang));
       const said = `${titleOf(html)} ${descriptionOf(html)} ${h1Of(html)}`;
       assert.ok(!/\bagency\b|\bweb design company\b|وكالة|شركة تصميم|شركة برمجة/i.test(said), `${lang}/${name || 'index'}: ${said}`);
     }
@@ -161,7 +162,10 @@ test('in Arabic the city is never a bare word a search engine could read as "the
     c.automation.lead,
     c.home.intro,
     c.home.availability,
+    // Every word of the service pages: a heading there is a page title too.
+    ...JSON.stringify(c.services).match(/"(?:[^"\\]|\\.)*"/g).map((s) => JSON.parse(s)),
   ];
+  assert.ok(strings.some((s) => s === c.services.pages['restaurant-website'].name), 'the service pages are not read');
   for (const s of strings.filter((x) => x.includes('الخبر'))) {
     assert.match(s, /(في|ب)الخبر|في الخبر/, `the city has no preposition in: ${s}`);
     assert.match(s, /الدمام|المنطقة الشرقية|السعودية/, `the city stands alone in: ${s}`);
@@ -634,7 +638,9 @@ test('an offer card prints the job, the example, the next step and the tools on 
   assert.throws(() => homeOffers(broken, 'en'), /does not say what the job is/);
 });
 
-test('each offer is a schema.org Service, on the home page only, in the words on the page', () => {
+/* Of the pages in the navigation, only the home page carries a Service. A
+   service page carries one for the service it offers (service-pages.test.mjs). */
+test('each offer is a schema.org Service, on the home page only of the navigation, in the words on the page', () => {
   for (const lang of LANGS) {
     const html = page('', lang);
     const text = visibleText(html);
@@ -1217,7 +1223,7 @@ test('the Arabic service cards say what the systems do', () => {
    in the Arabic data, and a page showed "70+" a few lines above "٧٠": the
    dates, the figures and the captions are all in Western digits. */
 test('the Arabic data writes Excel in Latin letters and every number in Western digits', () => {
-  const names = ['projects', 'workflows', 'case-study', 'showcase', 'experience', 'credentials', 'testimonials', 'skills', 'profile', 'copy/ar'];
+  const names = ['projects', 'workflows', 'case-study', 'showcase', 'services', 'experience', 'credentials', 'testimonials', 'skills', 'profile', 'copy/ar'];
   for (const name of names) {
     const raw = readFileSync(`data/${name}.json`, 'utf8');
     assert.ok(!/[إا]كسل/.test(raw), `data/${name}.json: Excel in Arabic letters`);

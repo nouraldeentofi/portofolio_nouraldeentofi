@@ -7,6 +7,7 @@
  */
 
 import { LASTMOD_FILE, pageFingerprint } from './lastmod.mjs';
+import { escapeHtml } from './render.mjs';
 
 /**
  * Addresses that must never serve a file.
@@ -66,15 +67,15 @@ export function parseHeaders(text) {
 }
 
 /**
- * The folders the build writes one page per project, per system and per
- * client website into. Kept here as addresses, because this module reads
- * `_redirects`, not data.
+ * The folders the build writes one page per project, per system, per
+ * client website and per service into. Kept here as addresses, because this
+ * module reads `_redirects`, not data.
  *
  * The language in front of the folder may be written out, or stand as a
  * placeholder or a splat (`/:lang/projects/*`, `/*` + `/automation/*`): such
  * a rule answers for every detail page just as the literal one does.
  */
-const DETAIL_ADDRESSES = /^\/(?:(?:en|ar|:[A-Za-z_]\w*|\*)\/)?(?:projects|automation|showcase)\//;
+const DETAIL_ADDRESSES = /^\/(?:(?:en|ar|:[A-Za-z_]\w*|\*)\/)?(?:projects|automation|showcase|services)\//;
 
 export function checkRedirects(text) {
   const problems = [];
@@ -94,7 +95,7 @@ export function checkRedirects(text) {
     if (r.from === '/mcp' || r.from.startsWith('/mcp/')) {
       problems.push(`_redirects: ${r.from} is redirected, but robots.txt and llms.txt hand out /mcp/README.md`);
     }
-    // A rule under /projects/, /automation/ or /showcase/ is answered before the page
+    // A rule under /projects/, /automation/, /showcase/ or /services/ is answered before the page
     // itself. One that sends an unknown id to the list page would turn every
     // mistyped address into a second copy of that list instead of a 404.
     if (DETAIL_ADDRESSES.test(r.from)) {
@@ -360,6 +361,48 @@ export function misspellingLeaks(html) {
     }
   }
   return places;
+}
+
+/* --------------------------------------------------------- service pages */
+
+/** The questions a page prints, with their answers, as they stand in the markup. */
+const shownQuestions = (html) =>
+  [...html.matchAll(/<summary><strong>([^<]*)<\/strong><\/summary>\s*<p class="card__body">([^<]*)<\/p>/g)].map((m) => [m[1], m[2]]);
+
+/**
+ * The structured data of a service page against what the page is and prints.
+ *
+ * `own` is the page's clean address in full. Its markup carries the trail
+ * through the page it belongs to (three steps), the service it offers as the
+ * node of its own content (`<own>#main`, a Service), and the questions it
+ * prints as a FAQPage, word for word and in their order. It states no price
+ * and no rating, and no type Google would want either for: a plan printed on
+ * the page is read there, with what it buys.
+ */
+export function serviceMarkupProblems(html, own) {
+  const problems = [];
+  const graph = [];
+  for (const [, json] of html.matchAll(LD_BLOCK)) {
+    try {
+      const parsed = JSON.parse(json.replaceAll('<\\/', '</'));
+      graph.push(...(parsed['@graph'] ?? [parsed]));
+    } catch {
+      problems.push('its JSON-LD does not parse');
+    }
+  }
+  if (graph.find((n) => n['@type'] === 'BreadcrumbList')?.itemListElement?.length !== 3) problems.push('a service page carries a three-step breadcrumb');
+  if (graph.find((n) => n['@id'] === `${own}#main`)?.['@type'] !== 'Service') problems.push('no Service node for the service the page offers');
+
+  const shown = shownQuestions(html);
+  const faq = graph.filter((n) => n['@type'] === 'FAQPage');
+  const marked = (faq[0]?.mainEntity ?? []).map((q) => [escapeHtml(q.name ?? ''), escapeHtml(q.acceptedAnswer?.text ?? '')]);
+  if (faq.length !== 1 || !shown.length || JSON.stringify(marked) !== JSON.stringify(shown)) problems.push('its FAQPage does not ask and answer what the page prints, word for word');
+
+  for (const n of graph) {
+    if (/^(SoftwareApplication|WebApplication|MobileApplication|Offer|AggregateOffer|LocalBusiness|Review|AggregateRating)$/.test(String(n['@type']))) problems.push(`carries a ${n['@type']} node`);
+    for (const key of ['offers', 'price', 'priceRange', 'priceCurrency', 'aggregateRating', 'review']) if (key in n) problems.push(`${n['@type']} carries "${key}"`);
+  }
+  return problems;
 }
 
 /* ------------------------------------------------------------ robots.txt */

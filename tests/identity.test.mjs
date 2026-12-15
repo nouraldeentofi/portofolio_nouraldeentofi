@@ -17,7 +17,7 @@ import { TEMPLATES, notFound, buildRedirects } from '../scripts/lib/pages.mjs';
 import { headMeta, aboutFaq, contactLinks } from '../scripts/lib/blocks.mjs';
 import { buildTranscript } from '../scripts/lib/transcript.mjs';
 import { PAGES, LANGS } from '../scripts/lib/sitemap.mjs';
-import { DETAIL_FOLDERS } from '../scripts/lib/details.mjs';
+import { GENERATED_FOLDERS } from '../scripts/lib/details.mjs';
 import { buildDetailPages } from '../scripts/lib/pages.mjs';
 import { toScriptTag, profileModified } from '../scripts/lib/jsonld.mjs';
 import {
@@ -117,8 +117,9 @@ test('every file and folder at the root of the repository is either the site or 
     // The pages, in both languages, and what the build writes beside them.
     ...PAGES.map((p) => `${p === '' ? 'index' : p}.html`),
     '404.html', 'en', 'api', 'cv', 'resume', 'profile', 'llms.txt', 'llms-full.txt', 'sitemap.xml',
-    // One page for each project and each automation system.
-    ...DETAIL_FOLDERS,
+    // One page for each project, each automation system and each client site,
+    // and one for each service.
+    ...GENERATED_FOLDERS,
     // Written by hand, and meant to be read.
     'assets', 'mcp', 'robots.txt', 'humans.txt', 'me.png',
     // Read by the host or by a search engine to prove the site is his.

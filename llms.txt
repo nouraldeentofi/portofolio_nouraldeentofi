@@ -16,6 +16,12 @@ I build the interface people use and the AI behind it, in Arabic and English. Sm
 - [Websites for professionals and businesses](https://nouraldeentofi.com/en/showcase): A site designed around you or your business, in Arabic, English or both, and fast on phones. For a shop or a restaurant: what you offer in photos, your place on the map, and ordering or booking through WhatsApp. One example: on the site of Al-Reem Grilled Lamb in Al Khobar, each order arrives ready on the shop's WhatsApp. Send me your LinkedIn profile, your company's current site or your shop's Google Maps listing, and I will tell you what I would build.
 - [Frontend development for products and internal systems](https://nouraldeentofi.com/en/work): Web apps and internal tools in Arabic and English, with full right-to-left support. One example: at DFS, a safety-equipment company, I built the frontend of the CRM and quotation platform, and it replaced spreadsheets and hand-made quotes in every department. I agree the data contract with the backend first, so both sides build in parallel. Built with React, TypeScript and Next.js.
 
+## A page for each service
+
+- [WhatsApp AI Assistant for Businesses in Saudi Arabia](https://nouraldeentofi.com/en/services/whatsapp-ai-assistant): An AI assistant on your business's WhatsApp number answers the questions customers repeat and takes bookings and orders, in the Saudi dialect and in English. When a customer asks for a person, it hands the chat to your staff and goes quiet.
+- [Restaurant and Shop Websites with WhatsApp Ordering in Al Khobar](https://nouraldeentofi.com/en/services/restaurant-website): A website for your restaurant or shop in Al Khobar, built from your Google Maps listing, where an order or a booking arrives on your WhatsApp. It opens on a phone like an app, and you see it working before you agree to anything.
+- [Search and AI Visibility: a Website Google and ChatGPT Can Read](https://nouraldeentofi.com/en/services/search-and-ai-visibility): For a website you already have: I make every page readable to Google and to AI assistants such as ChatGPT, with your business's real details. Then I set up the tools that show you how people find it.
+
 ## Start here
 
 - [Home](https://nouraldeentofi.com/en/)

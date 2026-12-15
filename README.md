@@ -49,7 +49,7 @@ npm run check    # test → build → validate
 ```
 data/*.json ──► scripts/build.mjs ──► *.html, en/*.html
                                       projects/<id>.html, automation/<id>.html,
-                                      showcase/<id>.html
+                                      showcase/<id>.html, services/<id>.html
                                       llms.txt, llms-full.txt
                                       sitemap.xml, api/*.json
                                       scripts/lastmod.json (page dates)
@@ -78,7 +78,7 @@ the whole point of the architecture — there is no second place to remember.
 ## Editing content
 
 **Never edit the `.html` files**, including everything in `projects/`, `automation/`,
-`showcase/`, `en/projects/`, `en/automation/` and `en/showcase/`. They are generated and your changes will be
+`showcase/`, `services/`, `en/projects/`, `en/automation/`, `en/showcase/` and `en/services/`. They are generated and your changes will be
 overwritten on the next build. Edit these instead:
 
 | To change… | Edit |
@@ -88,6 +88,7 @@ overwritten on the next build. Edit these instead:
 | Products and applications | `data/projects.json` |
 | n8n automation systems (status, diagram, canvas) | `data/workflows.json` |
 | Client websites, the design lab and the prices of a website | `data/showcase.json` |
+| A page per service (`/services/<id>`): its parent page, the work behind it, how it is priced | `data/services.json`, with its words under `services` in the copy |
 | Certificates, education, awards | `data/credentials.json` |
 | Recommendations | `data/testimonials.json` |
 | Skill groups | `data/skills.json` |

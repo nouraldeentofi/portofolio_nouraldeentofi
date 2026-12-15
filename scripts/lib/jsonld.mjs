@@ -404,7 +404,10 @@ export function detailLd(db, lang, d) {
   };
 }
 
-/** Home, the list page, then the item itself: the trail a detail page shows above its heading. */
+/**
+ * Home, the list page, then the item itself: the trail a detail page shows
+ * above its heading. A service page's trail runs through the page it belongs to.
+ */
 export function detailBreadcrumbLd(db, lang, d) {
   const step = (position, name, page) => ({ '@type': 'ListItem', position, name, item: pageUrl(db, page, lang) });
   return {
@@ -470,16 +473,53 @@ export function recommendationsLd(db, lang) {
   }));
 }
 
-export function faqLd(db, lang) {
+/**
+ * Questions and their answers, `[{ q, a }]`, as a FAQPage: the about page's
+ * and a service page's, each in the words its page prints.
+ */
+export function faqPageLd(items, lang) {
   return {
     '@context': CTX,
     '@type': 'FAQPage',
     inLanguage: lang,
-    mainEntity: db.copy[lang].about.faq.map((f) => ({
+    mainEntity: items.map((f) => ({
       '@type': 'Question',
       name: f.q,
       acceptedAnswer: { '@type': 'Answer', text: f.a },
     })),
+  };
+}
+
+export const faqLd = (db, lang) => faqPageLd(db.copy[lang].about.faq, lang);
+
+/**
+ * The service a service page offers, in the shape the home page gives each
+ * offer (`servicesLd`): the page's heading as its name, its lead as its
+ * description, he as the provider, the country as the area served and the
+ * page itself as the channel. The `@id` is the page's own content, as a
+ * detail page's CreativeWork is.
+ *
+ * No price, no Offer and no rating: a plan printed on the page is not
+ * repeated in the markup, as on the websites page, and the site states no
+ * rating.
+ */
+export function serviceLd(db, lang, d) {
+  const url = pageUrl(db, d.page, lang);
+  const t = d.text[lang];
+  return {
+    '@context': CTX,
+    '@type': 'Service',
+    '@id': `${url}#main`,
+    name: t.name,
+    description: t.lead,
+    provider: { '@id': `${base(db)}/#nour` },
+    areaServed: { '@type': 'Country', name: db.profile.location.country[lang] },
+    availableChannel: {
+      '@type': 'ServiceChannel',
+      serviceUrl: url,
+      availableLanguage: db.profile.languages.map((l) => l.code),
+    },
+    url,
   };
 }
 

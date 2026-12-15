@@ -30,6 +30,8 @@ import {
   relatedSystems,
   relatedSites,
   engineNeighbours,
+  servicesOf as servicePagesOf,
+  serviceProofs,
 } from './details.mjs';
 
 const e = escapeHtml;
@@ -583,8 +585,14 @@ export function aboutSkills(db, lang) {
     .join('\n');
 }
 
-export function aboutFaq(db, lang) {
-  return db.copy[lang].about.faq
+/**
+ * Questions with their answers, `[{ q, a }]`, each a row that opens: the
+ * about page's, and a service page's. The answer is in the HTML whether or
+ * not the row is opened, and the FAQPage node of the page repeats the same
+ * words (`faqPageLd` in jsonld.mjs).
+ */
+export function faqCards(db, items, lang) {
+  return items
     .map(
       (f) => `<details data-reveal class="card card--faq">
   <summary><strong>${e(f.q)}</strong></summary>
@@ -593,6 +601,8 @@ export function aboutFaq(db, lang) {
     )
     .join('\n');
 }
+
+export const aboutFaq = (db, lang) => faqCards(db, db.copy[lang].about.faq, lang);
 
 /* ------------------------------------------------------------------ work */
 
@@ -948,9 +958,14 @@ export function showcaseLab(db, lang) {
  * wrapper of the plans carries the id the websites card on the home page
  * links to, and where he works follows as a short block of its own.
  */
-export function showcaseOffer(db, lang) {
-  const c = db.copy[lang].showcase;
-  const plans = websitePrices(db, lang)
+/**
+ * The plans of a website, one card each: the kind of site, its price, and
+ * what that price buys. The websites page prints them under its offer, and
+ * a service page that sells a website prints the same cards, so a price is
+ * read with what it buys wherever it stands.
+ */
+export function planCards(db, lang) {
+  return websitePrices(db, lang)
     .map(
       (p) => `        <article class="card plan" data-reveal>
           <h3 class="card__title">${e(p.label)}</h3>
@@ -960,8 +975,12 @@ export function showcaseOffer(db, lang) {
         </article>`,
     )
     .join('\n');
+}
+
+export function showcaseOffer(db, lang) {
+  const c = db.copy[lang].showcase;
   return `      <div class="plans" id="${PRICES_ANCHOR}">
-${plans}
+${planCards(db, lang)}
       </div>
       <div class="plans__where" data-reveal>
         <h3 class="card__title">${e(c.whereTitle)}</h3>
@@ -1526,6 +1545,154 @@ export function detailRelated(db, lang, d) {
         : [{ id: 'more', title: c.detail.moreSites, cards: relatedSites(db, d.entry).map(siteCardShort) }];
 
   return groups.filter((g) => g.cards.length).map((g) => ({ ...g, cards: g.cards.join('\n') }));
+}
+
+/* --------------------------------------------------------- service pages */
+
+/*
+ * The page of one service (`servicePages` in details.mjs): what a client
+ * gets, how it goes, the work on this site behind it, the questions, and
+ * how it is priced. The words are the service's own copy; everything that
+ * proves a claim (a status, a role, a figure, a price) is read from the
+ * entry it belongs to, as the page of that entry prints it.
+ */
+
+/**
+ * What a client gets, as one list, with the line some services set right
+ * under it (`getsNote`): on the page about search, that nobody can promise a
+ * place in a result, and that the list is what is delivered.
+ */
+export function serviceGets(db, lang, d) {
+  const t = d.text[lang];
+  return `      <div class="detail">
+        <div class="card" data-reveal>
+          ${list(t.gets.map(e), 'card__list')}${t.getsNote ? `
+          <p class="card__body">${e(t.getsNote)}</p>` : ''}
+        </div>
+      </div>`;
+}
+
+/** How it goes, as numbered steps: the component the automation page's process uses. */
+export function serviceSteps(db, lang, d) {
+  return `      <ol class="steps steps--row">
+${d.text[lang].steps
+  .map(
+    (step, i) => `        <li class="steps__item" data-reveal>
+          <span class="steps__num" aria-hidden="true">${i + 1}</span>
+          <p>${e(step)}</p>
+        </li>`,
+  )
+  .join('\n')}
+      </ol>`;
+}
+
+/* A project's figures in the row the project page prints them in. */
+const inlineMetrics = (metrics, lang) =>
+  metrics?.length
+    ? `\n  <ul class="proof proof--inline">${metrics
+        .map((m) => `<li class="proof__item"><span class="proof__value" data-count>${e(m.value)}</span><span class="proof__label">${e(m.label[lang])}</span></li>`)
+        .join('')}</ul>`
+    : '';
+
+/**
+ * One piece of work behind a service, as a card that leads to its page on
+ * this site. It says nothing the entry does not: its name, and for a system
+ * the status the automation page gives it, what kind of system it is and
+ * what starts it, so a booking bot that is built and tested never reads as
+ * one running for a client, and a bot on Telegram never reads as one on
+ * WhatsApp; for a client site its segment and what its owner does, with the
+ * button to the live site; for a project the role he had and its figures.
+ */
+export function proofCard(db, lang, d) {
+  const c = db.copy[lang];
+  const x = d.entry;
+  const to = href(d.page, lang);
+  const name = detailName(d, lang);
+  const title = `<h3 class="card__title"><a href="${to}">${e(name)}</a></h3>`;
+  if (d.kind === 'system') {
+    return `<article data-reveal class="card">
+  <p class="card__meta"><span class="status status--${e(x.status)}">${e(c.ui.status[x.status])}</span><span>${e(x.kind[lang])}</span><span>${e(yearOf(x.year, lang))}</span></p>
+  ${title}
+  <p class="card__body">${e(detailHeadline(d, lang))}</p>
+  <dl class="card__body"><dt>${e(c.ui.trigger)}</dt><dd>${e(x.trigger[lang])}</dd></dl>
+</article>`;
+  }
+  if (d.kind === 'site') {
+    return `<article data-reveal class="card">
+  <p class="card__meta"><span>${e(c.showcase.segments[x.segment])}</span><span>${e(yearOf(x.year, lang))}</span></p>
+  ${title}
+  <p class="card__body">${e(x.role[lang])}</p>
+  <div class="card__foot">${visitSite(c, x.url, 'btn btn--ghost')}</div>
+</article>`;
+  }
+  return `<article data-reveal class="card">
+  <p class="card__meta"><span>${e(x.category[lang])}</span><span>${e(yearOf(x.year, lang))}</span></p>
+  ${title}
+  <p class="card__body">${e(x.role[lang])}</p>${inlineMetrics(x.metrics, lang)}${x.url ? `
+  <div class="card__foot">${liveLink(c, x.url, 'btn btn--ghost', productStatus(db, x))}</div>` : ''}
+</article>`;
+}
+
+/**
+ * The work behind a service: a card for each proof, in the order the data
+ * names them, and last, when the copy gives one, an example that is not a
+ * page of its own (on the page about search, this site itself).
+ */
+export function serviceWork(db, lang, d) {
+  const example = d.text[lang].example;
+  return [
+    ...serviceProofs(db, d).map((proof) => proofCard(db, lang, proof)),
+    ...(example
+      ? [`<article data-reveal class="card">
+  <h3 class="card__title">${e(example.title)}</h3>
+  <p class="card__body">${e(example.body)}</p>
+</article>`]
+      : []),
+  ].join('\n');
+}
+
+/** The questions of a service, in the rows the about page uses. */
+export const serviceFaq = (db, lang, d) => faqCards(db, d.text[lang].faq, lang);
+
+/**
+ * How a service is priced (`pricing` in data/services.json). An automation
+ * is priced as the automation page says it is. A website is priced by the
+ * plans, printed here as the websites page prints them, each with what it
+ * buys. A service priced by its own sentences prints them, then the way to
+ * the prices on the websites page, in the words the home page uses for it.
+ * No amount is written here: every one comes from data/showcase.json.
+ */
+export function servicePricing(db, lang, d) {
+  const c = db.copy[lang];
+  if (d.entry.pricing === 'plans') {
+    return `      <div class="plans">
+${planCards(db, lang)}
+      </div>`;
+  }
+  const lines = d.entry.pricing === 'automation' ? [c.automation.pricing] : d.text[lang].pricing;
+  let link = [];
+  if (d.entry.pricing === 'link') {
+    // The words of the websites card on the home page, which leads to the same place.
+    const words = offersOf(db, lang).find((o) => o.page === 'showcase' && o.prices)?.prices;
+    if (!words) throw new Error(`copy/${lang}.json: no offer says where the prices are, so the page of ${d.id} cannot link to them`);
+    link = [`<a href="${href('showcase', lang)}#${PRICES_ANCHOR}">${e(words)}</a>`];
+  }
+  return `      <div class="prose" data-reveal>
+${[...lines.map(e), ...link].map((line) => `        <p>${line}</p>`).join('\n')}
+      </div>`;
+}
+
+/**
+ * The way from a page that sells a kind of work to the page of each service
+ * it covers (`servicesOf` in details.mjs): a short label and the services by
+ * their names, in the order of the data. Nothing when the page has none.
+ */
+export function serviceLinks(db, parent, lang) {
+  const pages = servicePagesOf(db, parent);
+  if (!pages.length) return '';
+  return `      <p class="service-links" data-reveal><span>${e(db.copy[lang].services.linksLabel)}</span>${pages
+    .map((d) => ` <a href="${href(d.page, lang)}">${e(detailName(d, lang))}</a>`)
+    .join('')}</p>`;
 }
 
 /* --------------------------------------------------------------- contact */

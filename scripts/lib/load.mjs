@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { imageSize } from './image-size.mjs';
 import { hostingProblems } from './hosting.mjs';
+import { SERVICE_PARENTS, SERVICE_PRICING, PROOF_KINDS } from './details.mjs';
 
 /**
  * Every asset the pages link to by URL.
@@ -123,6 +124,72 @@ export const RESERVED_IDS = ['index', '404'];
  * page lists them in this order.
  */
 export const STATUSES = ['client', 'live', 'beta', 'built'];
+
+/* A sentence of copy: a string with something in it. */
+const sentence = (x) => typeof x === 'string' && x.trim().length > 0;
+/* A list of copy: sentences, at least one. */
+const sentences = (x) => Array.isArray(x) && x.length > 0 && x.every(sentence);
+
+/**
+ * What is wrong with data/services.json and the words of its pages, as a
+ * list; empty when every service page can be written whole.
+ *
+ * An entry names its page (`id`, an address and a file name), the page it
+ * belongs to (`parent`), the work on this site that backs it (`proofs`, each
+ * a kind of detail page and an id) and how it is priced (`pricing`). Its
+ * words are copy, `services.pages.<id>`, in both languages, list for list:
+ * a name, a lead, what a client gets, the steps, the line over the work and
+ * the questions with their answers. A page priced by its own sentences
+ * (`link`) carries them. Copy for a service the data does not hold is a
+ * leftover.
+ */
+export function servicesProblems(services, copy) {
+  if (!Array.isArray(services)) return ['services.json: expected an array'];
+  const problems = [];
+  const seen = new Set();
+  for (const s of services) {
+    const at = `services.json (${s?.id ?? 'no id'})`;
+    if (typeof s?.id !== 'string' || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(s.id)) {
+      problems.push(`${at}: an id is lowercase letters, digits and hyphens`);
+      continue;
+    }
+    if (RESERVED_IDS.includes(s.id)) problems.push(`${at}: "${s.id}" is reserved by the host and cannot be an id`);
+    if (seen.has(s.id)) problems.push(`services.json: the id "${s.id}" is used twice`);
+    seen.add(s.id);
+    if (!SERVICE_PARENTS.includes(s.parent)) problems.push(`${at}: "parent" must be one of ${SERVICE_PARENTS.join(', ')}, the page that sells this kind of work`);
+    if (!SERVICE_PRICING.includes(s.pricing)) problems.push(`${at}: "pricing" must be one of ${SERVICE_PRICING.join(', ')}`);
+    if (!Array.isArray(s.proofs) || s.proofs.length === 0) problems.push(`${at}: "proofs" must name the work on this site that backs it`);
+    for (const p of Array.isArray(s.proofs) ? s.proofs : []) {
+      if (!PROOF_KINDS.includes(p?.kind) || !sentence(p?.id)) problems.push(`${at}: a proof is { "kind": ${PROOF_KINDS.map((k) => `"${k}"`).join(' | ')}, "id": "<id>" }`);
+    }
+
+    const text = { en: copy.en.services?.pages?.[s.id], ar: copy.ar.services?.pages?.[s.id] };
+    for (const [lang, t] of Object.entries(text)) {
+      const where = `copy/${lang}.json services.pages.${s.id}`;
+      if (!t) {
+        problems.push(`${where}: missing, so the page has no words`);
+        continue;
+      }
+      for (const key of ['name', 'lead', 'workLead']) if (!sentence(t[key])) problems.push(`${where}: "${key}" is missing or empty`);
+      for (const key of ['gets', 'steps']) if (!sentences(t[key])) problems.push(`${where}: "${key}" must list at least one line`);
+      if (!Array.isArray(t.faq) || t.faq.length === 0 || !t.faq.every((f) => sentence(f?.q) && sentence(f?.a))) problems.push(`${where}: "faq" must list questions, each with "q" and "a"`);
+      if (['link', 'words'].includes(s.pricing) && !sentences(t.pricing)) problems.push(`${where}: a service priced by its own words carries them in "pricing"`);
+      if (t.getsNote !== undefined && !sentence(t.getsNote)) problems.push(`${where}: "getsNote" is empty`);
+      if (t.example !== undefined && !(sentence(t.example?.title) && sentence(t.example?.body))) problems.push(`${where}: "example" needs a "title" and a "body"`);
+    }
+    if (text.en && text.ar) {
+      for (const key of ['gets', 'steps', 'faq', 'pricing']) {
+        if ((text.en[key]?.length ?? 0) !== (text.ar[key]?.length ?? 0)) problems.push(`copy: services.pages.${s.id}.${key} has ${text.en[key]?.length ?? 0} lines in English and ${text.ar[key]?.length ?? 0} in Arabic`);
+      }
+    }
+  }
+  for (const lang of ['en', 'ar']) {
+    for (const id of Object.keys(copy[lang].services?.pages ?? {})) {
+      if (!seen.has(id)) problems.push(`copy/${lang}.json: services.pages has "${id}", which is not in services.json`);
+    }
+  }
+  return problems;
+}
 
 function requireKeys(obj, keys, file) {
   for (const key of keys) {
@@ -325,6 +392,12 @@ export function loadDb(dir = 'data') {
     if (!p.images?.desktop) throw new Error(`projects.json (${p.id}): a project on the websites page needs images.desktop for its card`);
   }
 
+  // A service has a page of its own, written from its entry and its words in
+  // the copy: one that cannot be written whole stops the build.
+  const services = readJson(dir, 'services.json');
+  const [unwritable] = servicesProblems(services, copy);
+  if (unwritable) throw new Error(unwritable);
+
   // Every status is printed by its label, so each one has a label in both
   // languages, and a label for a status the data cannot carry is a leftover.
   for (const lang of ['en', 'ar']) {
@@ -346,6 +419,7 @@ export function loadDb(dir = 'data') {
     caseStudy,
     links,
     hosting,
+    services,
     copy,
     assetVersions: fingerprintAssets(),
     imageSizes: measureImages([profile.ogImage].filter(Boolean)),

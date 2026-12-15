@@ -16,11 +16,11 @@
 
 import { PAGES, LANGS, buildSitemap, pagePath } from './sitemap.mjs';
 import { LASTMOD_FILE, stampPages, pageDates, latestChange, serializeState } from './lastmod.mjs';
-import { detailPages, detailIndexable } from './details.mjs';
+import { detailPages, detailIndexable, servicePages } from './details.mjs';
 import { hostedEntries } from './hosting.mjs';
 import { buildLlmsTxt, buildLlmsFullTxt } from './llms.mjs';
 import { buildApiProfile, buildApiProjects, buildResumeJson } from './api.mjs';
-import { TEMPLATES, notFound, buildRedirects, buildDetailPages } from './pages.mjs';
+import { TEMPLATES, notFound, buildRedirects, buildDetailPages, buildServicePages } from './pages.mjs';
 import { injectBlock } from './render.mjs';
 import { buildTranscript } from './transcript.mjs';
 
@@ -36,17 +36,22 @@ export const pageFile = (page, lang) => `${lang === 'ar' ? '' : 'en/'}${page ===
 
 /**
  * Every page that has an address in both languages: the navigation, then
- * the detail pages. The sitemap lists those of them meant for search
- * (`listedPages`).
+ * the detail pages, then the service pages. The sitemap lists those of them
+ * meant for search (`listedPages`).
  */
-export const sitePages = (db) => [...PAGES, ...detailPages(db).map((d) => d.page)];
+export const sitePages = (db) => [...PAGES, ...detailPages(db).map((d) => d.page), ...servicePages(db).map((d) => d.page)];
 
 /**
  * The pages meant for search, which the sitemap lists and the dates follow:
  * every page of `sitePages` but the page of a client site whose copy is kept
  * out of search (`detailIndexable`). That page carries noindex instead.
+ * Every service page is meant to be found: it is about his own work.
  */
-export const listedPages = (db) => [...PAGES, ...detailPages(db).filter((d) => detailIndexable(db, d)).map((d) => d.page)];
+export const listedPages = (db) => [
+  ...PAGES,
+  ...detailPages(db).filter((d) => detailIndexable(db, d)).map((d) => d.page),
+  ...servicePages(db).map((d) => d.page),
+];
 
 export function buildSite(db) {
   const files = new Map();
@@ -79,6 +84,8 @@ export function buildSite(db) {
 
     // A page for every project, every automation system that has one, and every client site.
     for (const { page, html } of buildDetailPages(db, lang)) stagePage(page, lang, html);
+    // And one for every service, named the way a buyer asks for it.
+    for (const { page, html } of buildServicePages(db, lang)) stagePage(page, lang, html);
 
     stage(pageFile('404', lang), notFound(db, lang));
   }

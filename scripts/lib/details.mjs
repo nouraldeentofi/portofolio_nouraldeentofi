@@ -1,11 +1,12 @@
 /**
  * A page of its own for every project, every automation system and every
- * client website.
+ * client website, and one for every service.
  *
  * The list pages describe many things at once, so none of them can answer a
  * search for one of them. Each entry that has enough to say gets an address
  * that carries its full description: `/projects/<id>`, `/automation/<id>`
- * and `/showcase/<id>`.
+ * and `/showcase/<id>`. Each service in data/services.json gets one at
+ * `/services/<id>` (see "services" below).
  *
  * This module decides which entries those are, where each one lives, and
  * what its page is called in a search result. Everything that lists or links
@@ -15,11 +16,25 @@
  * Pure: data in, plain values out.
  */
 
-import { pagePath } from './sitemap.mjs';
+import { LANGS, pagePath } from './sitemap.mjs';
 import { siteUrl } from './hosting.mjs';
 
 /** The folders the build writes detail pages into, once per language. */
 export const DETAIL_FOLDERS = ['projects', 'automation', 'showcase'];
+
+/**
+ * The folder the build writes the page of each service into, once per
+ * language: `/services/<id>`. It has no list page of its own: a service page
+ * belongs to the page that sells its kind of work (`parent` in
+ * data/services.json), which links to it and which its breadcrumb names.
+ */
+export const SERVICE_FOLDER = 'services';
+
+/**
+ * Every folder the build writes pages into, and the only folders whose pages
+ * it may delete when their entry leaves the data (`staleDetailFiles`).
+ */
+export const GENERATED_FOLDERS = [...DETAIL_FOLDERS, SERVICE_FOLDER];
 
 /** On a project page, the section that shows the workflow behind the product. */
 export const ENGINE_ANCHOR = 'automation';
@@ -147,8 +162,11 @@ export const hasDetail = (db, w) => hasOwnPage(db, w) || Boolean(productOf(db, w
 
 /* ------------------------------------------------------------- the head */
 
-/** A project's name is one string in both languages; a system's and a site's are per language. */
-export const detailName = (d, lang) => (d.kind === 'project' ? d.entry.name : d.entry.name[lang]);
+/**
+ * A project's name is one string in both languages; a system's and a site's
+ * are per language. A service is named by its heading, which is copy.
+ */
+export const detailName = (d, lang) => (d.kind === 'project' ? d.entry.name : d.kind === 'service' ? d.text[lang].name : d.entry.name[lang]);
 
 /* What stands in for a headline the data does not give: what the card shows. */
 const HEADLINE_FALLBACK = { project: 'category', system: 'kind', site: 'role' };
@@ -334,10 +352,90 @@ export function engineNeighbours(db, p) {
   return engine ? relatedSystems(db, engine).filter((w) => hasOwnPage(db, w)) : [];
 }
 
+/* ------------------------------------------------------------- services */
+
+/*
+ * A page for each service, named the way a buyer asks for it: "WhatsApp AI
+ * assistant for businesses in Saudi Arabia", "restaurant websites with
+ * WhatsApp ordering in Al Khobar". The list pages sell a whole kind of work
+ * and the detail pages show one thing he made; neither answers a search for
+ * one service, and the pages an assistant cites for such a search are the
+ * ones whose title and address are that service.
+ *
+ * What a service is (its id, the page it belongs to, the work that backs it
+ * and how it is priced) is in data/services.json, in the order the pages
+ * print the services; what it says is copy, under `services.pages.<id>`.
+ */
+
+/** The pages a service may belong to: the two that sell work to clients. */
+export const SERVICE_PARENTS = ['automation', 'showcase'];
+
+/**
+ * How a service page says what it costs, under its own heading:
+ * `automation` with the sentence the automation page prints, `plans` with the
+ * plans of a website as the websites page prints them, and `link` with the
+ * page's own sentences and the way to the prices on the websites page.
+ */
+export const SERVICE_PRICING = ['automation', 'plans', 'link', 'words'];
+
+/** The kinds of detail page a service may name as the work behind it. */
+export const PROOF_KINDS = ['project', 'system', 'site'];
+
+/**
+ * Every service page, in the order of data/services.json. Shaped as a detail
+ * page is (`kind`, `id`, `parent`, `page`, `entry`), so the breadcrumb, the
+ * head and the build treat it as one, and `text` holds its words in each
+ * language.
+ */
+export function servicePages(db) {
+  return (db.services ?? []).map((s) => ({
+    kind: 'service',
+    id: s.id,
+    parent: s.parent,
+    page: `${SERVICE_FOLDER}/${s.id}`,
+    entry: s,
+    text: Object.fromEntries(LANGS.map((lang) => [lang, db.copy[lang].services.pages[s.id]])),
+  }));
+}
+
+/** The service pages that belong to a page, which it links to, in the order of the data. */
+export const servicesOf = (db, parent) => servicePages(db).filter((d) => d.parent === parent);
+
+/**
+ * The work a service page points at as proof: each a detail page on this
+ * site, so a reader checks the claim one click away. A proof that names an
+ * entry with no page of its own (a project, a system or a site that is not
+ * in the data, or a system with no page) stops the build instead of
+ * rendering a card that leads nowhere.
+ */
+export function serviceProofs(db, d) {
+  const pages = detailPages(db);
+  return d.entry.proofs.map((p) => {
+    const found = pages.find((x) => x.kind === p.kind && x.id === p.id);
+    if (!found) throw new Error(`services.json (${d.id}): the proof ${p.kind} "${p.id}" has no page of its own on this site`);
+    return found;
+  });
+}
+
+/**
+ * The title of a service page: its heading, the phrase a buyer types, signed
+ * with his name only while the whole title still fits (`TITLE_ROOM`), as a
+ * detail title is. What a result cuts is the end, and the end must not be
+ * the service.
+ */
+export function serviceTitle(db, d, lang) {
+  const name = detailName(d, lang);
+  const signed = `${name} | ${db.profile.name[lang]}`;
+  return signed.length <= TITLE_ROOM ? signed : name;
+}
+
+/** The description of a service page: its lead, which the hero prints whole, cut to fit. */
+export const serviceDescription = (d, lang) => clip(d.text[lang].lead);
+
 /* ------------------------------------------------------------ the files */
 
 /**
- * Generated detail pages that no entry stands behind any more.
+ * Generated pages that no entry stands behind any more.
  *
  * `existing` is what is on disk and `staged` what this build wrote, both as
  * paths from the site root. Only an `.html` file directly inside one of the
@@ -346,6 +444,6 @@ export function engineNeighbours(db, p) {
  */
 export function staleDetailFiles(existing, staged) {
   const wanted = new Set(staged);
-  const generated = new RegExp(`^(?:en/)?(?:${DETAIL_FOLDERS.join('|')})/[^/]+\\.html$`);
+  const generated = new RegExp(`^(?:en/)?(?:${GENERATED_FOLDERS.join('|')})/[^/]+\\.html$`);
   return existing.filter((file) => generated.test(file) && !wanted.has(file));
 }

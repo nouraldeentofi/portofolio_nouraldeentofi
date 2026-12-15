@@ -171,6 +171,10 @@ test('copy arrays are the same length in both languages', () => {
     ['automation.process', db.copy.en.automation.process, db.copy.ar.automation.process],
     ...db.showcase.prices.items.map((i) => [`showcase.json prices ${i.id} includes`, i.includes.en, i.includes.ar]),
     ['home.offers', db.copy.en.home.offers, db.copy.ar.home.offers],
+    // The lists of every service page, line for line.
+    ...Object.keys(db.copy.en.services.pages).flatMap((id) =>
+      ['gets', 'steps', 'faq', 'pricing'].map((key) => [`services.pages.${id}.${key}`, db.copy.en.services.pages[id][key] ?? [], db.copy.ar.services.pages[id][key] ?? []]),
+    ),
   ];
   for (const [name, en, ar] of pairs) {
     assert.equal(en.length, ar.length, `${name} length differs between languages`);

@@ -21,6 +21,7 @@ import { PAGES, LANGS, pagePath, X_DEFAULT } from '../scripts/lib/sitemap.mjs';
 import { buildSite, sitePages, listedPages, pageFile } from '../scripts/lib/site.mjs';
 import {
   DETAIL_FOLDERS,
+  GENERATED_FOLDERS,
   ENGINE_ANCHOR,
   TITLE_ROOM,
   TITLE_LIMIT,
@@ -51,6 +52,7 @@ import {
   relatedSites,
   engineNeighbours,
   staleDetailFiles,
+  servicePages,
 } from '../scripts/lib/details.mjs';
 import { imageSize } from '../scripts/lib/image-size.mjs';
 import { hostedEntries } from '../scripts/lib/hosting.mjs';
@@ -69,7 +71,9 @@ const site = db.profile.site;
 /** Every file the build writes, by its path from the site root. */
 const files = buildSite(db);
 const details = detailPages(db);
-const html = (page, lang) => files.get(pageFile(page, lang));
+/** The page of each service, which every count of the pages includes. */
+const services = servicePages(db);
+const html =(page, lang) => files.get(pageFile(page, lang));
 
 /** Every page that has an address, as `{ lang, page, address, html }`. */
 const everyPage = LANGS.flatMap((lang) =>
@@ -272,6 +276,9 @@ test('every detail page is written once per language, as <id>.html and never <id
   assert.equal(generated.length, details.length * LANGS.length);
   for (const f of generated) assert.match(f, /^(en\/)?(projects|automation|showcase)\/[a-z0-9-]+\.html$/, `${f}: not <id>.html`);
   assert.deepEqual(DETAIL_FOLDERS, ['projects', 'automation', 'showcase']);
+  // The service pages are generated beside them, in a folder that has no list page of its own.
+  assert.deepEqual(GENERATED_FOLDERS, [...DETAIL_FOLDERS, 'services']);
+  assert.ok(!files.has(pageFile('services', 'en')) && !files.has(pageFile('services', 'ar')));
 
   // The list pages still sit beside the folders that share their name.
   for (const parent of DETAIL_FOLDERS) for (const lang of LANGS) assert.ok(files.has(pageFile(parent, lang)));
@@ -279,8 +286,8 @@ test('every detail page is written once per language, as <id>.html and never <id
 
 /* An entry that leaves the data leaves a page behind, still served and still
    in the index. The build removes it, and must never remove anything else. */
-test('a stale detail page is removed, and only inside the six generated folders', () => {
-  const staged = ['projects/khatm.html', 'en/projects/khatm.html', 'automation/unified-inbox.html', 'showcase/aya-rady.html', 'index.html', 'showcase.html'];
+test('a stale detail or service page is removed, and only inside the eight generated folders', () => {
+  const staged = ['projects/khatm.html', 'en/projects/khatm.html', 'automation/unified-inbox.html', 'showcase/aya-rady.html', 'services/restaurant-website.html', 'index.html', 'showcase.html'];
   const onDisk = [
     ...staged,
     'projects/gone.html',
@@ -289,7 +296,11 @@ test('a stale detail page is removed, and only inside the six generated folders'
     'en/automation/gone.html',
     'showcase/gone.html',
     'en/showcase/gone.html',
+    'services/gone.html',
+    'en/services/gone.html',
     // Not pages of ours to delete, wherever they are.
+    'services/gone/index.html',
+    'sites/services/gone.html',
     'projects/notes.txt',
     'projects/gone/index.html',
     'en/gone.html',
@@ -307,6 +318,8 @@ test('a stale detail page is removed, and only inside the six generated folders'
     'en/automation/gone.html',
     'showcase/gone.html',
     'en/showcase/gone.html',
+    'services/gone.html',
+    'en/services/gone.html',
   ]);
   assert.deepEqual(staleDetailFiles(staged, staged), []);
   assert.deepEqual(staleDetailFiles([], staged), []);
@@ -481,7 +494,7 @@ test('no two pages share a title or a description', () => {
       seen[kind].set(value, at);
     }
   }
-  assert.equal(seen.title.size, (PAGES.length + details.length) * LANGS.length);
+  assert.equal(seen.title.size, (PAGES.length + details.length + services.length) * LANGS.length);
 });
 
 /* One address per page, everywhere a crawler looks, and each language
@@ -1542,7 +1555,7 @@ test('the sitemap, the llms files and the API all name every detail page', () =>
   const api = buildApiProjects(db);
 
   // Every page meant for search in both languages, then the copies of other sites that are meant to be found.
-  assert.equal((sitemap.match(/<url>/g) ?? []).length, (PAGES.length + details.length - unlisted.size) * LANGS.length + hostedEntries(db.hosting).length);
+  assert.equal((sitemap.match(/<url>/g) ?? []).length, (PAGES.length + details.length + services.length - unlisted.size) * LANGS.length + hostedEntries(db.hosting).length);
   assert.ok(!sitemap.includes('.html'));
 
   const section = short.slice(short.indexOf('## A page for each project, system and website'), short.indexOf('## Projects'));

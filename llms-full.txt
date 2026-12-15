@@ -84,6 +84,160 @@ Everything in the first option, and:
 
 **Where I work.** I meet clients in person in Al Khobar, Dammam and Dhahran. For clients elsewhere in Saudi Arabia and abroad, the whole project runs remotely.
 
+### WhatsApp AI Assistant for Businesses in Saudi Arabia
+
+An AI assistant on your business's WhatsApp number answers the questions customers repeat and takes bookings and orders, in the Saudi dialect and in English. When a customer asks for a person, it hands the chat to your staff and goes quiet.
+
+**Page.** https://nouraldeentofi.com/en/services/whatsapp-ai-assistant
+
+**What you get**
+
+- An assistant on your business's own WhatsApp number, replying in Arabic in the Saudi dialect and in English.
+- Answers to the questions your customers ask every day, such as prices, opening hours, location and services, taken from your own information.
+- A booking or an order taken in the chat.
+- A hand-over to your staff when a customer asks for a person, or when the matter is a complaint, a payment or anything it should not answer; the assistant then goes quiet in that chat.
+- An assistant that says it is automated whenever a customer asks.
+
+**How it goes**
+
+1. We go through the questions your customers ask today, and the information the answers come from: prices, hours, location and services.
+2. I connect the assistant to your WhatsApp Business number and test it on those questions until the answers are right.
+3. It goes live, and every chat it hands over reaches a member of your staff.
+4. I stay on to monitor it, fix it and add to what it knows.
+
+**Work behind it**
+
+Systems of the same kind that I have built, each with its real status and what starts it.
+
+- [WhatsApp Booking Bot](https://nouraldeentofi.com/en/automation/whatsapp-booking) (Built and tested, Booking bot for shops): Shop bookings through buttons, built with n8n. Trigger: WhatsApp message.
+- [Teacher Assistant AI Bot](https://nouraldeentofi.com/en/automation/teacher-assistant-bot) (Running for a client, Telegram AI agent · client project): Telegram AI assistant for a private tutor. Trigger: Telegram message.
+- [Unified Inbox](https://nouraldeentofi.com/en/automation/unified-inbox) (Built and tested, Inbox with AI triage): Customer messages, with AI-drafted replies. Trigger: Incoming message, webhook and schedule.
+
+**Questions**
+
+**Does it reply in my customers' dialect?**
+
+It replies in Arabic in the Saudi dialect, and in English to a customer who writes in English. Whenever a customer asks, it says it is an automated assistant.
+
+**What happens when a customer wants to talk to a person?**
+
+The assistant hands the chat to a member of your staff and stops replying in it. It does the same on its own when the matter is a complaint, a payment or anything it should not answer.
+
+**What do I need to start?**
+
+A WhatsApp Business number and a Meta business account, both in your business's own name. Meta's fees for messages and the cost of using the AI model are paid by your business directly.
+
+**Can it run on the number I use today?**
+
+It depends on how that number is used now. I check it with you before we start.
+
+**How it is priced**
+
+Automation is priced per project, after I have seen the work.
+
+### Restaurant and Shop Websites with WhatsApp Ordering in Al Khobar
+
+A website for your restaurant or shop in Al Khobar, built from your Google Maps listing, where an order or a booking arrives on your WhatsApp. It opens on a phone like an app, and you see it working before you agree to anything.
+
+**Page.** https://nouraldeentofi.com/en/services/restaurant-website
+
+**What you get**
+
+- What you sell or serve, shown in photos.
+- Your opening hours, and your place on the map.
+- Ordering or booking that arrives ready on your WhatsApp.
+- A site that opens on a phone like an app.
+- Arabic, English or both.
+
+**How it goes**
+
+1. Send me your restaurant's or shop's Google Maps listing.
+2. I build the site from it: what you sell or serve, your hours, your location, and ordering or booking through WhatsApp.
+3. You see it working, and only then do you decide.
+
+**Work behind it**
+
+From the sites I built for restaurants and shops in Al Khobar.
+
+- [Al-Reem Grilled Lamb](https://nouraldeentofi.com/en/showcase/alreem-mashwi): Charcoal-grilled lamb, Al Khobar
+- [Prestige VIP Tailor](https://nouraldeentofi.com/en/showcase/prestige-vip-tailor): Men's tailor, Al Khobar
+
+**Questions**
+
+**What do I need to send?**
+
+Your restaurant's or shop's Google Maps listing. The site is built from what it holds: the photos, the opening hours and the location.
+
+**Can my customers order through WhatsApp?**
+
+Yes. An order or a booking made on the site arrives ready on your WhatsApp.
+
+**Do I see the site before I agree?**
+
+Yes. You see it working first, and then you decide.
+
+**Do you work with shops outside the Eastern Province?**
+
+Yes. I meet clients in person in Al Khobar, Dammam and Dhahran; with a restaurant or shop elsewhere in Saudi Arabia, the whole project runs remotely.
+
+**How it is priced**
+
+- **Website: 1,500 SAR.** Designed around you or your business, not a template with your name on it. Arabic, English or both, each reading in its own direction. Fast on phones, where most of your visitors are. For shops and restaurants: what you sell or serve shown in photos, the location on the map, and ordering or booking through WhatsApp.
+- **The same website, set up for Google and for AI assistants: 2,500 SAR.** Everything in the first option, and: Your site linked to your listing on Google Maps. Google Search Console, so you can follow how the site appears in search. Google Analytics, so you know who visits it. Files that AI assistants such as ChatGPT read, so people who ask about you find you.
+
+### Search and AI Visibility: a Website Google and ChatGPT Can Read
+
+For a website you already have: I make every page readable to Google and to AI assistants such as ChatGPT, with your business's real details. Then I set up the tools that show you how people find it.
+
+**Page.** https://nouraldeentofi.com/en/services/search-and-ai-visibility
+
+**What you get**
+
+- An audit of what Google and AI assistants receive from your site today.
+- Every page delivered as finished HTML, with its own title and description.
+- A sitemap, and structured data with your business's real details.
+- llms.txt files, which give AI assistants your facts and common questions.
+- Your Google Maps listing completed, and Google Search Console, Google Analytics and Bing Webmaster Tools set up.
+- A written report at handover.
+
+Nobody can promise a place in Google's results or a recommendation from an AI assistant. What I deliver is the list above.
+
+**How it goes**
+
+1. I audit the site as Google and AI assistants receive it, and look at how it is built.
+2. I plan the fixes in phases and ship each one to the live site.
+3. I set up Google Search Console, Google Analytics and Bing Webmaster Tools, and complete your Google Maps listing.
+4. I hand over a written report of what was done.
+
+**Work behind it**
+
+A client site where I did this work, with its figures, and this site, which is built the same way.
+
+- [Circle](https://nouraldeentofi.com/en/projects/circle) (Client website · Search and AI visibility): Search and AI visibility, from audit to handover. 16 pages in Google's index, up from four before the work · 20 pages delivered as finished HTML, each with its own title and description · 1 MB of images on the home page, down from eight
+- **This website.** Every page is finished HTML with its own title and description, in Arabic and English. The site publishes llms.txt files and a machine-readable profile that AI assistants read.
+
+**Questions**
+
+**Do I need a new website for this?**
+
+No. This is work on the site you already have. How it is done depends on how the site is built, which is why I look at it first.
+
+**What is llms.txt?**
+
+A file at your site's address that gives AI assistants your business's facts and common questions in one place.
+
+**How will I see what changed?**
+
+Google Search Console shows which pages Google has indexed and the searches they appear in, and Google Analytics shows who visits. The written report at handover says what was done.
+
+**Does it work for a site in Arabic?**
+
+Yes. Arabic pages get their titles and descriptions in Arabic, and a site in both languages gets language links, so search engines know which page is in which language.
+
+**How it is priced**
+
+The price depends on how your site is built, so I look at it first.
+
 ## How he works
 
 ### Agree the contract before the first line of code

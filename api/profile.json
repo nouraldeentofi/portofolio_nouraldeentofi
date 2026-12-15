@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-13T00:00:00+03:00",
+  "generated": "2026-12-15T00:00:00+03:00",
   "name": {
     "en": "Nour Aldeen Tofi",
     "ar": "نور الدين طفي"
@@ -169,6 +169,18 @@
   "services": {
     "en": [
       {
+        "title": "WhatsApp AI Assistant for Businesses in Saudi Arabia",
+        "page": "https://nouraldeentofi.com/en/services/whatsapp-ai-assistant"
+      },
+      {
+        "title": "Restaurant and Shop Websites with WhatsApp Ordering in Al Khobar",
+        "page": "https://nouraldeentofi.com/en/services/restaurant-website"
+      },
+      {
+        "title": "Search and AI Visibility: a Website Google and ChatGPT Can Read",
+        "page": "https://nouraldeentofi.com/en/services/search-and-ai-visibility"
+      },
+      {
         "title": "AI automation for repetitive work",
         "page": "https://nouraldeentofi.com/en/automation"
       },
@@ -182,6 +194,18 @@
       }
     ],
     "ar": [
+      {
+        "title": "مساعد ذكي على واتساب للمحلات والشركات في السعودية",
+        "page": "https://nouraldeentofi.com/services/whatsapp-ai-assistant"
+      },
+      {
+        "title": "موقع لمطعمك أو محلك مع الطلب عبر واتساب في الخبر بالسعودية",
+        "page": "https://nouraldeentofi.com/services/restaurant-website"
+      },
+      {
+        "title": "تهيئة موقعك ليقرأه Google ومساعدات الذكاء الاصطناعي مثل ChatGPT",
+        "page": "https://nouraldeentofi.com/services/search-and-ai-visibility"
+      },
       {
         "title": "أتمتة العمل المتكرّر بالذكاء الاصطناعي",
         "page": "https://nouraldeentofi.com/automation"
