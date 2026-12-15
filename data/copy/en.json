@@ -561,7 +561,7 @@
       "without": {
         "title": "If you do not accept",
         "body": [
-          "Until you accept, no analytics script is loaded and no analytics cookie is set. If you decline, it stays that way on every page.",
+          "Until you accept, Google Analytics is not loaded and no analytics cookie is set. If you decline, it stays that way on every page.",
           "With scripts turned off in your browser, the cookie bar does not appear and Google Analytics is never loaded."
         ]
       },
@@ -574,7 +574,8 @@
       "hosting": {
         "title": "Hosting",
         "body": [
-          "The site is served by Cloudflare. Like any host, Cloudflare processes your IP address and the technical data of each request in order to deliver the pages."
+          "The site is served by Cloudflare. Like any host, Cloudflare processes your IP address and the technical data of each request in order to deliver the pages.",
+          "Cloudflare also counts visits to the site with its own tool, Cloudflare Web Analytics, which runs whatever you choose in the cookie bar. Cloudflare states that it uses no cookies and does not fingerprint visitors."
         ]
       },
       "contact": {

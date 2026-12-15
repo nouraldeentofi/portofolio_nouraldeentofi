@@ -180,6 +180,10 @@ These are not style preferences — `npm test` and `npm run validate` fail on th
   law, no retention period, no officer and no reply time. Anything new the site keeps in
   the browser, sends, or loads from another host goes on that page first: a test counts
   what the scripts keep in localStorage.
+  One thing the build cannot see: Cloudflare adds its own counter, Cloudflare Web Analytics
+  (`static.cloudflareinsights.com/beacon.min.js`), to the live pages at the edge, for every
+  visitor and before any choice. The Hosting section of the privacy page says so. If it is
+  ever switched off in the Cloudflare dashboard, take that sentence out.
 - **Structured data says only what its page shows.** The Person node is slim on every page
   (name, title, address, portrait, profiles) and a page adds only what a visitor can read
   there: the phone number on contact, the certificates on experience, the skills on about
