@@ -12,6 +12,13 @@
 /**
  * The three things on the home page, and the page each one opens.
  *
+ * `services` names the page whose service pages the card links to, by their
+ * names (`parent` in data/services.json): the card of automation leads to the
+ * services of the automation page, the card of websites to those of the
+ * websites page, and the card of frontend work, which opens the experience
+ * page, to the services of the projects page, where the products that prove
+ * them are. A service added to the data reaches its card with no other change.
+ *
  * `serviceType` is the plain category schema.org asks for next to the name.
  * It is not copy, but it may only use words the card itself shows: structured
  * data says nothing a visitor cannot read, and a test holds each value to the
@@ -20,14 +27,17 @@
 export const OFFERS = {
   automation: {
     page: 'automation',
+    services: 'automation',
     serviceType: { en: 'AI automation', ar: 'أتمتة العمل المتكرّر بالذكاء الاصطناعي' },
   },
   websites: {
     page: 'showcase',
+    services: 'showcase',
     serviceType: { en: 'Websites for professionals and businesses', ar: 'مواقع للأفراد والشركات والمحلات' },
   },
   frontend: {
     page: 'work',
+    services: 'projects',
     serviceType: { en: 'Frontend development', ar: 'تطوير الواجهات الأمامية' },
   },
 };
@@ -57,7 +67,7 @@ export function homeOffers(db, lang) {
     // The line about prices links to them, and only the websites page prints any.
     if (offer.prices && known.page !== 'showcase') throw new Error(`copy/${lang}.json: the offer "${offer.id}" points to prices its page does not print`);
     const text = OFFER_PARTS.map((part) => offer[part]).filter(Boolean).join(' ');
-    return { ...offer, text, page: known.page, serviceType: known.serviceType[lang] };
+    return { ...offer, text, page: known.page, services: known.services, serviceType: known.serviceType[lang] };
   });
 }
 

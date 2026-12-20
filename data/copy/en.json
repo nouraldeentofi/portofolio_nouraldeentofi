@@ -284,7 +284,9 @@
       "ai": "AI products",
       "tools": "Free tools",
       "apps": "Apps & platforms"
-    }
+    },
+    "ctaTitle": "Need a frontend built, or AI added to your product?",
+    "ctaBody": "Tell me what your product does and what it needs, and I will tell you what I would build."
   },
   "showcase": {
     "title": "Websites I design and build",
@@ -390,14 +392,92 @@
     "faqTitle": "Questions",
     "pricingTitle": "How it is priced",
     "pages": {
-      "whatsapp-ai-assistant": {
-        "name": "WhatsApp AI Assistant for Businesses in Saudi Arabia",
-        "lead": "An AI assistant on your business's WhatsApp number answers the questions customers repeat and takes bookings and orders, in the Saudi dialect and in English. When a customer asks for a person, it hands the chat to your staff and goes quiet.",
+      "personal-website": {
+        "name": "A personal website that shows up on Google and ChatGPT",
+        "lead": "A website of your own for professionals and experts in Saudi Arabia, built from your experience rather than copied from your LinkedIn profile. It is built so that Google and AI assistants such as ChatGPT can read it and people who look for you can find it, though nobody can promise where it will appear.",
         "gets": [
-          "An assistant on your business's own WhatsApp number, replying in Arabic in the Saudi dialect and in English.",
+          "A site built from your experience and your work, with a visual idea of its own, not your LinkedIn profile copied onto a template.",
+          "A page for each of your major projects or programmes, where you want one.",
+          "Arabic, English or both, each reading in its own direction, and fast on phones.",
+          "A short way for a visitor to reach you, such as a ready first message or a booking button.",
+          "Structured data that tells search engines and AI assistants who you are and what you do."
+        ],
+        "steps": [
+          "Send me the link to your LinkedIn profile, and I will tell you what I would build.",
+          "We agree on what the site includes and when it will be ready, before I start.",
+          "I build it from your experience, with a visual idea of its own, and hand it over to you."
+        ],
+        "workLead": "Personal sites I built, each from its owner's own experience.",
+        "faq": [
+          {
+            "q": "How much does a personal website cost?",
+            "a": "Both options are printed further down this page, each with its price and what it includes."
+          },
+          {
+            "q": "How long does it take?",
+            "a": "It depends on the size of the site and on how ready your information is. We agree on it before I start."
+          },
+          {
+            "q": "What do you need from me?",
+            "a": "The link to your LinkedIn profile. The site is built from your experience, and that is where I start."
+          },
+          {
+            "q": "Will my site appear in ChatGPT?",
+            "a": "Nobody can promise a place in Google's results or a recommendation from ChatGPT or any other AI assistant. What I build is a site they can read, with structured data that says who you are and what you do. The second option below adds Google Search Console, so you can follow how the site appears in search, and files that AI assistants such as ChatGPT read."
+          },
+          {
+            "q": "Who owns the domain and the hosting?",
+            "a": "You do. The domain and the hosting are in your own name and your own accounts, and the code is yours after handover."
+          }
+        ]
+      },
+      "frontend-developer": {
+        "name": "Freelance frontend developer in Saudi Arabia: React, TypeScript, Next.js, with AI features",
+        "title": "Freelance frontend developer in Saudi Arabia: React, TypeScript, Next.js",
+        "lead": "For companies and founders who need a frontend built, or an AI feature added to a product: a language model, an agent or document reading. I work freelance or on contract, on site in the Eastern Province or remotely.",
+        "gets": [
+          "The frontend of a web app or an internal system in React, TypeScript and Next.js, in Arabic and English with full right-to-left support.",
+          "An AI feature added to a product you already have: a large language model connected to it, an agent that acts through tools under strict rules, or the reading of Arabic and English documents.",
+          "A data contract agreed with your backend team first, so both sides build in parallel.",
+          "Automated tests with Vitest, React Testing Library or Playwright."
+        ],
+        "steps": [
+          "Tell me what the product does and what you need built or added to it.",
+          "We go through it in a short call, and agree on the scope, the time and the price before I start.",
+          "I build it with the data contract agreed with your backend first, and hand it over with its tests."
+        ],
+        "workLead": "Products and platforms I built or worked on, as their own pages describe them.",
+        "faq": [
+          {
+            "q": "Which stack do you work in?",
+            "a": "React and TypeScript, with Next.js, Tailwind CSS, TanStack Query and React Hook Form, tested with Vitest, React Testing Library and Playwright. On the AI side: the OpenAI API, n8n and the Model Context Protocol."
+          },
+          {
+            "q": "Do you work on site or remotely?",
+            "a": "Both. I am based in Al Khobar and work on site in the Eastern Province, or remotely with teams elsewhere in Saudi Arabia and abroad."
+          },
+          {
+            "q": "Do you build the backend too?",
+            "a": "It depends on the project, and each page here says who built what. I built CV Screener in full: product, frontend, backend and AI workflows. In Smart Scanner I built the AI engine and the whole frontend, and a teammate built the Laravel backend. At DFS I built the frontend and coordinated the API contracts with the backend team."
+          },
+          {
+            "q": "Can you add AI to a product I already have?",
+            "a": "Yes, that is the other half of my work: a large language model connected to the product, an agent that acts through tools under strict rules, or the reading of Arabic and English documents. In Smart Scanner, a photo of an invoice becomes checked, structured data."
+          }
+        ],
+        "pricing": [
+          "Priced per project after a short call."
+        ]
+      },
+      "whatsapp-ai-assistant": {
+        "name": "WhatsApp AI chatbot that answers your customers and books appointments, for businesses in Saudi Arabia",
+        "title": "WhatsApp AI chatbot for businesses in Saudi Arabia | Al Khobar and Dammam",
+        "lead": "An AI assistant on your WhatsApp number answers the questions customers repeat, books appointments and takes orders, in the Saudi dialect and in English. I am a freelancer and work directly with business owners in Al Khobar, Dammam and across Saudi Arabia.",
+        "gets": [
+          "An assistant on your business's own WhatsApp number, replying in Arabic and in English.",
           "Answers to the questions your customers ask every day, such as prices, opening hours, location and services, taken from your own information.",
-          "A booking or an order taken in the chat.",
-          "A hand-over to your staff when a customer asks for a person, or when the matter is a complaint, a payment or anything it should not answer; the assistant then goes quiet in that chat.",
+          "A booking or an order taken in the chat itself.",
+          "The chat handed to a member of your staff when a customer asks for a person, or when the matter is a complaint, a payment or anything it should not answer; the assistant then goes quiet in that chat.",
           "An assistant that says it is automated whenever a customer asks."
         ],
         "steps": [
@@ -409,26 +489,42 @@
         "workLead": "Systems of the same kind that I have built, each with its real status and what starts it.",
         "faq": [
           {
+            "q": "How much does a WhatsApp AI chatbot cost?",
+            "a": "It is priced per project, after I have seen the work. Meta's fees for messages and the cost of using the AI model are paid by your business directly."
+          },
+          {
+            "q": "Does it book appointments and confirm them automatically?",
+            "a": "Yes. In the WhatsApp Booking Bot I built, the customer picks a service, then a time, from WhatsApp buttons; the booking is written to Google Calendar and confirmed back on WhatsApp. That bot is built and tested."
+          },
+          {
+            "q": "What happens if a customer asks something the assistant does not know?",
+            "a": "It does not guess. It answers only from your business's own information; when the answer is not there, it hands the chat to a member of your staff and stops replying in it. It does the same when a customer asks for a person, or when the matter is a complaint or a payment."
+          },
+          {
             "q": "Does it reply in my customers' dialect?",
             "a": "It replies in Arabic in the Saudi dialect, and in English to a customer who writes in English. Whenever a customer asks, it says it is an automated assistant."
           },
           {
-            "q": "What happens when a customer wants to talk to a person?",
-            "a": "The assistant hands the chat to a member of your staff and stops replying in it. It does the same on its own when the matter is a complaint, a payment or anything it should not answer."
+            "q": "Will it work on my current WhatsApp number?",
+            "a": "It depends on how that number is used now. I check it with you before we start."
           },
           {
             "q": "What do I need to start?",
-            "a": "A WhatsApp Business number and a Meta business account, both in your business's own name. Meta's fees for messages and the cost of using the AI model are paid by your business directly."
+            "a": "A WhatsApp Business number and a Meta business account, both in your business's own name."
           },
           {
-            "q": "Can it run on the number I use today?",
-            "a": "It depends on how that number is used now. I check it with you before we start."
+            "q": "How long does it take?",
+            "a": "It depends on the size of the work and on how ready your information is: the questions, the answers, the prices and the times. We agree on it before I start."
+          },
+          {
+            "q": "Do you only work in Al Khobar, Dammam and the Eastern Province?",
+            "a": "No. I meet business owners in person in Al Khobar, Dammam and Dhahran; with businesses elsewhere in Saudi Arabia and abroad, the whole project runs remotely."
           }
         ]
       },
       "restaurant-website": {
         "name": "Restaurant and Shop Websites with WhatsApp Ordering in Al Khobar",
-        "lead": "A website for your restaurant or shop in Al Khobar, built from your Google Maps listing, where an order or a booking arrives on your WhatsApp. It opens on a phone like an app, and you see it working before you agree to anything.",
+        "lead": "Website design for restaurants and shops in Al Khobar and Dammam: a site built from your Google Maps listing, where orders and bookings reach your WhatsApp. It opens on a phone like an app, and you see it working before you agree to anything.",
         "gets": [
           "What you sell or serve, shown in photos.",
           "Your opening hours, and your place on the map.",

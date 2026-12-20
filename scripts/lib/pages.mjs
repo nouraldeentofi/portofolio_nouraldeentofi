@@ -409,8 +409,9 @@ const cvButton = (db, lang, cls = 'btn') =>
  * so nobody reaches the foot of a long page with nowhere to go next. The
  * words default to the home page's, which speak of both offers. A page with
  * one reader passes its own: the showcase and the automation page speak of
- * their one offer, and the experience page, where an employer lands from the
- * CV, ends with the CV and the contact page, not with an offer to clients.
+ * their one offer, the projects page of the frontend and AI work its products
+ * prove, and the experience page, where an employer lands from the CV, ends
+ * with the CV and the contact page, not with an offer to clients.
  */
 function ctaBlock(db, lang, { title = db.copy[lang].home.ctaTitle, body = db.copy[lang].home.ctaBody, actions = contactActions(db, lang) } = {}) {
   return `  <section class="section">
@@ -549,15 +550,17 @@ ${ctaBlock(db, lang, { title: c.work.ctaTitle, body: c.work.ctaBody, actions: wo
 function projects(db, lang) {
   const c = db.copy[lang];
 
+  // Under the list, the row of the services these products prove (the
+  // frontend work), and a closing block for the reader who came for that.
   const main = `${heroBlock({ eyebrow: eyebrowOf(db, lang, 'projects'), heading: c.projects.title, headline: c.projects.lead })}
 
   <section class="section">
     <div class="container">
-${B.projectsList(db, lang)}
+${B.projectsList(db, lang)}${serviceRow(db, 'projects', lang)}
     </div>
   </section>
 
-${ctaBlock(db, lang)}`;
+${ctaBlock(db, lang, { title: c.projects.ctaTitle, body: c.projects.ctaBody })}`;
 
   return shell(db, 'projects', lang, main);
 }

@@ -1,5 +1,28 @@
 [
   {
+    "id": "personal-website",
+    "parent": "showcase",
+    "proofs": [
+      { "kind": "site", "id": "aya-rady" },
+      { "kind": "site", "id": "mohammed-alhabbarah" },
+      { "kind": "site", "id": "layal-joumaa" },
+      { "kind": "site", "id": "monther-al-ashqar" }
+    ],
+    "pricing": "plans"
+  },
+  {
+    "id": "frontend-developer",
+    "parent": "projects",
+    "proofs": [
+      { "kind": "project", "id": "dfs-dashboard" },
+      { "kind": "project", "id": "smart-scanner" },
+      { "kind": "project", "id": "cv-screener" },
+      { "kind": "project", "id": "circle" },
+      { "kind": "site", "id": "gambit-tournaments" }
+    ],
+    "pricing": "words"
+  },
+  {
     "id": "whatsapp-ai-assistant",
     "parent": "automation",
     "proofs": [

@@ -19,7 +19,8 @@ import { PRIVACY_SECTIONS, monthYear } from '../scripts/lib/blocks.mjs';
 import { TITLE_ROOM, DESCRIPTION_ROOM } from '../scripts/lib/details.mjs';
 import { googleBeforeConsent } from '../scripts/lib/gates.mjs';
 import { buildLlmsTxt } from '../scripts/lib/llms.mjs';
-import { CONSENT_KEY, ACCEPTED, DECLINED, choiceOf, decide, tagSource, loadTag, initConsent } from '../assets/js/consent.js';
+import { CONSENT_KEY, ACCEPTED, DECLINED, choiceOf, decide, tagSource, loadTag, initConsent, analyticsOn } from '../assets/js/consent.js';
+import { LEAD_EVENTS, LOCATIONS, leadEvent, linkLocation, leadParams, initLeads } from '../assets/js/leads.js';
 
 const loaded = loadDb('data');
 const db = { ...loaded, build: { modified: '2026-11-15T00:00:00+03:00' } };
@@ -169,7 +170,20 @@ test('the decision loads the tag only for an accepted choice, and asks while the
   assert.equal(tagSource('G-TEST1234'), 'https://www.googletagmanager.com/gtag/js?id=G-TEST1234');
 });
 
-/* A stand-in for the page, with what consent.js touches and nothing more. */
+/* A stand-in for a link, with what leads.js asks of one: its address and the parts of the page around it. */
+function fakeLink(href, { inside = [], section = null } = {}) {
+  const link = {
+    getAttribute: (name) => (name === 'href' ? href : null),
+    closest: (selector) => {
+      if (selector === 'a[href]') return link;
+      if (selector === 'section[id]') return section ? { id: section } : null;
+      return inside.includes(selector) ? {} : null;
+    },
+  };
+  return link;
+}
+
+/* A stand-in for the page, with what consent.js and leads.js touch and nothing more. */
 function fakePage({ stored = null, id = tag, storage = true } = {}) {
   const values = new Map(stored === null ? [] : [[CONSENT_KEY, stored]]);
   let focused = null;
@@ -194,19 +208,31 @@ function fakePage({ stored = null, id = tag, storage = true } = {}) {
   const item = node({ hidden: true });
   const scripts = [];
   const vars = new Map();
+  const heard = [];
   const doc = {
     getElementById: (name) => (name === 'consent' ? bar : null),
     querySelectorAll: (q) => ({ '[data-consent-settings]': [item], '[data-consent-open]': [opener] })[q] ?? [],
     createElement: (name) => ({ name }),
     head: { appendChild: (el) => scripts.push(el) },
     documentElement: { style: { setProperty: (k, v) => vars.set(k, v), removeProperty: (k) => vars.delete(k) } },
+    addEventListener: (type, fn) => heard.push([type, fn]),
   };
   const refuse = () => {
     throw new Error('storage is off');
   };
-  const win = { localStorage: storage ? { getItem: (k) => values.get(k) ?? null, setItem: (k, v) => values.set(k, v) } : { getItem: refuse, setItem: refuse } };
+  const win = {
+    localStorage: storage ? { getItem: (k) => values.get(k) ?? null, setItem: (k, v) => values.set(k, v) } : { getItem: refuse, setItem: refuse },
+    location: { pathname: '/en/services/whatsapp-ai-assistant', search: '?ref=x', hash: '#pricing' },
+  };
   initConsent(doc, win);
-  return { win, bar, accept, decline, opener, item, scripts, vars, values, focused: () => focused };
+  initLeads(doc, win);
+  // A click as the document hears it, on a link with this address, inside the
+  // fixed parts `inside` names (selectors) and the section with the id `section`.
+  const click = (href, { inside = [], section = null } = {}) => {
+    const link = fakeLink(href, { inside, section });
+    heard.filter(([type]) => type === 'click').forEach(([, fn]) => fn({ target: link }));
+  };
+  return { win, doc, bar, accept, decline, opener, item, scripts, vars, values, heard, click, focused: () => focused };
 }
 
 test('on a page, the bar shows while no choice is stored, and the tag loads only once it is accepted', () => {
@@ -290,6 +316,118 @@ test('a G- stream loads gtag.js and is named, the way Analytics gives it', () =>
   assert.equal(loadTag(doc, win, 'G-TEST1234'), false);
   assert.equal(loadTag(doc, {}, 'not-an-id'), false);
   assert.equal(doc.added.length, 1);
+});
+
+/* --------------------------------------------------------- lead events */
+
+/* Analytics recorded no lead. A click on WhatsApp, a call or an email is now
+   an event, sent only for a visitor who accepted, and it carries the path of
+   the page and where the link stands: never the number, the address or the
+   first line of the message the WhatsApp link carries. */
+test('a link to WhatsApp, a call or an email is a lead event; every other link is none', () => {
+  assert.deepEqual(LEAD_EVENTS, { whatsapp: 'whatsapp_click', phone: 'phone_click', email: 'email_click' });
+  for (const href of ['https://wa.me/966500000000?text=Hello', 'https://WA.ME/966500000000', 'https://api.whatsapp.com/send?phone=966500000000', 'whatsapp://send?phone=1']) assert.equal(leadEvent(href), 'whatsapp_click', href);
+  assert.equal(leadEvent('tel:+966500000000'), 'phone_click');
+  assert.equal(leadEvent('mailto:someone@example.com'), 'email_click');
+  assert.equal(leadEvent(' MAILTO:someone@example.com '), 'email_click');
+  for (const href of ['/en/contact', 'https://www.linkedin.com/in/x/', 'https://example.com/wa.me/', '#pricing', '', null, undefined]) assert.equal(leadEvent(href), null, String(href));
+
+  // Where the link stands: a fixed part of the page first, then the id of its section, else the body.
+  assert.deepEqual(LOCATIONS.map(([, name]) => name), ['consent', 'header', 'footer', 'hero', 'cta']);
+  assert.equal(linkLocation(fakeLink('x', { inside: ['.hero'], section: null })), 'hero');
+  assert.equal(linkLocation(fakeLink('x', { inside: ['.site-footer'] })), 'footer');
+  assert.equal(linkLocation(fakeLink('x', { inside: ['.site-header'] })), 'header');
+  assert.equal(linkLocation(fakeLink('x', { inside: ['#consent'] })), 'consent');
+  assert.equal(linkLocation(fakeLink('x', { inside: ['.cta'] })), 'cta');
+  assert.equal(linkLocation(fakeLink('x', { section: 'pricing' })), 'pricing');
+  assert.equal(linkLocation(fakeLink('x', { section: 'questions' })), 'questions');
+  assert.equal(linkLocation(fakeLink('x')), 'body');
+
+  // The path alone, and nothing else.
+  assert.deepEqual(leadParams('/en/contact', 'hero'), { page_path: '/en/contact', link_location: 'hero' });
+  assert.deepEqual(leadParams('/en/contact?x=1#y', 'body'), { page_path: '/en/contact', link_location: 'body' });
+
+  // The parts of the page the selectors name are on every page of the main site.
+  for (const { at, doc } of everyPage) {
+    for (const part of ['id="consent"', 'class="site-header"', 'class="site-footer"']) assert.ok(doc.includes(part), `${at}: ${part}`);
+  }
+  // Every way to reach him on a page is one of the three kinds.
+  const links = everyPage.flatMap(({ doc }) => [...doc.matchAll(/href="((?:https:\/\/wa\.me|tel:|mailto:)[^"]*)"/g)].map((m) => unescape(m[1])));
+  assert.ok(links.length > 100);
+  for (const href of links) assert.ok(leadEvent(href), href);
+});
+
+test('a click on a way to reach him is sent only once the visitor has accepted, with no personal data', () => {
+  const wa = `https://wa.me/966500000000?text=${encodeURIComponent('Hello Nour, about ')}`;
+  const sent = (page) => (page.win.dataLayer ?? []).filter((entry) => Object.prototype.toString.call(entry) === '[object Arguments]' && entry[0] === 'event');
+
+  // No choice yet: nothing is defined, loaded or sent, and the click still does what it does.
+  const fresh = fakePage();
+  fresh.click(wa, { inside: ['.hero'] });
+  assert.deepEqual([fresh.win.dataLayer, fresh.win.gtag, fresh.scripts.length, analyticsOn(fresh.win)], [undefined, undefined, 0, false]);
+
+  // Declined: the same.
+  const declined = fakePage({ stored: DECLINED });
+  declined.click('tel:+966500000000');
+  assert.deepEqual([declined.win.dataLayer, declined.scripts.length], [undefined, 0]);
+
+  // Accepted on an earlier page: the container gets the standard gtag, and each click is one event.
+  const accepted = fakePage({ stored: ACCEPTED });
+  assert.equal(analyticsOn(accepted.win), true);
+  assert.equal(typeof accepted.win.gtag, 'function');
+  assert.equal(accepted.win.dataLayer.length, 1, 'gtag pushed something before any click');
+  accepted.click(wa, { inside: ['.hero'] });
+  accepted.click('tel:+966500000000', { section: 'links' });
+  accepted.click('mailto:nouraldeentofi@gmail.com', { inside: ['.site-footer'] });
+  accepted.click('/en/contact', { inside: ['.hero'] });
+  accepted.click('https://www.linkedin.com/in/nouraldeentofi/');
+  const events = sent(accepted).map((entry) => [...entry]);
+  const path = '/en/services/whatsapp-ai-assistant';
+  assert.deepEqual(events, [
+    ['event', 'whatsapp_click', { page_path: path, link_location: 'hero' }],
+    ['event', 'phone_click', { page_path: path, link_location: 'links' }],
+    ['event', 'email_click', { page_path: path, link_location: 'footer' }],
+  ]);
+  // Nothing personal in any of them: not the number, the address, the message, the query or the fragment.
+  assert.ok(!/966|@|Hello|text=|ref=|#/.test(JSON.stringify(events)), JSON.stringify(events));
+  // Still one tag on the page: a click loads nothing.
+  assert.equal(accepted.scripts.length, 1);
+
+  // Accepted on this page: from then on.
+  const now = fakePage();
+  now.click(wa);
+  now.accept.click();
+  now.click(wa, { inside: ['.cta'] });
+  assert.deepEqual(sent(now).map((entry) => [...entry][2].link_location), ['cta']);
+
+  // Accepted, then declined on the same page: the tag stays, and nothing more is sent.
+  const changed = fakePage({ stored: ACCEPTED });
+  changed.opener.click();
+  changed.decline.click();
+  changed.click(wa, { inside: ['.hero'] });
+  assert.equal(sent(changed).length, 0);
+  assert.equal(analyticsOn(changed.win), false);
+
+  // With storage refused, an acceptance on the page still counts for that page.
+  const refused = fakePage({ storage: false });
+  refused.accept.click();
+  refused.click('mailto:x@example.com');
+  assert.equal(sent(refused).length, 1);
+});
+
+test('main.js starts the lead count after the cookie choice, and the privacy page already names it', () => {
+  const main = readFileSync('assets/js/main.js', 'utf8');
+  assert.match(main, /import \{\n {2}initLeads,\n\} from '\.\/leads\.js';/);
+  assert.match(main, /\[initConsent, initLeads, [^\]]*\]\.forEach\(run\);/);
+  const script = readFileSync('assets/js/leads.js', 'utf8');
+  // One listener on the document; the href is read to decide, and never sent.
+  assert.equal((script.match(/addEventListener\(/g) ?? []).length, 1);
+  assert.match(script, /win\.gtag\('event', name, leadParams\(win\.location\.pathname, linkLocation\(link\)\)\)/);
+  // What the page says Analytics records covers a click on a link.
+  assert.match(db.copy.en.privacy.sections.analytics.body[0], /actions such as a click on a link or a download/);
+  assert.match(db.copy.ar.privacy.sections.analytics.body[0], /وبأفعال مثل النقر على رابط أو تنزيل ملف/);
+  // There is no form that sends anything: the only forms close a dialog, so there is no form event.
+  for (const { at, doc } of everyPage) for (const [form] of doc.matchAll(/<form\b[^>]*>/g)) assert.equal(form, '<form method="dialog">', at);
 });
 
 test('the markup and the script agree on every name between them', () => {

@@ -84,18 +84,125 @@ Everything in the first option, and:
 
 **Where I work.** I meet clients in person in Al Khobar, Dammam and Dhahran. For clients elsewhere in Saudi Arabia and abroad, the whole project runs remotely.
 
-### WhatsApp AI Assistant for Businesses in Saudi Arabia
+### A personal website that shows up on Google and ChatGPT
 
-An AI assistant on your business's WhatsApp number answers the questions customers repeat and takes bookings and orders, in the Saudi dialect and in English. When a customer asks for a person, it hands the chat to your staff and goes quiet.
+A website of your own for professionals and experts in Saudi Arabia, built from your experience rather than copied from your LinkedIn profile. It is built so that Google and AI assistants such as ChatGPT can read it and people who look for you can find it, though nobody can promise where it will appear.
+
+**Page.** https://nouraldeentofi.com/en/services/personal-website
+
+**What you get**
+
+- A site built from your experience and your work, with a visual idea of its own, not your LinkedIn profile copied onto a template.
+- A page for each of your major projects or programmes, where you want one.
+- Arabic, English or both, each reading in its own direction, and fast on phones.
+- A short way for a visitor to reach you, such as a ready first message or a booking button.
+- Structured data that tells search engines and AI assistants who you are and what you do.
+
+**How it goes**
+
+1. Send me the link to your LinkedIn profile, and I will tell you what I would build.
+2. We agree on what the site includes and when it will be ready, before I start.
+3. I build it from your experience, with a visual idea of its own, and hand it over to you.
+
+**Work behind it**
+
+Personal sites I built, each from its owner's own experience.
+
+- [Aya Rady](https://nouraldeentofi.com/en/showcase/aya-rady): Personal branding strategist for experts and consultants
+- [Mohammed Alhabbarah](https://nouraldeentofi.com/en/showcase/mohammed-alhabbarah): Head of Learning & Capability Development, Riyadh Metro
+- [Layal Joumaa](https://nouraldeentofi.com/en/showcase/layal-joumaa): CV writer, LinkedIn optimisation and personal branding
+- [Monther Al-Ashqar](https://nouraldeentofi.com/en/showcase/monther-al-ashqar): Senior project manager and owner's representative
+
+**Questions**
+
+**How much does a personal website cost?**
+
+Both options are printed further down this page, each with its price and what it includes.
+
+**How long does it take?**
+
+It depends on the size of the site and on how ready your information is. We agree on it before I start.
+
+**What do you need from me?**
+
+The link to your LinkedIn profile. The site is built from your experience, and that is where I start.
+
+**Will my site appear in ChatGPT?**
+
+Nobody can promise a place in Google's results or a recommendation from ChatGPT or any other AI assistant. What I build is a site they can read, with structured data that says who you are and what you do. The second option below adds Google Search Console, so you can follow how the site appears in search, and files that AI assistants such as ChatGPT read.
+
+**Who owns the domain and the hosting?**
+
+You do. The domain and the hosting are in your own name and your own accounts, and the code is yours after handover.
+
+**How it is priced**
+
+- **Website: 1,500 SAR.** Designed around you or your business, not a template with your name on it. Arabic, English or both, each reading in its own direction. Fast on phones, where most of your visitors are. For shops and restaurants: what you sell or serve shown in photos, the location on the map, and ordering or booking through WhatsApp.
+- **The same website, set up for Google and for AI assistants: 2,500 SAR.** Everything in the first option, and: Your site linked to your listing on Google Maps. Google Search Console, so you can follow how the site appears in search. Google Analytics, so you know who visits it. Files that AI assistants such as ChatGPT read, so people who ask about you find you.
+
+### Freelance frontend developer in Saudi Arabia: React, TypeScript, Next.js, with AI features
+
+For companies and founders who need a frontend built, or an AI feature added to a product: a language model, an agent or document reading. I work freelance or on contract, on site in the Eastern Province or remotely.
+
+**Page.** https://nouraldeentofi.com/en/services/frontend-developer
+
+**What you get**
+
+- The frontend of a web app or an internal system in React, TypeScript and Next.js, in Arabic and English with full right-to-left support.
+- An AI feature added to a product you already have: a large language model connected to it, an agent that acts through tools under strict rules, or the reading of Arabic and English documents.
+- A data contract agreed with your backend team first, so both sides build in parallel.
+- Automated tests with Vitest, React Testing Library or Playwright.
+
+**How it goes**
+
+1. Tell me what the product does and what you need built or added to it.
+2. We go through it in a short call, and agree on the scope, the time and the price before I start.
+3. I build it with the data contract agreed with your backend first, and hand it over with its tests.
+
+**Work behind it**
+
+Products and platforms I built or worked on, as their own pages describe them.
+
+- [DFS Dashboard](https://nouraldeentofi.com/en/projects/dfs-dashboard) (Internal platform): Frontend developer. <2 minutes per quotation with the platform, once the data is entered · 15 employees, all of whom adopted it
+- [Smart Scanner](https://nouraldeentofi.com/en/projects/smart-scanner) (AI SaaS product): AI/automation engine and complete frontend. Laravel backend by a teammate.. 204 source files · 494 automated tests · 70+ fields extracted · 13+ server-side filters · 4 subscription tiers · ~10 seconds from photo to structured data
+- [CV Screener](https://nouraldeentofi.com/en/projects/cv-screener) (AI SaaS product): Full build: product, frontend, backend, and AI workflows. 1,189 automated tests · 8 scoring dimensions · 4 n8n AI workflows · 5,000 CVs performance-tested
+- [Circle](https://nouraldeentofi.com/en/projects/circle) (Client website · Search and AI visibility): Search and AI visibility, from audit to handover. 16 pages in Google's index, up from four before the work · 20 pages delivered as finished HTML, each with its own title and description · 1 MB of images on the home page, down from eight
+- [Gambit Tournaments](https://nouraldeentofi.com/en/showcase/gambit-tournaments): Tournaments platform for a chess club in Dammam
+
+**Questions**
+
+**Which stack do you work in?**
+
+React and TypeScript, with Next.js, Tailwind CSS, TanStack Query and React Hook Form, tested with Vitest, React Testing Library and Playwright. On the AI side: the OpenAI API, n8n and the Model Context Protocol.
+
+**Do you work on site or remotely?**
+
+Both. I am based in Al Khobar and work on site in the Eastern Province, or remotely with teams elsewhere in Saudi Arabia and abroad.
+
+**Do you build the backend too?**
+
+It depends on the project, and each page here says who built what. I built CV Screener in full: product, frontend, backend and AI workflows. In Smart Scanner I built the AI engine and the whole frontend, and a teammate built the Laravel backend. At DFS I built the frontend and coordinated the API contracts with the backend team.
+
+**Can you add AI to a product I already have?**
+
+Yes, that is the other half of my work: a large language model connected to the product, an agent that acts through tools under strict rules, or the reading of Arabic and English documents. In Smart Scanner, a photo of an invoice becomes checked, structured data.
+
+**How it is priced**
+
+Priced per project after a short call.
+
+### WhatsApp AI chatbot that answers your customers and books appointments, for businesses in Saudi Arabia
+
+An AI assistant on your WhatsApp number answers the questions customers repeat, books appointments and takes orders, in the Saudi dialect and in English. I am a freelancer and work directly with business owners in Al Khobar, Dammam and across Saudi Arabia.
 
 **Page.** https://nouraldeentofi.com/en/services/whatsapp-ai-assistant
 
 **What you get**
 
-- An assistant on your business's own WhatsApp number, replying in Arabic in the Saudi dialect and in English.
+- An assistant on your business's own WhatsApp number, replying in Arabic and in English.
 - Answers to the questions your customers ask every day, such as prices, opening hours, location and services, taken from your own information.
-- A booking or an order taken in the chat.
-- A hand-over to your staff when a customer asks for a person, or when the matter is a complaint, a payment or anything it should not answer; the assistant then goes quiet in that chat.
+- A booking or an order taken in the chat itself.
+- The chat handed to a member of your staff when a customer asks for a person, or when the matter is a complaint, a payment or anything it should not answer; the assistant then goes quiet in that chat.
 - An assistant that says it is automated whenever a customer asks.
 
 **How it goes**
@@ -115,21 +222,37 @@ Systems of the same kind that I have built, each with its real status and what s
 
 **Questions**
 
+**How much does a WhatsApp AI chatbot cost?**
+
+It is priced per project, after I have seen the work. Meta's fees for messages and the cost of using the AI model are paid by your business directly.
+
+**Does it book appointments and confirm them automatically?**
+
+Yes. In the WhatsApp Booking Bot I built, the customer picks a service, then a time, from WhatsApp buttons; the booking is written to Google Calendar and confirmed back on WhatsApp. That bot is built and tested.
+
+**What happens if a customer asks something the assistant does not know?**
+
+It does not guess. It answers only from your business's own information; when the answer is not there, it hands the chat to a member of your staff and stops replying in it. It does the same when a customer asks for a person, or when the matter is a complaint or a payment.
+
 **Does it reply in my customers' dialect?**
 
 It replies in Arabic in the Saudi dialect, and in English to a customer who writes in English. Whenever a customer asks, it says it is an automated assistant.
 
-**What happens when a customer wants to talk to a person?**
+**Will it work on my current WhatsApp number?**
 
-The assistant hands the chat to a member of your staff and stops replying in it. It does the same on its own when the matter is a complaint, a payment or anything it should not answer.
+It depends on how that number is used now. I check it with you before we start.
 
 **What do I need to start?**
 
-A WhatsApp Business number and a Meta business account, both in your business's own name. Meta's fees for messages and the cost of using the AI model are paid by your business directly.
+A WhatsApp Business number and a Meta business account, both in your business's own name.
 
-**Can it run on the number I use today?**
+**How long does it take?**
 
-It depends on how that number is used now. I check it with you before we start.
+It depends on the size of the work and on how ready your information is: the questions, the answers, the prices and the times. We agree on it before I start.
+
+**Do you only work in Al Khobar, Dammam and the Eastern Province?**
+
+No. I meet business owners in person in Al Khobar, Dammam and Dhahran; with businesses elsewhere in Saudi Arabia and abroad, the whole project runs remotely.
 
 **How it is priced**
 
@@ -137,7 +260,7 @@ Automation is priced per project, after I have seen the work.
 
 ### Restaurant and Shop Websites with WhatsApp Ordering in Al Khobar
 
-A website for your restaurant or shop in Al Khobar, built from your Google Maps listing, where an order or a booking arrives on your WhatsApp. It opens on a phone like an app, and you see it working before you agree to anything.
+Website design for restaurants and shops in Al Khobar and Dammam: a site built from your Google Maps listing, where orders and bookings reach your WhatsApp. It opens on a phone like an app, and you see it working before you agree to anything.
 
 **Page.** https://nouraldeentofi.com/en/services/restaurant-website
 

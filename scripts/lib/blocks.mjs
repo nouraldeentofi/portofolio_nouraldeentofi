@@ -309,6 +309,11 @@ export const liveLink = (c, url, cls = 'btn', status) =>
  * the job, the example, the next step, and the tools last and quiet. The
  * websites card adds one line after the next step that leads to the prices
  * on its page; the amounts stay there, beside the kinds of site they buy.
+ *
+ * Above the button, each card names the service pages of its kind of work
+ * (`services` in `OFFERS`, read against `parent` in data/services.json), in
+ * the row the pages that sell the work use, so a reader who came for one
+ * service reaches its page from the first screen.
  */
 export function homeOffers(db, lang) {
   const line = (cls, text) => (text ? `\n  <p class="${cls}">${e(text)}</p>` : '');
@@ -317,11 +322,20 @@ export function homeOffers(db, lang) {
       const to = href(o.page, lang);
       const prices = o.prices ? `\n  <p class="card__body"><a href="${to}#${PRICES_ANCHOR}">${e(o.prices)}</a></p>` : '';
       return `<article data-reveal class="card" id="offer-${e(o.id)}">
-  <h3 class="card__title"><a href="${to}">${e(o.title)}</a></h3>${line('card__body', o.body)}${line('card__body', o.example)}${line('card__body', o.next)}${prices}${line('card__tools', o.tools)}
+  <h3 class="card__title"><a href="${to}">${e(o.title)}</a></h3>${line('card__body', o.body)}${line('card__body', o.example)}${line('card__body', o.next)}${prices}${line('card__tools', o.tools)}${offerServiceLinks(db, o, lang)}
   <div class="card__foot"><a class="btn btn--ghost" href="${to}">${e(o.cta)}</a></div>
 </article>`;
     })
     .join('\n');
+}
+
+/* The service pages of an offer's kind of work, as a row inside its card; nothing when it has none. */
+function offerServiceLinks(db, o, lang) {
+  const pages = servicePagesOf(db, o.services);
+  if (!pages.length) return '';
+  return `\n  <p class="service-links service-links--card"><span>${e(db.copy[lang].services.linksLabel)}</span>${pages
+    .map((d) => ` <a href="${href(d.page, lang)}">${e(detailName(d, lang))}</a>`)
+    .join('')}</p>`;
 }
 
 /**

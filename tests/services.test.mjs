@@ -75,7 +75,7 @@ test('titles and descriptions carry the words people search for', () => {
       work: ['مطوّر واجهات أمامية', 'مدير مشروعه وزملائه'],
       projects: ['منتجات ذكاء اصطناعي', 'تطبيقات ويب', 'أدوات مجانية', 'قراءة الفواتير', 'فرز السير الذاتية'],
       showcase: ['تصميم مواقع في الخبر والدمام', 'مطوّر مواقع مستقل', 'المطاعم', 'المنطقة الشرقية'],
-      automation: ['مطوّر n8n', 'أتمتة الأعمال بالذكاء الاصطناعي', 'الرد على تقييمات قوقل', 'فرز السير الذاتية'],
+      automation: ['مطوّر n8n', 'أتمتة الأعمال بالذكاء الاصطناعي', 'الرد على تقييمات غوغل', 'فرز السير الذاتية'],
       // "واعمل معه" speaks to a client and to an employer alike. The title
       // used to end in an order to employ him, which read as a plea and
       // told a business owner the page was not for him.
@@ -151,7 +151,9 @@ test('nothing calls him a company or an agency', () => {
 });
 
 /* The bare word "الخبر" also means "the news". Written with its preposition
-   and next to a place nobody mistakes, it can only be the city. */
+   and next to a place nobody mistakes, it can only be the city. Only the whole
+   word is the city: «الخبراء» (experts) and «الخبرة» (experience) begin with
+   the same letters and are other words. */
 test('in Arabic the city is never a bare word a search engine could read as "the news"', () => {
   const c = db.copy.ar;
   const strings = [
@@ -166,7 +168,9 @@ test('in Arabic the city is never a bare word a search engine could read as "the
     ...JSON.stringify(c.services).match(/"(?:[^"\\]|\\.)*"/g).map((s) => JSON.parse(s)),
   ];
   assert.ok(strings.some((s) => s === c.services.pages['restaurant-website'].name), 'the service pages are not read');
-  for (const s of strings.filter((x) => x.includes('الخبر'))) {
+  const city = /(?<![\u0621-\u064A])(?:[وب]|في )?الخبر(?![\u0621-\u064A])/;
+  assert.ok(city.test('في الخبر') && city.test('بالخبر') && !city.test('للمهنيين والخبراء') && !city.test('سنوات الخبرة'));
+  for (const s of strings.filter((x) => city.test(x))) {
     assert.match(s, /(في|ب)الخبر|في الخبر/, `the city has no preposition in: ${s}`);
     assert.match(s, /الدمام|المنطقة الشرقية|السعودية/, `the city stands alone in: ${s}`);
   }
@@ -420,7 +424,7 @@ test('the websites page prints each price with what it buys, from the data', () 
   ]);
   assert.deepEqual(websitePrices(db, 'ar').map((p) => [p.label, p.price]), [
     ['موقع', '1,500 ريال'],
-    ['الموقع نفسه، مجهّزاً لـ Google ولمساعدات الذكاء الاصطناعي', '2,500 ريال'],
+    ['الموقع نفسه، مجهّزاً لغوغل ولمساعدات الذكاء الاصطناعي', '2,500 ريال'],
   ]);
 
   // What each price buys is held too: the second plan builds on the first, and says so.
@@ -848,9 +852,10 @@ test('the deep pages end with the call to action', () => {
       const html = unescape(page(name, lang));
       const last = html.slice(html.lastIndexOf('<section'), html.indexOf('</main>'));
       // A page with one reader ends in words for that reader: a site, an
-      // automation, or, on the page an employer lands on, the CV. The rest
-      // end as the home page does, which speaks of both offers.
-      const own = ['showcase', 'automation', 'work'].includes(name) ? c[name] : c.home;
+      // automation, frontend and AI work on a product, or, on the page an
+      // employer lands on, the CV. The rest end as the home page does, which
+      // speaks of both offers.
+      const own = ['showcase', 'automation', 'work', 'projects'].includes(name) ? c[name] : c.home;
       assert.ok(last.includes('<div class="cta">'), `${lang}/${name || 'index'}: does not end with the call to action`);
       assert.ok(last.includes(`<h2>${own.ctaTitle}</h2>`) && last.includes(`<p>${own.ctaBody}</p>`), `${lang}/${name || 'index'}: wrong words`);
       assert.match(last, new RegExp(`<a class="btn(?: btn--ghost)?" href="${pagePath('contact', lang)}">${c.home.ctaButton}</a>`), `${lang}/${name || 'index'}: no button to the contact page`);
@@ -1215,8 +1220,9 @@ test('the Arabic service cards say what the systems do', () => {
   // The owner approves on Telegram; the review is not "from Telegram".
   assert.match(body.reviews, /يوافق صاحب العمل عبر تيليجرام/);
   assert.ok(!/سلبي من تيليجرام/.test(body.reviews));
-  // The card and the system it links to name the product the same way.
-  assert.match(body.reviews, /تقييمات Google/);
+  // The card and the system it links to name the product the same way: Google is غوغل in an Arabic sentence.
+  assert.match(body.reviews, /تقييمات غوغل/);
+  assert.match(db.workflows.find((w) => w.id === 'google-review-reply').name.ar, /تقييمات غوغل/);
 });
 
 /* One thing, one spelling, and one set of digits. Excel was written two ways
@@ -1268,6 +1274,47 @@ test('Arabic sentences write واتساب and تيليجرام, one spelling eac
   assert.deepEqual(hits, []);
 });
 
+/* Google, the company and its search, is «غوغل» in an Arabic sentence: one
+   spelling, where the copy had "Google" in Latin letters and once «قوقل». The
+   names of its tools are names, and stay in Latin letters exactly as Google
+   writes them. The English copy is not touched. */
+const GOOGLE_TOOLS = ['Search Console', 'Analytics', 'Tag Manager', 'Calendar', 'Sheets', 'Drive', 'Play', 'Business Profile', 'Maps', 'Fonts'];
+
+test('Arabic sentences write Google as غوغل, and the names of its tools in Latin letters', () => {
+  const tool = new RegExp(`^ (?:${GOOGLE_TOOLS.join('|')})\\b`);
+  const hits = [];
+  let ghoghel = 0;
+  const walk = (node, path, arabic) => {
+    if (typeof node === 'string') {
+      if (!arabic || !/[؀-ۿ]/.test(node)) return;
+      if (/قوقل|جوجل|غوغول|كوكل/.test(node)) hits.push(`${path}: another spelling of غوغل`);
+      for (const m of node.matchAll(/Google/g)) if (!tool.test(node.slice(m.index + 'Google'.length))) hits.push(`${path}: "Google" in Latin letters in "${node.slice(Math.max(0, m.index - 20), m.index + 20)}"`);
+      ghoghel += (node.match(/غوغل/g) ?? []).length;
+    } else if (Array.isArray(node)) node.forEach((x, i) => walk(x, `${path}[${i}]`, arabic));
+    else if (node && typeof node === 'object') for (const [k, v] of Object.entries(node)) walk(v, `${path}.${k}`, arabic || k === 'ar');
+  };
+  const { copy, ...data } = loaded;
+  walk(copy.ar, 'copy.ar', true);
+  walk(data, 'data', false);
+  assert.deepEqual(hits, []);
+  assert.ok(ghoghel > 20, `only ${ghoghel} mentions were read, so this proves little`);
+  // The tools keep their names, in Arabic too.
+  const ar = JSON.stringify(copy.ar);
+  for (const name of ['Google Search Console', 'Google Analytics', 'Google Tag Manager']) assert.ok(ar.includes(name), name);
+  // The English copy writes Google as it always has.
+  assert.ok(!/غوغل/.test(JSON.stringify(copy.en)));
+  // The detector does find each case.
+  const probe = (s) => {
+    hits.length = 0;
+    walk({ ar: s }, 'x', false);
+    return hits.length;
+  };
+  assert.equal(probe('على خرائط Google'), 1);
+  assert.equal(probe('الرد على تقييمات قوقل'), 1);
+  assert.equal(probe('أجهّز Google Search Console وGoogle Analytics'), 0);
+  assert.equal(probe('على خرائط غوغل'), 0);
+});
+
 /* ------------------------------------------------ what a client is told */
 
 /* Four places tell a client what to send: the websites card, the closing
@@ -1282,7 +1329,7 @@ test('every place that says what to send names a profile, a company site and a s
   for (const text of places(db.copy.ar)) {
     // One "link" governs all three, and a profile is called what LinkedIn calls it in Arabic:
     // "ملفك على LinkedIn" also reads as "your file, over LinkedIn".
-    assert.ok(text.includes('أرسل لي رابط ملفك الشخصي على LinkedIn، أو موقع شركتك الحالي، أو محلك على خرائط Google'), text);
+    assert.ok(text.includes('أرسل لي رابط ملفك الشخصي على LinkedIn، أو موقع شركتك الحالي، أو محلك على خرائط غوغل'), text);
     assert.ok(!text.includes('ملفك على LinkedIn') && !text.includes('رابط محلك'), text);
   }
   // Both asks of the home closing block survive: the site, then the work to automate.

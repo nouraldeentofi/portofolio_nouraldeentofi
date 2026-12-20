@@ -367,14 +367,18 @@ export function engineNeighbours(db, p) {
  * print the services; what it says is copy, under `services.pages.<id>`.
  */
 
-/** The pages a service may belong to: the two that sell work to clients. */
-export const SERVICE_PARENTS = ['automation', 'showcase'];
+/**
+ * The pages a service may belong to: the two that sell work to clients, and
+ * the projects page, which shows the products a frontend service is proved by.
+ */
+export const SERVICE_PARENTS = ['automation', 'showcase', 'projects'];
 
 /**
  * How a service page says what it costs, under its own heading:
  * `automation` with the sentence the automation page prints, `plans` with the
- * plans of a website as the websites page prints them, and `link` with the
- * page's own sentences and the way to the prices on the websites page.
+ * plans of a website as the websites page prints them, `link` with the
+ * page's own sentences and the way to the prices on the websites page, and
+ * `words` with the page's own sentences alone.
  */
 export const SERVICE_PRICING = ['automation', 'plans', 'link', 'words'];
 
@@ -422,8 +426,16 @@ export function serviceProofs(db, d) {
  * with his name only while the whole title still fits (`TITLE_ROOM`), as a
  * detail title is. What a result cuts is the end, and the end must not be
  * the service.
+ *
+ * A service whose heading is too long for a title, or whose search phrase is
+ * not its heading, carries its own `title` in the copy: the whole title as it
+ * is printed, his name included only where it fits (`TITLE_LIMIT`). The
+ * heading stays the name of the page everywhere else: the trail, the links
+ * to it, the markup and the llms files.
  */
 export function serviceTitle(db, d, lang) {
+  const own = d.text[lang].title;
+  if (own) return own;
   const name = detailName(d, lang);
   const signed = `${name} | ${db.profile.name[lang]}`;
   return signed.length <= TITLE_ROOM ? signed : name;

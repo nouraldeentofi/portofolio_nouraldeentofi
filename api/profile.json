@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-15T00:00:00+03:00",
+  "generated": "2026-12-20T00:00:00+03:00",
   "name": {
     "en": "Nour Aldeen Tofi",
     "ar": "نور الدين طفي"
@@ -169,7 +169,15 @@
   "services": {
     "en": [
       {
-        "title": "WhatsApp AI Assistant for Businesses in Saudi Arabia",
+        "title": "A personal website that shows up on Google and ChatGPT",
+        "page": "https://nouraldeentofi.com/en/services/personal-website"
+      },
+      {
+        "title": "Freelance frontend developer in Saudi Arabia: React, TypeScript, Next.js, with AI features",
+        "page": "https://nouraldeentofi.com/en/services/frontend-developer"
+      },
+      {
+        "title": "WhatsApp AI chatbot that answers your customers and books appointments, for businesses in Saudi Arabia",
         "page": "https://nouraldeentofi.com/en/services/whatsapp-ai-assistant"
       },
       {
@@ -195,7 +203,15 @@
     ],
     "ar": [
       {
-        "title": "مساعد ذكي على واتساب للمحلات والشركات في السعودية",
+        "title": "موقع شخصي احترافي يظهر في غوغل وChatGPT",
+        "page": "https://nouraldeentofi.com/services/personal-website"
+      },
+      {
+        "title": "مطوّر واجهات أمامية مستقل في السعودية: React وTypeScript وNext.js مع مزايا ذكاء اصطناعي",
+        "page": "https://nouraldeentofi.com/services/frontend-developer"
+      },
+      {
+        "title": "شات بوت واتساب بالذكاء الاصطناعي يرد على عملائك ويحجز المواعيد",
         "page": "https://nouraldeentofi.com/services/whatsapp-ai-assistant"
       },
       {
@@ -203,7 +219,7 @@
         "page": "https://nouraldeentofi.com/services/restaurant-website"
       },
       {
-        "title": "تهيئة موقعك ليقرأه Google ومساعدات الذكاء الاصطناعي مثل ChatGPT",
+        "title": "تهيئة موقعك ليقرأه غوغل ومساعدات الذكاء الاصطناعي مثل ChatGPT",
         "page": "https://nouraldeentofi.com/services/search-and-ai-visibility"
       },
       {
@@ -255,10 +271,10 @@
         ]
       },
       {
-        "label": "الموقع نفسه، مجهّزاً لـ Google ولمساعدات الذكاء الاصطناعي",
+        "label": "الموقع نفسه، مجهّزاً لغوغل ولمساعدات الذكاء الاصطناعي",
         "price": "2,500 ريال",
         "includes": [
-          "ربط موقعك بملفّ نشاطك على خرائط Google.",
+          "ربط موقعك بملفّ نشاطك على خرائط غوغل.",
           "Google Search Console، لتتابع ظهور موقعك في البحث.",
           "Google Analytics، لتعرف من يزور موقعك.",
           "ملفات تقرؤها مساعدات الذكاء الاصطناعي مثل ChatGPT، ليجدك من يسأل عنك."

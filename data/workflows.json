@@ -137,7 +137,7 @@
           "id": "save",
           "label": {
             "en": "Excel and Sheets",
-            "ar": "Excel وجداول Google"
+            "ar": "Excel وجداول غوغل"
           },
           "kind": "output",
           "service": "Google Sheets"
@@ -1110,7 +1110,7 @@
     ],
     "name": {
       "en": "Google Review Reply Manager",
-      "ar": "مدير الردود على تقييمات Google"
+      "ar": "مدير الردود على تقييمات غوغل"
     },
     "kind": {
       "en": "Review management for shops",
@@ -1118,12 +1118,12 @@
     },
     "headline": {
       "en": "Automatic Google review replies with n8n",
-      "ar": "الرد على تقييمات قوقل تلقائياً بـ n8n"
+      "ar": "الرد على تقييمات غوغل تلقائياً بـ n8n"
     },
     "year": "2026",
     "summary": {
       "en": "New Google reviews are picked up on a schedule and answered in the reviewer's own language. Happy reviews get a reply on their own; unhappy ones go to the owner on Telegram, who approves or skips with one tap.",
-      "ar": "تُلتقط تقييمات Google الجديدة دورياً ويُردّ عليها بلغة صاحب التقييم. التقييمات الراضية تحصل على ردّها تلقائياً؛ أما غير الراضية فتصل إلى المالك على تيليجرام ليعتمدها أو يتجاوزها بضغطة واحدة."
+      "ar": "تُلتقط تقييمات غوغل الجديدة دورياً ويُردّ عليها بلغة صاحب التقييم. التقييمات الراضية تحصل على ردّها تلقائياً؛ أما غير الراضية فتصل إلى المالك على تيليجرام ليعتمدها أو يتجاوزها بضغطة واحدة."
     },
     "trigger": {
       "en": "Schedule and a Telegram button",
@@ -1654,7 +1654,7 @@
     "year": "2026",
     "summary": {
       "en": "A customer taps a service, then a time slot, in WhatsApp buttons. The confirmed slot is written to Google Calendar and confirmed back on WhatsApp.",
-      "ar": "يختار الزبون الخدمة ثم الموعد من أزرار واتساب. يُكتب الموعد المؤكَّد في تقويم Google، ويصل التأكيد على واتساب."
+      "ar": "يختار الزبون الخدمة ثم الموعد من أزرار واتساب. يُكتب الموعد المؤكَّد في تقويم غوغل، ويصل التأكيد على واتساب."
     },
     "trigger": {
       "en": "WhatsApp message",
@@ -1673,7 +1673,7 @@
       ],
       "ar": [
         "الخدمة والموعد يُختاران بالأزرار لا بالكتابة",
-        "كل حجز يصل إلى تقويم Google",
+        "كل حجز يصل إلى تقويم غوغل",
         "يصل للزبون تأكيد على واتساب"
       ]
     },

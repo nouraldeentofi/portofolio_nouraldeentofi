@@ -20,6 +20,9 @@
  *
  * With scripts off there is no bar and no analytics.
  *
+ * `analyticsOn` tells the rest of the site whether this page may report an
+ * event: leads.js asks it before it counts a click on a way to reach him.
+ *
  * The decisions are plain functions of their input (`choiceOf`, `decide`,
  * `tagSource`). `loadTag` and `initConsent` touch a page only through the
  * document and the window they are handed, so a test hands them stand-ins.
@@ -57,25 +60,41 @@ export const tagSource = (id) =>
 /* The windows the tag was loaded into, so a second "accept" loads nothing more. */
 const started = new WeakSet();
 
+/* The choice that holds on each page now: what was stored when it opened, then
+   each answer given in the bar. Kept here too, because storage may refuse. */
+const choices = new WeakMap();
+
+/**
+ * Whether this page may send an event to Analytics: only while the tag is on
+ * it because the visitor accepted, and only while that is still the answer.
+ * A visitor who accepted and then declines keeps the loaded tag (a script
+ * cannot be taken back), and from then on nothing more is sent from the page.
+ * Nothing here loads anything: a page without the tag stays without it.
+ */
+export const analyticsOn = (win) => started.has(win) && choices.get(win) === ACCEPTED && typeof win.gtag === 'function';
+
 /**
  * Loads the tag into the page, once, with the start Google gives for its
  * kind: a container is told when the page started, a G- stream is named.
  * Returns whether it loaded it now.
+ *
+ * Both kinds get the standard `gtag`, which pushes its arguments onto the
+ * data layer as they are: it is how the page reports an event (leads.js).
  */
 export function loadTag(doc, win, id) {
   if (!TAG_ID.test(id ?? '') || started.has(win)) return false;
   started.add(win);
 
   const layer = (win.dataLayer = win.dataLayer || []);
+  // gtag.js and the Google tag in a container read the arguments object itself, so it is pushed as it is.
+  win.gtag =
+    win.gtag ||
+    function gtag() {
+      layer.push(arguments);
+    };
   if (id.startsWith('GTM-')) {
     layer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
   } else {
-    // gtag.js reads the arguments object itself, so it is pushed as it is.
-    win.gtag =
-      win.gtag ||
-      function gtag() {
-        layer.push(arguments);
-      };
     win.gtag('js', new Date());
     win.gtag('config', id);
   }
@@ -132,7 +151,9 @@ export function initConsent(doc = document, win = window) {
     root.style.removeProperty('--consent-space');
   };
 
-  const first = decide(readStored(win), id);
+  const stored = readStored(win);
+  choices.set(win, choiceOf(stored));
+  const first = decide(stored, id);
   if (first.load) loadTag(doc, win, id);
   if (first.ask) show();
 
@@ -140,6 +161,7 @@ export function initConsent(doc = document, win = window) {
     button.addEventListener('click', () => {
       const choice = choiceOf(button.dataset.consentChoice);
       if (!choice) return;
+      choices.set(win, choice);
       store(win, choice);
       hide();
       if (decide(choice, id).load) loadTag(doc, win, id);

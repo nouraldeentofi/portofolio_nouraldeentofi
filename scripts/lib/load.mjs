@@ -141,8 +141,10 @@ const sentences = (x) => Array.isArray(x) && x.length > 0 && x.every(sentence);
  * words are copy, `services.pages.<id>`, in both languages, list for list:
  * a name, a lead, what a client gets, the steps, the line over the work and
  * the questions with their answers. A page priced by its own sentences
- * (`link`) carries them. Copy for a service the data does not hold is a
- * leftover.
+ * (`link`, `words`) carries them. A page may carry a `title` of its own,
+ * in both languages, when its heading is not the title it is searched by
+ * (`serviceTitle` in details.mjs). Copy for a service the data does not hold
+ * is a leftover.
  */
 export function servicesProblems(services, copy) {
   if (!Array.isArray(services)) return ['services.json: expected an array'];
@@ -175,6 +177,7 @@ export function servicesProblems(services, copy) {
       for (const key of ['gets', 'steps']) if (!sentences(t[key])) problems.push(`${where}: "${key}" must list at least one line`);
       if (!Array.isArray(t.faq) || t.faq.length === 0 || !t.faq.every((f) => sentence(f?.q) && sentence(f?.a))) problems.push(`${where}: "faq" must list questions, each with "q" and "a"`);
       if (['link', 'words'].includes(s.pricing) && !sentences(t.pricing)) problems.push(`${where}: a service priced by its own words carries them in "pricing"`);
+      if (t.title !== undefined && !sentence(t.title)) problems.push(`${where}: "title" is empty: leave it out to title the page by its heading`);
       if (t.getsNote !== undefined && !sentence(t.getsNote)) problems.push(`${where}: "getsNote" is empty`);
       if (t.example !== undefined && !(sentence(t.example?.title) && sentence(t.example?.body))) problems.push(`${where}: "example" needs a "title" and a "body"`);
     }
@@ -182,6 +185,8 @@ export function servicesProblems(services, copy) {
       for (const key of ['gets', 'steps', 'faq', 'pricing']) {
         if ((text.en[key]?.length ?? 0) !== (text.ar[key]?.length ?? 0)) problems.push(`copy: services.pages.${s.id}.${key} has ${text.en[key]?.length ?? 0} lines in English and ${text.ar[key]?.length ?? 0} in Arabic`);
       }
+      // A title of its own is given in both languages or in neither.
+      if (('title' in text.en) !== ('title' in text.ar)) problems.push(`copy: services.pages.${s.id} has a "title" in one language only`);
     }
   }
   for (const lang of ['en', 'ar']) {

@@ -58,7 +58,7 @@ Every fact appears in `data/` exactly once:
 | `data/projects.json` | Products and applications; `headline` is the search line of its page, `workflow` names the n8n workflow that is its engine, `showcase` names a segment of the websites page (`people`, `companies` or `shops`) to show the project there as well, as the first card of the page and under that segment in the filter, as a card that leads to its project page (Circle today). The filter of that page counts it with the other cards, but it adds no site: `db.showcase.sites` stays eighteen, and so does every figure and every list of sites he built |
 | `data/workflows.json` | n8n automation systems: status, audience, curated flow, canvas screenshot, `headline` |
 | `data/showcase.json` | Client websites (with the owner's permission), the design lab, and the prices of a website: each plan's label, amount and what it `includes` (both languages, line for line), printed together as one plan on the websites page, so a price is never read without what it buys. Each site has a page, `/showcase/<id>`, titled `<name>: <role>`; a `headline` is a shorter form of the role for that title only, given only where it would run past seventy characters (the page prints the role in full) |
-| `data/services.json` | One page per service, `/services/<id>`, in the order they are printed: the page it belongs to (`parent`: `automation` or `showcase`, which links to it and closes it with its own call to action), the work behind it (`proofs`, each a `{ kind, id }` of a project, system or site page), and how it is priced (`pricing`: `automation` prints the automation page's sentence, `plans` the website plans, `link` its own sentences and the way to the prices). Its words are copy, `services.pages.<id>` |
+| `data/services.json` | One page per service, `/services/<id>`, in the order they are printed, newest first: the page it belongs to (`parent`: `automation`, `showcase` or `projects`, which links to it and closes it with its own call to action), the work behind it (`proofs`, each a `{ kind, id }` of a project, system or site page), and how it is priced (`pricing`: `automation` prints the automation page's sentence, `plans` the website plans, `link` its own sentences and the way to the prices, `words` its own sentences alone). Its words are copy, `services.pages.<id>`, with an optional `title` (both languages) where the heading is not the title |
 | `data/hosting.json` | Which repository and branch each site on the domain is copied from, whether search engines may list it (`index`), and the hosts the portfolio used to live on |
 | `data/credentials.json` | Certifications, education, awards |
 | `data/testimonials.json` | Recommendations |
@@ -112,6 +112,13 @@ These are not style preferences — `npm test` and `npm run validate` fail on th
   description, and a product name is never translated: not in a heading, and not in the
   copy either. Wherever the English of a pair names a product, the Arabic names it by the
   same Latin letters, the engine of a product included ("وكلاء CV Screener").
+- **Google is «غوغل» in an Arabic sentence**, the company and its search alike: «خرائط
+  غوغل», «فهرس غوغل», «تقييمات غوغل», «لغوغل». Never «قوقل» and never "Google" in Latin
+  letters on its own. The names of Google's tools are names and stay in Latin letters
+  exactly as Google writes them: Google Search Console, Google Analytics, Google Tag
+  Manager, Google Calendar, Google Sheets, Google Drive, Google Play, Google Business
+  Profile. A test reads every Arabic string of the copy and of the data for it. ChatGPT and
+  every other product name stay Latin, and the English copy writes Google as it always has.
 - **The card of a project on `/projects` is a summary**: what it is, his role, the figures,
   the stack and the way to its page. The problem, what he built and the context are told
   on `/projects/<id>` only, and a test fails when they are back on the list. The cards of
@@ -124,7 +131,10 @@ These are not style preferences — `npm test` and `npm run validate` fail on th
 - **A service page sells a service and proves it with pages that already exist.**
   `/services/<id>` (Arabic at the root, English under `/en/`) is titled by its heading, the
   phrase a buyer types, signed with his name only while it fits (`serviceTitle` in
-  `scripts/lib/details.mjs`), and described by its lead. In order: the hero (the trail
+  `scripts/lib/details.mjs`), and described by its lead. A heading too long for a title, or
+  a search phrase that is not the heading, gets a `title` of its own in the copy, in both
+  languages: the whole title as printed, at most eighty characters, with his name only
+  where it still fits; the heading stays the page's name everywhere else. In order: the hero (the trail
   home, parent page, service; the line the home page opens with; the heading; the lead; the
   two contact buttons), what you get, how it goes, the work behind it, the questions, how it
   is priced, and the parent page's closing block. Every card under "the work behind it" is a
@@ -137,7 +147,14 @@ These are not style preferences — `npm test` and `npm run validate` fail on th
   questions word for word (`serviceMarkupProblems` in `scripts/lib/gates.mjs`); no price,
   Offer or rating. No amount is typed into the copy: a price comes from
   `data/showcase.json`. The parent page links to each of its services in a row built from
-  the data, and the llms files and `api/profile.json` list them.
+  the data, each offer card on the home page names the service pages of its kind of work
+  (`services` in `OFFERS`, `scripts/lib/offers.mjs`: the frontend card, which opens the
+  experience page, names those of the projects page), and the llms files and
+  `api/profile.json` list them. The projects page is the parent of the frontend service:
+  it carries the row under its list and closes with its own words (`projects.ctaTitle`).
+  A service page answers its questions from the data only: no price but the plans, no
+  delivery time (the time depends on the work and is agreed before he starts), and no
+  client a system does not have (the WhatsApp page names no assistant running for anyone).
 - **A detail title is at most eighty characters.** A `headline` does not repeat what the
   name already says, so `<name>: <headline>` stays near seventy; a test holds the bound.
 - **A share image is a PNG or a JPEG.** Some link previews do not unfold WebP, so a
@@ -172,6 +189,15 @@ These are not style preferences — `npm test` and `npm run validate` fail on th
   `validate` fails on a page with a script, frame or link from Google Tag Manager,
   Google Analytics or Google Fonts, or an inline `dataLayer` or `gtag` start
   (`googleBeforeConsent` in `scripts/lib/gates.mjs`).
+  A click on a way to reach him is a lead event (`assets/js/leads.js`, one listener on the
+  document): a `wa.me` link is `whatsapp_click`, `tel:` is `phone_click`, `mailto:` is
+  `email_click`, each with `page_path` (the path alone) and `link_location` (`consent`,
+  `header`, `footer`, `hero`, `cta`, else the id of its section, else `body`), and nothing
+  else: never the address of the link, which carries the number, the email or the message.
+  It goes through `gtag`, which consent.js defines when it loads the tag, and only while
+  `analyticsOn` says the tag is on the page and the visitor's answer is still `accepted`;
+  before that a click sends and loads nothing. The site has no form that sends data, so
+  there is no form event.
 - **The privacy page says only what the site does.** `/privacy` and `/en/privacy` are in
   `FOOTER_PAGES` (`scripts/lib/sitemap.mjs`): built, listed and dated like the pages of
   the navigation, linked from every footer and from the bar, and in no navigation, tab
@@ -256,8 +282,9 @@ These are not style preferences — `npm test` and `npm run validate` fail on th
 - `scripts/lib/*.mjs` are pure transforms — data in, string or object out. Keep them
   side-effect free so they stay unit-testable.
 - `scripts/lib/offers.mjs` ties what he offers to where it leads: each offer on the home
-  page to its page, each service on the automation page to the systems behind it. Pages,
-  JSON-LD and the llms files all ask it, so they cannot disagree.
+  page to its page and to the service pages of its kind of work, each service on the
+  automation page to the systems behind it. Pages, JSON-LD and the llms files all ask it,
+  so they cannot disagree.
 - `scripts/lib/gates.mjs` holds the checks `validate` runs on what is written by hand
   (`_redirects`, `_headers`, the misspelled name, em dashes, a fingerprint on an image)
   and on what the build writes (an address relative to the page, the canonical and the
