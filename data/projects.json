@@ -338,11 +338,11 @@
     "featured": false,
     "group": "apps",
     "year": "2025",
-    "category": { "en": "Mobile app · Google Play", "ar": "تطبيق موبايل · Google Play" },
-    "headline": { "en": "Jewellery store management app on Google Play", "ar": "تطبيق إدارة محلات المجوهرات على Google Play" },
+    "category": { "en": "Mobile app · Flutter", "ar": "تطبيق موبايل · Flutter" },
+    "headline": { "en": "Jewellery store management app in Flutter", "ar": "تطبيق Flutter لإدارة محلات المجوهرات" },
     "tagline": {
       "en": "A jewellery store management app shipped to the Google Play Store.",
-      "ar": "تطبيق لإدارة محلات المجوهرات، منشور على متجر Google Play."
+      "ar": "تطبيق لإدارة محلات المجوهرات، نُشر على متجر Google Play."
     },
     "problem": {
       "en": "Jewellery retailers track inventory, staff, and sales on paper, in a market where the exchange rate moves daily.",
@@ -356,10 +356,11 @@
     "credit": "contributor",
     "metrics": [
       { "value": "4", "label": { "en": "core features", "ar": "مزايا أساسية" } },
-      { "value": "Live", "label": { "en": "on Google Play", "ar": "على Google Play" } }
+      { "value": "3", "label": { "en": "gold shops adopted it", "ar": "محلات ذهب اعتمدته" } }
     ],
     "stack": ["Flutter", "Trello", "Requirements Gathering", "Release Management"],
-    "url": "https://play.google.com/store/apps/details?id=com.leadbridge.golden_tag"
+    "url": null,
+    "todo": "The Google Play listing (com.leadbridge.golden_tag) answers 404 in every country, seen 22 Dec 2026. Put the address back once it is listed again"
   },
   {
     "id": "business-card-extractor",

@@ -17,7 +17,6 @@
 **Links:**
 - LinkedIn: https://www.linkedin.com/in/nouraldeentofi/
 - Smart Scanner: https://receipt.nexleadtech.com
-- Google Play: https://play.google.com/store/apps/details?id=com.leadbridge.golden_tag
 - GitHub: https://github.com/nouraldeentofi
 - YouTube: https://www.youtube.com/@nouraldeentofi
 - Instagram: https://www.instagram.com/nouraldeentofi/
@@ -553,7 +552,7 @@ An automation nobody trusts gets bypassed. A dashboard nobody understands gets e
 
 ### GoldenTag (2025)
 
-*Mobile app · Google Play*: A jewellery store management app shipped to the Google Play Store.
+*Mobile app · Flutter*: A jewellery store management app shipped to the Google Play Store.
 
 **Problem.** Jewellery retailers track inventory, staff, and sales on paper, in a market where the exchange rate moves daily.
 
@@ -561,11 +560,9 @@ An automation nobody trusts gets bypassed. A dashboard nobody understands gets e
 
 **Role.** Project coordinator
 
-**Numbers.** 4 core features · Live on Google Play
+**Numbers.** 4 core features · 3 gold shops adopted it
 
 **Stack.** Flutter, Trello, Requirements Gathering, Release Management
-
-**Live.** https://play.google.com/store/apps/details?id=com.leadbridge.golden_tag
 
 **Page.** https://nouraldeentofi.com/en/projects/goldentag
 

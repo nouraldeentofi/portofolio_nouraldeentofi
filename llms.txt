@@ -47,7 +47,7 @@ I build the interface people use and the AI behind it, in Arabic and English. Sm
 - [DFS Dashboard](https://nouraldeentofi.com/en/projects/dfs-dashboard): Internal CRM and quotation platform
 - [Khatm · ختم](https://nouraldeentofi.com/en/projects/khatm): Open-source e-invoicing for businesses in Saudi Arabia
 - [The Complete Umrah Guide](https://nouraldeentofi.com/en/projects/umrah-guide): Step-by-step Umrah guide that works offline
-- [GoldenTag](https://nouraldeentofi.com/en/projects/goldentag): Jewellery store management app on Google Play
+- [GoldenTag](https://nouraldeentofi.com/en/projects/goldentag): Jewellery store management app in Flutter
 - [Business Card Extractor](https://nouraldeentofi.com/en/projects/business-card-extractor): Card scanner that saves to contacts
 - [MCP Search Server](https://nouraldeentofi.com/en/projects/mcp-search-server): Gives an AI model real data to query
 - [Teacher Assistant AI Bot](https://nouraldeentofi.com/en/automation/teacher-assistant-bot): Telegram AI assistant for a private tutor
@@ -92,7 +92,7 @@ I build the interface people use and the AI behind it, in Arabic and English. Sm
 - [DFS Dashboard](https://nouraldeentofi.com/en/projects/dfs-dashboard) (2025 to 2026): A unified CRM and quotation platform that replaced scattered manual processes across every department.
 - [Khatm · ختم](https://khatm.nouraldeentofi.com/) (2026): An open-source e-invoicing program for businesses in Saudi Arabia, with a public demo that issues and signs invoices entirely in the browser.
 - [The Complete Umrah Guide](https://nouraldeentofi.com/umrah-guide/) (2026): An interactive Umrah checklist in the order the rites are performed, in ten languages, and built to be used one-handed and offline inside the Haram.
-- [GoldenTag](https://play.google.com/store/apps/details?id=com.leadbridge.golden_tag) (2025): A jewellery store management app shipped to the Google Play Store.
+- [GoldenTag](https://nouraldeentofi.com/en/projects/goldentag) (2025): A jewellery store management app shipped to the Google Play Store.
 - [Business Card Extractor](https://nouraldeentofi.com/en/projects/business-card-extractor) (2026): Photograph a business card, and it lands in your phone's contacts in one tap.
 - [MCP Search Server](https://nouraldeentofi.com/en/projects/mcp-search-server) (2026): A Model Context Protocol server that lets an AI model query real data instead of only generating text.
 

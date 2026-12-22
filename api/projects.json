@@ -661,12 +661,12 @@
       "year": "2025",
       "featured": false,
       "category": {
-        "en": "Mobile app · Google Play",
-        "ar": "تطبيق موبايل · Google Play"
+        "en": "Mobile app · Flutter",
+        "ar": "تطبيق موبايل · Flutter"
       },
       "tagline": {
         "en": "A jewellery store management app shipped to the Google Play Store.",
-        "ar": "تطبيق لإدارة محلات المجوهرات، منشور على متجر Google Play."
+        "ar": "تطبيق لإدارة محلات المجوهرات، نُشر على متجر Google Play."
       },
       "problem": {
         "en": "Jewellery retailers track inventory, staff, and sales on paper, in a market where the exchange rate moves daily.",
@@ -689,10 +689,10 @@
           }
         },
         {
-          "value": "Live",
+          "value": "3",
           "label": {
-            "en": "on Google Play",
-            "ar": "على Google Play"
+            "en": "gold shops adopted it",
+            "ar": "محلات ذهب اعتمدته"
           }
         }
       ],
@@ -702,7 +702,7 @@
         "Requirements Gathering",
         "Release Management"
       ],
-      "url": "https://play.google.com/store/apps/details?id=com.leadbridge.golden_tag",
+      "url": null,
       "status": null,
       "page": {
         "en": "https://nouraldeentofi.com/en/projects/goldentag",

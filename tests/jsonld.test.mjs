@@ -192,7 +192,7 @@ test('the person states given and family name in the language of the page', () =
 test('sameAs lists his own profiles only, never a product', () => {
   const p = personLd(db, 'en');
   const products = db.profile.sameAs.filter((s) => s.identity === false);
-  assert.deepEqual(products.map((s) => s.platform).sort(), ['Google Play', 'Smart Scanner']);
+  assert.deepEqual(products.map((s) => s.platform).sort(), ['Smart Scanner']);
   for (const s of products) assert.ok(!p.sameAs.includes(s.url), `${s.platform} is in Person.sameAs`);
   for (const s of db.profile.sameAs.filter((x) => x.url && x.identity !== false)) assert.ok(p.sameAs.includes(s.url));
 });

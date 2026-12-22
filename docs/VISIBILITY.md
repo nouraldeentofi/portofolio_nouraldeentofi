@@ -63,8 +63,9 @@ must link to `nouraldeentofi.com`.**
   — human or model — opens your GitHub.
 - **Pin repositories** — Smart Scanner (if public), the MCP server, this portfolio.
   An empty-looking GitHub undercuts everything the site claims.
-- **Google Play** — the GoldenTag listing already links to NexLead; make sure a
-  developer page exists that points back to you.
+- **Google Play** — the GoldenTag listing (`com.leadbridge.golden_tag`) answers 404
+  since at least 22 December 2026, so the site no longer links to it. If the app is
+  listed again, put its address back in `data/projects.json`.
 
 ---
 
@@ -86,7 +87,7 @@ New sites are not found, they are submitted.
 Built in and working — no action needed:
 
 - **`sameAs` identity graph**: LinkedIn, GitHub, YouTube and Codeforces, all declared
-  as the same `Person` in JSON-LD. Product links (Smart Scanner, Google Play) are marked
+  as the same `Person` in JSON-LD. Product links (Smart Scanner) are marked
   `identity: false` in `data/profile.json` and stay out of it: a product is not the person.
 - **`alternateName` variants**: every real spelling in `profile.nameVariants`, in both
   scripts, plus the common misspelling of the family name from `profile.nameMisspellings`.

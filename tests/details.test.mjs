@@ -55,6 +55,7 @@ import {
   servicePages,
 } from '../scripts/lib/details.mjs';
 import { imageSize } from '../scripts/lib/image-size.mjs';
+import { TEMPLATES } from '../scripts/lib/pages.mjs';
 import { hostedEntries } from '../scripts/lib/hosting.mjs';
 import { flowOrder } from '../scripts/lib/diagram.mjs';
 import { checkRedirects } from '../scripts/lib/gates.mjs';
@@ -933,26 +934,41 @@ test('a project page shows the problem, what he built, his role, the figures and
       assert.ok(!main.includes('href="null"') && !text.includes('undefined'), at);
     }
   }
-  // Both cases occur: these two carry a fact that is not a number.
-  assert.deepEqual(db.projects.filter((p) => p.metrics?.some((m) => !/\d/.test(m.value))).map((p) => p.id), ['goldentag', 'mcp-search-server']);
+  // Both cases occur: this one carries a fact that is not a number.
+  assert.deepEqual(db.projects.filter((p) => p.metrics?.some((m) => !/\d/.test(m.value))).map((p) => p.id), ['mcp-search-server']);
 
-  // The button names what it opens: a listing on Google Play is not a site to visit.
-  const play = db.projects.find((p) => p.id === 'goldentag');
-  assert.match(play.url, /^https:\/\/play\.google\.com\//);
+  // The button names what it opens: a listing on Google Play is not a site to visit. No product
+  // has one today, so the name is asked for an address of that kind.
+  const listing = 'https://play.google.com/store/apps/details?id=com.example.app';
+  const listed = { ...db, projects: db.projects.map((p) => (p.id === 'goldentag' ? { ...p, url: listing } : p)) };
   for (const lang of LANGS) {
     const c = db.copy[lang];
-    assert.equal(liveLabel(c, play.url), c.ui.visitPlay);
+    assert.equal(liveLabel(c, listing), c.ui.visitPlay);
     assert.equal(liveLabel(c, 'https://khatm.nouraldeentofi.com/'), c.ui.visitLive);
     assert.equal(liveLabel(c, 'https://khatm.nouraldeentofi.com/', 'live'), c.ui.visitLive);
     assert.equal(liveLabel(c, 'https://khatm.nouraldeentofi.com/', 'beta'), c.ui.visitBeta);
     assert.notEqual(c.ui.visitPlay, c.ui.visitLive);
     assert.notEqual(c.ui.visitBeta, c.ui.visitLive);
-    for (const page of ['projects', 'projects/goldentag']) {
-      const doc = unescape(html(page, lang));
-      assert.ok(doc.includes(`href="${play.url}" target="_blank" rel="noopener noreferrer">${c.ui.visitPlay}<`), `${lang}/${page}: the Play listing is called a live site`);
-    }
+    assert.ok(unescape(TEMPLATES.projects(listed, lang)).includes(`href="${listing}" target="_blank" rel="noopener noreferrer">${c.ui.visitPlay}<`), `${lang}: the Play listing is called a live site`);
   }
   assert.deepEqual([db.copy.en.ui.visitPlay, db.copy.ar.ui.visitPlay], ['View on Google Play', 'عرض على Google Play']);
+});
+
+/* The listing of GoldenTag on Google Play went away while the page kept its
+   button, its "Live on Google Play" and a title that sent people there. What
+   happened stays true and stays told: it was shipped, and shops took it. */
+test('no page sends a visitor to the store for an app that is not there', () => {
+  const p = db.projects.find((x) => x.id === 'goldentag');
+  assert.equal(p.url, null);
+  assert.match(p.todo, /404/);
+  assert.match(p.tagline.en, /shipped to the Google Play Store\.$/);
+  assert.match(p.tagline.ar, /نُشر على متجر Google Play\.$/);
+  for (const lang of LANGS) {
+    for (const page of sitePages(db)) assert.ok(!html(page, lang).includes('play.google.com'), `${lang}/${page || 'index'}: a link to the store`);
+    // Neither the title, the kind, nor a figure says it can be found there now.
+    for (const text of [p.headline[lang], p.category[lang], ...p.metrics.map((m) => m.label[lang])]) assert.ok(!/Google Play/.test(text), `${lang}: "${text}"`);
+    assert.ok(!/Play/.test(db.copy[lang].projects.lead), `${lang}: the lead of the projects page`);
+  }
 });
 
 /* The list page describes many things at once; a detail page is where one of

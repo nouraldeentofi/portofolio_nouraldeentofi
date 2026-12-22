@@ -1410,7 +1410,7 @@ test('the site spells jewellery one way', () => {
     assert.ok(!/jewelry/i.test(readFileSync(`data/${name}.json`, 'utf8')), `data/${name}.json`);
   }
   const goldentag = db.projects.find((p) => p.id === 'goldentag');
-  assert.equal(goldentag.headline.en, 'Jewellery store management app on Google Play');
+  assert.equal(goldentag.headline.en, 'Jewellery store management app in Flutter');
   assert.match(goldentag.problem.en, /^Jewellery retailers/);
   assert.match(goldentag.tagline.en, /jewellery/);
 });
