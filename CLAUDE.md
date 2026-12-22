@@ -53,7 +53,7 @@ Every fact appears in `data/` exactly once:
 
 | File | Holds |
 |---|---|
-| `data/profile.json` | Identity, contact, the `sameAs` link graph, availability, the Google tag (`analytics.tag`) and the day the privacy page last changed (`privacyUpdated`, set by hand) |
+| `data/profile.json` | Identity, contact, the `sameAs` link graph (every account of his; the contact page prints them all, those with `"group": "freelance"` under a heading of their own, and `label` is an `{ en, ar }` name where `platform` alone would put Latin letters on the Arabic page), availability, the Google tag (`analytics.tag`) and the day the privacy page last changed (`privacyUpdated`, set by hand) |
 | `data/experience.json` | Employment, newest first; roles at one employer stay adjacent. Freelance work under his own name carries `selfEmployed: true` and a `{ en, ar }` label as its `company`: it names no employer in the structured data (`companyName` in `scripts/lib/experience.mjs`) |
 | `data/projects.json` | Products and applications; `headline` is the search line of its page, `workflow` names the n8n workflow that is its engine, `showcase` names a segment of the websites page (`people`, `companies` or `shops`) to show the project there as well, as the first card of the page and under that segment in the filter, as a card that leads to its project page (Circle today). The filter of that page counts it with the other cards, but it adds no site: `db.showcase.sites` stays eighteen, and so does every figure and every list of sites he built |
 | `data/workflows.json` | n8n automation systems: status, audience, curated flow, canvas screenshot, `headline` |
