@@ -720,7 +720,7 @@
   },
   "consent": {
     "label": "Cookie choice",
-    "text": "If you accept, Google Analytics shows me which pages of this site are useful, and sets cookies to do so.",
+    "text": "If you accept, Google Analytics sets cookies that show me which pages are useful.",
     "accept": "Accept",
     "decline": "Decline",
     "settings": "Cookie settings"

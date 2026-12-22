@@ -40,17 +40,24 @@
   /* ---------- hero, sized by its content ---------- */
 
   /* Not a forced full screen. A hero that fills the viewport pushes the
-     first real content below the fold and buys nothing for it. */
-  .hero { padding-block: var(--space-7) var(--space-6); }
+     first real content below the fold and buys nothing for it. The gaps are
+     tight for one reason: on a first visit the cookie choice stands over the
+     tab bar, and the first button has to be in view above it. */
+  .hero { padding-block: var(--space-5) var(--space-6); }
 
   .hero__eyebrow { font-size: 0.7rem; }
   .hero__headline { font-size: 1.1rem; max-inline-size: none; }
-  .hero__intro { font-size: 1rem; }
+  .hero__intro { font-size: 1rem; margin-block-end: var(--space-5); }
+
+  /* The heading of a service page is the whole phrase a buyer types, four
+     lines of it at the size of a name. Only those pages have both a trail
+     above the heading and a lead under it. */
+  .hero .crumbs ~ h1:has(~ .hero__headline--lead) { font-size: clamp(1.6rem, 1.15rem + 2.2vw, 1.85rem); line-height: 1.24; }
 
   .hero__actions {
     display: grid;
     gap: var(--space-3);
-    margin-block-start: var(--space-6);
+    margin-block-start: var(--space-5);
   }
 
   .hero__actions .btn {
@@ -59,6 +66,19 @@
     min-block-size: 52px;
     font-size: 1rem;
   }
+
+  /* The home page: the buttons follow the line that says what he does, and
+     the paragraph comes after them. Between the browser's own bars a phone
+     shows about 650px, the cookie choice takes the foot of that on a first
+     visit, and under the paragraph the first button was out of sight. Only
+     the place on the screen moves: the HTML, and the order a screen reader
+     follows, stay as they are, and nothing that takes focus changes place. */
+  .hero .container:has(> .hero__name) { display: flex; flex-direction: column; }
+  .hero__name ~ .hero__actions { margin-block-start: var(--space-2); }
+  .hero__name ~ .hero__intro,
+  .hero__name ~ .hero__note,
+  .hero__name ~ .hero__stack { order: 1; }
+  .hero__name ~ .hero__intro { margin-block: var(--space-5) 0; }
 
   /* ---------- collections stack ---------- */
 
@@ -131,13 +151,17 @@
 
   /* Above the tab bar, never over it: the bar is its tallest tab (above)
      and its top border, then the safe area. The two buttons share the
-     width, one as wide as the other. */
+     width, one as wide as the other. The card is as low as the sentence and
+     a full target allow: a taller one lay over the WhatsApp button of the
+     home page, the one thing the first screen is there for. */
   .consent {
     inset-block-end: calc(61px + env(safe-area-inset-bottom, 0px));
-    padding-block: var(--space-2);
+    padding-inline: var(--space-3);
+    padding-block: var(--space-1);
   }
 
-  .consent__inner { padding: var(--space-4); }
+  .consent__inner { padding: var(--space-3); gap: var(--space-2); }
+  .consent__text { flex-basis: 100%; font-size: 0.84rem; line-height: 1.5; }
   .consent__actions { flex: 1 1 100%; }
   .consent__button { flex: 1 1 0; }
 

@@ -119,13 +119,40 @@ test('the bar says one short sentence, with no figure and no em dash, in both la
   for (const lang of LANGS) {
     const c = db.copy[lang].consent;
     assert.equal((c.text.match(/[.!?؟]/g) ?? []).length, 1, `${lang}: "${c.text}" is not one sentence`);
-    assert.ok(c.text.endsWith('.') && c.text.length <= 120, `${lang}: "${c.text}"`);
+    // Two lines on a phone with the link after it: a longer one made the bar a quarter of the screen.
+    assert.ok(c.text.endsWith('.') && c.text.length <= 90, `${lang}: "${c.text}" (${c.text.length})`);
     for (const words of Object.values(c)) assert.ok(!/\d/.test(words) && !words.includes('—'), `${lang}: "${words}"`);
     assert.ok(c.text.includes('Google Analytics'), `${lang}: the bar does not name what it asks about`);
   }
   // Two buttons that say what they do, and an Arabic bar written in Arabic but for the name of the tool.
   assert.deepEqual([db.copy.en.consent.accept, db.copy.en.consent.decline], ['Accept', 'Decline']);
   for (const key of ['label', 'accept', 'decline', 'settings']) assert.ok(!/[A-Za-z]/.test(db.copy.ar.consent[key]), `ar: ${key}`);
+});
+
+/* On a first visit the bar stands over the phone's first screen. It used to
+   lie on the WhatsApp button of the home page, the one thing that screen is
+   there for: so it is low, and the home page puts its buttons above the
+   paragraph. A phone between the browser's own bars shows about 650px. */
+test('on a phone the bar is low and leaves the first buttons of the home page in view', () => {
+  const phone = readFileSync('assets/css/responsive.css', 'utf8').replace(/\r\n/g, '\n').replace(/\/\*[\s\S]*?\*\//g, '').split('@media (max-width: 767px) {')[1].split('\n}\n')[0];
+  const rule = (selector) => phone.split(`\n  ${selector} {`)[1]?.split('}')[0] ?? '';
+  // Still above the tab bar, and as wide as the sentence needs.
+  assert.match(rule('.consent'), /inset-block-end: calc\(61px \+ env\(safe-area-inset-bottom, 0px\)\)/);
+  assert.match(rule('.consent'), /padding-block: var\(--space-1\)/);
+  assert.match(rule('.consent__inner'), /padding: var\(--space-3\); gap: var\(--space-2\)/);
+  assert.match(rule('.consent__text'), /flex-basis: 100%/);
+  // Both answers keep a full target: no height of their own here, so the 44px of the bar stands.
+  assert.ok(!/block-size|padding|font/.test(rule('.consent__button')), 'the buttons shrink on a phone');
+  assert.match(readFileSync('assets/css/layout.css', 'utf8'), /\.consent__button \{[^}]*min-block-size: 44px/);
+  // The buttons follow the headline; what comes after them on the screen comes after them in the HTML
+  // too, but for the paragraph, which holds nothing that takes focus.
+  assert.match(rule('.hero .container:has(> .hero__name)'), /display: flex; flex-direction: column;/);
+  assert.match(phone, /\.hero__name ~ \.hero__intro,\s+\.hero__name ~ \.hero__note,\s+\.hero__name ~ \.hero__stack \{ order: 1; \}/);
+  for (const lang of LANGS) {
+    const hero = html('', lang).match(/<section class="hero">[\s\S]*?<\/section>/)[0];
+    assert.ok(hero.includes('<h1 class="hero__name">'), `${lang}: the rule finds no home page`);
+    assert.ok(!/<(?:a|button)\b/.test(hero.match(/<p class="hero__intro">[\s\S]*?<\/p>/)[0]), `${lang}: a link in the paragraph the rule moves`);
+  }
 });
 
 test('every footer links the privacy page and carries the control that reopens the bar, hidden until the script runs', () => {

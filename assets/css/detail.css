@@ -168,10 +168,14 @@
 
 /* ----------------------------------------------------------- screenshots */
 
-/* The device stage as a figure of its own, with its caption underneath. */
+/* The device stage as a figure of its own, with its caption underneath. It
+   may be narrower than the address in its bar, which is one line that ends in
+   dots: without the last rule a long address set the width of the whole page
+   on a small phone, and the page scrolled sideways. */
 .shots {
   margin: 0;
   max-inline-size: 880px;
+  min-inline-size: 0;
 }
 
 .shots .show__media {
@@ -250,6 +254,11 @@
 /* --------------------------------------------------------------- phones */
 
 @media (max-width: 767px) {
+  /* The last step of the trail is the page itself, and the heading right
+     under it says the same words: on a phone they took two lines twice. */
+  .crumbs li[aria-current] { display: none; }
+  .crumbs { margin-block-end: var(--space-3); }
+
   .detail { gap: var(--space-7); }
   .section__head + .detail { gap: var(--space-6); }
   .detail__outcome { padding-inline-start: var(--space-4); }

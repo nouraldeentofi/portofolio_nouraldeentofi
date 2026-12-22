@@ -186,7 +186,9 @@ These are not style preferences — `npm test` and `npm run validate` fail on th
   written into every page of the main site (the 404 pages included) with `hidden`, right
   after the skip link: its sentence, the link to the privacy page and both buttons (one
   weight, neither chosen) are in the HTML, and the script only shows it while no choice is
-  stored. The footer's "Cookie settings" control reopens it, and ships hidden too. The
+  stored. On a phone it is kept low (its sentence is at most ninety characters) and the home
+  page shows its buttons above the paragraph, so a first visitor sees the WhatsApp button
+  and not the bar over it. The footer's "Cookie settings" control reopens it, and ships hidden too. The
   copies under `sites/`, `gallery/`, `motion-studio/` and `umrah-guide/` carry no bar.
   The typefaces are served from the site too (`assets/fonts/`, named by
   `assets/css/fonts.css`, with root addresses and a year's cache in `_headers`), so no page

@@ -1503,6 +1503,23 @@ test('on a detail page the navigation marks the list page it belongs to, not a p
   assert.match(css, /\.mobile-tabs a\[aria-current\]/);
 });
 
+/* A part of a page is an item of a grid, and a grid column grows to the
+   longest thing in it that does not wrap. The address in the bar of a
+   screenshot is such a line, and three sites have an address long enough to
+   push the whole page sideways on a small phone. */
+test('no part of a detail page can set the width of the page', () => {
+  const css = readFileSync('assets/css/detail.css', 'utf8').replace(/\r\n/g, '\n').replace(/\/\*[\s\S]*?\*\//g, '');
+  const parts = new Set();
+  for (const lang of LANGS) {
+    for (const d of detailPages(db)) {
+      const body = html(d.page, lang).split('<div class="detail">')[1];
+      for (const [, cls] of (body ?? '').split('</section>')[0].matchAll(/<(?:figure|section|div) class="(shots|canvas-shot|detail__part)\b/g)) parts.add(cls);
+    }
+  }
+  assert.ok(parts.has('shots') && parts.has('detail__part'), [...parts].join(', '));
+  for (const cls of parts) assert.match(css.split(`\n.${cls} {`)[1]?.split('}')[0] ?? '', /min-inline-size: 0;/, `.${cls}`);
+});
+
 /* ------------------------------------------------ everything that links */
 
 test('every card on the list pages leads to its detail page, by its name and by a short link', () => {
