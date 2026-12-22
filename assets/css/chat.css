@@ -81,6 +81,12 @@
 
 .chat__thread::-webkit-scrollbar { display: none; }
 
+/* What is said keeps its height and the thread scrolls. The thread is a
+   flex column, and an item that hides its overflow, as a card does for its
+   rounded corners, may be squeezed to nothing: once the conversation grew
+   past the box, every card in it was a line one pixel high. */
+.chat__thread > * { flex-shrink: 0; }
+
 .chat__msg {
   position: relative;
   max-inline-size: 82%;

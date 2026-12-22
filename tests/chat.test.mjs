@@ -111,6 +111,66 @@ test('the chat offers what the site sells, leads to it, and promises no reply ti
   }
 });
 
+/* The cards hold the answers: what he offers, how to reach him, where he
+   worked. Each was squeezed to a line as soon as the thread was longer than
+   its box, from the first day of the chat, and no test looked at the sizes. */
+test('nothing in the thread can be squeezed away when the conversation grows', () => {
+  const css = readFileSync('assets/css/chat.css', 'utf8').replace(/\r\n/g, '\n').replace(/\/\*[\s\S]*?\*\//g, '');
+  const rule = (selector) => css.split(`\n${selector} {`)[1]?.split('}')[0] ?? '';
+  // What makes the squeeze possible: a scrolling flex column, and a card that hides its overflow.
+  assert.match(rule('.chat__thread'), /flex-direction: column;/);
+  assert.match(rule('.chat__card'), /overflow: hidden;/);
+  assert.match(rule('.chat__thread > *'), /flex-shrink: 0;/);
+  assert.ok(!/flex(?:-shrink)?:/.test(rule('.chat__card') + rule('.chat__msg')), 'a rule of its own lets it shrink again');
+});
+
+/* With the cards at their full height an answer is taller than the box. The
+   thread stops with the question at its top, so the answer is read from its
+   first line; a short one still ends at the bottom. */
+test('an answer taller than the box is shown from its question, a short one to its end', async () => {
+  const HEIGHT = { chat__card: 500 };
+  const element = () => ({
+    children: [],
+    listeners: {},
+    style: {},
+    classList: { add() {}, remove() {} },
+    set innerHTML(html) { this.html = html; if (html === '') this.children = []; },
+    appendChild(el) { el.parent = this; this.children.push(el); },
+    addEventListener(name, fn) { this.listeners[name] = fn; },
+    get height() { return HEIGHT[this.className] ?? 60; },
+    getBoundingClientRect() {
+      const above = this.parent.children.slice(0, this.parent.children.indexOf(this)).reduce((sum, el) => sum + el.height, 0);
+      return { top: 200 + above - this.parent.scrollTop };
+    },
+  });
+  const saved = { window: globalThis.window, document: globalThis.document };
+  globalThis.window = { matchMedia: () => ({ matches: true }) };
+  globalThis.document = { documentElement: { lang: 'en' }, createElement: element };
+  try {
+    const { createChat } = await import('../assets/js/chat/engine.js');
+    const thread = Object.assign(element(), { clientHeight: 300, scrollTop: 0, getBoundingClientRect: () => ({ top: 200 }) });
+    Object.defineProperty(thread, 'scrollHeight', { get: () => thread.children.reduce((sum, el) => sum + el.height, 0) });
+    const replies = element();
+    const script = {
+      menu: { msgs: ['one', 'two', 'three'], opts: [['Long', 'long'], ['Short', 'short']] },
+      long: { msgs: ['here'], card: 'a card', msgs2: ['and more'], opts: [['Short', 'short']] },
+      short: { msgs: ['yes'], opts: [['Long', 'long']] },
+    };
+    await createChat({ script, thread, typing: element(), replies }).start('menu');
+    const ask = async (label) => {
+      replies.children.find((b) => b.html === label).listeners.click();
+      await new Promise((resolve) => setTimeout(resolve, 5));
+    };
+    await ask('Long');
+    const question = thread.children.filter((el) => el.className === 'chat__msg chat__msg--user').pop();
+    assert.equal(question.getBoundingClientRect().top - 200, 12, 'the question is not at the top of the box');
+    await ask('Short');
+    assert.equal(thread.scrollTop, thread.scrollHeight - thread.clientHeight, 'a short answer does not end at the bottom');
+  } finally {
+    Object.assign(globalThis, saved);
+  }
+});
+
 /* A chat message is HTML, so "&" is written "&amp;" in it. The transcript
    escapes its text itself, and printed the entity as it stood: "&amp;amp;"
    in the source, "&amp;" on the page. */

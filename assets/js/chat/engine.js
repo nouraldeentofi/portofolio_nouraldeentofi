@@ -17,6 +17,7 @@ const now = () => new Date().toLocaleTimeString(locale, { hour: '2-digit', minut
 export function createChat({ script, thread, typing, replies, fallbackNode = 'menu' }) {
   let busy = false;
   let audio = null;
+  let asked = null;
 
   function blip(freq) {
     if (reduced) return;
@@ -37,13 +38,21 @@ export function createChat({ script, thread, typing, replies, fallbackNode = 'me
     }
   }
 
-  const scrollDown = () => { thread.scrollTop = thread.scrollHeight; };
+  /* Follow the conversation down, but never past the question it is
+     answering: an answer with a card is taller than the box, and at the very
+     end only its last line was in view. */
+  const scrollDown = () => {
+    const end = thread.scrollHeight - thread.clientHeight;
+    const question = asked ? thread.scrollTop + asked.getBoundingClientRect().top - thread.getBoundingClientRect().top - 12 : end;
+    thread.scrollTop = Math.min(end, question);
+  };
 
   function addMsg(html, who) {
     const el = document.createElement('div');
     el.className = `chat__msg chat__msg--${who}`;
     el.innerHTML = `${html}<span class="chat__time">${now()}</span>`;
     thread.appendChild(el);
+    if (who === 'user') asked = el;
     scrollDown();
     blip(who === 'bot' ? 620 : 840);
   }
