@@ -72,9 +72,9 @@
 <div id="stage">
   <canvas id="harp"></canvas>
   <div id="stageTitle">
-    <div class="over">Tonight · In Concert · Riyadh</div>
+    <div class="over">Tonight · In Concert · Al Khobar</div>
     <h1>Nour Aldeen <em>Tofi</em></h1>
-    <div class="under">Frontend Developer · Software Engineering Supervisor</div>
+    <div class="under">Frontend &amp; AI Engineer</div>
   </div>
   <button id="mute">♪ Sound: On</button>
   <div id="playHint">Sweep across the strings — each skill has a note</div>
@@ -84,18 +84,18 @@
   <section>
     <div class="mvt">Movement I · The Player</div>
     <h2>Three years <em>in tune</em></h2>
-    <p class="lead"><b>Riyadh, Saudi Arabia.</b> I build modern, scalable web applications — React, TypeScript, Tailwind — and conduct the teams that ship them. Requirements, scope, delivery: both hands on the instrument. Education: <b>B.Tech IT, University of Kalamoon</b> (2019–2024). Trained under pressure at the <b>ICPC/ACPC 2021</b>. Arabic &amp; English.</p>
+    <p class="lead"><b>Al Khobar, Saudi Arabia.</b> I build modern, scalable web applications — React, TypeScript, Tailwind — and conduct the teams that ship them. Requirements, scope, delivery: both hands on the instrument. Education: <b>B.Tech IT, University of Kalamoon</b> (2019–2024). Trained under pressure at the <b>ICPC/ACPC 2021</b>. Arabic &amp; English.</p>
   </section>
 
   <section data-chord="1">
     <div class="mvt">Movement II · Repertoire</div>
     <h2>Selected <em>performances</em></h2>
-    <div class="piece"><div class="no">i.</div><div class="nm">Software Engineering Supervisor — Distinctive Frontier Co.</div><div class="dur">2026 → ongoing</div>
-      <div class="desc">Principal chair. Leads frontend engineering: scalable React systems, coding standards, backend harmony, product ideas resolved into shipped features. Riyadh.</div></div>
-    <div class="piece"><div class="no">ii.</div><div class="nm">Project Coordinator — NexLead</div><div class="dur">2025 → ongoing</div>
-      <div class="desc">Freelance, remote. Requirements → user stories → releases. Premiere: <b style="color:var(--goldhi)">GoldenTag</b> on Google Play — jewelry store management with inventory, barcode scanning, USD/SYP rates, sales logging.</div></div>
-    <div class="piece"><div class="no">iii.</div><div class="nm">Frontend + Coordination — Distinctive Frontier Co.</div><div class="dur">2025</div>
-      <div class="desc">A year performing two parts simultaneously — earned the podium.</div></div>
+    <div class="piece"><div class="no">i.</div><div class="nm">Frontend &amp; AI Engineer, freelance</div><div class="dur">2026 → ongoing</div>
+      <div class="desc">A solo recital since November 2026: React and TypeScript interfaces, AI agents, n8n workflows, websites for clients. Al Khobar.</div></div>
+    <div class="piece"><div class="no">ii.</div><div class="nm">Project Coordinator — NexLead</div><div class="dur">2025–26</div>
+      <div class="desc">Freelance, remote. Requirements → user stories → releases. Premiere: <b style="color:var(--goldhi)">GoldenTag</b>, published in 2025: jewelry store management with inventory, barcode scanning, USD/SYP rates, sales logging.</div></div>
+    <div class="piece"><div class="no">iii.</div><div class="nm">Frontend + Coordination — Distinctive Frontier Co.</div><div class="dur">2025–26</div>
+      <div class="desc">Two parts performed at once: the React frontend of the CRM, and the coordination.</div></div>
     <div class="piece"><div class="no">iv.</div><div class="nm">Frontend Developer — Khwarizm Technologies</div><div class="dur">2024–25</div>
       <div class="desc">Production React, Riyadh. Ensemble work with design and backend.</div></div>
     <div class="piece"><div class="no">v.</div><div class="nm">React Developer — Minicodeleader</div><div class="dur">2023–24</div>
@@ -122,11 +122,11 @@
   <section data-chord="3">
     <div class="mvt">Finale · Booking</div>
     <h2>Commission <em>a piece</em></h2>
-    <p class="lead">Websites · React frontends · logos · business cards · social visuals · project coordination. Intermission interests: anime, chess, badminton, film.</p>
+    <p class="lead">Websites · React frontends · logos · business cards · social visuals · project coordination. Intermission interests: anime, Valorant, badminton, film.</p>
     <div class="enc">
       <a class="encbtn" href="mailto:nouraldeentofi@gmail.com">Email</a>
-      <a class="encbtn" href="https://www.linkedin.com/in/nour-aldeen-tofi-19b116240" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="encbtn" href="https://nouraldeentofi.com" target="_blank" rel="noopener">Website</a>
+      <a class="encbtn" href="https://www.linkedin.com/in/nouraldeentofi/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="encbtn" href="https://nouraldeentofi.com/" target="_blank" rel="noopener">Website</a>
     </div>
   </section>
 </main>
@@ -136,7 +136,7 @@
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* ============ VERLET STRINGS ============ */
 const stage=document.getElementById('stage'),cv=document.getElementById('harp'),ctx=cv.getContext('2d');
-const LABELS=['REACT','TYPESCRIPT','TAILWIND','JAVASCRIPT','PYTHON','GIT','JIRA','TRELLO','PROMPT ENG','CLEAN CODE','LEADERSHIP','COORDINATION'];
+const LABELS=['REACT','TYPESCRIPT','TAILWIND','JAVASCRIPT','PYTHON','GIT','JIRA','TRELLO','PROMPT ENG','CLEAN CODE','AI AGENTS','COORDINATION'];
 const NS=LABELS.length,PTS=22;
 let W,H,strings=[],labels=[];
 /* pentatonic across strings */

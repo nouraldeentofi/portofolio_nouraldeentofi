@@ -76,11 +76,11 @@
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const CATCHES=[
  ['🐟','Website Trout','<b>Websites</b> — landing pages, portfolios, business sites. Fresh, fast, mobile-ready.'],
- ['🐠','React Snapper','<b>React frontends</b> — TypeScript + Tailwind, supervisor-grade (Distinctive Frontier Co., 2026→).'],
+ ['🐠','React Snapper','<b>React frontends</b> — TypeScript + Tailwind, production-grade (Distinctive Frontier Co., 2025–26).'],
  ['🦈','Logo Shark','<b>Logos &amp; business cards</b> — a brand with teeth.'],
  ['🐡','Social Puffer','<b>Social media visuals</b> — feeds that puff up with engagement.'],
  ['🦞','Coordination Lobster','<b>Project coordination</b> — the catch that dragged GoldenTag all the way to Google Play.'],
- ['🐙','Certification Octopus','Eight arms, ten certs: <b>Meta, Google ×2, IBM ×2, +5.</b> Plus ICPC \'21 and a B.Tech IT.']
+ ['🐙','Certification Octopus','Eight arms, thirteen certs: <b>Meta, Google ×2, IBM ×2, +8.</b> Plus ICPC \'21 and a B.Tech IT.']
 ];
 const pond=document.getElementById('pond');
 let AC=null;
@@ -157,11 +157,11 @@ pond.addEventListener('pointerdown',()=>{
       msg.textContent=caught>=6?'🏆 BUCKET FULL — CHECK BELOW!':'NICE CATCH! CAST AGAIN';
       if(caught>=6){
         document.getElementById('cardF').innerHTML=
-          `<b>The big one was you all along.</b> Six services, one fisherman: Nour Aldeen Tofi — frontend developer &amp; SW engineering supervisor, Riyadh · AR+EN. Patient with the rod, faster with deadlines.`;
+          `<b>The big one was you all along.</b> Six services, one fisherman: Nour Aldeen Tofi, frontend &amp; AI engineer, Al Khobar · AR+EN. Patient with the rod, faster with deadlines.`;
         document.getElementById('fBtns').innerHTML=
           `<a class="btn" href="mailto:nouraldeentofi@gmail.com?subject=Full%20bucket&body=Caught%20all%20six.%20My%20project%3A%20">🎣 Fish for a quote</a>
-           <a class="btn g" href="https://www.linkedin.com/in/nour-aldeen-tofi-19b116240" target="_blank" rel="noopener">LinkedIn</a>
-           <a class="btn g" href="https://nouraldeentofi.com" target="_blank" rel="noopener">Website</a>`;
+           <a class="btn g" href="https://www.linkedin.com/in/nouraldeentofi/" target="_blank" rel="noopener">LinkedIn</a>
+           <a class="btn g" href="https://nouraldeentofi.com/" target="_blank" rel="noopener">Website</a>`;
       }
       state='idle';
     },reduced?80:500);

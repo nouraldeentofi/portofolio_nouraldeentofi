@@ -72,7 +72,7 @@
   <div id="wingK">WELCOME HALL</div>
   <div id="wingT">Start anywhere — history has no queue</div>
   <div id="exhibits"></div>
-  <div id="guide"><div id="guideIc">🎧</div><div id="guideTxt">Your audio guide: <b>"Ahlan! Pick a wing from the plan above. Every artifact in this museum is real — from the career of Nour Aldeen Tofi, frontend developer &amp; software engineering supervisor, Riyadh."</b></div></div>
+  <div id="guide"><div id="guideIc">🎧</div><div id="guideTxt">Your audio guide: <b>"Ahlan! Pick a wing from the plan above. Every artifact in this museum is real — from the career of Nour Aldeen Tofi, frontend &amp; AI engineer, Al Khobar."</b></div></div>
 </div>
 
 <script>
@@ -88,11 +88,11 @@ const WINGS=[
   ex:[['🌱','MINICODELEADER 2023-24'],['🏙','KHWARIZM · RIYADH 24-25'],['🧩','COMPONENT MASTERWORKS']],
   g:`"Observe the brushwork evolve: component-driven pieces at <b>Minicodeleader</b>, then production-scale canvases at <b>Khwarizm Technologies, Riyadh</b>. Critics note the unusually clean lines."`},
  {ic:'💍',nm:'Gold Vault',sub:'2025',k:'WING IV · THE GOLD VAULT',t:'The GoldenTag Treasure',
-  ex:[['💍','GOLDENTAG · GOOGLE PLAY'],['📦','INVENTORY & BARCODE SYSTEMS'],['🧭','NEXLEAD COORDINATION']],
+  ex:[['💍','GOLDENTAG · 2025'],['📦','INVENTORY & BARCODE SYSTEMS'],['🧭','NEXLEAD COORDINATION']],
   g:`"Our most visited exhibit: <b>GoldenTag</b>, a jewelry store management app coordinated end-to-end at NexLead and shipped to Google Play — inventory, barcode scanning, USD/SYP rates. Please do not tap the glass; it is production code."`},
- {ic:'👑',nm:'Modern Art',sub:'2026 →',k:'WING V · MODERN COLLECTION',t:'The Supervisor Period (ongoing)',
-  ex:[['👑','SUPERVISOR · JAN 2026'],['🏗','REACT SYSTEMS & STANDARDS'],['🤝','TEAM LEADERSHIP']],
-  g:`"The living collection: <b>Software Engineering Supervisor at Distinctive Frontier Co.</b> New pieces are added weekly — standards, architecture, shipped features. The artist is, unusually, still improving."`},
+ {ic:'👑',nm:'Modern Art',sub:'2026 →',k:'WING V · MODERN COLLECTION',t:'The Freelance Period (ongoing)',
+  ex:[['👑','FREELANCE · NOV 2026'],['🏗','REACT & AI AGENTS'],['🤝','CLIENT WEBSITES']],
+  g:`"The living collection: <b>Frontend &amp; AI Engineer, freelance in Al Khobar.</b> New pieces are added weekly: interfaces, AI agents, client websites. The artist is, unusually, still improving."`},
  {ic:'🎁',nm:'Gift Shop',sub:'exit here',k:'WING VI · THE GIFT SHOP',t:'Take Something Home',
   ex:[['🌐','A WEBSITE'],['🎨','A LOGO & CARDS'],['🧭','FULL COORDINATION']],
   g:`"Every museum exits through the gift shop 😄 — but here, everything is commissionable: <b>websites, React frontends, logos, business cards, social visuals, project coordination.</b> The curator takes orders personally."`,final:true}
@@ -155,8 +155,8 @@ function addBtns(w){
   const d=document.createElement('div');d.className='btns';
   d.innerHTML=(w.final||seen.size>=6)
     ?`<a class="btn" href="mailto:nouraldeentofi@gmail.com?subject=Gift%20shop%20order&body=Visited%20all%20six%20wings.%20I%27d%20like%20to%20commission%3A%20">🎁 Commission the curator</a>
-      <a class="btn g" href="https://www.linkedin.com/in/nour-aldeen-tofi-19b116240" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn g" href="https://nouraldeentofi.com" target="_blank" rel="noopener">Website</a>`
+      <a class="btn g" href="https://www.linkedin.com/in/nouraldeentofi/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn g" href="https://nouraldeentofi.com/" target="_blank" rel="noopener">Website</a>`
     :`<a class="btn g" href="mailto:nouraldeentofi@gmail.com">✉ Ask the curator</a>`;
   document.getElementById('guide').appendChild(d);
 }

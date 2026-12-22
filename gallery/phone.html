@@ -91,8 +91,8 @@
 
   <!-- LOCK -->
   <div class="view on" id="lock">
-    <div class="status"><span id="stTime1">9:41</span><span>الرياض ▾ 5G ▮▮▮</span></div>
-    <div id="clock"><div class="t" id="bigTime">9:41</div><div class="d" id="bigDate">Riyadh, Saudi Arabia</div></div>
+    <div class="status"><span id="stTime1">9:41</span><span>الخبر ▾ 5G ▮▮▮</span></div>
+    <div id="clock"><div class="t" id="bigTime">9:41</div><div class="d" id="bigDate">Al Khobar, Saudi Arabia</div></div>
     <div id="notifs"></div>
     <div id="swipeHint">▲ SWIPE UP (OR CLICK) TO UNLOCK ▲</div>
   </div>
@@ -119,17 +119,17 @@ function clock(){const d=new Date();
   const t=d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
   ['stTime1','stTime2','stTime3','bigTime'].forEach(id=>document.getElementById(id).textContent=t);
   document.getElementById('bigDate').textContent=
-    d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+' · Riyadh';}
+    d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+' · Al Khobar';}
 clock();setInterval(clock,20000);
 
 /* notifications */
 const NOTIFS=[
- ['💼','WORK · NOW','<b>Distinctive Frontier Co.</b> — Reminder: you are the Software Engineering Supervisor (Jan 2026 →). Standards meeting at 11.'],
- ['🧭','NEXLEAD · FREELANCE','Client approved the user stories ✅ — coordination since Mar 2025. Trello board updated.'],
- ['💍','GOOGLE PLAY','<b>GoldenTag</b> is live! Inventory · barcode scanning · USD/SYP rates. Nice ship, coordinator.'],
+ ['💼','WORK · NOW','<b>Freelance since Nov 2026.</b> Reminder: you are a Frontend & AI Engineer now, and your own boss. Coffee at 11.'],
+ ['🧭','MEMORIES · NEXLEAD','Client approved the user stories ✅ Freelance coordination, Mar 2025 to May 2026.'],
+ ['💍','MEMORIES · 2025','<b>GoldenTag</b> was published! Inventory · barcode scanning · USD/SYP rates. Nice ship, coordinator.'],
  ['🎓','MEMORIES · 2024','On this day: graduated <b>B.Tech IT, University of Kalamoon</b> (2019–2024).'],
  ['⚔️','ICPC THROWBACK','2021: competitive programming finals. Your reflexes still remember.'],
- ['🏸','HEALTH','Badminton streak: alive. Chess rating: rising. Anime backlog: infinite.'],
+ ['🏸','HEALTH','Badminton streak: alive. Anime backlog: infinite.'],
  ['⭐','HIRE ME','Someone is viewing your portfolio right now… oh wait, that\'s you. <b>Tap Mail to say hi.</b>']
 ];
 const nf=document.getElementById('notifs');
@@ -163,28 +163,28 @@ lock.addEventListener('pointerup',e=>{
 /* apps */
 const APPS=[
  {ic:'✉️',bg:'linear-gradient(160deg,#5eb8ff,#2e6fb8)',lb:'Mail',badge:1,t:'Mail — Inbox (1)',
-  b:`<div class="bubble"><div class="bh">To: nouraldeentofi@gmail.com</div><b>Subject: Let's work together</b><br><br>Hi Nour — I saw the 50-portfolio gallery. We need to talk.<br><br><a class="abtn" href="mailto:nouraldeentofi@gmail.com">Send this email for real ↗</a></div>
+  b:`<div class="bubble"><div class="bh">To: nouraldeentofi@gmail.com</div><b>Subject: Let's work together</b><br><br>Hi Nour — I saw the 120-design gallery. We need to talk.<br><br><a class="abtn" href="mailto:nouraldeentofi@gmail.com">Send this email for real ↗</a></div>
      <div class="bubble"><div class="bh">Meta · 2025</div>Your certificate: <b>Advanced React</b> ✓</div>
      <div class="bubble"><div class="bh">Google · 2025</div>Certificates: <b>Foundations of PM</b> + <b>Project Initiation</b> ✓</div>
      <div class="bubble"><div class="bh">IBM · 2024</div><b>Python for DS & AI</b> + <b>GenAI Prompt Engineering</b> ✓</div>`},
  {ic:'💼',bg:'linear-gradient(160deg,#59d97d,#2b8a4c)',lb:'Career',t:'Career.app',
-  b:`<div class="bubble"><div class="bh">2026 → · Current</div><b>Software Engineering Supervisor</b> — Distinctive Frontier Co., Riyadh. Leads frontend: React systems, standards, backend alignment, shipped features.</div>
-     <div class="bubble"><div class="bh">2025 → · Parallel</div><b>Project Coordinator (freelance)</b> — NexLead, remote. Requirements → user stories → releases.</div>
-     <div class="bubble"><div class="bh">2025</div><b>Frontend + Coordination</b> — Distinctive Frontier Co.</div>
-     <div class="bubble"><div class="bh">2024–25</div><b>Frontend Developer</b> — Khwarizm Technologies, Riyadh.</div>
+  b:`<div class="bubble"><div class="bh">2026 → · Current</div><b>Frontend & AI Engineer</b>, freelance in Al Khobar. React and TypeScript interfaces, AI agents, n8n workflows, websites for clients.</div>
+     <div class="bubble"><div class="bh">2025–26 · Parallel</div><b>Project Coordinator (freelance)</b> — NexLead, remote. Requirements → user stories → releases.</div>
+     <div class="bubble"><div class="bh">2025–26</div><b>Frontend + Coordination</b> — Distinctive Frontier Co.</div>
+     <div class="bubble"><div class="bh">2024–25</div><b>Frontend Developer</b> — Khwarizm Technologies, Riyadh (remote).</div>
      <div class="bubble"><div class="bh">2023–24</div><b>React Developer</b> — Minicodeleader.</div>`},
  {ic:'🗺️',bg:'linear-gradient(160deg,#ffb54d,#c9822e)',lb:'Maps',t:'Maps — Saved Places',
-  b:`<div class="bubble">📍 <b>Riyadh, Saudi Arabia</b> — Home & current base.</div>
+  b:`<div class="bubble">📍 <b>Al Khobar, Saudi Arabia</b> — Current base.</div>
      <div class="bubble">🏫 <b>University of Kalamoon</b> — B.Tech IT, 2019–2024. ★★★★★ "would learn again"</div>
-     <div class="bubble">🏢 <b>Distinctive Frontier Co.</b> — 22 min commute. Frequently visited (daily).</div>
-     <div class="bubble">🌐 <b>NexLead</b> — 0 min commute (remote). Favorite route.</div>`},
+     <div class="bubble">🏢 <b>Distinctive Frontier Co.</b>, Al Khobar. Visited daily, 2025–26.</div>
+     <div class="bubble">🌐 <b>NexLead</b>, remote. 0 min commute, 2025–26.</div>`},
  {ic:'🎵',bg:'linear-gradient(160deg,#f0abfc,#a855f7)',lb:'Music',t:'Music — "Coding Mode" Playlist',
   b:`<div class="track"><div class="ta" style="background:#2b3860">⚛</div><div><div class="tt">React State of Mind</div><div class="ts">The Components · 3:42</div></div><div class="tp">▶</div></div>
      <div class="track"><div class="ta" style="background:#1d4d3b">🌿</div><div><div class="tt">Utility First (Tailwind Remix)</div><div class="ts">DJ Classname · 2:58</div></div><div class="tp">▶</div></div>
      <div class="track"><div class="ta" style="background:#5e2333">🎻</div><div><div class="tt">Strict Mode Sonata</div><div class="ts">TypeScript Philharmonic · 4:15</div></div><div class="tp">▶</div></div>
      <div class="track"><div class="ta" style="background:#6e4526">🥁</div><div><div class="tt">Merge Conflict Blues</div><div class="ts">Git & The Branches · 3:03</div></div><div class="tp">▶</div></div>`},
- {ic:'♟️',bg:'linear-gradient(160deg,#e8dccf,#8a6a45)',lb:'Chess',t:'Chess.app',
-  b:`<h3>Daily puzzle: solved ✓</h3><p>Favorite opening: <b>the London System</b>. Career equivalent: solid setup, no gambits, wins the endgame. ICPC 2021 background means he calculates fast and doesn't blunder under time pressure.</p>`},
+ {ic:'🎯',bg:'linear-gradient(160deg,#ff8a7a,#8a2a35)',lb:'Valorant',t:'Valorant — Lobby',
+  b:`<h3>Round won ✓</h3><p>Career equivalent: <b>agree the plan, then push together</b>. ICPC 2021 background means he calculates fast and stays calm when the clock is low.</p>`},
  {ic:'📺',bg:'linear-gradient(160deg,#ff6a5e,#b33226)',lb:'Anime',t:'AnimeList',
   b:`<h3>Currently watching: everything</h3><p>Anime taught him long-arc storytelling — useful when a project spans 12 sprints. Also on rotation: films, series, and badminton matches (playing, not just watching 🏸).</p>`},
  {ic:'🛠️',bg:'linear-gradient(160deg,#7dd3fc,#2e86b8)',lb:'Stack',t:'Stack — Installed',
@@ -194,8 +194,8 @@ const APPS=[
  {ic:'⭐',bg:'linear-gradient(160deg,#ffd23f,#c9962e)',lb:'Hire Me',t:'Hire Me — Services',
   b:`<h3>Open for projects</h3><p>Websites · React frontends · logos · business cards · social media visuals · remote project coordination.</p><p style="margin-top:10px">
      <a class="abtn" href="mailto:nouraldeentofi@gmail.com">✉ Email</a>
-     <a class="abtn g" href="https://www.linkedin.com/in/nour-aldeen-tofi-19b116240" target="_blank" rel="noopener">LinkedIn</a>
-     <a class="abtn g" href="https://nouraldeentofi.com" target="_blank" rel="noopener">Website</a></p>`}
+     <a class="abtn g" href="https://www.linkedin.com/in/nouraldeentofi/" target="_blank" rel="noopener">LinkedIn</a>
+     <a class="abtn g" href="https://nouraldeentofi.com/" target="_blank" rel="noopener">Website</a></p>`}
 ];
 const appsEl=document.getElementById('apps'),dock=document.getElementById('dock');
 APPS.forEach((a,i)=>{
@@ -210,7 +210,7 @@ APPS.forEach((a,i)=>{
   b.innerHTML=`<div class="ic" style="background:rgba(255,255,255,.14)">${ic}</div>`;
   b.onclick=()=>{blip(500);
     if(act==='lock')show('lock');
-    else if(act==='web')window.open('https://nouraldeentofi.com','_blank');
+    else if(act==='web')window.open('https://nouraldeentofi.com/','_blank');
     else if(act==='tel')openApp(7);
     else openApp(act);};
   dock.appendChild(b);

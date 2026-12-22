@@ -95,7 +95,7 @@ const DISTRICTS=[
  {ic:'🌐',nm:'WEB TOWER',h:110,col:'linear-gradient(180deg,#5c8ac9,#2e5a99)',lb:'website district',
   k:'DISTRICT 1 · WEB TOWER',p:'The tallest building downtown: <b>your website</b> — landing pages, portfolios, business sites. Modern, fast, mobile-first. Every city needs an address people can find.'},
  {ic:'⚛️',nm:'REACT LABS',h:88,col:'linear-gradient(180deg,#4ac0e0,#1d7a9e)',lb:'frontend district',
-  k:'DISTRICT 2 · REACT LABS',p:'The tech quarter: <b>React frontends</b> in TypeScript + Tailwind, engineered at supervisor grade (Distinctive Frontier Co., 2026→).'},
+  k:'DISTRICT 2 · REACT LABS',p:'The tech quarter: <b>React frontends</b> in TypeScript + Tailwind, engineered at production grade (Distinctive Frontier Co., 2025–26).'},
  {ic:'🎨',nm:'DESIGN QTR',h:72,col:'linear-gradient(180deg,#e88ab8,#b3457a)',lb:'brand district',
   k:'DISTRICT 3 · DESIGN QUARTER',p:'The stylish streets: <b>logos, business cards, visual identity.</b> This district makes the whole city photogenic.'},
  {ic:'📱',nm:'SOCIAL PLAZA',h:80,col:'linear-gradient(180deg,#8a7ae0,#4a3ab3)',lb:'social district',
@@ -140,7 +140,7 @@ DISTRICTS.forEach((d,i)=>{
       fanfC();
       if(!reduced)confettiC();
       setM('🎉 CITY COMPLETE — RIBBON CUT','Nourville is fully operational',
-        `Six districts, one builder: <b>Nour Aldeen Tofi</b> — frontend developer &amp; SW engineering supervisor, Riyadh · AR+EN. Your business deserves a skyline like this.`,true);
+        `Six districts, one builder: <b>Nour Aldeen Tofi</b>, frontend &amp; AI engineer, Al Khobar · AR+EN. Your business deserves a skyline like this.`,true);
     }
   };
   lots.appendChild(lot);
@@ -153,8 +153,8 @@ function setM(k,h,p,final){
   if(final){
     const d=document.createElement('div');d.className='btns';
     d.innerHTML=`<a class="btn" href="mailto:nouraldeentofi@gmail.com?subject=Build%20my%20city&body=Nourville%20convinced%20me.%20My%20empty%20lot%3A%20">🏗 Build my city</a>
-      <a class="btn g" href="https://www.linkedin.com/in/nour-aldeen-tofi-19b116240" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn g" href="https://nouraldeentofi.com" target="_blank" rel="noopener">Website</a>`;
+      <a class="btn g" href="https://www.linkedin.com/in/nouraldeentofi/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn g" href="https://nouraldeentofi.com/" target="_blank" rel="noopener">Website</a>`;
     document.getElementById('mayor').appendChild(d);
   }
 }

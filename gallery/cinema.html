@@ -73,7 +73,7 @@ runtime: ~3 years and counting · rated H for Hireable · subtitles: AR + EN</di
   <div class="rowLbl"><span>ROW A — FRONT</span><span>ROW E — BACK</span></div>
   <div id="legendC">
     <span class="lg2"><span class="sw2" style="background:var(--seatA)"></span>Available</span>
-    <span class="lg2"><span class="sw2" style="background:#241830;opacity:.6"></span>Taken (by happy clients)</span>
+    <span class="lg2"><span class="sw2" style="background:#241830;opacity:.6"></span>Taken</span>
     <span class="lg2"><span class="sw2" style="background:var(--seatT)"></span>Yours</span>
   </div>
 </div>
@@ -84,11 +84,11 @@ runtime: ~3 years and counting · rated H for Hireable · subtitles: AR + EN</di
     <div class="tf"><div class="l">Seat</div><div class="v" id="tSeat">—</div></div>
     <div class="tf"><div class="l">Screen</div><div class="v">1 (THE ONLY ONE)</div></div>
     <div class="tf"><div class="l">Snacks</div><div class="v">CLEAN CODE 🍿</div></div>
-    <div id="feature"><b>Tonight's feature:</b> Frontend developer &amp; software engineering supervisor (Distinctive Frontier Co., '26→). Co-starring React, TypeScript &amp; Tailwind. Famous scenes: <b>GoldenTag → Google Play</b>, ICPC '21, ten certifications. Filmed on location in Riyadh.</div>
+    <div id="feature"><b>Tonight's feature:</b> Frontend &amp; AI engineer, freelance since Nov '26. Co-starring React, TypeScript &amp; Tailwind. Famous scenes: <b>GoldenTag, published in 2025</b>, ICPC '21, thirteen certifications. Filmed on location in Al Khobar.</div>
     <div class="btns">
       <a class="btn" id="tMail" href="mailto:nouraldeentofi@gmail.com">🎟 Book the sequel (your project)</a>
-      <a class="btn g" href="https://www.linkedin.com/in/nour-aldeen-tofi-19b116240" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn g" href="https://nouraldeentofi.com" target="_blank" rel="noopener">Website</a>
+      <a class="btn g" href="https://www.linkedin.com/in/nouraldeentofi/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn g" href="https://nouraldeentofi.com/" target="_blank" rel="noopener">Website</a>
     </div>
   </div>
 </div>
@@ -104,7 +104,7 @@ function pop(f){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)(
 const ROWS='ABCDE';
 const seats=document.getElementById('seats');
 const takenSet=new Set();
-/* random taken seats — "happy clients" */
+/* random taken seats */
 while(takenSet.size<14)takenSet.add(Math.floor(Math.random()*50));
 let selEl=null;
 for(let i=0;i<50;i++){

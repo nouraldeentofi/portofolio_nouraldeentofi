@@ -60,7 +60,7 @@
 <body>
 <h1>🏟 THE <span>NOUR</span> GAMES</h1>
 <div class="rings">🔵⚫🔴🟡🟢</div>
-<div class="sub">Riyadh 2026 · opening ceremony → 4 events → podium · دورة الألعاب</div>
+<div class="sub">Al Khobar 2026 · opening ceremony → 4 events → podium · دورة الألعاب</div>
 
 <div id="arena2">
   <div id="cauldron">🔥</div>
@@ -77,7 +77,7 @@
 </div>
 
 <button id="nextB">🔥 LIGHT THE CAULDRON</button>
-<div id="medalTable"><span>🥇 <b id="golds">0</b> GOLD</span><span>EVENTS <b id="evN">0</b>/4</span><span>HOST: RIYADH</span></div>
+<div id="medalTable"><span>🥇 <b id="golds">0</b> GOLD</span><span>EVENTS <b id="evN">0</b>/4</span><span>HOST: AL KHOBAR</span></div>
 
 <script>
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -86,7 +86,7 @@ const EVENTS=[
   result:'⏱ 9.58s — GOLD · a new Games record'},
  {ic:'🏋️',nm:'Heavy Lifting — Legacy Code Clean & Jerk',desc:'Event 2: lift an entire legacy codebase overhead and refactor it. <b>Clean-code technique</b> (Scrimba \'24) prevents injury.',
   result:'💪 200kg of spaghetti — GOLD · zero dropped requirements'},
- {ic:'🤸',nm:'Rhythmic Coordination — Team All-Around',desc:'Event 3: judges score scope, user stories, timelines and delivery. The <b>GoldenTag routine</b> (NexLead → Google Play) is performed flawlessly.',
+ {ic:'🤸',nm:'Rhythmic Coordination — Team All-Around',desc:'Event 3: judges score scope, user stories, timelines and delivery. The <b>GoldenTag routine</b> (NexLead, 2025) is performed flawlessly.',
   result:'🎯 10.0 · 10.0 · 10.0 — PERFECT SCORES ACROSS THE PANEL'},
  {ic:'🏸',nm:'Badminton — His Actual Sport',desc:'Event 4: the one he plays for real. Reflexes from competitive programming, footwork from years of rallies. <b>The shuttle never sees it coming.</b>',
   result:'🏸 21–14, 21–9 — GOLD · crowd on its feet'}
@@ -156,13 +156,13 @@ btn.onclick=async()=>{
   document.getElementById('meterBar').style.display='none';
   document.getElementById('eventName').textContent='THE MEDAL CEREMONY';
   document.getElementById('eventDesc').innerHTML=
-    `Four events, four golds. Standing on top: <b>Nour Aldeen Tofi</b> — frontend developer &amp; SW engineering supervisor, Riyadh · AR+EN. He dedicates the medals to <b>every project that ships on time.</b>`;
+    `Four events, four golds. Standing on top: <b>Nour Aldeen Tofi</b>, frontend &amp; AI engineer, Al Khobar · AR+EN. He dedicates the medals to <b>every project that ships on time.</b>`;
   document.getElementById('resultLine').innerHTML='';
   document.getElementById('podium2').style.display='flex';
   const d=document.createElement('div');d.className='btns';
   d.innerHTML=`<a class="btn" href="mailto:nouraldeentofi@gmail.com?subject=Signing%20the%20champion&body=Four%20golds.%20I%20want%20him%20on%20my%20team%3A%20">🥇 Sign the champion</a>
-    <a class="btn" href="https://www.linkedin.com/in/nour-aldeen-tofi-19b116240" target="_blank" rel="noopener">LinkedIn</a>
-    <a class="btn" href="https://nouraldeentofi.com" target="_blank" rel="noopener">Website</a>`;
+    <a class="btn" href="https://www.linkedin.com/in/nouraldeentofi/" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn" href="https://nouraldeentofi.com/" target="_blank" rel="noopener">Website</a>`;
   document.getElementById('arena2').appendChild(d);
   if(!reduced)for(let i=0;i<70;i++){
     const c=document.createElement('div');c.className='confO';

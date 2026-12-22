@@ -96,8 +96,8 @@
   <div id="inside">
     <div class="vt">◆ Vault contents — take everything ◆</div>
     <div class="shelfRow">
-      <div class="loot" data-l="0"><span class="ic">👑</span><span class="nm">Supervisor Role</span><span class="sm">2026 · ACTIVE</span></div>
-      <div class="loot" data-l="1"><span class="ic">💍</span><span class="nm">GoldenTag</span><span class="sm">GOOGLE PLAY</span></div>
+      <div class="loot" data-l="0"><span class="ic">👑</span><span class="nm">Freelance Role</span><span class="sm">2026 · ACTIVE</span></div>
+      <div class="loot" data-l="1"><span class="ic">💍</span><span class="nm">GoldenTag</span><span class="sm">SHIPPED 2025</span></div>
     </div>
     <div class="shelfRow">
       <div class="loot" data-l="2"><span class="ic">🧰</span><span class="nm">Skill Cache</span><span class="sm">REACT · TS · MORE</span></div>
@@ -219,18 +219,18 @@ document.getElementById('autoBtn').onclick=async()=>{
 
 /* loot modals */
 const LOOT=[
- `<div class="k">Asset 01 · Role</div><h2>The Supervisor Role</h2>
-  <p><b>Software Engineering Supervisor — Distinctive Frontier Co., Riyadh</b> (Jan 2026 → present). Leads frontend: scalable React systems, coding standards, backend alignment, shipped features. Previously Frontend Dev &amp; Project Coordination there (2025). Before that: <b>Khwarizm Technologies</b> (2024–25), <b>Minicodeleader</b> (2023–24).</p>`,
+ `<div class="k">Asset 01 · Role</div><h2>The Freelance Role</h2>
+  <p><b>Frontend &amp; AI Engineer, freelance in Al Khobar</b> (Nov 2026 → present). React interfaces, AI agents, n8n workflows, websites for clients. Previously Frontend Developer &amp; Project Coordinator at <b>Distinctive Frontier Co.</b> (2025–26). Before that: <b>Khwarizm Technologies</b> (2024–25), <b>Minicodeleader</b> (2023–24).</p>`,
  `<div class="k">Asset 02 · Deliverable</div><h2>GoldenTag</h2>
-  <p>As <b>freelance Project Coordinator at NexLead</b> (Mar 2025 →): jewelry store management app shipped to Google Play — inventory, employees, barcode scanning, USD/SYP rates, sales logging, TXT export.</p>
-  <div class="mbtns"><a class="mbtn" href="https://play.google.com/store/apps/details?id=com.leadbridge.golden_tag" target="_blank" rel="noopener">Google Play ↗</a></div>`,
+  <p>As <b>freelance Project Coordinator at NexLead</b> (Mar 2025 to May 2026): jewelry store management app shipped to Google Play — inventory, employees, barcode scanning, USD/SYP rates, sales logging, TXT export.</p>
+  <div class="mbtns"><a class="mbtn" href="https://nouraldeentofi.com/en/projects/goldentag" target="_blank" rel="noopener">The project ↗</a></div>`,
  `<div class="k">Asset 03 · Cache</div><h2>The Skill Cache</h2>
   <p><b>React · TypeScript · Tailwind CSS · JavaScript</b> + Python (DS/AI), Git, Jira, Trello, prompt engineering. Certified: Meta Advanced React '25, Google PM ×2 '25, IBM Python &amp; GenAI '24, TS in React '25, Tailwind '24, Clean Code '24, Jira suite '25. Foundation: B.Tech IT — Kalamoon (2019–24), ICPC/ACPC 2021.</p>`,
  `<div class="k">Asset 04 · High value</div><h2>The Contact File</h2>
-  <p><b>Nour Aldeen Tofi</b> — Riyadh · Arabic + English · anime, chess, badminton, film. Open for: websites, React frontends, logos, business cards, social visuals, project coordination.</p>
+  <p><b>Nour Aldeen Tofi</b> — Al Khobar · Arabic + English · anime, Valorant, badminton, film. Open for: websites, React frontends, logos, business cards, social visuals, project coordination.</p>
   <div class="mbtns"><a class="mbtn" href="mailto:nouraldeentofi@gmail.com">✉ Email</a>
-  <a class="mbtn" href="https://www.linkedin.com/in/nour-aldeen-tofi-19b116240" target="_blank" rel="noopener">LinkedIn</a>
-  <a class="mbtn" href="https://nouraldeentofi.com" target="_blank" rel="noopener">Website</a></div>`];
+  <a class="mbtn" href="https://www.linkedin.com/in/nouraldeentofi/" target="_blank" rel="noopener">LinkedIn</a>
+  <a class="mbtn" href="https://nouraldeentofi.com/" target="_blank" rel="noopener">Website</a></div>`];
 const modal=document.getElementById('modal');
 document.querySelectorAll('.loot').forEach(l=>l.onclick=()=>{
   document.getElementById('mc').innerHTML=LOOT[+l.dataset.l];modal.classList.add('open');});

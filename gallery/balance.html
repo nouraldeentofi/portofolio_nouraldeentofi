@@ -96,11 +96,11 @@
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const PAIRS=[
  ['🌐 Website','⚛️ React & clean HTML/CSS','A modern, fast, mobile-first site — built the way he builds daily.'],
- ['🖥 Frontend','🏗 Supervisor-grade React+TS','Components, dashboards, full UIs — Distinctive Frontier Co. standard (2026→).'],
+ ['🖥 Frontend','🏗 Production-grade React+TS','Components, dashboards, full UIs, as built at Distinctive Frontier Co. (2025–26).'],
  ['🎨 Brand','✒️ Logos & business cards','Identity with taste — print-ready, every format.'],
  ['📱 Social content','🖼 Visual packs','Instagram & LinkedIn designs, consistent and branded.'],
  ['🧭 A manager','📋 Proven coordination','Scope, user stories, releases — the process that shipped GoldenTag to Google Play.'],
- ['⏰ On time','🏅 ICPC discipline','2021 competitive-programming reflexes + supervisor accountability. Deadlines respected.']
+ ['⏰ On time','🏅 ICPC discipline','2021 competitive-programming reflexes + coordinator accountability. Deadlines respected.']
 ];
 let AC=null;
 function clink2(f){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();
@@ -137,7 +137,7 @@ document.querySelectorAll('.need').forEach(b=>b.onclick=async()=>{
   added++;
   if(added>=PAIRS.length){
     setV('VERDICT · PERFECTLY BALANCED','Every need — answered.',
-      `Six needs, six answers, zero wobble. <b>Nour Aldeen Tofi</b> — frontend developer &amp; SW engineering supervisor, Riyadh · AR+EN. The court recommends immediate collaboration.`,true);
+      `Six needs, six answers, zero wobble. <b>Nour Aldeen Tofi</b>, frontend &amp; AI engineer, Al Khobar · AR+EN. The court recommends immediate collaboration.`,true);
     [660,880,1100].forEach((f,j)=>setTimeout(()=>clink2(f),j*140));
   }else{
     setV('Balanced ✓','Need met. Add another.',expl,false);
@@ -151,8 +151,8 @@ function setV(k,h,p,final){
   if(final){
     const d=document.createElement('div');d.className='btns';
     d.innerHTML=`<a class="btn" href="mailto:nouraldeentofi@gmail.com?subject=Perfectly%20balanced&body=All%20six%20needs%20met.%20My%20project%3A%20">⚖️ Settle out of court</a>
-      <a class="btn g" href="https://www.linkedin.com/in/nour-aldeen-tofi-19b116240" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn g" href="https://nouraldeentofi.com" target="_blank" rel="noopener">Website</a>`;
+      <a class="btn g" href="https://www.linkedin.com/in/nouraldeentofi/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn g" href="https://nouraldeentofi.com/" target="_blank" rel="noopener">Website</a>`;
     document.getElementById('verdict2').appendChild(d);
   }
 }

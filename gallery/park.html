@@ -80,10 +80,10 @@ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const RIDES=[
  {ic:'🎢',bg:'linear-gradient(160deg,#ffd9e8,#ffb8d0)',nm:'The Career Coaster',d:'2019 → 2026 with loops',special:'coaster',
   k:'RIDE 1 · THE CAREER COASTER',h:'Buckle up: 2019–2026',
-  p:`Slow climb (<b>B.Tech, Kalamoon</b>), first drop (<b>ICPC 2021</b>), loops through <b>Minicodeleader</b> and <b>Khwarizm</b>, then the big ascent: <b>Supervisor at Distinctive Frontier, Jan 2026</b>. Keep hands inside the sprint at all times.`},
+  p:`Slow climb (<b>B.Tech, Kalamoon</b>), first drop (<b>ICPC 2021</b>), loops through <b>Minicodeleader</b> and <b>Khwarizm</b>, then the big ascent: <b>Distinctive Frontier (2025–26), then freelance since Nov 2026</b>. Keep hands inside the sprint at all times.`},
  {ic:'🎡',bg:'linear-gradient(160deg,#d0ecff,#a8d8f0)',nm:'The Skill Wheel',d:'12 gondolas of expertise',special:'wheel',
   k:'RIDE 2 · THE SKILL WHEEL',h:'Round and round the stack goes',
-  p:`Each gondola holds one skill: <b>React, TypeScript, Tailwind, JavaScript, Python, Git, Jira, Trello</b>, prompt engineering, clean code, leadership, requirements. Best view from the top: the whole project.`},
+  p:`Each gondola holds one skill: <b>React, TypeScript, Tailwind, JavaScript, Python, Git, Jira, Trello</b>, prompt engineering, clean code, AI agents, requirements. Best view from the top: the whole project.`},
  {ic:'👻',bg:'linear-gradient(160deg,#e0d8f5,#b8a8e8)',nm:'The Haunted Codebase',d:'scarier than any ghost',
   k:'RIDE 3 · THE HAUNTED CODEBASE',h:'Legacy code… if it still compiles',
   p:`Dare to enter: <b>jQuery spaghetti! Undocumented functions! CSS with 14 !importants!</b> Nour walks in with a flashlight (clean-code discipline, Scrimba '24) and walks out with a refactored repo. The ghosts fear him now.`},
@@ -95,7 +95,7 @@ const RIDES=[
   p:`Climb the ladder (requirements, scope, user stories) and enjoy the frictionless slide to release. <b>GoldenTag took this exact slide down to Google Play.</b> No queue, because coordination.`},
  {ic:'🎪',bg:'linear-gradient(160deg,#ffe0e0,#ffc0c0)',nm:'The Grand Tent',d:'the finale show',final:true,
   k:'RIDE 6 · THE GRAND TENT',h:'Ladies & gentlemen… your project!',
-  p:`The big show needs one more performer: <b>you.</b> Websites · React frontends · logos · business cards · social visuals · coordination. Ringmaster: <b>Nour Aldeen Tofi</b>, Riyadh · AR+EN. The spotlight is warm, we promise.`}
+  p:`The big show needs one more performer: <b>you.</b> Websites · React frontends · logos · business cards · social visuals · coordination. Ringmaster: <b>Nour Aldeen Tofi</b>, Al Khobar · AR+EN. The spotlight is warm, we promise.`}
 ];
 let AC=null;
 function wee(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();
@@ -141,8 +141,8 @@ function ride(i,el){
      ${all?'<p style="margin-top:10px"><b style="color:#e05a3a">🏅 GOLDEN WRISTBAND EARNED — you rode everything!</b></p>':''}
      <div class="btns">
        ${(r.final||all)?`<a class="btn" href="mailto:nouraldeentofi@gmail.com?subject=Golden%20wristband&body=Rode%20all%20of%20Nourland.%20My%20project%20wants%20in%3A%20">🎪 Join the show</a>
-       <a class="btn g" href="https://www.linkedin.com/in/nour-aldeen-tofi-19b116240" target="_blank" rel="noopener">LinkedIn</a>
-       <a class="btn g" href="https://nouraldeentofi.com" target="_blank" rel="noopener">Website</a>`
+       <a class="btn g" href="https://www.linkedin.com/in/nouraldeentofi/" target="_blank" rel="noopener">LinkedIn</a>
+       <a class="btn g" href="https://nouraldeentofi.com/" target="_blank" rel="noopener">Website</a>`
        :`<a class="btn g" href="mailto:nouraldeentofi@gmail.com">✉ Ask the ringmaster</a>`}
      </div>`;
   document.getElementById('rideModal').classList.add('open');

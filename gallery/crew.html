@@ -85,14 +85,14 @@
 <script>
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const CREW=[
- ['🧠','THE MASTERMIND','planning & coordination','Ran the GoldenTag job (NexLead → Google Play). Never leaves a timeline unattended.'],
+ ['🧠','THE MASTERMIND','planning & coordination','Ran the GoldenTag job (NexLead, 2025). Never leaves a timeline unattended.'],
  ['⌨️','THE HACKER','React · TypeScript','Inside every codebase since 2023. Firewalls of legacy code open for him.'],
  ['🎨','THE FORGER','logos & identity','Fakes nothing, crafts everything: brands so good they look expensive.'],
  ['🗣','THE FACE','client comms · AR+EN','Smooth in two languages. Walks into any meeting, walks out with clarity.'],
  ['⚡','THE WHEELMAN','ICPC reflexes','Fastest problem-solver in the city. 2021 getaway still legendary.'],
  ['🔍','THE INSPECTOR','clean code QA','Spots a code smell three rooms away. Nothing ships dirty on his watch.'],
  ['📱','THE INSIDER','social presence','Plants engaging visuals in every feed. Nobody suspects the consistency.'],
- ['👑','THE BOSS','supervisor \'26','Signs off the final cut. Distinctive Frontier Co. — corner office, calm nerves.']
+ ['👑','THE BOSS','freelance \'26','Signs off the final cut. His own boss since Nov 2026. Small office, calm nerves.']
 ];
 let AC=null;
 function snap(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();
@@ -121,7 +121,7 @@ CREW.forEach((c,i)=>{
       jazz();
       document.getElementById('phase').textContent='PHASE 2 — THE PLAN';
       setB('CREW COMPLETE','Eight specialists. One person. Zero payroll drama.',
-        `The whole crew is <b>Nour Aldeen Tofi</b> — frontend developer &amp; SW engineering supervisor, Riyadh. The plan is on the table. When you're ready…`);
+        `The whole crew is <b>Nour Aldeen Tofi</b>, frontend &amp; AI engineer, Al Khobar. The plan is on the table. When you're ready…`);
       document.getElementById('planSteps').classList.add('show');
       document.getElementById('execB').classList.add('show');
     }
@@ -150,8 +150,8 @@ document.getElementById('execB').onclick=async()=>{
     `Executed clean, delivered on schedule — like GoldenTag, like every job since. Want this crew on <b>your</b> heist? Websites · React · logos · social · coordination.`);
   const d=document.createElement('div');d.className='btns';
   d.innerHTML=`<a class="btn" href="mailto:nouraldeentofi@gmail.com?subject=I%27m%20in&body=Heard%20about%20the%20crew.%20The%20job%3A%20">🕶 Plan your job</a>
-    <a class="btn" href="https://www.linkedin.com/in/nour-aldeen-tofi-19b116240" target="_blank" rel="noopener">LinkedIn</a>
-    <a class="btn" href="https://nouraldeentofi.com" target="_blank" rel="noopener">Website</a>`;
+    <a class="btn" href="https://www.linkedin.com/in/nouraldeentofi/" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn" href="https://nouraldeentofi.com/" target="_blank" rel="noopener">Website</a>`;
   document.getElementById('heistBoard').appendChild(d);
 };
 </script>

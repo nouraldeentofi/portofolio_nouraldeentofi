@@ -63,8 +63,8 @@ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let inv=[],ch=1;
 const NODES={
  start:{art:'🏰',
-  p:`You are a <b>project owner</b> in the Kingdom of Deadline. Your idea — a small glowing orb — pulses in your hands. But the kingdom is dangerous: the <em>Swamp of Scope Creep</em> to the west, the <em>Mountains of Missed Launch</em> to the east.<br><br>A hooded traveler approaches. "I know a builder," he says. "They call him <b>the Engineer of Riyadh</b>."`,
-  c:[['Follow the traveler','Seek the Engineer of Riyadh','engineer'],
+  p:`You are a <b>project owner</b> in the Kingdom of Deadline. Your idea — a small glowing orb — pulses in your hands. But the kingdom is dangerous: the <em>Swamp of Scope Creep</em> to the west, the <em>Mountains of Missed Launch</em> to the east.<br><br>A hooded traveler approaches. "I know a builder," he says. "They call him <b>the Engineer of Khobar</b>."`,
+  c:[['Follow the traveler','Seek the Engineer of Khobar','engineer'],
      ['Build it yourself','How hard can it be?','solo'],
      ['Ask about the swamp','Know your enemies first','swamp']]},
  solo:{art:'🔥',
@@ -80,7 +80,7 @@ const NODES={
   item:'Map of the Swamp',
   c:[['Seek this Engineer','He sounds prepared','engineer']]},
  engineer:{art:'🧙‍♂️',
-  p:`In a bright workshop in <b>Riyadh</b>, you find him: <b>Nour Aldeen Tofi</b> — not a wizard, though the certifications on the wall glow like runes: <em>Meta, Google ×2, IBM ×2, ICPC 2021, B.Tech of Kalamoon</em>.<br><br>"Show me the orb," he says. You do. He smiles. "Good idea. Wrong armor. What does it need?"`,
+  p:`In a bright workshop in <b>Al Khobar</b>, you find him: <b>Nour Aldeen Tofi</b> — not a wizard, though the certifications on the wall glow like runes: <em>Meta, Google ×2, IBM ×2, ICPC 2021, B.Tech of Kalamoon</em>.<br><br>"Show me the orb," he says. You do. He smiles. "Good idea. Wrong armor. What does it need?"`,
   c:[['"A website, to be seen"','The classic quest','path_web'],
      ['"A frontend, to be used"','React & TypeScript sorcery','path_react'],
      ['"A brand, to be remembered"','Logos & identity','path_brand'],
@@ -90,7 +90,7 @@ const NODES={
   item:'A Real Website',
   c:[['Continue to the launch','The final gate','launch']]},
  path_react:{art:'⚛️',
-  p:`"Ah, a machine of many parts." He draws <b>React sigils</b>, binds them with <em>TypeScript wards</em> so no bug may shapeshift, and lays <em>Tailwind enchantments</em> for beauty. The components click together like a well-cut dungeon door.<br><br>"Supervisor-grade," he says. It is not a boast. It's his title.`,
+  p:`"Ah, a machine of many parts." He draws <b>React sigils</b>, binds them with <em>TypeScript wards</em> so no bug may shapeshift, and lays <em>Tailwind enchantments</em> for beauty. The components click together like a well-cut dungeon door.<br><br>"Production-grade," he says. It is not a boast. It's a habit.`,
   item:'Enchanted Frontend',
   c:[['Continue to the launch','The final gate','launch']]},
  path_brand:{art:'🎨',
@@ -102,7 +102,7 @@ const NODES={
   item:'The Full Arsenal',
   c:[['To the launch','Everything is ready','launch']]},
  launch:{art:'🚀',
-  p:`The final gate: <b>Launch Day</b>. In lesser tales, this is where projects die. But your builder has crossed this gate before — <em>GoldenTag</em> passed through it onto Google Play, and every feature at Distinctive Frontier follows weekly.<br><br>The gate opens. Your project walks through. <b>Alive. Shipped. Yours.</b><br><br>THE END — or rather, <em>the beginning</em>.`,
+  p:`The final gate: <b>Launch Day</b>. In lesser tales, this is where projects die. But your builder has crossed this gate before — <em>GoldenTag</em> passed through it in 2025, and so did the CRM of Distinctive Frontier.<br><br>The gate opens. Your project walks through. <b>Alive. Shipped. Yours.</b><br><br>THE END — or rather, <em>the beginning</em>.`,
   final:true,
   c:[['⟲ Play another path','Different choices, same reliable ending','start']]}
 };
@@ -152,8 +152,8 @@ function go2(key){
     questChime();
     const d=document.createElement('div');d.className='btns';
     d.innerHTML=`<a class="btn" href="mailto:nouraldeentofi@gmail.com?subject=Beginning%20my%20quest&body=The%20orb%20is%20in%20hand.%20The%20quest%3A%20">⚔️ Begin your real quest</a>
-      <a class="btn" href="https://www.linkedin.com/in/nour-aldeen-tofi-19b116240" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn" href="https://nouraldeentofi.com" target="_blank" rel="noopener">Website</a>`;
+      <a class="btn" href="https://www.linkedin.com/in/nouraldeentofi/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://nouraldeentofi.com/" target="_blank" rel="noopener">Website</a>`;
     document.getElementById('book2').appendChild(d);
   }
 }

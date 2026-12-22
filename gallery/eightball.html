@@ -83,7 +83,7 @@
 
 <div id="truth">
   <div class="k">Full disclosure</div>
-  <p>This 8-ball was manufactured in Riyadh by a developer with excellent reviews. Its neutrality is… <b>questionable</b>. Its answers are still true.</p>
+  <p>This 8-ball was manufactured in Al Khobar by a developer with excellent reviews. Its neutrality is… <b>questionable</b>. Its answers are still true.</p>
   <div class="btns" id="tBtns"></div>
 </div>
 
@@ -93,8 +93,8 @@ const ANSWERS=[
  ['YES. IT\'S 2026. GO.','Businesses without websites are rumors. <b>Nour builds fast, modern, mobile-first sites</b> — React or clean HTML/CSS. The ball has spoken.'],
  ['WITH A COORDINATOR? CERTAINLY.','Timelines hold when someone owns them. <b>NexLead-proven process:</b> scope → user stories → releases. Exhibit A: GoldenTag, delivered to Google Play.'],
  ['SIGNS POINT TO ABSOLUTELY','A logo from a word-art generator is a cry for help. <b>Real identity design:</b> logo + business cards + social visuals, with actual taste.'],
- ['ONE PERSON? THIS ONE, YES.','Most can\'t. <b>Nour writes the React AND runs the project</b> — developer + supervisor + coordinator in one invoice.'],
- ['ALL SIGNS SAY: OBVIOUSLY','~3 years professional · Supervisor \'26 · Meta/Google/IBM certified · ICPC \'21 · AR+EN. <b>Ask a harder question next time.</b>']
+ ['ONE PERSON? THIS ONE, YES.','Most can\'t. <b>Nour writes the React AND runs the project</b> — developer + AI engineer + coordinator in one invoice.'],
+ ['ALL SIGNS SAY: OBVIOUSLY','~3 years professional · Freelance since \'26 · Meta/Google/IBM certified · ICPC \'21 · AR+EN. <b>Ask a harder question next time.</b>']
 ];
 let qi=0,shaking=false;
 document.querySelectorAll('.q').forEach(b=>b.onclick=()=>{
@@ -134,8 +134,8 @@ document.getElementById('ballWrap').onclick=()=>{
     document.querySelector('#truth p').innerHTML=truth;
     document.getElementById('tBtns').innerHTML=
       `<a class="btn" href="mailto:nouraldeentofi@gmail.com?subject=${encodeURIComponent('The 8-ball said yes')}&body=${encodeURIComponent('It answered: "'+ans+'". My project: ')}">🎱 Obey the ball</a>
-       <a class="btn" href="https://www.linkedin.com/in/nour-aldeen-tofi-19b116240" target="_blank" rel="noopener">LinkedIn</a>
-       <a class="btn" href="https://nouraldeentofi.com" target="_blank" rel="noopener">Website</a>`;
+       <a class="btn" href="https://www.linkedin.com/in/nouraldeentofi/" target="_blank" rel="noopener">LinkedIn</a>
+       <a class="btn" href="https://nouraldeentofi.com/" target="_blank" rel="noopener">Website</a>`;
     document.getElementById('shakeHint').textContent='◈ PICK ANOTHER QUESTION OR SHAKE AGAIN ◈';
     shaking=false;
   },reduced?150:600);

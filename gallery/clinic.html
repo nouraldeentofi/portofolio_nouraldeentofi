@@ -62,7 +62,7 @@
 </head>
 <body>
 <h1>🩺 Clinic of <span>Dr. Nour</span></h1>
-<div class="sub">Project health specialist · Riyadh · walk-ins welcome · العيادة مفتوحة</div>
+<div class="sub">Project health specialist · Al Khobar · walk-ins welcome · العيادة مفتوحة</div>
 
 <div id="room">
   <div class="panel">
@@ -76,17 +76,17 @@
 
   <div class="panel" id="rx">
     <div id="rxHead">
-      <div class="dr">Dr. Nour Aldeen Tofi<small>Frontend Developer · SW Engineering Supervisor · ~3 yrs practice</small></div>
+      <div class="dr">Dr. Nour Aldeen Tofi<small>Frontend &amp; AI Engineer · ~3 yrs practice</small></div>
       <div id="rxSym">℞</div>
     </div>
     <div id="rxBody">Select a symptom and I'll write your prescription…</div>
-    <div id="stamp">✚ Dr. Nour · Riyadh</div>
+    <div id="stamp">✚ Dr. Nour · Al Khobar</div>
     <div id="sig">Nour A. Tofi</div>
   </div>
 </div>
 
 <div id="trust">
-  <span class="badge">✓ <b>Supervisor</b> @ Distinctive Frontier Co.</span>
+  <span class="badge">✓ <b>Frontend &amp; AI Engineer</b>, freelance</span>
   <span class="badge">✓ Shipped <b>GoldenTag</b> to Google Play</span>
   <span class="badge">✓ <b>Meta · Google ×2 · IBM ×2</b> certified</span>
   <span class="badge">✓ <b>ICPC</b> 2021 · B.Tech IT</span>
@@ -96,7 +96,7 @@
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const RX=[
  {dx:'Diagnosis: Acute Web Absence.',
-  tx:['℞ One custom website — modern, fast, mobile-ready','℞ Built with React or clean HTML/CSS','℞ Delivered with care by a supervisor-level dev','Dosage: one project, results visible immediately.']},
+  tx:['℞ One custom website — modern, fast, mobile-ready','℞ Built with React or clean HTML/CSS','℞ Delivered with care by a frontend and AI engineer','Dosage: one project, results visible immediately.']},
  {dx:'Diagnosis: Chronic Slow-Site Syndrome.',
   tx:['℞ Frontend rebuild — React + Tailwind CSS','℞ Performance & clean-code treatment','℞ Modern design that keeps visitors','Dosage: apply once, enjoy for years.']},
  {dx:'Diagnosis: Brand Identity Deficiency.',
@@ -153,8 +153,8 @@ async function prescribe(i){
   /* CTA buttons */
   const cta=document.createElement('div');cta.className='btns';
   cta.innerHTML=`<a class="btn" href="mailto:nouraldeentofi@gmail.com?subject=Project%20Consultation&body=Dr.%20Nour%2C%20my%20project%20has%20symptoms...">📅 Book a consultation</a>
-    <a class="btn g" href="https://www.linkedin.com/in/nour-aldeen-tofi-19b116240" target="_blank" rel="noopener">LinkedIn</a>
-    <a class="btn g" href="https://nouraldeentofi.com" target="_blank" rel="noopener">Website</a>`;
+    <a class="btn g" href="https://www.linkedin.com/in/nouraldeentofi/" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn g" href="https://nouraldeentofi.com/" target="_blank" rel="noopener">Website</a>`;
   document.getElementById('rxBody').appendChild(cta);
   writing=false;
 }

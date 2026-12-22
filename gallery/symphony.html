@@ -68,7 +68,7 @@
   <div id="tempoLb">TEMPO — · VOLUME —</div>
   <div id="hintS2">MOVE YOUR MOUSE OVER THE STAGE</div>
   <div class="section3" style="left:6%"><div class="players">🎻🎻🎻</div><div class="snm">STRINGS · React section</div></div>
-  <div class="section3" style="left:32%"><div class="players">🎺🎺</div><div class="snm">BRASS · Leadership</div></div>
+  <div class="section3" style="left:32%"><div class="players">🎺🎺</div><div class="snm">BRASS · AI Agents</div></div>
   <div class="section3" style="right:28%"><div class="players">🪈🪈</div><div class="snm">WOODWIND · Design</div></div>
   <div class="section3" style="right:5%"><div class="players">🥁🥁</div><div class="snm">PERCUSSION · Deadlines</div></div>
   <div id="podium"></div>
@@ -79,7 +79,7 @@
   <button class="mvtB on" data-m="0">I. Foundations</button>
   <button class="mvtB" data-m="1">II. The Arena</button>
   <button class="mvtB" data-m="2">III. Golden Ship</button>
-  <button class="mvtB" data-m="3">IV. Supervisor's Finale</button>
+  <button class="mvtB" data-m="3">IV. Freelance Finale</button>
   <button id="playS">▶ Raise the orchestra</button>
 </div>
 
@@ -100,10 +100,10 @@ const MVTS=[
   p:'Racing percussion, urgent brass: <b>competitive programming at full tempo.</b> The timpani is the merciless clock. Nobody misses their entrance.'},
  {chords:[[247,311,370],[277,349,415],[311,392,466],[277,349,415]],
   k:'MOVEMENT III · MAESTOSO',h:'The Golden Ship (2023–2025)',
-  p:'The triumphant middle: <b>React years, Riyadh, and GoldenTag sailing to Google Play.</b> The woodwinds carry the design themes; coordination holds the sections together.'},
+  p:'The triumphant middle: <b>React years, Al Khobar, and GoldenTag setting sail in 2025.</b> The woodwinds carry the design themes; coordination holds the sections together.'},
  {chords:[[330,415,494],[294,370,440],[392,494,587],[330,415,494]],
-  k:'MOVEMENT IV · FINALE',h:'The Supervisor\'s Finale (2026 →)',
-  p:'All sections at once: <b>Software Engineering Supervisor, Distinctive Frontier Co.</b> The full orchestra — React strings, leadership brass, design winds, deadline drums — under one baton. The final chord is unresolved on purpose: <b>your project resolves it.</b>',final:true}
+  k:'MOVEMENT IV · FINALE',h:'The Freelance Finale (2026 →)',
+  p:'All sections at once: <b>Frontend &amp; AI Engineer, freelance since November 2026.</b> The full orchestra under one baton: React strings, AI brass, design winds, deadline drums. The final chord is unresolved on purpose: <b>your project resolves it.</b>',final:true}
 ];
 let AC=null,playing=false,mvt=0,vol=.5,tempo=1,barI=0,timer=null;
 function note2(f,t0,dur,type,v){
@@ -165,8 +165,8 @@ document.querySelectorAll('.mvtB').forEach(b=>b.onclick=()=>{
   if(m.final){
     const d=document.createElement('div');d.className='btns';
     d.innerHTML=`<a class="btn" href="mailto:nouraldeentofi@gmail.com?subject=Resolving%20the%20final%20chord&body=Conducted%20all%20four%20movements.%20My%20project%20is%20the%20encore%3A%20">🎼 Commission movement V</a>
-      <a class="btn" href="https://www.linkedin.com/in/nour-aldeen-tofi-19b116240" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn" href="https://nouraldeentofi.com" target="_blank" rel="noopener">Website</a>`;
+      <a class="btn" href="https://www.linkedin.com/in/nouraldeentofi/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://nouraldeentofi.com/" target="_blank" rel="noopener">Website</a>`;
     document.getElementById('notesP').appendChild(d);
   }
 });

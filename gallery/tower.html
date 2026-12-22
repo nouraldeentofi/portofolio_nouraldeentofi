@@ -71,7 +71,7 @@
 </div>
 
 <div id="done2">
-  <h2 id="doneH">TOPPED OUT — <b>SUPERVISOR PENTHOUSE PLACED</b></h2>
+  <h2 id="doneH">TOPPED OUT — <b>FREELANCE PENTHOUSE PLACED</b></h2>
   <p id="doneP"></p>
   <div class="btns" id="doneB"></div>
 </div>
@@ -86,7 +86,7 @@ const FLOORS=[
  ['TAILWIND CSS','#2ea8b8',142],
  ['COORDINATION · NEXLEAD','#2e8a5c',132],
  ['GOLDENTAG SHIPPED','#c9962e',122],
- ['SUPERVISOR \'26 ★','#c04568',112]
+ ['FREELANCE \'26 ★','#c04568',112]
 ];
 const site=document.getElementById('site2');
 let W,H;function size(){W=site.clientWidth;H=site.clientHeight;}
@@ -167,11 +167,11 @@ function drop(){
       fanf();
       const avg=Math.round(precTotal/FLOORS.length);
       document.getElementById('doneP').innerHTML=
-        `Average precision: <b style="color:#ffb648">${avg}%</b>. Real towers need the same thing this one did: <b>good foundations, clean stacking, and someone who doesn't panic at height.</b> That's Nour Aldeen Tofi — frontend developer &amp; SW engineering supervisor, Riyadh. Websites · React · logos · social · coordination.`;
+        `Average precision: <b style="color:#ffb648">${avg}%</b>. Real towers need the same thing this one did: <b>good foundations, clean stacking, and someone who doesn't panic at height.</b> That's Nour Aldeen Tofi, frontend &amp; AI engineer, Al Khobar. Websites · React · logos · social · coordination.`;
       document.getElementById('doneB').innerHTML=
         `<a class="btn" href="mailto:nouraldeentofi@gmail.com?subject=Build%20my%20tower&body=Precision%20${avg}%25.%20My%20project%3A%20">🏗 Build with him</a>
-         <a class="btn" href="https://www.linkedin.com/in/nour-aldeen-tofi-19b116240" target="_blank" rel="noopener">LinkedIn</a>
-         <a class="btn" href="https://nouraldeentofi.com" target="_blank" rel="noopener">Website</a>
+         <a class="btn" href="https://www.linkedin.com/in/nouraldeentofi/" target="_blank" rel="noopener">LinkedIn</a>
+         <a class="btn" href="https://nouraldeentofi.com/" target="_blank" rel="noopener">Website</a>
          <button class="btn" onclick="location.reload()">↺ Rebuild</button>`;
       document.getElementById('done2').classList.add('show');
       return;

@@ -117,16 +117,16 @@
 
 <script>
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const PLANKS=['REACT','TYPESCRIPT','TAILWIND','JAVASCRIPT','COORDINATION','CLEAN CODE','ICPC LOGIC','LEADERSHIP'];
+const PLANKS=['REACT','TYPESCRIPT','TAILWIND','JAVASCRIPT','COORDINATION','CLEAN CODE','ICPC LOGIC','AI AGENTS'];
 const FACTS=[
  ['Plank 1 · React','Since 2023: Minicodeleader → Khwarizm → Distinctive Frontier Co. The main load-bearing beam.'],
  ['Plank 2 · TypeScript','Certified (Coursera \'25). Strict types = a bridge that doesn\'t wobble.'],
  ['Plank 3 · Tailwind','Fast, consistent styling (Packt \'24). Beautiful decking.'],
  ['Plank 4 · JavaScript','~3 years professional. The original timber.'],
- ['Plank 5 · Coordination','NexLead (2025→): scope, user stories, releases. GoldenTag crossed this exact bridge to Google Play.'],
+ ['Plank 5 · Coordination','NexLead (2025–26): scope, user stories, releases. GoldenTag crossed this exact bridge to Google Play.'],
  ['Plank 6 · Clean Code','Scrimba \'24 + daily habit. No rusty nails.'],
  ['Plank 7 · ICPC Logic','ICPC/ACPC 2021. Load calculations done in his head.'],
- ['Plank 8 · Leadership','Software Engineering Supervisor (2026→). The final bolt. Bridge certified.']
+ ['Plank 8 · AI Agents','LLM tools and n8n workflows, freelance since Nov 2026. The final bolt. Bridge certified.']
 ];
 let AC=null;
 function knock(f){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();
@@ -159,7 +159,7 @@ document.getElementById('buildB').onclick=()=>{
   if(built===1)document.getElementById('ropeTop').classList.add('show');
   if(built>=PLANKS.length){
     document.getElementById('driveB').classList.add('ready');
-    setStory('Bridge complete ✓','All 8 skills in place','Structurally certified by a Software Engineering Supervisor. <b>Now drive your project across.</b>');
+    setStory('Bridge complete ✓','All 8 skills in place','Structurally certified by a Frontend &amp; AI Engineer. <b>Now drive your project across.</b>');
   }
 };
 function setStory(k,h,p,btns){
@@ -191,10 +191,10 @@ document.getElementById('driveB').onclick=async()=>{
   anim.onfinish=()=>{
     honk();
     setStory('Arrival · الضفة التانية 🎉','Crossed. Zero splashes.',
-      `That's the whole pitch: <b>your idea gets to the other side</b> — websites, React frontends, logos, business cards, social visuals, project coordination. Riyadh · AR+EN.`,
+      `That's the whole pitch: <b>your idea gets to the other side</b> — websites, React frontends, logos, business cards, social visuals, project coordination. Al Khobar · AR+EN.`,
       `<a class="btn" href="mailto:nouraldeentofi@gmail.com?subject=Build%20my%20bridge&body=My%20project%20needs%20to%20cross%3A%20">✉ Start crossing</a>
-       <a class="btn" href="https://www.linkedin.com/in/nour-aldeen-tofi-19b116240" target="_blank" rel="noopener">LinkedIn</a>
-       <a class="btn" href="https://nouraldeentofi.com" target="_blank" rel="noopener">Website</a>`);
+       <a class="btn" href="https://www.linkedin.com/in/nouraldeentofi/" target="_blank" rel="noopener">LinkedIn</a>
+       <a class="btn" href="https://nouraldeentofi.com/" target="_blank" rel="noopener">Website</a>`);
     driving=false;
   };
 };

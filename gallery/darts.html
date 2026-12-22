@@ -67,12 +67,12 @@
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const SECTORS=[
  ['WEBSITES','#c0392e','<b>Websites</b> — landing pages, portfolios, business sites. Fast, modern, mobile-first.'],
- ['REACT','#1d7a4a','<b>React frontends</b> — TypeScript + Tailwind at supervisor grade (Distinctive Frontier Co. \'26→).'],
+ ['REACT','#1d7a4a','<b>React frontends</b> — TypeScript + Tailwind at production grade (Distinctive Frontier Co. \'25–26).'],
  ['LOGOS','#c0392e','<b>Logos &amp; business cards</b> — a brand people remember.'],
  ['SOCIAL','#1d7a4a','<b>Social media visuals</b> — Instagram &amp; LinkedIn packs that actually engage.'],
  ['COORDINATION','#c0392e','<b>Project coordination</b> — scope → stories → releases. GoldenTag went to Google Play on this sector.'],
  ['CLEAN CODE','#1d7a4a','<b>Clean code</b> — Scrimba \'24 + daily discipline. No spaghetti on this dartboard.'],
- ['CERTS ×10','#c0392e','<b>Meta · Google ×2 · IBM ×2</b> + more. Paper trail of a serious player.'],
+ ['CERTS ×13','#c0392e','<b>Meta · Google ×2 · IBM ×2</b> + more. Paper trail of a serious player.'],
  ['ICPC \'21','#1d7a4a','<b>ICPC/ACPC 2021</b> — competitive programming. He aims fast and true.']
 ];
 const svg=document.getElementById('bsvg');
@@ -141,13 +141,13 @@ range.addEventListener('pointerdown',e=>{
     tada();
     k.textContent='★ BULLSEYE — THE SPECIAL OFFER ★';
     h.textContent='Free first consultation + fair quote';
-    p.innerHTML=`Dead center. <b>Nour Aldeen Tofi</b> — frontend dev &amp; SW engineering supervisor, Riyadh — will scope your project free, then quote it fairly. That's the whole offer. No fine print in this pub.`;
+    p.innerHTML=`Dead center. <b>Nour Aldeen Tofi</b>, frontend &amp; AI engineer in Al Khobar, will scope your project free, then quote it fairly. That's the whole offer. No fine print in this pub.`;
     btns.innerHTML=`<a class="btn" href="mailto:nouraldeentofi@gmail.com?subject=Bullseye!&body=Hit%20the%20center%20in%20${throws}%20darts.%20My%20project%3A%20">🎯 Claim it</a>
-      <a class="btn g" href="https://www.linkedin.com/in/nour-aldeen-tofi-19b116240" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn g" href="https://nouraldeentofi.com" target="_blank" rel="noopener">Website</a>`;
+      <a class="btn g" href="https://www.linkedin.com/in/nouraldeentofi/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn g" href="https://nouraldeentofi.com/" target="_blank" rel="noopener">Website</a>`;
   }else if(dist<=44){
     k.textContent='INNER RING · SHIPPED PROOF';
-    h.textContent='GoldenTag — live on Google Play';
+    h.textContent='GoldenTag, published in 2025';
     p.innerHTML=`The proof ring: a jewelry store management app <b>coordinated end-to-end</b> at NexLead — inventory, barcode scanning, USD/SYP rates. That\'s what "delivers" means.`;
     btns.innerHTML=`<a class="btn" href="mailto:nouraldeentofi@gmail.com">✉ Email</a>`;
   }else if(dist<=100){

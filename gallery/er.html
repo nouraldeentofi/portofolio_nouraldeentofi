@@ -160,7 +160,7 @@ addEventListener('pointerup',()=>{charging=false;chargeS(0);});
 const SHOCK_MSGS=[
  ['SHOCK 1 · REACT REBUILD','A pulse! Weak, but real.','The first jolt: <b>modern React + TypeScript + Tailwind</b> replaces the 2011 code. The monitor picks up a rhythm — the patient has a frontend again.'],
  ['SHOCK 2 · BRAND REVIVAL','Stronger! Color returns to the face.','Second jolt: <b>logo, identity, social visuals.</b> The patient looks… attractive? Nurses are impressed. Family (customers) recognize it again.'],
- ['SHOCK 3 · FULL RECOVERY','SINUS RHYTHM — the patient LIVES!','Third jolt: <b>coordination stabilizer</b> — scope, timelines, quality (the GoldenTag protocol). Discharge papers signed by Dr. Nour Aldeen Tofi, Riyadh · AR+EN.']
+ ['SHOCK 3 · FULL RECOVERY','SINUS RHYTHM — the patient LIVES!','Third jolt: <b>coordination stabilizer</b> — scope, timelines, quality (the GoldenTag protocol). Discharge papers signed by Dr. Nour Aldeen Tofi, Al Khobar · AR+EN.']
 ];
 document.getElementById('clearB').onclick=()=>{
   if(charge<100||shocks>=3)return;
@@ -186,8 +186,8 @@ document.getElementById('clearB').onclick=()=>{
     const old=document.querySelector('#chart5 .btns');if(old)old.remove();
     const d=document.createElement('div');d.className='btns';
     d.innerHTML=`<a class="btn" href="mailto:nouraldeentofi@gmail.com?subject=My%20project%20needs%20the%20ER&body=Patient%20details%3A%20">🚑 Admit your project</a>
-      <a class="btn g" href="https://www.linkedin.com/in/nour-aldeen-tofi-19b116240" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn g" href="https://nouraldeentofi.com" target="_blank" rel="noopener">Website</a>`;
+      <a class="btn g" href="https://www.linkedin.com/in/nouraldeentofi/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn g" href="https://nouraldeentofi.com/" target="_blank" rel="noopener">Website</a>`;
     document.getElementById('chart5').appendChild(d);
   }
 };

@@ -67,7 +67,7 @@
 </style>
 </head>
 <body>
-<h1>NOUR <span>LIVE</span> — RIYADH STADIUM</h1>
+<h1>NOUR <span>LIVE</span> — KHOBAR STADIUM</h1>
 <div class="sub">World tour 2026 · sold out (of excuses) · trigger the wave · حفلة العمر</div>
 
 <div id="stadium">
@@ -89,7 +89,7 @@
   <div class="song" data-s="1"><span>2. Merciless Clock (ICPC anthem)</span><span class="dur2">2:01</span></div>
   <div class="song" data-s="2"><span>3. Component Heart (React ballad)</span><span class="dur2">3:23</span></div>
   <div class="song" data-s="3"><span>4. Golden (the GoldenTag single)</span><span class="dur2">4:25</span></div>
-  <div class="song" data-s="4"><span>5. Supervisor State of Mind</span><span class="dur2">20:26</span></div>
+  <div class="song" data-s="4"><span>5. Freelance State of Mind</span><span class="dur2">20:26</span></div>
   <div id="encore">Every song is a true story. The encore is always the same: <b>"Your Project (Unreleased)"</b> — it needs a co-writer.</div>
 </div>
 
@@ -100,7 +100,7 @@ const SONGS=[
  ['MERCILESS CLOCK','The fast one — <b>ICPC/ACPC 2021</b>. 200 BPM of algorithms. The pit goes wild.'],
  ['COMPONENT HEART','The React ballad, played nightly since 2023: <b>Minicodeleader → Khwarizm → Distinctive Frontier.</b> Phones up, states lifted.'],
  ['GOLDEN','The platinum single: <b>GoldenTag, shipped to Google Play</b> via NexLead coordination. Everyone knows the chorus: "inventory, barcodes, USD/SYP…"'],
- ['SUPERVISOR STATE OF MIND','The closer — <b>Jan 2026, the promotion</b>. Standards, architecture, delivery. Stadium lights full blast.']
+ ['FREELANCE STATE OF MIND','The closer: <b>Nov 2026, going independent</b>. React, AI agents, delivery. Stadium lights full blast.']
 ];
 /* crowd */
 const crowd=document.getElementById('crowd');
@@ -156,8 +156,8 @@ document.querySelectorAll('.song').forEach(s=>s.onclick=()=>{
   if(i===4){
     const d=document.createElement('div');d.className='btns';
     d.innerHTML=`<a class="btn" href="mailto:nouraldeentofi@gmail.com?subject=The%20encore&body=Requesting%20%22Your%20Project%20(Unreleased)%22.%20Co-writing%20details%3A%20">🎤 Request the encore</a>
-      <a class="btn" href="https://www.linkedin.com/in/nour-aldeen-tofi-19b116240" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn" href="https://nouraldeentofi.com" target="_blank" rel="noopener">Website</a>`;
+      <a class="btn" href="https://www.linkedin.com/in/nouraldeentofi/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://nouraldeentofi.com/" target="_blank" rel="noopener">Website</a>`;
     document.getElementById('setlist').appendChild(d);
   }
 });

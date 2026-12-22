@@ -84,7 +84,7 @@
 
 <div id="intro">
   <h1>NOUR ALDEEN<br>TOFI</h1>
-  <div class="sub">Frontend Developer · Software Engineering Supervisor · Riyadh</div>
+  <div class="sub">Frontend &amp; AI Engineer · Al Khobar</div>
   <div class="drag">◈ Drag anywhere — there is no scroll here ◈</div>
 </div>
 
@@ -110,7 +110,7 @@ function addItem(el,x,y,d,rot){el.classList.add('item');el.dataset.rot=rot||0;
 for(let i=0;i<90;i++){const d=document.createElement('div');
   d.className='dust'+(Math.random()<.25?' b':'');
   addItem(d,Math.random()*TW,Math.random()*TH,.25+Math.random()*.2,0);}
-['REACT','TYPESCRIPT','TAILWIND','RIYADH','ICPC','CLEAN CODE','GOLDENTAG','ن'].forEach((w,i)=>{
+['REACT','TYPESCRIPT','TAILWIND','KHOBAR','ICPC','CLEAN CODE','GOLDENTAG','ن'].forEach((w,i)=>{
   const el=document.createElement('div');el.className='word';el.textContent=w;
   addItem(el,(i*.13*TW+300)%TW,(i*.31*TH+200)%TH,.45,(Math.random()-.5)*20);});
 
@@ -123,28 +123,28 @@ function card(cls,k,title,short,detailHTML,x,y,rot){
   el.addEventListener('click',()=>{if(movedFar)return;openModal(k,el.querySelector('template').innerHTML);});
 }
 card('paper','Fragment 01 · Identity','The person behind the drift',
-  'Frontend developer & engineering supervisor, ~3 years deep. Based in Riyadh.',
+  'Frontend & AI engineer, ~3 years deep. Based in Al Khobar.',
   `<div class="k">Fragment 01 · Identity</div><h2>Nour Aldeen Tofi</h2>
-   <p><b>Frontend Developer &amp; Software Engineering Supervisor</b> — Riyadh, Saudi Arabia. ~3 years building modern, scalable web apps and leading the people who build them. The rare combination: writes the code, runs the project.</p>
+   <p><b>Frontend &amp; AI Engineer</b>, Al Khobar, Saudi Arabia. ~3 years building modern, scalable web apps and coordinating the people who build them. The rare combination: writes the code, runs the project.</p>
    <p>Languages: Arabic + English. Education: B.Tech IT, University of Kalamoon (2019–2024).</p>
-   <div class="tags"><span class="tag">Riyadh</span><span class="tag">AR + EN</span><span class="tag">B.Tech IT</span></div>`,
+   <div class="tags"><span class="tag">Al Khobar</span><span class="tag">AR + EN</span><span class="tag">B.Tech IT</span></div>`,
   260,220,-2);
-card('glass','Fragment 02 · Now','Supervisor · Distinctive Frontier Co.',
-  'Jan 2026 → present. Leading frontend at a safety equipment company.',
-  `<div class="k">Fragment 02 · Now</div><h2>Software Engineering Supervisor</h2>
-   <p><b>Distinctive Frontier Co. for Safety Equipment — Riyadh, Jan 2026 → present.</b> Leads frontend development: scalable React UI systems, coding standards, backend collaboration, product ideas turned into shipped features.</p>
-   <p>Previously (Jan 2025 – Jan 2026): Frontend Developer &amp; Project Coordination at the same company — the year that earned the promotion.</p>
-   <div class="tags"><span class="tag">React</span><span class="tag">Leadership</span><span class="tag">Architecture</span></div>`,
+card('glass','Fragment 02 · Now','Frontend & AI Engineer · Freelance',
+  'Nov 2026 → present. React interfaces and the AI behind them.',
+  `<div class="k">Fragment 02 · Now</div><h2>Frontend &amp; AI Engineer</h2>
+   <p><b>Freelance, Al Khobar, Nov 2026 → present.</b> React and TypeScript interfaces, AI agents, n8n workflows, and websites for clients.</p>
+   <p>Previously (Jan 2025 – Nov 2026): Frontend Developer &amp; Project Coordinator at Distinctive Frontier Co. for Safety Equipment, building the React frontend of its CRM and quotations platform.</p>
+   <div class="tags"><span class="tag">React</span><span class="tag">AI Agents</span><span class="tag">n8n</span></div>`,
   1350,420,2);
-card('hot','Fragment 03 · Shipped','GoldenTag — live on Google Play',
+card('hot','Fragment 03 · Shipped','GoldenTag, published in 2025',
   'Jewelry store management: inventory, barcode scanning, USD/SYP rates.',
   `<div class="k">Fragment 03 · Shipped</div><h2>GoldenTag</h2>
-   <p>Flagship delivery as <b>Freelance Project Coordinator at NexLead</b> (Mar 2025 → present, remote): a jewelry store management app on Google Play — inventory, employees, barcode scanning, USD/SYP exchange rates, sales logging, TXT export.</p>
+   <p>Flagship delivery as <b>Freelance Project Coordinator at NexLead</b> (Mar 2025 to May 2026, remote): a jewelry store management app published in 2025, with inventory, employees, barcode scanning, USD/SYP exchange rates, sales logging, TXT export.</p>
    <p>The role: requirements → scope → user stories on Trello → quality across frontend/backend/UI-UX → release.</p>
-   <div class="tags"><span class="tag">Google Play</span><span class="tag">Trello</span><span class="tag">Releases</span></div>`,
+   <div class="tags"><span class="tag">Flutter</span><span class="tag">Trello</span><span class="tag">Releases</span></div>`,
   2450,300,-3);
 card('glass','Fragment 04 · Record','Khwarizm Technologies',
-  'Sep 2024 – Apr 2025 · production React in Riyadh.',
+  'Sep 2024 – Apr 2025 · production React, remote for Riyadh.',
   `<div class="k">Fragment 04 · Record</div><h2>Khwarizm Technologies</h2>
    <p><b>Frontend Developer, Sep 2024 – Apr 2025, Riyadh.</b> Production React interfaces, tight collaboration with design and backend. Named after the man who named algorithms — a good omen for an ICPC alum.</p>`,
   700,1150,3);
@@ -156,14 +156,14 @@ card('paper','Fragment 05 · Origin','Minicodeleader — first React role',
 card('glass','Fragment 06 · Arena','ICPC / ACPC — 2021',
   'Collegiate competitive programming. Algorithmic combat.',
   `<div class="k">Fragment 06 · Arena</div><h2>ICPC / ACPC</h2>
-   <p><b>International Collegiate Programming Contest, 2021.</b> Problem solving and team leadership under a merciless clock. The reflexes never left.</p>
+   <p><b>International Collegiate Programming Contest, 2021.</b> Problem solving and teamwork under a merciless clock. The reflexes never left.</p>
    <div class="tags"><span class="tag">Algorithms</span><span class="tag">Speed</span><span class="tag">Teamwork</span></div>`,
   2900,1100,2);
 card('paper','Fragment 07 · Stack','React · TS · Tailwind · JS',
   'Plus Python (DS/AI), Git, Jira, Trello, prompt engineering.',
   `<div class="k">Fragment 07 · Stack</div><h2>The Instruments</h2>
    <p><b>Core:</b> React, TypeScript, Tailwind CSS, JavaScript.</p>
-   <p><b>Also:</b> Python (data science / AI basics), Git, Jira, Trello, Prompt Engineering, Markdown — plus requirements gathering, team leadership and clean code as daily practice.</p>
+   <p><b>Also:</b> Python (data science / AI basics), Git, Jira, Trello, Prompt Engineering, Markdown — plus requirements gathering, AI agents and clean code as daily practice.</p>
    <div class="tags"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Tailwind</span><span class="tag">Python</span></div>`,
   480,1900,2);
 card('glass','Fragment 08 · Papers','10+ certifications',
@@ -171,18 +171,18 @@ card('glass','Fragment 08 · Papers','10+ certifications',
   `<div class="k">Fragment 08 · Papers</div><h2>Certified</h2>
    <p>Advanced React — Meta '25 · TypeScript in React — Coursera '25 · Foundations of PM — Google '25 · Project Initiation — Google '25 · Python for DS, AI &amp; Dev — IBM '24 · GenAI Prompt Engineering — IBM '24 · Tailwind From Scratch — Packt '24 · Clean Code — Scrimba '24 · Jira Roadmaps &amp; User Stories — Coursera '25 · Learn Markdown — Scrimba '25.</p>`,
   1600,2000,-3);
-card('paper','Fragment 09 · Off-duty','Anime · Chess · Badminton · Film',
+card('paper','Fragment 09 · Off-duty','Anime · Valorant · Badminton · Film',
   'The four food groups of a balanced developer.',
   `<div class="k">Fragment 09 · Off-duty</div><h2>Off-duty Protocols</h2>
-   <p>Anime for long-arc storytelling, chess for thinking three moves ahead, badminton for reflexes, movies &amp; series for everything else. All four leak into how I build software.</p>`,
+   <p>Anime for long-arc storytelling, Valorant for thinking three moves ahead, badminton for reflexes, movies &amp; series for everything else. All four leak into how I build software.</p>`,
   2700,1950,3);
 card('hot','Fragment 10 · Signal','Open for projects →',
   'Websites · frontends · logos · cards · social · coordination.',
   `<div class="k">Fragment 10 · Signal</div><h2>Start a transmission</h2>
    <p>Available for: websites, React frontends, logos, business cards, social media visuals, and full project coordination for remote teams.</p>
    <a class="link" href="mailto:nouraldeentofi@gmail.com">Email</a>
-   <a class="link" href="https://www.linkedin.com/in/nour-aldeen-tofi-19b116240" target="_blank" rel="noopener">LinkedIn</a>
-   <a class="link" href="https://nouraldeentofi.com" target="_blank" rel="noopener">Website</a>`,
+   <a class="link" href="https://www.linkedin.com/in/nouraldeentofi/" target="_blank" rel="noopener">LinkedIn</a>
+   <a class="link" href="https://nouraldeentofi.com/" target="_blank" rel="noopener">Website</a>`,
   1100,700,-1);
 
 /* mid-layer glows */

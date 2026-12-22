@@ -68,11 +68,11 @@
   <div id="gridC"></div>
   <div id="cluesC">
     <div class="t">ACROSS</div>
-    <div class="clue" data-r="0"><b>1.</b> The library he's fluent in — the one with hooks and components (5)</div>
-    <div class="clue" data-r="1"><b>2.</b> His base city — capital of Saudi Arabia (6)</div>
-    <div class="clue" data-r="2"><b>3.</b> The golden app he shipped to Google Play, "______Tag" (6)</div>
-    <div class="clue" data-r="3"><b>4.</b> What he became in Jan 2026 — team leader title, short form (5)</div>
-    <div class="clue" data-r="4"><b>5.</b> The contest of merciless clocks, 2021 (4)</div>
+    <div class="clue" data-r="0"><b>1.</b> His base city: Al ______ (6)</div>
+    <div class="clue" data-r="1"><b>2.</b> His first language, before JavaScript (6)</div>
+    <div class="clue" data-r="2"><b>3.</b> The library he's fluent in, the one with hooks (5)</div>
+    <div class="clue" data-r="3"><b>4.</b> "______Tag", the jewelry app he coordinated in 2025 (6)</div>
+    <div class="clue" data-r="4"><b>5.</b> What he has done daily since 2023, past tense (5)</div>
     <button id="checkB">✓ Check my answers</button>
     <button id="revealB">👀 I give up — reveal</button>
   </div>
@@ -80,11 +80,11 @@
 
 <div id="winC">
   <h2>The shaded column says: <em>HIRED</em></h2>
-  <p>It was always going to say that 😄 You now know the essentials: <b>React · Riyadh · GoldenTag · Super(visor) · ICPC.</b> The rest — websites, frontends, logos, social visuals, coordination — you learn by working with him.</p>
+  <p>It was always going to say that 😄 You now know the essentials: <b>React · Al Khobar · GoldenTag · Arabic · Coded.</b> The rest — websites, frontends, logos, social visuals, coordination — you learn by working with him.</p>
   <div class="btns">
     <a class="btn" href="mailto:nouraldeentofi@gmail.com?subject=Crossword%20says%20HIRED&body=Solved%20it.%20The%20answer%20was%20obvious.%20My%20project%3A%20">✏️ Make it official</a>
-    <a class="btn g" href="https://www.linkedin.com/in/nour-aldeen-tofi-19b116240" target="_blank" rel="noopener">LinkedIn</a>
-    <a class="btn g" href="https://nouraldeentofi.com" target="_blank" rel="noopener">Website</a>
+    <a class="btn g" href="https://www.linkedin.com/in/nouraldeentofi/" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn g" href="https://nouraldeentofi.com/" target="_blank" rel="noopener">Website</a>
   </div>
 </div>
 
@@ -97,21 +97,21 @@ const WORDS=[
 /* Design: key letters spell HIRED:
  1. REACT — no H. Redesign words:
  use: KHWARIZM? Simpler: choose words containing needed letter at key pos:
- H: ?; I: R I Y A D H has I at idx1; R: REACT idx0? R; E: GOLDEN idx4=E; D: ?;
+ H: ?; I: A R A B I C has I at idx4; R: REACT idx0? R; E: GOLDEN idx4=E; D: ?;
  Let's choose 5 words with key letters H,I,R,E,D:
- 1. HOOKS? clue: React feature (5) → H at 0
- 2. RIYADH (6) → I at 1
+ 1. KHOBAR (6) → H at 1
+ 2. ARABIC (6) → I at 4
  3. GOLDEN (6) → ? contains E at 4 → need R… order H,I,R,E,D:
- 3rd word needs R: SUPER (5) has R at 4
+ 3rd word needs R: REACT (5) has R at 0
  4th needs E: GOLDEN has E at 4
- 5th needs D: RIYADH used... ICPC no D. Use 'CODED'? clue 'what he's done daily since 2023 (5)' D at 4? CODED ends D idx4.
- Final: HOOKS(H@0), RIYADH(I@1), SUPER(R@4), GOLDEN(E@4), CODED(D@2? C O D E D → D at 2 and 4; use idx2).
+ 5th needs D: ICPC no D. Use 'CODED'? clue 'what he's done daily since 2023 (5)' D at 4? CODED ends D idx4.
+ Final: KHOBAR(H@1), ARABIC(I@4), REACT(R@0), GOLDEN(E@4), CODED(D@2? C O D E D → D at 2 and 4; use idx2).
 */
 const PUZZ=[
- {w:'HOOKS',key:0,off:2,clue:0},
- {w:'RIYADH',key:1,off:1,clue:1},
- {w:'SUPER',key:4,off:0,clue:3},
- {w:'GOLDEN',key:4,off:0,clue:2},
+ {w:'KHOBAR',key:1,off:3,clue:0},
+ {w:'ARABIC',key:4,off:0,clue:1},
+ {w:'REACT',key:0,off:4,clue:2},
+ {w:'GOLDEN',key:4,off:0,clue:3},
  {w:'CODED',key:2,off:2,clue:4}
 ];
 /* align key column: column position = off+key must be equal for all → compute target col */
@@ -121,10 +121,10 @@ const WIDTH=Math.max(...PUZZ.map(p=>p.off+p.w.length));
 
 /* fix clues to match new words */
 const CLUES=[
- '<b>1.</b> React\'s magic functions — use___ (5)',
- '<b>2.</b> His base city — capital of Saudi Arabia (6)',
- '<b>3.</b> "______Tag" — the app he shipped to Google Play (6)',
- '<b>4.</b> Jan 2026 title, first half of "___visor" (5)',
+ '<b>1.</b> His base city: Al ______ (6)',
+ '<b>2.</b> His first language, before JavaScript (6)',
+ '<b>3.</b> The library he is fluent in, the one with hooks (5)',
+ '<b>4.</b> "______Tag", the jewelry app he coordinated in 2025 (6)',
  '<b>5.</b> What he has done daily since 2023, past tense (5)'
 ];
 document.querySelectorAll('.clue').forEach((c,i)=>{

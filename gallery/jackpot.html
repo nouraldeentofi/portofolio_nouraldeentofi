@@ -99,7 +99,7 @@ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const SYMS=['⚛️','🎨','📱','🧭','💍','7️⃣'];
 const PRIZES={
  '⚛️':{k:'Match · React',h:'FREE QUOTE — React Frontend',
-   p:`Three atoms! <b>React frontends</b> are Nour's daily craft — components, dashboards, full UIs in TypeScript + Tailwind, at supervisor quality. Your prize: a free project quote.`},
+   p:`Three atoms! <b>React frontends</b> are Nour's daily craft — components, dashboards, full UIs in TypeScript + Tailwind, at production quality. Your prize: a free project quote.`},
  '🎨':{k:'Match · Design',h:'BRAND PACKAGE UNLOCKED',
    p:`Triple palette! <b>Logo + business cards + visual identity.</b> A brand people remember, print-ready files included.`},
  '📱':{k:'Match · Social',h:'SOCIAL MEDIA COMBO',
@@ -109,7 +109,7 @@ const PRIZES={
  '💍':{k:'Match · GoldenTag',h:'THE PROOF RING',
    p:`Three rings — like <b>GoldenTag</b>, the jewelry store app Nour coordinated end-to-end onto Google Play. That's not luck, that's process.`},
  '7️⃣':{k:'JACKPOT · 777',h:'🎉 THE UNREFUSABLE OFFER',
-   p:`<b>Everything, together:</b> website + brand + social + coordination, from one supervisor-level developer in Riyadh (AR+EN). First consultation free. This offer never expires.`}
+   p:`<b>Everything, together:</b> website + brand + social + coordination, from one frontend &amp; AI engineer in Al Khobar (AR+EN). First consultation free. This offer never expires.`}
 };
 const CONSOLATION={k:'No match — still a win',h:'CONSOLATION PRIZE: THE TRUTH',
   p:`Random reels, reliable developer. <b>Nour Aldeen Tofi</b> — ~3 yrs professional, Meta/Google/IBM certified, ICPC 2021, B.Tech IT. Spin again for the jackpot, or skip the luck and just email him.`};
@@ -190,8 +190,8 @@ function showPrize(pr,jack){
   document.getElementById('pp').innerHTML=pr.p;
   document.getElementById('pb').innerHTML=`
     <a class="btn" href="mailto:nouraldeentofi@gmail.com?subject=${encodeURIComponent('I won at the slot machine: '+pr.h)}&body=Claiming%20my%20prize%21%20My%20project%3A%20">🎁 Claim prize (email)</a>
-    <a class="btn g" href="https://www.linkedin.com/in/nour-aldeen-tofi-19b116240" target="_blank" rel="noopener">LinkedIn</a>
-    <a class="btn g" href="https://nouraldeentofi.com" target="_blank" rel="noopener">Website</a>`;
+    <a class="btn g" href="https://www.linkedin.com/in/nouraldeentofi/" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn g" href="https://nouraldeentofi.com/" target="_blank" rel="noopener">Website</a>`;
   document.getElementById('prize').classList.add('show');
 }
 function confetti(){

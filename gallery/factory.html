@@ -94,10 +94,10 @@
 <script>
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const STATIONS=[
- {ic:'🔍',nm:'REQUIREMENTS',x:4,tip:'The intake scanner: listening before building — coordination habit from NexLead (2025→).'},
+ {ic:'🔍',nm:'REQUIREMENTS',x:4,tip:'The intake scanner: listening before building — coordination habit from NexLead (2025–26).'},
  {ic:'📐',nm:'SCOPE & PLAN',x:19,tip:'Cut to size: user stories, timelines, estimates (Google PM certified ×2).'},
  {ic:'🎨',nm:'DESIGN PRESS',x:34,tip:'Stamped with identity: layouts, logos, visuals with actual taste.'},
- {ic:'⚛️',nm:'REACT WELDER',x:49,tip:'The heavy machine: React + TypeScript + Tailwind, supervisor-grade welds.'},
+ {ic:'⚛️',nm:'REACT WELDER',x:49,tip:'The heavy machine: React + TypeScript + Tailwind, production-grade welds.'},
  {ic:'🧪',nm:'QA CHAMBER',x:64,tip:'Clean-code inspection (Scrimba \'24) — ICPC-calibrated sensors find everything.'},
  {ic:'📦',nm:'PACK & SHIP',x:79,tip:'Wrapped and released. GoldenTag rolled off this exact station onto Google Play.'}
 ];
@@ -173,7 +173,7 @@ document.getElementById('startF').onclick=async()=>{
   shipped++;shipDing();humF(false);
   document.getElementById('shipN').textContent=shipped;
   setF('SHIPMENT №'+shipped+' COMPLETE','Off the line, into the world',
-    `That's the full process — the same six stations that built <b>GoldenTag</b> (Google Play) and every project since. Foreman: <b>Nour Aldeen Tofi</b>, frontend developer &amp; SW engineering supervisor, Riyadh · AR+EN.`,true);
+    `That's the full process — the same six stations that delivered <b>GoldenTag</b> (2025) and every project since. Foreman: <b>Nour Aldeen Tofi</b>, frontend &amp; AI engineer, Al Khobar · AR+EN.`,true);
   document.getElementById('startF').disabled=false;
   document.getElementById('startF').textContent='▶ FEED ANOTHER IDEA';
   running=false;
@@ -186,8 +186,8 @@ function setF(k,h,p,final){
   if(final){
     const d=document.createElement('div');d.className='btns';
     d.innerHTML=`<a class="btn" href="mailto:nouraldeentofi@gmail.com?subject=Feed%20the%20line&body=I%20have%20raw%20ideas.%20Run%20them%20through%3A%20">🏭 Send your raw idea</a>
-      <a class="btn" href="https://www.linkedin.com/in/nour-aldeen-tofi-19b116240" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn" href="https://nouraldeentofi.com" target="_blank" rel="noopener">Website</a>`;
+      <a class="btn" href="https://www.linkedin.com/in/nouraldeentofi/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://nouraldeentofi.com/" target="_blank" rel="noopener">Website</a>`;
     document.getElementById('foreman').appendChild(d);
   }
 }

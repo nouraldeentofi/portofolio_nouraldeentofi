@@ -74,7 +74,7 @@
 </head>
 <body>
 <h1>☕ Café <span>Nour</span></h1>
-<div class="sub">Every drink on the menu is a service · brewed in Riyadh since 2023 · قهوتك عالحساب</div>
+<div class="sub">Every drink on the menu is a service · brewed in Al Khobar · pouring since 2023 · قهوتك عالحساب</div>
 
 <div id="cafe">
   <div id="menu">
@@ -98,7 +98,7 @@
     <div id="orderTxt">
       <div class="k">Counter open</div>
       <h2>What are you having?</h2>
-      <p>Pick from the menu — the barista is also a <b>software engineering supervisor</b>, so the coffee comes with clean code.</p>
+      <p>Pick from the menu — the barista is also a <b>frontend &amp; AI engineer</b>, so the coffee comes with clean code.</p>
     </div>
     <div id="loyal">LOYALTY CARD: FIRST CONSULTATION FREE ✓<br>BARISTA CERTS: META · GOOGLE ×2 · IBM ×2</div>
   </div>
@@ -108,9 +108,9 @@
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const DRINKS=[
  {art:'☕',k:'ORDER № 1 · ESPRESSO',h:'Landing Page — served hot',
-  p:`A single-page website: <b>modern, fast, mobile-first.</b> Perfect for a business that needs to exist online <b>yesterday</b>. Built with React or clean HTML/CSS by a supervisor-level developer.`},
+  p:`A single-page website: <b>modern, fast, mobile-first.</b> Perfect for a business that needs to exist online <b>yesterday</b>. Built with React or clean HTML/CSS by a frontend &amp; AI engineer.`},
  {art:'⚛',k:'ORDER № 2 · REACT LATTE',h:'Full Frontend — double shot',
-  p:`Complete React frontends: components, dashboards, whole UIs. <b>TypeScript</b> foam on top, <b>Tailwind</b> latte art. The same stack he leads daily at Distinctive Frontier Co.`},
+  p:`Complete React frontends: components, dashboards, whole UIs. <b>TypeScript</b> foam on top, <b>Tailwind</b> latte art. The same stack as the CRM frontend he built at Distinctive Frontier Co.`},
  {art:'🎨',k:'ORDER № 3 · LOGO MACCHIATO',h:'Brand Identity — signature pour',
   p:`A logo people remember + <b>business cards</b> ready for print. Your brand, hand-poured with taste.`},
  {art:'📱',k:'ORDER № 4 · SOCIAL FRAPPÉ',h:'Social Media Visuals — monthly',
@@ -168,8 +168,8 @@ async function brew(i){
   ot.innerHTML=`<div class="k">${d.k} — READY</div><h2>${d.h}</h2><p>${d.p}</p>
     <div class="btns">
       <a class="btn" href="mailto:nouraldeentofi@gmail.com?subject=Order%20from%20Caf%C3%A9%20Nour&body=One%20${encodeURIComponent(d.h)}%2C%20please.%20My%20project%3A%20">Order this ☕</a>
-      <a class="btn" href="https://www.linkedin.com/in/nour-aldeen-tofi-19b116240" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn" href="https://nouraldeentofi.com" target="_blank" rel="noopener">Website</a>
+      <a class="btn" href="https://www.linkedin.com/in/nouraldeentofi/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://nouraldeentofi.com/" target="_blank" rel="noopener">Website</a>
     </div>`;
   brewing=false;
 }

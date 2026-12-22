@@ -59,7 +59,7 @@
 
 <div id="lab2">
   <div id="chartF">
-    <div class="plate2">FIG. 1 — DEVELOPER (RIYADHENSIS), ADULT SPECIMEN</div>
+    <div class="plate2">FIG. 1 — DEVELOPER (KHOBARENSIS), ADULT SPECIMEN</div>
     <svg id="figure" viewBox="0 0 300 420">
       <!-- body outline -->
       <g fill="#f0e2cc" stroke="#2a2620" stroke-width="2">
@@ -109,7 +109,7 @@
   <div id="report2">
     <div class="k">Examination report</div>
     <h2>Click an organ to begin</h2>
-    <div id="vitals">SPECIMEN: NOUR ALDEEN TOFI · AGE: PROFESSIONAL ×3 YRS · HABITAT: RIYADH · STATUS: <b>THRIVING</b></div>
+    <div id="vitals">SPECIMEN: NOUR ALDEEN TOFI · AGE: PROFESSIONAL ×3 YRS · HABITAT: AL KHOBAR · STATUS: <b>THRIVING</b></div>
     <p>A complete developer, anatomically speaking, is rare — most specimens have strong hands <b>or</b> a strong heart. This one presents both. Examine to verify.</p>
     <canvas id="ekg"></canvas>
     <div id="examined">ORGANS EXAMINED: <span id="oN">0</span>/7</div>
@@ -120,15 +120,15 @@
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ORGANS=[
  {k:'ORGAN · THE BRAIN',h:'Algorithmic cortex',v:'DENSITY: ICPC-GRADE · FIRMWARE: B.TECH IT',
-  p:`Trained at the <b>University of Kalamoon (2019–2024)</b> and stress-tested at the <b>ICPC/ACPC 2021</b>. Handles problem decomposition, estimation, and the occasional chess middle-game. No known bugs.`},
+  p:`Trained at the <b>University of Kalamoon (2019–2024)</b> and stress-tested at the <b>ICPC/ACPC 2021</b>. Handles problem decomposition, estimation, and the occasional 1v3 clutch. No known bugs.`},
  {k:'ORGAN · THE EYES',h:'Design receptors',v:'ACUITY: PIXEL-LEVEL · COLOR: FULL BRAND SPECTRUM',
   p:`Detect misaligned padding at 40 paces. Responsible for <b>logos, business cards, and social visuals</b> that actually look intentional.`},
  {k:'ORGAN · THE HEART',h:'React ventricle (beating)',v:'BPM: 60FPS · MURMURS: NONE',
-  p:`The core muscle. Pumps <b>React + TypeScript + Tailwind</b> through every project since 2023 — Minicodeleader → Khwarizm → Distinctive Frontier Co., where it now beats at <b>supervisor pressure</b> (Jan 2026 →).`},
+  p:`The core muscle. Pumps <b>React + TypeScript + Tailwind</b> through every project since 2023 — Minicodeleader → Khwarizm → Distinctive Frontier Co. Since Nov 2026 it beats at <b>freelance pressure</b>.`},
  {k:'ORGAN · THE LUNGS',h:'Bilingual respiration',v:'CAPACITY: ARABIC + ENGLISH · CLARITY: HIGH',
   p:`Breathes requirements in, ships clarity out — in <b>two languages</b>. Client calls, documentation, and the occasional karaoke night all pass through here.`},
  {k:'ORGAN · THE CORE',h:'Coordination stomach',v:'DIGESTS: SCOPE CREEP · OUTPUT: RELEASES',
-  p:`Digests messy briefs into <b>user stories, timelines, and releases</b> (NexLead, 2025→). Famous meal: <b>GoldenTag</b> — fully digested and delivered to Google Play.`},
+  p:`Digests messy briefs into <b>user stories, timelines, and releases</b> (NexLead, 2025–26). Famous meal: <b>GoldenTag</b> — fully digested and delivered to Google Play.`},
  {k:'ORGAN · THE HANDS',h:'Shipping appendages',v:'WPM: HIGH · GIT BLAME: CLEAN',
   p:`Ten fingers, one purpose: <b>shipping.</b> Typed every commit, drew every wireframe, smashed every badminton shuttle. Certified handling: Meta, Google ×2, IBM ×2.`},
  {k:'ORGAN · THE FEET',h:'Deadline stabilizers',v:'STANCE: GROUNDED · SPRINTS: MANY',
@@ -180,8 +180,8 @@ document.querySelectorAll('.organ').forEach(o=>o.addEventListener('click',()=>{
     [660,880,1100].forEach((f,j)=>setTimeout(()=>blip3(f),j*130));
     const btns=document.createElement('div');btns.className='btns';
     btns.innerHTML=`<a class="btn" href="mailto:nouraldeentofi@gmail.com?subject=Full%20physical%20passed&body=Examined%20all%207%20organs.%20Prescribing%20him%20my%20project%3A%20">🩺 Request this specimen</a>
-      <a class="btn g" href="https://www.linkedin.com/in/nour-aldeen-tofi-19b116240" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn g" href="https://nouraldeentofi.com" target="_blank" rel="noopener">Website</a>`;
+      <a class="btn g" href="https://www.linkedin.com/in/nouraldeentofi/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn g" href="https://nouraldeentofi.com/" target="_blank" rel="noopener">Website</a>`;
     document.getElementById('report2').insertBefore(btns,document.getElementById('ekg'));
   }
 }));

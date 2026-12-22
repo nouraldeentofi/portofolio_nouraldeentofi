@@ -118,31 +118,31 @@ const MENU=[['👤 Who are you?','who'],['💼 What do you do now?','nowrole'],[
 const NODES={
   start:{msgs:[
     'Salam! 👋 I\'m Nour — well, the chat version of him.',
-    'Frontend developer &amp; software engineering supervisor from <b>Riyadh</b>. This whole portfolio is a conversation.',
+    'Frontend &amp; AI engineer based in <b>Al Khobar</b>. This whole portfolio is a conversation.',
     'Ask me anything 👇'],
     opts:MENU},
   who:{msgs:[
-    'I\'m <b>Nour Aldeen Tofi</b> — ~3 years of professional frontend work, currently supervising engineers at a safety equipment company in Riyadh.',
+    'I\'m <b>Nour Aldeen Tofi</b>. ~3 years of professional frontend work, and freelance in Al Khobar since November 2026.',
     'The unusual part: I do <b>both</b> sides. I write the React <i>and</i> I run the project — requirements, scope, delivery.',
-    'B.Tech IT from University of Kalamoon (2019–2024). Arabic + English. 🇸🇦'],
+    'B.Tech IT from University of Kalamoon (2019–2024). Arabic + English.'],
     opts:[['💼 And what\'s the current role?','nowrole'],['📜 Full history','history'],['⌂ Menu','menu']]},
   nowrole:{msgs:[
-    'Two hats right now 🎩🎩',
-    '<b>1 — Software Engineering Supervisor</b> @ Distinctive Frontier Co. (Jan 2026 → now). I lead frontend: scalable React systems, coding standards, backend alignment, shipping features.',
-    '<b>2 — Freelance Project Coordinator</b> @ NexLead (Mar 2025 → now, remote). Requirements → user stories on Trello → quality → releases.'],
+    'One hat right now, my own 🎩',
+    '<b>Now: freelance Frontend &amp; AI Engineer</b> (since Nov 2026). React and TypeScript interfaces, AI agents, n8n workflows, and websites for clients.',
+    '<b>Before: two hats at once.</b> Frontend Developer &amp; Project Coordinator @ Distinctive Frontier Co. (Jan 2025 to Nov 2026), and freelance Project Coordinator @ NexLead (Mar 2025 to May 2026, remote).'],
     opts:[['💍 What did you ship?','goldentag'],['📜 How did you get here?','history'],['⌂ Menu','menu']]},
   history:{msgs:['Quick rewind ⏪'],card:`
     <div class="chead">📜 The Timeline</div>
     <div class="cbody">
-      <b>2026 →</b> Supervisor · Distinctive Frontier Co.<br>
-      <b>2025 →</b> Project Coordinator · NexLead (freelance)<br>
-      <b>2025</b> Frontend + Coordination · Distinctive Frontier<br>
+      <b>2026 →</b> Frontend &amp; AI Engineer · Freelance<br>
+      <b>2025–26</b> Project Coordinator · NexLead (freelance)<br>
+      <b>2025–26</b> Frontend + Coordination · Distinctive Frontier<br>
       <b>2024–25</b> Frontend Dev · Khwarizm Technologies<br>
       <b>2023–24</b> React Dev · Minicodeleader<br>
       <b>2021</b> ICPC / ACPC — competitive programming<br>
       <b>2019–24</b> B.Tech IT · University of Kalamoon
     </div>`,
-    msgs2:['Promotion in Jan 2026 — like a pawn reaching the eighth rank. ♟→♛'],
+    msgs2:['Independent since Nov 2026, like a pawn reaching the eighth rank. ♟→♛'],
     opts:[['🛠 Skills & certs','skills'],['♞ Wait, you play chess?','chess'],['⌂ Menu','menu']]},
   skills:{msgs:['Daily drivers: <b>React, TypeScript, Tailwind CSS, JavaScript</b>. Side arm: Python (DS/AI). Ops: Git, Jira, Trello, prompt engineering.'],card:`
     <div class="chead">🛠 Certified</div>
@@ -156,9 +156,9 @@ const NODES={
     msgs2:['Clean code isn\'t on the list — that one\'s a personality trait 😌'],
     opts:[['🤝 What can I hire you for?','services'],['📬 Contact','contact'],['⌂ Menu','menu']]},
   goldentag:{msgs:['Ah, my favorite delivery 💍'],card:`
-    <div class="chead">💍 GoldenTag — live on Google Play</div>
+    <div class="chead">💍 GoldenTag, published in 2025</div>
     <div class="cbody">Jewelry store management app I coordinated end-to-end at NexLead: <b>inventory, employees, barcode scanning, USD/SYP exchange rates, sales logging, TXT export</b>. Requirements → user stories → release.</div>
-    <div class="cfoot"><a class="cbtn" href="https://play.google.com/store/apps/details?id=com.leadbridge.golden_tag" target="_blank" rel="noopener">View on Google Play</a></div>`,
+    <div class="cfoot"><a class="cbtn" href="https://nouraldeentofi.com/en/projects/goldentag" target="_blank" rel="noopener">See the project</a></div>`,
     msgs2:['Real users, real gold, real exchange-rate headaches. Shipped anyway. ✅'],
     opts:[['🤝 Services','services'],['📬 Contact','contact'],['⌂ Menu','menu']]},
   services:{msgs:['Here\'s what people hire me for 👇'],card:`
@@ -170,8 +170,8 @@ const NODES={
     msgs2:['Small scope or full project — both welcome.'],
     opts:[['📬 Let\'s talk','contact'],['💼 Current work','nowrole'],['⌂ Menu','menu']]},
   hobbies:{msgs:[
-    'Off the clock: <b>anime</b> 🎌, <b>chess</b> ♟, <b>badminton</b> 🏸, movies &amp; series 🎬.',
-    'Anime taught me long-arc storytelling, chess taught me to think three moves ahead. Both leak into my sprints, honestly.'],
+    'Off the clock: <b>anime</b> 🎌, <b>Valorant</b> 🎯, <b>badminton</b> 🏸, movies &amp; series 🎬.',
+    'Anime taught me long-arc storytelling, Valorant taught me to think three moves ahead. Both leak into my sprints, honestly.'],
     opts:[['♞ Chess me','chess'],['👤 Back to serious stuff','who'],['⌂ Menu','menu']]},
   chess:{msgs:['You dare? Bold. I open: <b>1. d4</b> — London System incoming ☕'],
     opts:[['1... d5','chess2'],['1... Nf6','chess2'],['Flip the board and run','chessrun']]},
@@ -186,10 +186,10 @@ const NODES={
     <div class="cbody">Fastest: email. Formal: LinkedIn. Curious: website.</div>
     <div class="cfoot">
       <a class="cbtn" href="mailto:nouraldeentofi@gmail.com">✉ Email</a>
-      <a class="cbtn ghost" href="https://www.linkedin.com/in/nour-aldeen-tofi-19b116240" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="cbtn ghost" href="https://nouraldeentofi.com" target="_blank" rel="noopener">Website</a>
+      <a class="cbtn ghost" href="https://www.linkedin.com/in/nouraldeentofi/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="cbtn ghost" href="https://nouraldeentofi.com/" target="_blank" rel="noopener">Website</a>
     </div>`,
-    msgs2:['Based in Riyadh 🇸🇦 · replies fast · faster if you mention anime.'],
+    msgs2:['Based in Al Khobar 🇸🇦 · replies fast · faster if you mention anime.'],
     opts:[['⌂ Menu','menu'],['👋 That\'s all, thanks!','bye']]},
   bye:{msgs:['Thanks for talking to my portfolio instead of just scrolling one 😄','Yalla, see you in the inbox! 👋'],
     opts:[['⌂ Start over','menu']]},

@@ -84,7 +84,7 @@
 </head>
 <body>
 <h1>Grand Hotel <em>Nour</em> ★★★★★</h1>
-<div class="sub">Est. 2023 · Riyadh · every room is a service · دقّ الجرس</div>
+<div class="sub">Est. 2023 · Al Khobar · every room is a service · دقّ الجرس</div>
 
 <div id="desk2">
   <div id="counterTop2"></div>
@@ -110,17 +110,17 @@
 <script>
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const LINES=[
- 'Ah, a guest! We\'ve had this establishment since <b>2023</b> — started small at Minicodeleader, expanded through Khwarizm, and now the flagship: <b>Distinctive Frontier Co.</b>, where I supervise the whole engineering floor.',
+ 'Ah, a guest! We\'ve had this establishment since <b>2023</b> — started small at Minicodeleader, expanded through Khwarizm, then <b>Distinctive Frontier Co.</b> Since November 2026 I run the house myself.',
  'The house specialty? <b>React with TypeScript</b>, served with Tailwind. Our most famous guest, <b>GoldenTag</b>, checked out straight onto Google Play. Five stars.',
  'Certifications on the wall behind me: <b>Meta, Google ×2, IBM ×2</b>, and more. And yes — that trophy is from <b>ICPC 2021</b>.',
- 'Between shifts I play chess and badminton, watch anime and films. A good concierge is a whole person, you understand. Now — <b>take a key from the wall.</b>'
+ 'Between shifts I play Valorant and badminton, watch anime and films. A good concierge is a whole person, you understand. Now — <b>take a key from the wall.</b>'
 ];
 const ROOMS=[
  {no:'101',nm:'Website Suite',ic:'🗝️',k:'Room 101 · Ground floor',h:'The Website Suite',
   p:`Our most requested room: <b>landing pages, portfolios, business sites</b> — modern, fast, mobile-ready. Housekeeping (clean code) included daily.`,
   am:'AMENITIES: React or HTML/CSS · responsive views · SEO minibar'},
  {no:'202',nm:'React Penthouse',ic:'🗝️',k:'Room 202 · Executive floor',h:'The React Penthouse',
-  p:`Full frontend luxury: <b>components, dashboards, complete UIs</b> in TypeScript + Tailwind, at supervisor grade. The view is all clean architecture.`,
+  p:`Full frontend luxury: <b>components, dashboards, complete UIs</b> in TypeScript + Tailwind, at production grade. The view is all clean architecture.`,
   am:'AMENITIES: state management · reusable components · zero prop-drilling'},
  {no:'303',nm:'Brand Boutique',ic:'🗝️',k:'Room 303 · Design wing',h:'The Brand Boutique',
   p:`<b>Logos, business cards, full visual identity.</b> Guests leave looking unrecognizably professional.`,
@@ -132,7 +132,7 @@ const ROOMS=[
   p:`Full <b>project management</b>: scope, user stories, timelines, quality. This hall hosted the GoldenTag launch party.`,
   am:'AMENITIES: Trello/Jira boards · cost estimates · release service'},
  {no:'★',nm:'Presidential You',ic:'👑',k:'Presidential suite · reserved',h:'Reserved under your name',
-  p:`This suite stays empty until <b>your project</b> checks in. Concierge: Nour Aldeen Tofi — Riyadh · AR+EN · replies fast.`,
+  p:`This suite stays empty until <b>your project</b> checks in. Concierge: Nour Aldeen Tofi — Al Khobar · AR+EN · replies fast.`,
   am:'CHECK-IN: anytime · CHECK-OUT: only when you\'re thrilled',
   btns:true}
 ];
@@ -167,8 +167,8 @@ ROOMS.forEach((r,i)=>{
 });
 function openRoom(r){
   let btns=`<a class="btn" href="mailto:nouraldeentofi@gmail.com?subject=${encodeURIComponent('Booking: '+r.h)}&body=${encodeURIComponent('I\'d like to check in. My project: ')}">🛎 Book this room</a>`;
-  if(r.btns)btns+=`<a class="btn g" href="https://www.linkedin.com/in/nour-aldeen-tofi-19b116240" target="_blank" rel="noopener">LinkedIn</a>
-    <a class="btn g" href="https://nouraldeentofi.com" target="_blank" rel="noopener">Website</a>`;
+  if(r.btns)btns+=`<a class="btn g" href="https://www.linkedin.com/in/nouraldeentofi/" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn g" href="https://nouraldeentofi.com/" target="_blank" rel="noopener">Website</a>`;
   document.getElementById('rc').innerHTML=
     `<div class="k">${r.k}</div><h2>${r.h}</h2><p>${r.p}</p><div class="amen">${r.am}</div><div class="btns">${btns}</div>`;
   document.getElementById('modalH').classList.add('open');

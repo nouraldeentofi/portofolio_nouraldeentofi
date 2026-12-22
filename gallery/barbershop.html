@@ -97,7 +97,7 @@
 <div id="verdict3">
   <div class="k">House rules</div>
   <h2>Walk-ins welcome, projects only</h2>
-  <p>The barber is <b>Nour Aldeen Tofi</b> — frontend developer &amp; SW engineering supervisor. Steady hands: ICPC-trained. References: GoldenTag walked out of here straight onto Google Play.</p>
+  <p>The barber is <b>Nour Aldeen Tofi</b>, frontend &amp; AI engineer. Steady hands: ICPC-trained. References: GoldenTag walked out of here straight onto Google Play.</p>
 </div>
 
 <script>
@@ -106,7 +106,7 @@ const STYLES2=[
  {nm:'The Clean Fade',after:'😎',k:'WEBSITE REDESIGN',
   p:`Old site walked in tired — walked out with a <b>sharp, modern, mobile-first design</b>. React or clean HTML/CSS, faded to perfection.`},
  {nm:'The Full Restyle',after:'🤩',k:'REACT REBUILD',
-  p:`Full transformation: <b>components, dashboards, complete UIs</b> in TypeScript + Tailwind. Supervisor-grade scissor work.`},
+  p:`Full transformation: <b>components, dashboards, complete UIs</b> in TypeScript + Tailwind. Production-grade scissor work.`},
  {nm:'The Beard Sculpt',after:'🧔‍♂️',k:'LOGO & BRAND',
   p:`Precision shaping: <b>logo, business cards, visual identity.</b> Lines so clean your competitors will ask who your barber is.`},
  {nm:'The Hot Towel',after:'🤗',k:'SOCIAL GLOW-UP',
@@ -185,8 +185,8 @@ document.getElementById('buzzB').onclick=async()=>{
   const old=document.querySelector('#verdict3 .btns');if(old)old.remove();
   const d=document.createElement('div');d.className='btns';
   d.innerHTML=`<a class="btn" href="mailto:nouraldeentofi@gmail.com?subject=${encodeURIComponent('Booking: '+st.nm)}&body=My%20project%20needs%20the%20chair%3A%20">💈 Book this cut</a>
-    <a class="btn" href="https://www.linkedin.com/in/nour-aldeen-tofi-19b116240" target="_blank" rel="noopener">LinkedIn</a>
-    <a class="btn" href="https://nouraldeentofi.com" target="_blank" rel="noopener">Website</a>`;
+    <a class="btn" href="https://www.linkedin.com/in/nouraldeentofi/" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn" href="https://nouraldeentofi.com/" target="_blank" rel="noopener">Website</a>`;
   document.getElementById('verdict3').appendChild(d);
   document.getElementById('buzzB').textContent='↺ NEXT CLIENT';
   document.getElementById('buzzB').disabled=false;

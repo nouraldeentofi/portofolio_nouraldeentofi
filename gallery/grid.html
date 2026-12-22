@@ -101,7 +101,7 @@ const hoodEls=HOODS.map(nm=>{
 });
 const MSGS=[
  ['GENERATOR 1 · WEB TURBINE ONLINE','The Web District glows','Base load restored: <b>a modern website</b> — the first thing that lights up any business. Landing pages, portfolios, full sites.'],
- ['GENERATOR 2 · REACT REACTOR CRITICAL (THE GOOD KIND)','Frontend Quarter is humming','<b>React + TypeScript + Tailwind</b> flowing at supervisor voltage (Distinctive Frontier Co., 2026→). Zero outages since 2023.'],
+ ['GENERATOR 2 · REACT REACTOR CRITICAL (THE GOOD KIND)','Frontend Quarter is humming','<b>React + TypeScript + Tailwind</b> flowing at production voltage (Distinctive Frontier Co., 2025–26).'],
  ['GENERATOR 3 · DESIGN DYNAMO SPINNING','Brand Hills lights up beautifully','<b>Logos, identity, visuals</b> — the pretty part of the grid. Notice how this district photographs well at night.'],
  ['GENERATOR 4 · SOCIAL SOLAR COLLECTING','Social Side is buzzing','<b>Instagram &amp; LinkedIn visual packs</b> feeding the grid with engagement. Renewable, weekly.'],
  ['GENERATOR 5 · COORD HYDRO FLOWING','Ops Valley — steady and bright','<b>Project coordination</b>: the dam that turns chaotic requirements into steady released power. GoldenTag ran on this current all the way to Google Play.'],
@@ -141,11 +141,11 @@ document.querySelectorAll('.gen').forEach(b=>b.onclick=()=>{
       document.querySelector('#dispatch .k').textContent='FULL GRID RESTORED · 100%';
       document.querySelector('#dispatch h2').textContent='The whole city is alive';
       document.querySelector('#dispatch p').innerHTML=
-        `Six generators, one operator: <b>Nour Aldeen Tofi</b> — frontend developer &amp; SW engineering supervisor, Riyadh · AR+EN. Your business deserves this skyline at night.`;
+        `Six generators, one operator: <b>Nour Aldeen Tofi</b>, frontend &amp; AI engineer, Al Khobar · AR+EN. Your business deserves this skyline at night.`;
       const d=document.createElement('div');d.className='btns';
       d.innerHTML=`<a class="btn" href="mailto:nouraldeentofi@gmail.com?subject=Power%20my%20business&body=We%27re%20in%20blackout.%20Send%20the%20operator%3A%20">⚡ Power my business</a>
-        <a class="btn" href="https://www.linkedin.com/in/nour-aldeen-tofi-19b116240" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn" href="https://nouraldeentofi.com" target="_blank" rel="noopener">Website</a>`;
+        <a class="btn" href="https://www.linkedin.com/in/nouraldeentofi/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://nouraldeentofi.com/" target="_blank" rel="noopener">Website</a>`;
       document.getElementById('dispatch').appendChild(d);
     }
   },reduced?60:700);

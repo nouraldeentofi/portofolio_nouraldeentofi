@@ -69,7 +69,7 @@
   <div id="chartBox">
     <div id="quote"><span id="sym">NOUR</span><span id="px">100.00</span><span id="chg">▲ +0.00%</span></div>
     <canvas id="chart4"></canvas>
-    <div id="news">📰 MARKET OPEN — analysts bullish on Riyadh-based developer…</div>
+    <div id="news">📰 MARKET OPEN — analysts bullish on Khobar-based developer…</div>
   </div>
   <div id="trade">
     <div class="t">YOUR PORTFOLIO</div>
@@ -78,14 +78,14 @@
     <div class="pos"><span>VALUE</span><b id="val">0.00</b></div>
     <div class="pos"><span>RETURN</span><b id="ret">—</b></div>
     <button id="buyB">💰 BUY 10 SHARES</button>
-    <div class="note2">commission: 0 · risk: he has literally never missed a ship date on this chart</div>
+    <div class="note2">commission: 0 · risk: read the scope before you buy</div>
   </div>
 </div>
 
 <div id="analyst">
   <div class="k">Analyst coverage</div>
   <h2>Strong buy. Obviously.</h2>
-  <p>Fundamentals: <b>~3 years professional growth</b>, promoted to Software Engineering Supervisor (Jan 2026), shipped GoldenTag to Google Play, ten certifications on the balance sheet. The chart only knows one direction.</p>
+  <p>Fundamentals: <b>~3 years professional growth</b>, freelance Frontend &amp; AI Engineer since Nov 2026, GoldenTag shipped in 2025, thirteen certifications on the balance sheet. The chart only knows one direction.</p>
 </div>
 
 <script>
@@ -95,8 +95,8 @@ const TAPE='NOUR ▲+4.2% · <b class="up">REACT ▲+9.0%</b> · TSCRPT ▲+3.1%
 document.getElementById('tapeIn').innerHTML=TAPE+TAPE;
 
 const NEWS=[
- '📰 BREAKING: NOUR promoted to Software Engineering Supervisor — shares surge',
- '📰 GoldenTag ships to Google Play — analysts raise price target',
+ '📰 BREAKING: NOUR goes freelance as Frontend & AI Engineer, shares surge',
+ '📰 GoldenTag shipped in 2025, analysts raise price target',
  '📰 Earnings call: "clean code compounds," says management',
  '📰 Meta, Google and IBM certifications added to balance sheet',
  '📰 ICPC-2021 reflexes cited in quarterly efficiency report',
@@ -175,8 +175,8 @@ document.getElementById('buyB').onclick=()=>{
     const old=document.querySelector('#analyst .btns');if(old)old.remove();
     const d=document.createElement('div');d.className='btns';
     d.innerHTML=`<a class="btn" href="mailto:nouraldeentofi@gmail.com?subject=Acquiring%20NOUR&body=Portfolio%20says%20strong%20buy.%20My%20project%3A%20">💼 Acquire the asset</a>
-      <a class="btn" href="https://www.linkedin.com/in/nour-aldeen-tofi-19b116240" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn" href="https://nouraldeentofi.com" target="_blank" rel="noopener">Website</a>`;
+      <a class="btn" href="https://www.linkedin.com/in/nouraldeentofi/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://nouraldeentofi.com/" target="_blank" rel="noopener">Website</a>`;
     document.getElementById('analyst').appendChild(d);
   }
 };
