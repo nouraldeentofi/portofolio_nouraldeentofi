@@ -137,7 +137,7 @@
           "id": "save",
           "label": {
             "en": "Excel and Sheets",
-            "ar": "Excel وجداول غوغل"
+            "ar": "Excel وGoogle Sheets"
           },
           "kind": "output",
           "service": "Google Sheets"
@@ -552,7 +552,7 @@
     "year": "2026",
     "summary": {
       "en": "The extraction pipeline behind Smart Scanner. Every invoice, whether a photo or a PDF, is verified as a real invoice, parsed with GPT-4.1 Vision, validated, deduplicated, and persisted. It reads Arabic, English, and mixed documents, and is tuned for handwritten Arabic invoices and Saudi e-invoice fields.",
-      "ar": "خط الاستخراج خلف Smart Scanner. كل فاتورة، سواء كانت صورة أو ملف PDF، يُتحقّق أولاً من كونها فاتورة حقيقية، ثم تُحلّل بـ GPT-4.1 Vision، وتُتحقّق، وتُنقّى من التكرار، وتُحفظ. يقرأ العربية والإنجليزية والمستندات المختلطة، ومضبوط للفواتير العربية المكتوبة بخط اليد ولحقول الفوترة الإلكترونية السعودية."
+      "ar": "خط الاستخراج خلف Smart Scanner. كل فاتورة، سواء كانت صورة أو ملف PDF، يُتحقّق أولاً من كونها فاتورة حقيقية، ثم تُحلّل بـ GPT-4.1 Vision، ويُتحقّق من بياناتها، وتُنقّى من التكرار، وتُحفظ. يقرأ العربية والإنجليزية والمستندات المختلطة، ومضبوط للفواتير العربية المكتوبة بخط اليد ولحقول الفوترة الإلكترونية السعودية."
     },
     "trigger": {
       "en": "Webhook (image or PDF upload)",
@@ -958,7 +958,7 @@
         "The outbox sends one message at a time and records a readable failure reason"
       ],
       "ar": [
-        "التحيّات والرسائل المكوّنة من رموز تعبيرية فقط لا تصل إلى النموذج، بل تُصنّف محلياً توفيراً للكلفة",
+        "التحيّات والرسائل المكوّنة من رموز تعبيرية فقط لا تصل إلى النموذج، بل تُصنّف محلياً توفيراً للتكلفة",
         "كل قناة تُوحَّد إلى عقد واحد وتُكتب باستدعاء ذرّي واحد",
         "الإثراء يكمل عند الخطأ، فلا تضيع أي رسالة",
         "صندوق الصادر يرسل رسالة واحدة في كل مرة ويسجّل سبب الفشل بوضوح"

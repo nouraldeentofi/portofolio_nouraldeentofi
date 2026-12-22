@@ -915,7 +915,10 @@ test('a project page shows the problem, what he built, his role, the figures and
       const p = d.entry;
       const at = `${lang}/${d.page}`;
 
-      const order = [c.ui.problem, c.ui.built, c.ui.role].map((label) => main.indexOf(`<h2 class="detail__title">${label}</h2>`));
+      // "What I built" stands over what he built; over the work he did on a product of others it says what he did.
+      const told = p.credit === 'contributor' ? c.ui.did : c.ui.built;
+      const order = [c.ui.problem, told, c.ui.role].map((label) => main.indexOf(`<h2 class="detail__title">${label}</h2>`));
+      assert.ok(!main.includes(`<h2 class="detail__title">${told === c.ui.did ? c.ui.built : c.ui.did}</h2>`), `${at}: the other heading`);
       assert.ok(order.every((i) => i > 0) && order[0] < order[1] && order[1] < order[2], `${at}: the three headings`);
       for (const part of [p.problem, p.built, p.role]) assert.ok(text.includes(squash(part[lang])), `${at}: a part of the text is missing`);
       if (p.context) assert.ok(text.includes(squash(p.context[lang])), `${at}: context`);
@@ -1143,8 +1146,8 @@ test('a project placed on the websites page is the first card, leads to its page
   assert.equal(api.showcase.length, db.showcase.sites.length);
   assert.ok(!api.showcase.some((x) => x.id === 'circle'));
   for (const text of [buildLlmsTxt(db), buildLlmsFullTxt(db)]) {
-    const built = text.split('## Websites built for clients')[1].split('\n## ')[0];
-    assert.ok(!built.includes(circle.name), 'llms: Circle among the websites built for clients');
+    const built = text.split('## Websites he designed and built')[1].split('\n## ')[0];
+    assert.ok(!built.includes(circle.name), 'llms: Circle among the websites he designed and built');
   }
 });
 
@@ -1916,6 +1919,12 @@ test('every status has a chip style and a place in the legend, in order', () => 
    kind is a decision, made here. */
 test('only work on something he did not build names him as a contributor', () => {
   assert.deepEqual(db.projects.filter((p) => p.credit).map((p) => [p.id, p.credit]), [['circle', 'contributor'], ['goldentag', 'contributor']]);
+  // The file an assistant reads makes the same difference as the page.
+  for (const p of db.projects) {
+    const part = buildLlmsFullTxt(db, 'en').split(`\n### ${p.name} (`)[1].split('\n### ')[0];
+    assert.equal(part.includes('**What he did.** '), p.credit === 'contributor', p.id);
+    assert.equal(part.includes('**What he built.** '), p.credit !== 'contributor', p.id);
+  }
   assert.equal(db.projects.find((p) => p.id === 'goldentag').role.en, 'Project coordinator');
   // The page of a site he did not build says what he did, and never says
   // he built or designed the site.

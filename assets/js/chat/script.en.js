@@ -124,12 +124,13 @@ export const SCRIPT = {
     ],
     card: `<div class="chat__card-head">🛠 Certified</div>
 <div class="chat__card-body">
+  <b>Coursera</b> Building Apps and AI Agents with Claude Code<br>
   <b>Meta</b> Advanced React · <b>IBM</b> Python for Data Science &amp; AI · GenAI Prompt Engineering<br>
   <b>Google</b> Foundations of PM · Project Initiation<br>
   <b>Packt</b> Tailwind CSS · <b>Scrimba</b> Clean Code · Markdown<br>
   <b>Coursera</b> TypeScript in React · Jira roadmaps, user stories, and fundamentals
 </div>`,
-    msgs2: ['Twelve certificates, all with credential IDs on the Experience page. Clean code is not on the list. That one is a personality trait 😌'],
+    msgs2: ['Every certificate is on the Experience page with its credential ID. Patience with right-to-left bugs is not on the list. That one is a personality trait 😌'],
     opts: [
       ['🤝 What can I hire you for?', 'hire'],
       ['📬 Contact', 'contact'],
@@ -138,9 +139,11 @@ export const SCRIPT = {
   },
 
   hire: {
-    msgs: ['Here is what people come to me for 👇'],
-    card: `<div class="chat__card-head">🤝 Open for</div>
+    msgs: ['Here is what I can do for you 👇'],
+    card: `<div class="chat__card-head">🤝 What I offer</div>
 <div class="chat__card-body">
+  <b><a href="/en/showcase">Websites</a></b>: for professionals, companies, shops and restaurants, in Arabic and English, with orders and bookings on WhatsApp<br>
+  <b><a href="/en/services/whatsapp-ai-assistant">WhatsApp assistant</a></b>: an AI on your number that answers customers, books appointments and takes orders<br>
   <b>Arabic document AI</b>: invoices, receipts, cards, forms → structured data<br>
   <b>Workflow automation</b>: n8n pipelines and AI agents that take over repetitive work<br>
   <b>Internal tools</b>: CRM, quotation platforms and dashboards people actually enjoy using<br>
@@ -186,10 +189,10 @@ export const SCRIPT = {
     msgs: ['Best move of the game 🤝'],
     card: `<div class="chat__card-head">📬 Reach Nour</div>
 <div class="chat__card-body">
-  Write by <b>email</b> or on <b>WhatsApp</b>, both on the contact page. Formal: <b>LinkedIn</b>. For an AI assistant: this site ships an
+  Write by <b>email</b> or on <b>WhatsApp</b>, both on the <a href="/en/contact">contact page</a>. Formal: <b>LinkedIn</b>. For an AI assistant: this site ships an
   <b>MCP server</b> and a machine-readable profile, so it can just look me up.
 </div>`,
-    msgs2: ['Based in Al Khobar 🇸🇦 · replies fast · faster if you mention anime.'],
+    msgs2: ['Based in Al Khobar 🇸🇦 · write in Arabic or English · bonus points if you mention anime.'],
     opts: [
       ['⌂ Menu', 'menu'],
       ['👋 That is all, thanks', 'bye'],
@@ -199,7 +202,7 @@ export const SCRIPT = {
   bye: {
     msgs: [
       'Thanks for talking to my portfolio instead of only scrolling one 😄',
-      'Yalla, see you in the inbox 👋',
+      'Yalla, talk soon 👋',
     ],
     opts: [['⌂ Start over', 'menu']],
   },

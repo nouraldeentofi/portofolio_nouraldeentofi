@@ -457,6 +457,8 @@ test('the personal website page is proved by the personal sites open to search, 
   const second = db.showcase.prices.items[1].includes;
   assert.ok(second.en.some((line) => line.startsWith('Google Search Console')) && chatgpt(en).includes('Google Search Console'));
   assert.ok(second.en.some((line) => line.startsWith('Files that AI assistants such as ChatGPT read')) && chatgpt(en).includes('files that AI assistants such as ChatGPT read'));
+  // What it does not say: that they will be found. The page itself says nobody can promise that.
+  for (const item of db.showcase.prices.items) for (const line of [...item.includes.en, ...item.includes.ar]) assert.ok(!/find you|finds you|يجدك/.test(line), line);
   // The domain, the hosting and the code are the client's.
   assert.match(en.faq.find((f) => /domain/.test(f.q)).a, /in your own name and your own accounts, and the code is yours after handover\.$/);
   assert.match(ar.faq.find((f) => /الدومين/.test(f.q)).a, /باسمك وفي حساباتك، والكود ملكك بعد التسليم\.$/);

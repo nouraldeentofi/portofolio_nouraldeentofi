@@ -13,8 +13,8 @@ I build the interface people use and the AI behind it, in Arabic and English. Sm
 ## What he offers
 
 - [AI automation for repetitive work](https://nouraldeentofi.com/en/automation): Systems that take over what a team repeats by hand: reading invoices, screening CVs, replying to customers, and taking bookings and running daily admin through WhatsApp and Telegram bots. One example: for a chess club in Dammam, the system I built reads every bank-transfer receipt, so registrations are confirmed without anyone opening one by hand. We start from real samples of your work, and a person approves anything sensitive. Built with n8n and large language models.
-- [Websites for professionals and businesses](https://nouraldeentofi.com/en/showcase): A site designed around you or your business, in Arabic, English or both, and fast on phones. For a shop or a restaurant: what you offer in photos, your place on the map, and ordering or booking through WhatsApp. One example: on the site of Al-Reem Grilled Lamb in Al Khobar, each order arrives ready on the shop's WhatsApp. Send me your LinkedIn profile, your company's current site or your shop's Google Maps listing, and I will tell you what I would build.
-- [Frontend development for products and internal systems](https://nouraldeentofi.com/en/work): Web apps and internal tools in Arabic and English, with full right-to-left support. One example: at DFS, a safety-equipment company, I built the frontend of the CRM and quotation platform, and it replaced spreadsheets and hand-made quotes in every department. I agree the data contract with the backend first, so both sides build in parallel. Built with React, TypeScript and Next.js.
+- [Websites for professionals and businesses](https://nouraldeentofi.com/en/showcase): A site designed around you or your business, in Arabic, English or both, and fast on phones. For a shop or a restaurant: what you offer in photos, your place on the map, and ordering or booking through WhatsApp. One example: on the site of Al-Reem Grilled Lamb in Al Khobar, an order arrives ready on the shop's WhatsApp. Send me your LinkedIn profile, your company's current site or your shop's Google Maps listing, and I will tell you what I would build.
+- [Frontend development for products and internal systems](https://nouraldeentofi.com/en/projects): Web apps and internal tools in Arabic and English, with full right-to-left support. One example: at DFS, a safety-equipment company, I built the frontend of the CRM and quotation platform, and it replaced spreadsheets and hand-made quotes in every department. I agree the data contract with the backend first, so both sides build in parallel. Built with React, TypeScript and Next.js.
 
 ## A page for each service
 
@@ -115,7 +115,7 @@ I build the interface people use and the AI behind it, in Arabic and English. Sm
 - AI Email Campaigns (2026, Built and tested): Personal emails written by AI for every contact
 - CRM Lead Cleaner (2026, Built and tested): Data quality pipeline · proof of concept
 
-## Websites built for clients
+## Websites he designed and built
 
 - [Aya Rady](https://nouraldeentofi.com/sites/aya-rady/): Personal branding strategist for experts and consultants
 - [Mohammed Alhabbarah](https://nouraldeentofi.com/sites/mohammed-alhabbarah/): Head of Learning & Capability Development, Riyadh Metro

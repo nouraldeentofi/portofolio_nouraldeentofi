@@ -97,7 +97,7 @@
           "value": "204",
           "label": {
             "en": "source files",
-            "ar": "ملف مصدري"
+            "ar": "ملفات مصدرية"
           }
         },
         {
@@ -118,7 +118,7 @@
           "value": "13+",
           "label": {
             "en": "server-side filters",
-            "ar": "فلتر على الخادم"
+            "ar": "فلتراً على الخادم"
           }
         },
         {
@@ -327,14 +327,14 @@
           "value": "318",
           "label": {
             "en": "ready-made templates",
-            "ar": "قالب جاهز"
+            "ar": "قالباً جاهزاً"
           }
         },
         {
           "value": "349",
           "label": {
             "en": "scene transitions",
-            "ar": "انتقال بين المشاهد"
+            "ar": "انتقالاً بين المشاهد"
           }
         },
         {
@@ -355,7 +355,7 @@
           "value": "86",
           "label": {
             "en": "sound effects generated in the browser",
-            "ar": "مؤثر صوتي يتولّد في المتصفح"
+            "ar": "مؤثراً صوتياً يتولّد في المتصفح"
           }
         }
       ],
@@ -728,7 +728,7 @@
       },
       "built": {
         "en": "A web app that turns a photo of any business card into structured data (name, company, email, phone, website) in seconds, stores it in Google Sheets, and generates a vCard so the contact saves straight to the phone. No custom backend at all: an n8n workflow receives the image, GPT-4o Vision reads it, the data is validated and stored, and it flows back to the app. The one-tap save came from a user suggestion after the first release.",
-        "ar": "تطبيق ويب يحوّل صورة أي بطاقة عمل إلى بيانات منظّمة (الاسم، والشركة، والبريد، والهاتف، والموقع) خلال ثوانٍ، ويخزّنها في Google Sheets، ويولّد ملف vCard لتُحفظ جهة الاتصال مباشرة في الهاتف. دون أي واجهة خلفية مخصّصة: مسار عمل في n8n يستقبل الصورة، وGPT-4o Vision يقرأها، ثم تُتحقّق البيانات وتُخزّن وتعود إلى التطبيق. وميزة الحفظ بضغطة واحدة جاءت من اقتراح مستخدم بعد الإصدار الأول."
+        "ar": "تطبيق ويب يحوّل صورة أي بطاقة عمل إلى بيانات منظّمة (الاسم، والشركة، والبريد، والهاتف، والموقع) خلال ثوانٍ، ويخزّنها في Google Sheets، ويولّد ملف vCard لتُحفظ جهة الاتصال مباشرة في الهاتف. دون أي واجهة خلفية مخصّصة: مسار عمل في n8n يستقبل الصورة، وGPT-4o Vision يقرؤها، ثم يُتحقّق من البيانات وتُخزّن وتعود إلى التطبيق. وميزة الحفظ بضغطة واحدة جاءت من اقتراح مستخدم بعد الإصدار الأول."
       },
       "role": {
         "en": "Full build: frontend and automation",
@@ -943,7 +943,7 @@
             "id": "save",
             "label": {
               "en": "Excel and Sheets",
-              "ar": "Excel وجداول غوغل"
+              "ar": "Excel وGoogle Sheets"
             },
             "kind": "output",
             "service": "Google Sheets"
@@ -1340,7 +1340,7 @@
       },
       "summary": {
         "en": "The extraction pipeline behind Smart Scanner. Every invoice, whether a photo or a PDF, is verified as a real invoice, parsed with GPT-4.1 Vision, validated, deduplicated, and persisted. It reads Arabic, English, and mixed documents, and is tuned for handwritten Arabic invoices and Saudi e-invoice fields.",
-        "ar": "خط الاستخراج خلف Smart Scanner. كل فاتورة، سواء كانت صورة أو ملف PDF، يُتحقّق أولاً من كونها فاتورة حقيقية، ثم تُحلّل بـ GPT-4.1 Vision، وتُتحقّق، وتُنقّى من التكرار، وتُحفظ. يقرأ العربية والإنجليزية والمستندات المختلطة، ومضبوط للفواتير العربية المكتوبة بخط اليد ولحقول الفوترة الإلكترونية السعودية."
+        "ar": "خط الاستخراج خلف Smart Scanner. كل فاتورة، سواء كانت صورة أو ملف PDF، يُتحقّق أولاً من كونها فاتورة حقيقية، ثم تُحلّل بـ GPT-4.1 Vision، ويُتحقّق من بياناتها، وتُنقّى من التكرار، وتُحفظ. يقرأ العربية والإنجليزية والمستندات المختلطة، ومضبوط للفواتير العربية المكتوبة بخط اليد ولحقول الفوترة الإلكترونية السعودية."
       },
       "trigger": {
         "en": "Webhook (image or PDF upload)",
@@ -1726,7 +1726,7 @@
           "The outbox sends one message at a time and records a readable failure reason"
         ],
         "ar": [
-          "التحيّات والرسائل المكوّنة من رموز تعبيرية فقط لا تصل إلى النموذج، بل تُصنّف محلياً توفيراً للكلفة",
+          "التحيّات والرسائل المكوّنة من رموز تعبيرية فقط لا تصل إلى النموذج، بل تُصنّف محلياً توفيراً للتكلفة",
           "كل قناة تُوحَّد إلى عقد واحد وتُكتب باستدعاء ذرّي واحد",
           "الإثراء يكمل عند الخطأ، فلا تضيع أي رسالة",
           "صندوق الصادر يرسل رسالة واحدة في كل مرة ويسجّل سبب الفشل بوضوح"

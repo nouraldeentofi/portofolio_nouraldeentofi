@@ -64,10 +64,10 @@
       "ar": "محرّك الذكاء الاصطناعي والأتمتة، والواجهة الأمامية كاملة. الواجهة الخلفية بـ Laravel من إعداد زميل في الفريق."
     },
     "metrics": [
-      { "value": "204", "label": { "en": "source files", "ar": "ملف مصدري" } },
+      { "value": "204", "label": { "en": "source files", "ar": "ملفات مصدرية" } },
       { "value": "494", "label": { "en": "automated tests", "ar": "اختباراً آلياً" } },
       { "value": "70+", "label": { "en": "fields extracted", "ar": "حقلاً مُستخرَجاً" } },
-      { "value": "13+", "label": { "en": "server-side filters", "ar": "فلتر على الخادم" } },
+      { "value": "13+", "label": { "en": "server-side filters", "ar": "فلتراً على الخادم" } },
       { "value": "4", "label": { "en": "subscription tiers", "ar": "باقات اشتراك" } },
       { "value": "~10", "label": { "en": "seconds from photo to structured data", "ar": "ثوانٍ من الصورة إلى بيانات منظّمة" } }
     ],
@@ -171,11 +171,11 @@
       "ar": "البناء الكامل: التصميم والمحرّر ومحرّك الرسم"
     },
     "metrics": [
-      { "value": "318", "label": { "en": "ready-made templates", "ar": "قالب جاهز" } },
-      { "value": "349", "label": { "en": "scene transitions", "ar": "انتقال بين المشاهد" } },
+      { "value": "318", "label": { "en": "ready-made templates", "ar": "قالباً جاهزاً" } },
+      { "value": "349", "label": { "en": "scene transitions", "ar": "انتقالاً بين المشاهد" } },
       { "value": "217", "label": { "en": "animated backgrounds", "ar": "خلفية متحركة" } },
       { "value": "85", "label": { "en": "camera moves", "ar": "حركة كاميرا" } },
-      { "value": "86", "label": { "en": "sound effects generated in the browser", "ar": "مؤثر صوتي يتولّد في المتصفح" } }
+      { "value": "86", "label": { "en": "sound effects generated in the browser", "ar": "مؤثراً صوتياً يتولّد في المتصفح" } }
     ],
     "stack": ["JavaScript", "Canvas", "WebCodecs", "Mediabunny", "Web Audio API", "IndexedDB", "MP4", "WebM", "RTL"],
     "url": "https://nouraldeentofi.com/motion-studio/",
@@ -380,7 +380,7 @@
     },
     "built": {
       "en": "A web app that turns a photo of any business card into structured data (name, company, email, phone, website) in seconds, stores it in Google Sheets, and generates a vCard so the contact saves straight to the phone. No custom backend at all: an n8n workflow receives the image, GPT-4o Vision reads it, the data is validated and stored, and it flows back to the app. The one-tap save came from a user suggestion after the first release.",
-      "ar": "تطبيق ويب يحوّل صورة أي بطاقة عمل إلى بيانات منظّمة (الاسم، والشركة، والبريد، والهاتف، والموقع) خلال ثوانٍ، ويخزّنها في Google Sheets، ويولّد ملف vCard لتُحفظ جهة الاتصال مباشرة في الهاتف. دون أي واجهة خلفية مخصّصة: مسار عمل في n8n يستقبل الصورة، وGPT-4o Vision يقرأها، ثم تُتحقّق البيانات وتُخزّن وتعود إلى التطبيق. وميزة الحفظ بضغطة واحدة جاءت من اقتراح مستخدم بعد الإصدار الأول."
+      "ar": "تطبيق ويب يحوّل صورة أي بطاقة عمل إلى بيانات منظّمة (الاسم، والشركة، والبريد، والهاتف، والموقع) خلال ثوانٍ، ويخزّنها في Google Sheets، ويولّد ملف vCard لتُحفظ جهة الاتصال مباشرة في الهاتف. دون أي واجهة خلفية مخصّصة: مسار عمل في n8n يستقبل الصورة، وGPT-4o Vision يقرؤها، ثم يُتحقّق من البيانات وتُخزّن وتعود إلى التطبيق. وميزة الحفظ بضغطة واحدة جاءت من اقتراح مستخدم بعد الإصدار الأول."
     },
     "role": { "en": "Full build: frontend and automation", "ar": "البناء الكامل: الواجهة والأتمتة" },
     "metrics": [

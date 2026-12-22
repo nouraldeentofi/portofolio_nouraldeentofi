@@ -5,6 +5,8 @@ import { SCRIPT as EN } from '../assets/js/chat/script.en.js';
 import { SCRIPT as AR } from '../assets/js/chat/script.ar.js';
 import { buildTranscript, textOf } from '../scripts/lib/transcript.mjs';
 import { loadDb } from '../scripts/lib/load.mjs';
+import { PAGES, pagePath } from '../scripts/lib/sitemap.mjs';
+import { detailPages, servicePages } from '../scripts/lib/details.mjs';
 
 for (const [name, SCRIPT] of [['en', EN], ['ar', AR]]) {
   test(`[${name}] every option points at a node that exists`, () => {
@@ -83,6 +85,30 @@ test('the chat says no more of the job search than its page does', () => {
   }
   assert.ok(EN.automation.card.includes('<b>AI Job-Match</b>: scores jobs 1–10 daily and delivers only the good ones.<br>'));
   assert.ok(AR.automation.card.includes('<b>مطابقة الوظائف</b>: يقيّم الوظائف يومياً من 1 إلى 10، ولا يسلّم إلا الجيّد.<br>'));
+});
+
+/* What he sells first was missing from the answer to "what can I hire you
+   for", the certificates were counted by hand and one behind, and the card
+   promised a fast reply, which no page of the site does. */
+test('the chat offers what the site sells, leads to it, and promises no reply time', () => {
+  const db = loadDb('data');
+  for (const [lang, SCRIPT] of [['en', EN], ['ar', AR]]) {
+    // Websites and the WhatsApp assistant open the answer, each leading to its page.
+    const offer = SCRIPT.hire.card.split('<br>');
+    assert.ok(offer[0].includes(`<b><a href="${pagePath('showcase', lang)}">`), `${lang}: websites`);
+    assert.ok(offer[1].includes(`<b><a href="${pagePath('services/whatsapp-ai-assistant', lang)}">`), `${lang}: the WhatsApp assistant`);
+    assert.ok(SCRIPT.contact.card.includes(`<a href="${pagePath('contact', lang)}">`), `${lang}: the contact page is named and not linked`);
+    // Every address in the chat is a page of this site, in the language of the chat.
+    const pages = new Set([...PAGES, ...servicePages(db).map((d) => d.page), ...detailPages(db).map((d) => d.page)].map((p) => pagePath(p, lang)));
+    for (const [, to] of JSON.stringify(SCRIPT).matchAll(/<a href=\\"([^"\\]*)\\"/g)) assert.ok(pages.has(to), `${lang}: ${to}`);
+
+    assert.ok(!/repl(?:y|ies) fast|faster if|see you in the inbox|أردّ بسرعة|وأسرع/i.test(JSON.stringify(SCRIPT)), `${lang}: a reply time`);
+    // The certificates: no count to fall behind, and the newest one is on the card, first.
+    assert.ok(!/\b(?:Twelve|Thirteen|Fourteen)\b|عشرة شهادة/.test(JSON.stringify(SCRIPT)), `${lang}: a count of certificates`);
+    const newest = db.credentials.filter((c) => c.kind === 'certification').sort((a, b) => b.issued.localeCompare(a.issued))[0];
+    assert.ok(SCRIPT.skills.card.split('<br>')[0].includes(newest.name[lang]), `${lang}: "${newest.name[lang]}" is not first`);
+    assert.ok(db.credentials.filter((c) => c.kind === 'certification').every((c) => c.credentialId), 'a certificate with no ID, and the chat says every one has it');
+  }
 });
 
 /* A chat message is HTML, so "&" is written "&amp;" in it. The transcript

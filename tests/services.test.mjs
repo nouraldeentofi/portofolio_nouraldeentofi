@@ -183,7 +183,7 @@ test('every page heading says what the page is, not what the nav calls it', () =
     en: {
       about: 'About Nour Aldeen Tofi',
       work: 'Experience and recommendations',
-      projects: 'AI products and web apps I built',
+      projects: 'AI products and web apps I have worked on',
       showcase: 'Websites I design and build',
       automation: 'n8n and AI automation for businesses',
       contact: 'Contact Nour Aldeen Tofi',
@@ -191,7 +191,7 @@ test('every page heading says what the page is, not what the nav calls it', () =
     ar: {
       about: 'عن نور الدين طفي',
       work: 'الخبرة والتوصيات',
-      projects: 'منتجات ذكاء اصطناعي وتطبيقات ويب بنيتها',
+      projects: 'منتجات ذكاء اصطناعي وتطبيقات ويب من أعمالي',
       showcase: 'مواقع أصمّمها وأبرمجها',
       automation: 'أتمتة الأعمال بالذكاء الاصطناعي وn8n',
       contact: 'تواصل مع نور الدين طفي',
@@ -589,7 +589,7 @@ test('the home page offers three things right under the hero, each leading to it
   assert.deepEqual(Object.fromEntries(Object.entries(OFFERS).map(([id, o]) => [id, o.page])), {
     automation: 'automation',
     websites: 'showcase',
-    frontend: 'work',
+    frontend: 'projects',
   });
   assert.deepEqual(db.copy.en.home.offers.map((o) => o.id), ['automation', 'websites', 'frontend']);
   assert.deepEqual(db.copy.ar.home.offers.map((o) => o.id), ['automation', 'websites', 'frontend']);
@@ -1374,7 +1374,7 @@ test('the Arabic of the new copy agrees with itself', () => {
   }
 
   // The chat card says "on WhatsApp or through email", as the contact page does.
-  const chatAr = readFileSync('assets/js/chat/script.ar.js', 'utf8');
+  const chatAr = readFileSync('assets/js/chat/script.ar.js', 'utf8').replace(/<\/?a\b[^>]*>/g, '');
   assert.ok(chatAr.includes('راسلني على <b>واتساب</b> أو عبر <b>البريد الإلكتروني</b>، وكلاهما في صفحة التواصل.'));
 });
 
@@ -1384,6 +1384,16 @@ test('the Arabic labels of the figures are in the form their numbers ask for', (
   const label = (id, value) => db.projects.find((p) => p.id === id).metrics.find((m) => m.value === value).label;
   assert.equal(label('smart-scanner', '70+').ar, 'حقلاً مُستخرَجاً');
   assert.equal(label('smart-scanner', '494').ar, 'اختباراً آلياً');
+  // Three to ten take a plural, eleven to ninety-nine a singular in the accusative, and a longer number follows its end.
+  assert.equal(label('smart-scanner', '204').ar, 'ملفات مصدرية');
+  assert.equal(label('smart-scanner', '13+').ar, 'فلتراً على الخادم');
+  assert.equal(label('motion-studio', '318').ar, 'قالباً جاهزاً');
+  assert.equal(label('motion-studio', '349').ar, 'انتقالاً بين المشاهد');
+  assert.equal(label('motion-studio', '86').ar, 'مؤثراً صوتياً يتولّد في المتصفح');
+  // The skills on the about page are counted from the data, so the word follows the count.
+  const counted = [...page('about', 'ar').matchAll(/data-count>(\d+)<\/span>\s*<span class="proof__label">([^<]*أد[^<]*)</g)];
+  assert.equal(counted.length, db.skills.length);
+  for (const [, n, word] of counted) assert.equal(word, Number(n) > 10 ? 'أداة وممارسة' : 'أدوات وممارسات', `${n} ${word}`);
   assert.equal(label('cv-screener', '1,189').ar, 'اختباراً آلياً');
   // On the home page no project is named beside it, so "سيرة" alone did not say CV.
   assert.equal(label('cv-screener', '5,000').ar, 'سيرة ذاتية في اختبار الأداء');

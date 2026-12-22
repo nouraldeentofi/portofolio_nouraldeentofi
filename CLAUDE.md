@@ -154,8 +154,8 @@ These are not style preferences — `npm test` and `npm run validate` fail on th
   Offer or rating. No amount is typed into the copy: a price comes from
   `data/showcase.json`. The parent page links to each of its services in a row built from
   the data, each offer card on the home page names the service pages of its kind of work
-  (`services` in `OFFERS`, `scripts/lib/offers.mjs`: the frontend card, which opens the
-  experience page, names those of the projects page), and the llms files and
+  (`services` in `OFFERS`, `scripts/lib/offers.mjs`: the frontend card opens the projects
+  page and names its services), and the llms files and
   `api/profile.json` list them. The projects page is the parent of the frontend service:
   it carries the row under its list and closes with its own words (`projects.ctaTitle`).
   A service page answers its questions from the data only: no price but the plans, no
@@ -172,7 +172,8 @@ These are not style preferences — `npm test` and `npm run validate` fail on th
 - He is the `author` of what he built. A product he coordinated while others wrote the
   code carries `"credit": "contributor"` in `data/projects.json` (GoldenTag today, and Circle, a client site he made readable to search and AI without building it), and
   its node then names him as `contributor`: the markup claims no more than the role the
-  page prints. A test lists the entries that carry it.
+  page prints, and the heading over the text says "What I did" (`ui.did`), not "What I
+  built". A test lists the entries that carry it.
 - Prose contains **no figures** — every number comes from `data/` so it cannot drift.
 - **No em dashes** (`—`) anywhere a reader or a crawler looks: prose, titles, alt text,
   JSON-LD, llms files. Use a comma, colon, full stop or words ("2025 to 2026").

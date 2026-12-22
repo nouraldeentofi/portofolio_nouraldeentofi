@@ -584,7 +584,7 @@ export function aboutSkills(db, lang) {
     <ul class="proof proof--inline">
       <li class="proof__item">
         <span class="proof__value" data-count>${g.items.length}</span>
-        <span class="proof__label">${e(c.about.skillsCountLabel)}</span>
+        <span class="proof__label">${e(g.items.length > 10 ? c.about.skillsCountLabel : c.about.skillsCountLabelFew)}</span>
       </li>
     </ul>
   </aside>
@@ -1455,7 +1455,7 @@ export function projectBody(db, lang, p) {
       <h2 class="detail__title">${e(c.ui.problem)}</h2>
       <p class="detail__text">${prose(db, p.problem[lang], lang)}</p>${p.context ? `
       <p class="detail__text"><em>${prose(db, p.context[lang], lang)}</em></p>` : ''}
-      <h2 class="detail__title">${e(c.ui.built)}</h2>
+      <h2 class="detail__title">${e(p.credit === 'contributor' ? c.ui.did : c.ui.built)}</h2>
       <p class="detail__text">${prose(db, p.built[lang], lang)}</p>
       <h2 class="detail__title">${e(c.ui.role)}</h2>
       <p class="detail__text">${prose(db, p.role[lang], lang)}</p>

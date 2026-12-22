@@ -98,6 +98,7 @@
     "role": "My role",
     "problem": "The problem",
     "built": "What I built",
+    "did": "What I did",
     "credentialId": "Credential ID",
     "emailMe": "Email me",
     "whatsappMe": "Message me on WhatsApp",
@@ -149,7 +150,7 @@
         "id": "websites",
         "title": "Websites for professionals and businesses",
         "body": "A site designed around you or your business, in Arabic, English or both, and fast on phones. For a shop or a restaurant: what you offer in photos, your place on the map, and ordering or booking through WhatsApp.",
-        "example": "One example: on the site of Al-Reem Grilled Lamb in Al Khobar, each order arrives ready on the shop's WhatsApp.",
+        "example": "One example: on the site of Al-Reem Grilled Lamb in Al Khobar, an order arrives ready on the shop's WhatsApp.",
         "next": "Send me your LinkedIn profile, your company's current site or your shop's Google Maps listing, and I will tell you what I would build.",
         "prices": "Prices are listed on the websites page.",
         "cta": "See the websites"
@@ -161,7 +162,7 @@
         "example": "One example: at DFS, a safety-equipment company, I built the frontend of the CRM and quotation platform, and it replaced spreadsheets and hand-made quotes in every department.",
         "next": "I agree the data contract with the backend first, so both sides build in parallel.",
         "tools": "Built with React, TypeScript and Next.js.",
-        "cta": "See my experience"
+        "cta": "See the projects"
       }
     ],
     "proofLabel": "In numbers",
@@ -209,6 +210,7 @@
     ],
     "skillsTitle": "Skills",
     "skillsCountLabel": "tools & practices",
+    "skillsCountLabelFew": "tools & practices",
     "personalTitle": "Off the clock",
     "interests": [
       "Anime",
@@ -278,7 +280,7 @@
     "ctaBody": "The CV has all of this in one file, and the contact page lists the role and the places I am open to."
   },
   "projects": {
-    "title": "AI products and web apps I built",
+    "title": "AI products and web apps I have worked on",
     "lead": "Products, tools and platforms I designed, built, or shipped end to end, from an Arabic-first SaaS to free tools that run in the browser and a mobile app for jewellery stores.",
     "groups": {
       "ai": "AI products",
@@ -355,7 +357,7 @@
       "One detail matters more than the branch itself: always keep a fallback. If text extraction returns empty (because the PDF is really just a scanned image), the file has to go back to the vision branch. Without that, the cheap path silently produces nothing."
     ],
     "systemsTitle": "Systems",
-    "systemsLead": "Each of these is several workflows working as one, shown as the system, not as a pile of parts.",
+    "systemsLead": "Each of these is shown as one system, however many workflows run inside it.",
     "buildsTitle": "Smaller builds",
     "buildsLead": "Single-purpose workflows, each one solving a whole job from start to finish.",
     "audiences": {
@@ -594,7 +596,7 @@
           "I set up Google Search Console, Google Analytics and Bing Webmaster Tools, and complete your Google Maps listing.",
           "I hand over a written report of what was done."
         ],
-        "workLead": "A client site where I did this work, with its figures, and this site, which is built the same way.",
+        "workLead": "A client site where I did this work, with its figures, and this site, which is built the same way. The owner of the first one found me because ChatGPT recommended me.",
         "example": {
           "title": "This website",
           "body": "Every page is finished HTML with its own title and description, in Arabic and English. The site publishes llms.txt files and a machine-readable profile that AI assistants read."

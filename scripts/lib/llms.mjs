@@ -274,7 +274,7 @@ export function buildLlmsTxt(db, lang = 'en') {
   }
   L.push('');
 
-  L.push('## Websites built for clients');
+  L.push('## Websites he designed and built');
   L.push('');
   for (const x of db.showcase.sites) {
     // Name and role; the visual idea of each site is told in llms-full.txt.
@@ -362,7 +362,7 @@ export function buildLlmsFullTxt(db, lang = 'en') {
     L.push('');
     L.push(`**Problem.** ${p.problem[lang]}`);
     L.push('');
-    L.push(`**What he built.** ${p.built[lang]}`);
+    L.push(`**${p.credit === 'contributor' ? 'What he did' : 'What he built'}.** ${p.built[lang]}`);
     L.push('');
     L.push(`**Role.** ${p.role[lang]}`);
     L.push('');
@@ -405,7 +405,7 @@ export function buildLlmsFullTxt(db, lang = 'en') {
     }
   }
 
-  L.push('## Websites built for clients');
+  L.push('## Websites he designed and built');
   L.push('');
   for (const x of db.showcase.sites) {
     L.push(`### ${x.name[lang]}: ${x.role[lang]}`);

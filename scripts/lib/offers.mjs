@@ -15,9 +15,9 @@
  * `services` names the page whose service pages the card links to, by their
  * names (`parent` in data/services.json): the card of automation leads to the
  * services of the automation page, the card of websites to those of the
- * websites page, and the card of frontend work, which opens the experience
- * page, to the services of the projects page, where the products that prove
- * them are. A service added to the data reaches its card with no other change.
+ * websites page, and the card of frontend work to those of the projects page,
+ * which holds the products that prove them. A service added to the data
+ * reaches its card with no other change.
  *
  * `serviceType` is the plain category schema.org asks for next to the name.
  * It is not copy, but it may only use words the card itself shows: structured
@@ -36,7 +36,7 @@ export const OFFERS = {
     serviceType: { en: 'Websites for professionals and businesses', ar: 'مواقع للأفراد والشركات والمحلات' },
   },
   frontend: {
-    page: 'work',
+    page: 'projects',
     services: 'projects',
     serviceType: { en: 'Frontend development', ar: 'تطوير الواجهات الأمامية' },
   },

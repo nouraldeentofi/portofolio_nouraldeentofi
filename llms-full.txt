@@ -37,8 +37,8 @@ Part of the job is coordination. I gather requirements directly from clients, de
 ## What he offers
 
 - [AI automation for repetitive work](https://nouraldeentofi.com/en/automation): Systems that take over what a team repeats by hand: reading invoices, screening CVs, replying to customers, and taking bookings and running daily admin through WhatsApp and Telegram bots. One example: for a chess club in Dammam, the system I built reads every bank-transfer receipt, so registrations are confirmed without anyone opening one by hand. We start from real samples of your work, and a person approves anything sensitive. Built with n8n and large language models.
-- [Websites for professionals and businesses](https://nouraldeentofi.com/en/showcase): A site designed around you or your business, in Arabic, English or both, and fast on phones. For a shop or a restaurant: what you offer in photos, your place on the map, and ordering or booking through WhatsApp. One example: on the site of Al-Reem Grilled Lamb in Al Khobar, each order arrives ready on the shop's WhatsApp. Send me your LinkedIn profile, your company's current site or your shop's Google Maps listing, and I will tell you what I would build.
-- [Frontend development for products and internal systems](https://nouraldeentofi.com/en/work): Web apps and internal tools in Arabic and English, with full right-to-left support. One example: at DFS, a safety-equipment company, I built the frontend of the CRM and quotation platform, and it replaced spreadsheets and hand-made quotes in every department. I agree the data contract with the backend first, so both sides build in parallel. Built with React, TypeScript and Next.js.
+- [Websites for professionals and businesses](https://nouraldeentofi.com/en/showcase): A site designed around you or your business, in Arabic, English or both, and fast on phones. For a shop or a restaurant: what you offer in photos, your place on the map, and ordering or booking through WhatsApp. One example: on the site of Al-Reem Grilled Lamb in Al Khobar, an order arrives ready on the shop's WhatsApp. Send me your LinkedIn profile, your company's current site or your shop's Google Maps listing, and I will tell you what I would build.
+- [Frontend development for products and internal systems](https://nouraldeentofi.com/en/projects): Web apps and internal tools in Arabic and English, with full right-to-left support. One example: at DFS, a safety-equipment company, I built the frontend of the CRM and quotation platform, and it replaced spreadsheets and hand-made quotes in every department. I agree the data contract with the backend first, so both sides build in parallel. Built with React, TypeScript and Next.js.
 
 ### n8n and AI automation for businesses
 
@@ -79,7 +79,7 @@ Everything in the first option, and:
 - Your site linked to your listing on Google Maps.
 - Google Search Console, so you can follow how the site appears in search.
 - Google Analytics, so you know who visits it.
-- Files that AI assistants such as ChatGPT read, so people who ask about you find you.
+- Files that AI assistants such as ChatGPT read, so they have your facts when someone asks about you.
 
 **Where I work.** I meet clients in person in Al Khobar, Dammam and Dhahran. For clients elsewhere in Saudi Arabia and abroad, the whole project runs remotely.
 
@@ -137,7 +137,7 @@ You do. The domain and the hosting are in your own name and your own accounts, a
 **How it is priced**
 
 - **Website: 1,500 SAR.** Designed around you or your business, not a template with your name on it. Arabic, English or both, each reading in its own direction. Fast on phones, where most of your visitors are. For shops and restaurants: what you sell or serve shown in photos, the location on the map, and ordering or booking through WhatsApp.
-- **The same website, set up for Google and for AI assistants: 2,500 SAR.** Everything in the first option, and: Your site linked to your listing on Google Maps. Google Search Console, so you can follow how the site appears in search. Google Analytics, so you know who visits it. Files that AI assistants such as ChatGPT read, so people who ask about you find you.
+- **The same website, set up for Google and for AI assistants: 2,500 SAR.** Everything in the first option, and: Your site linked to your listing on Google Maps. Google Search Console, so you can follow how the site appears in search. Google Analytics, so you know who visits it. Files that AI assistants such as ChatGPT read, so they have your facts when someone asks about you.
 
 ### Freelance frontend developer in Saudi Arabia: React, TypeScript, Next.js, with AI features
 
@@ -313,7 +313,7 @@ Yes. I meet clients in person in Al Khobar, Dammam and Dhahran; with a restauran
 **How it is priced**
 
 - **Website: 1,500 SAR.** Designed around you or your business, not a template with your name on it. Arabic, English or both, each reading in its own direction. Fast on phones, where most of your visitors are. For shops and restaurants: what you sell or serve shown in photos, the location on the map, and ordering or booking through WhatsApp.
-- **The same website, set up for Google and for AI assistants: 2,500 SAR.** Everything in the first option, and: Your site linked to your listing on Google Maps. Google Search Console, so you can follow how the site appears in search. Google Analytics, so you know who visits it. Files that AI assistants such as ChatGPT read, so people who ask about you find you.
+- **The same website, set up for Google and for AI assistants: 2,500 SAR.** Everything in the first option, and: Your site linked to your listing on Google Maps. Google Search Console, so you can follow how the site appears in search. Google Analytics, so you know who visits it. Files that AI assistants such as ChatGPT read, so they have your facts when someone asks about you.
 
 ### Search and AI Visibility: a Website Google and ChatGPT Can Read
 
@@ -341,7 +341,7 @@ Nobody can promise a place in Google's results or a recommendation from an AI as
 
 **Work behind it**
 
-A client site where I did this work, with its figures, and this site, which is built the same way.
+A client site where I did this work, with its figures, and this site, which is built the same way. The owner of the first one found me because ChatGPT recommended me.
 
 - [Circle](https://nouraldeentofi.com/en/projects/circle) (Client website · Search and AI visibility): Search and AI visibility, from audit to handover. 16 pages in Google's index, up from four before the work · 20 pages delivered as finished HTML, each with its own title and description · 1 MB of images on the home page, down from eight
 - **This website.** Every page is finished HTML with its own title and description, in Arabic and English. The site publishes llms.txt files and a machine-readable profile that AI assistants read.
@@ -394,7 +394,7 @@ An automation nobody trusts gets bypassed. A dashboard nobody understands gets e
 
 **Problem.** Circle is a combat, fitness and recovery club in Al Khobar, with Circle Generations programmes for children. To a visitor its website was complete, but its pages reached search engines without their text, because the content appeared only after JavaScript ran. Every page carried the same title and description, the Arabic pages were described in English, and there was no sitemap and no structured data. An AI assistant asked about the club had nothing to read.
 
-**What he built.** I audited the club's site, planned the fixes in phases and shipped each phase to the live site. I rebuilt what a search engine and an AI assistant receive, working inside the club's own project on Replit, where the site is built and hosted. Every page, in Arabic and English, is now built ahead of time as finished HTML, with its own title, description, canonical address and language links, and a sitemap lists them all. Structured data states the club's address, phone, opening hours and programme prices, read from the same source as the page, so the two cannot disagree. Two files, llms.txt and llms-full.txt, give AI assistants the club's facts and its frequently asked questions, and robots.txt lets their crawlers in. The images on the home page and the opening video became several times lighter. Analytics and the advertising pixel now load only after a visitor agrees. Outside the code, I submitted the sitemap to Google Search Console and Bing Webmaster Tools, linked Google Analytics to Search Console, and completed the club's Google Maps listing: categories, services, hours and links. Automated tests guard the work, so a later edit cannot undo it unnoticed. I handed over a written report and a guide, so the club can change a price or add a question without me.
+**What he did.** I audited the club's site, planned the fixes in phases and shipped each phase to the live site. I rebuilt what a search engine and an AI assistant receive, working inside the club's own project on Replit, where the site is built and hosted. Every page, in Arabic and English, is now built ahead of time as finished HTML, with its own title, description, canonical address and language links, and a sitemap lists them all. Structured data states the club's address, phone, opening hours and programme prices, read from the same source as the page, so the two cannot disagree. Two files, llms.txt and llms-full.txt, give AI assistants the club's facts and its frequently asked questions, and robots.txt lets their crawlers in. The images on the home page and the opening video became several times lighter. Analytics and the advertising pixel now load only after a visitor agrees. Outside the code, I submitted the sitemap to Google Search Console and Bing Webmaster Tools, linked Google Analytics to Search Console, and completed the club's Google Maps listing: categories, services, hours and links. Automated tests guard the work, so a later edit cannot undo it unnoticed. I handed over a written report and a guide, so the club can change a price or add a question without me.
 
 **Role.** Search and AI visibility, from audit to handover
 
@@ -556,7 +556,7 @@ An automation nobody trusts gets bypassed. A dashboard nobody understands gets e
 
 **Problem.** Jewellery retailers track inventory, staff, and sales on paper, in a market where the exchange rate moves daily.
 
-**What he built.** I coordinated delivery end to end: requirements with the client, scope and acceptance criteria, user stories on Trello, and follow-up across frontend, backend, and UI/UX through to publication. Features include inventory, employee management, barcode scanning, USD/SYP exchange rates, sales logging, and TXT export.
+**What he did.** I coordinated delivery end to end: requirements with the client, scope and acceptance criteria, user stories on Trello, and follow-up across frontend, backend, and UI/UX through to publication. Features include inventory, employee management, barcode scanning, USD/SYP exchange rates, sales logging, and TXT export.
 
 **Role.** Project coordinator
 
@@ -896,7 +896,7 @@ Incoming CRM leads arrive scattered (duplicates, malformed emails, missing field
 
 **Outcome.** Designed to plug straight into a CRM, turning hours of manual triage into a summary line.
 
-## Websites built for clients
+## Websites he designed and built
 
 ### Aya Rady: Personal branding strategist for experts and consultants
 
