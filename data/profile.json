@@ -79,7 +79,7 @@
     "_note": "Google Analytics for nouraldeentofi.com, on the nourtofi42@gmail.com account. `tag` is the Google tag the pages load, exactly as Analytics gives it under Admin, Data streams, View tag instructions. `measurementId` is the web stream it reports to, kept for reference."
   },
   "_ogImageNote": "The 1200×630 share card, emitted as og:image / twitter:image so links unfurl with a real preview. Wider than the portrait and captioned, so it stays the share image rather than the photo. Made by `npm run og` from scripts/og/og.html, with its words taken from this file: never edit the PNG, and keep its name.",
-  "updated": "2026-12-09",
+  "updated": "2026-12-22",
   "_updatedNote": "The day the facts of his identity last changed: name, title, links, portrait, location. Set by hand, and only when one of those changes. It is the dateModified of the ProfilePage on the home page, so it must not move just because the site was rebuilt.",
   "privacyUpdated": "2026-12-15",
   "_privacyUpdatedNote": "The day the privacy page (/privacy, /en/privacy) last changed what it says: what the site collects, who processes it, what stays in the browser and the choices a visitor has. Set by hand when one of those changes, never because of a rebuild. The page prints it under its heading.",
@@ -135,19 +135,92 @@
       "url": "https://www.instagram.com/nouraldeentofi/"
     },
     {
+      "platform": "TikTok",
+      "url": "https://www.tiktok.com/@nouraldeentofi"
+    },
+    {
+      "platform": "Facebook",
+      "url": "https://www.facebook.com/nour.aldeen.tofi/"
+    },
+    {
       "platform": "X",
       "url": "https://x.com/nouraldeentofi"
     },
     {
-      "platform": "TikTok",
-      "url": "https://www.tiktok.com/@nouraldeen.tofi"
+      "platform": "Threads",
+      "url": "https://www.threads.com/@nouraldeentofi"
+    },
+    {
+      "platform": "n8n Community",
+      "url": "https://community.n8n.io/u/Nour_Aldeen_Tofi"
+    },
+    {
+      "platform": "Reddit",
+      "url": "https://www.reddit.com/user/nouraldeentofi/"
     },
     {
       "platform": "Codeforces",
       "url": "https://codeforces.com/profile/nour.tofi.it",
       "note": "Corroborates the ICPC/ACPC award and George Drouj's recommendation about competitive programming."
+    },
+    {
+      "platform": "Mostaql",
+      "label": {
+        "en": "Mostaql",
+        "ar": "مستقل"
+      },
+      "url": "https://mostaql.com/u/nouraldeentofi",
+      "group": "freelance"
+    },
+    {
+      "platform": "Khamsat",
+      "label": {
+        "en": "Khamsat",
+        "ar": "خمسات"
+      },
+      "url": "https://khamsat.com/user/nouraldeentofi",
+      "group": "freelance"
+    },
+    {
+      "platform": "Kafiil",
+      "label": {
+        "en": "Kafiil",
+        "ar": "كفيل"
+      },
+      "url": "https://kafiil.com/u/nouraldeentofi",
+      "group": "freelance"
+    },
+    {
+      "platform": "Nafezly",
+      "label": {
+        "en": "Nafezly",
+        "ar": "نفذلي"
+      },
+      "url": "https://nafezly.com/u/nouraldeentofi",
+      "group": "freelance"
+    },
+    {
+      "platform": "Upwork",
+      "url": "https://www.upwork.com/freelancers/~01c809bb7d52f81a4e",
+      "group": "freelance"
+    },
+    {
+      "platform": "Fiverr",
+      "url": "https://www.fiverr.com/nouraldeentofi",
+      "group": "freelance"
+    },
+    {
+      "platform": "Freelancer",
+      "url": "https://www.freelancer.com/u/nouraldeentofi",
+      "group": "freelance"
+    },
+    {
+      "platform": "Contra",
+      "url": "https://contra.com/nour_aldeen_tofi_zq2uy0dh",
+      "group": "freelance"
     }
   ],
+  "_sameAsNote": "Every account that is his. `group: \"freelance\"` puts one under the freelance platforms on the contact page; `label` is the name the platform itself uses in each language, for the page only.",
   "availability": {
     "openToWork": true,
     "roles": {

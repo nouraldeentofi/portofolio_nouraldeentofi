@@ -551,6 +551,9 @@
   grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
 }
 
+/* the heading of the second list, the freelance platforms */
+.linklist__title { margin-block: var(--space-6) var(--space-4); }
+
 /* Two lines, not one: the platform name owns the first line, the address
    the second. A long URL can no longer crowd the label off the row. */
 .linklist a {

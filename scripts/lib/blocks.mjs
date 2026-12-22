@@ -1739,6 +1739,11 @@ export function contactLinks(db, lang) {
   const phone = phoneDisplay(profile.phone);
   const email = { platform: c.contact.emailLabel, url: `mailto:${profile.email}`, value: profile.email };
   const whatsapp = { platform: c.contact.whatsappLabel, url: whatsappHref(db, lang), value: phone };
+  // Unresolved links are skipped entirely — never rendered as dead anchors.
+  // `contactChannel: false` marks a link that belongs in the identity graph
+  // but is not a way to reach him (a product page, say).
+  const profiles = profile.sameAs.filter((s) => s.url && s.contactChannel !== false);
+  const rowsOf = (list) => list.map((s) => ({ platform: s.label?.[lang] ?? s.platform, url: s.url, value: s.url.replace(/^https?:\/\//, '') }));
   const rows = [
     // The three that are words, in the language of the page: the direct ways
     // to reach him, with WhatsApp first where its readers write there first
@@ -1746,14 +1751,17 @@ export function contactLinks(db, lang) {
     // profiles are on, the same in both languages.
     ...(whatsappFirst(lang) ? [whatsapp, email] : [email, whatsapp]),
     { platform: c.contact.phoneLabel, url: `tel:${profile.phone}`, value: phone },
-    // Unresolved links are skipped entirely — never rendered as dead anchors.
-    // `contactChannel: false` marks a link that belongs in the identity graph
-    // but is not a way to reach him (a product page, say).
-    ...profile.sameAs
-      .filter((s) => s.url && s.contactChannel !== false)
-      .map((s) => ({ platform: s.platform, url: s.url, value: s.url.replace(/^https?:\/\//, '') })),
+    ...rowsOf(profiles.filter((s) => !s.group)),
   ];
 
+  // The marketplaces come last, under a heading of their own: a buyer who
+  // already has an account on one of them can order there.
+  return `${linkGrid(rows, c)}
+<h3 class="card__title linklist__title">${e(c.contact.freelanceTitle)}</h3>
+${linkGrid(rowsOf(profiles.filter((s) => s.group === 'freelance')), c)}`;
+}
+
+function linkGrid(rows, c) {
   return `<ul class="linklist linklist--grid">
 ${rows
   .map(
