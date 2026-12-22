@@ -422,6 +422,30 @@ export function serviceProofs(db, d) {
 }
 
 /**
+ * The services a detail page leads to, so a reader who wants what he is
+ * looking at lands on the page that sells it: each service that names the
+ * entry among its proofs, and for a client site also the one that sells its
+ * kind of site (`segment` in data/services.json, a segment of the websites
+ * page). An entry no service stands for leads to none.
+ */
+export const servicesFor = (db, d) =>
+  servicePages(db).filter(
+    ({ entry }) => entry.proofs.some((p) => p.kind === d.kind && p.id === d.id) || (d.kind === 'site' && entry.segment === d.entry.segment),
+  );
+
+/**
+ * The client site a service page shows working before anything else: the
+ * first of its proofs, when that is a site. An owner who is offered a
+ * website tries one on the phone in his hand, and the cards of the work are
+ * most of the page further down. A service whose first proof is a project or
+ * a system has none.
+ */
+export function serviceDemo(db, d) {
+  const [first] = serviceProofs(db, d);
+  return first.kind === 'site' && first.entry.url ? first.entry : undefined;
+}
+
+/**
  * The title of a service page: its heading, the phrase a buyer types, signed
  * with his name only while the whole title still fits (`TITLE_ROOM`), as a
  * detail title is. What a result cuts is the end, and the end must not be

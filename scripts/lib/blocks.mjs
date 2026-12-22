@@ -31,6 +31,7 @@ import {
   relatedSites,
   engineNeighbours,
   servicesOf as servicePagesOf,
+  servicesFor,
   serviceProofs,
 } from './details.mjs';
 
@@ -329,13 +330,14 @@ export function homeOffers(db, lang) {
     .join('\n');
 }
 
+/* Service pages as links, each by its name, in the order of the data. */
+const serviceAnchors = (pages, lang) => pages.map((d) => ` <a href="${href(d.page, lang)}">${e(detailName(d, lang))}</a>`).join('');
+
 /* The service pages of an offer's kind of work, as a row inside its card; nothing when it has none. */
 function offerServiceLinks(db, o, lang) {
   const pages = servicePagesOf(db, o.services);
   if (!pages.length) return '';
-  return `\n  <p class="service-links service-links--card"><span>${e(db.copy[lang].services.linksLabel)}</span>${pages
-    .map((d) => ` <a href="${href(d.page, lang)}">${e(detailName(d, lang))}</a>`)
-    .join('')}</p>`;
+  return `\n  <p class="service-links service-links--card"><span>${e(db.copy[lang].services.linksLabel)}</span>${serviceAnchors(pages, lang)}</p>`;
 }
 
 /**
@@ -1696,26 +1698,38 @@ ${[...lines.map(e), ...link].map((line) => `        <p>${line}</p>`).join('\n')}
 export function serviceLinks(db, parent, lang) {
   const pages = servicePagesOf(db, parent);
   if (!pages.length) return '';
-  return `      <p class="service-links" data-reveal><span>${e(db.copy[lang].services.linksLabel)}</span>${pages
-    .map((d) => ` <a href="${href(d.page, lang)}">${e(detailName(d, lang))}</a>`)
-    .join('')}</p>`;
+  return `      <p class="service-links" data-reveal><span>${e(db.copy[lang].services.linksLabel)}</span>${serviceAnchors(pages, lang)}</p>`;
+}
+
+/**
+ * The same row the other way round: from the page of a project, a system or
+ * a client site to the service that offers work like it (`servicesFor` in
+ * details.mjs), under the question a reader who likes it asks. Nothing when
+ * no service stands for the entry.
+ */
+export function detailServices(db, lang, d) {
+  const pages = servicesFor(db, d);
+  if (!pages.length) return '';
+  return `      <p class="service-links" data-reveal><span>${e(db.copy[lang].detail.wantOne)}</span>${serviceAnchors(pages, lang)}</p>`;
 }
 
 /* --------------------------------------------------------------- contact */
 
 /**
  * The address of a WhatsApp chat with him, with the first line of the
- * message written in the language of the page (see contact.mjs).
+ * message written in the language of the page (see contact.mjs). A service
+ * page passes a first line of its own, which names the service, so the
+ * message a buyer sends says what it is about.
  */
-export const whatsappHref = (db, lang) => whatsappUrl(db.profile, db.copy[lang].contact.whatsappText);
+export const whatsappHref = (db, lang, text = db.copy[lang].contact.whatsappText) => whatsappUrl(db.profile, text);
 
 /**
  * The button that opens that chat. `cls` is the weight the place asks for:
  * the primary button where WhatsApp comes first, a quiet one beside email.
  */
-export function whatsappButton(db, lang, cls = 'btn') {
+export function whatsappButton(db, lang, cls = 'btn', text = undefined) {
   const c = db.copy[lang];
-  const url = whatsappHref(db, lang);
+  const url = whatsappHref(db, lang, text);
   return `<a class="${cls}" href="${e(url)}"${extAttrs(url)}>${e(c.ui.whatsappMe)}${newTabHint(c.ui.opensInNewTab)}</a>`;
 }
 

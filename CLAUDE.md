@@ -58,7 +58,7 @@ Every fact appears in `data/` exactly once:
 | `data/projects.json` | Products and applications; `headline` is the search line of its page, `workflow` names the n8n workflow that is its engine, `showcase` names a segment of the websites page (`people`, `companies` or `shops`) to show the project there as well, as the first card of the page and under that segment in the filter, as a card that leads to its project page (Circle today). The filter of that page counts it with the other cards, but it adds no site: `db.showcase.sites` stays eighteen, and so does every figure and every list of sites he built |
 | `data/workflows.json` | n8n automation systems: status, audience, curated flow, canvas screenshot, `headline` |
 | `data/showcase.json` | Client websites (with the owner's permission), the design lab, and the prices of a website: each plan's label, amount and what it `includes` (both languages, line for line), printed together as one plan on the websites page, so a price is never read without what it buys. Each site has a page, `/showcase/<id>`, titled `<name>: <role>`; a `headline` is a shorter form of the role for that title only, given only where it would run past seventy characters (the page prints the role in full) |
-| `data/services.json` | One page per service, `/services/<id>`, in the order they are printed, newest first: the page it belongs to (`parent`: `automation`, `showcase` or `projects`, which links to it and closes it with its own call to action), the work behind it (`proofs`, each a `{ kind, id }` of a project, system or site page), and how it is priced (`pricing`: `automation` prints the automation page's sentence, `plans` the website plans, `link` its own sentences and the way to the prices, `words` its own sentences alone). Its words are copy, `services.pages.<id>`, with an optional `title` (both languages) where the heading is not the title |
+| `data/services.json` | One page per service, `/services/<id>`, in the order they are printed, newest first: the page it belongs to (`parent`: `automation`, `showcase` or `projects`, which links to it, and whose call to action closes it when it has no closing words of its own), the work behind it (`proofs`, each a `{ kind, id }` of a project, system or site page), how it is priced (`pricing`: `automation` prints the automation page's sentence, `plans` the website plans, `link` its own sentences and the way to the prices, `words` its own sentences alone), and, for a service that sells a kind of client site, its `segment` (`people` or `shops` today). Its words are copy, `services.pages.<id>`: `whatsappText` is the first line of the message its two WhatsApp buttons open, and ends in a space where the reader goes on typing; `title` (where the heading is not the title), `ctaTitle` and `ctaBody` are optional, in both languages or in neither |
 | `data/hosting.json` | Which repository and branch each site on the domain is copied from, whether search engines may list it (`index`), and the hosts the portfolio used to live on |
 | `data/credentials.json` | Certifications, education, awards |
 | `data/testimonials.json` | Recommendations |
@@ -136,8 +136,14 @@ These are not style preferences — `npm test` and `npm run validate` fail on th
   languages: the whole title as printed, at most eighty characters, with his name only
   where it still fits; the heading stays the page's name everywhere else. In order: the hero (the trail
   home, parent page, service; the line the home page opens with; the heading; the lead; the
-  two contact buttons), what you get, how it goes, the work behind it, the questions, how it
-  is priced, and the parent page's closing block. Every card under "the work behind it" is a
+  two contact buttons; and, when its first proof is a client site, a link to that site
+  working, `serviceDemo`), what you get, how it goes, the work behind it, the questions, how
+  it is priced, and a closing block in the service's own words, which ask for what that
+  service starts from (its `ctaTitle` and `ctaBody`, else the parent page's). Both WhatsApp
+  buttons of the page open the chat with a first line that names the service. The way back
+  is a row at the end of the entry's own story: the page of a proof, and the page of every
+  client site of the service's `segment`, leads to the service (`servicesFor`), under "Want
+  something like this?". Every card under "the work behind it" is a
   page of this site named in `proofs` and prints that entry's own name and status, kind and
   trigger (a system), segment and role (a site) or role and figures (a project): a system
   that is built and tested never reads as one running for a client, and one on Telegram

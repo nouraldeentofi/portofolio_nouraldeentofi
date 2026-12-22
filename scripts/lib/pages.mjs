@@ -21,6 +21,7 @@ import {
   engineOf,
   productStatus,
   servicePages,
+  serviceDemo,
   serviceTitle,
   serviceDescription,
 } from './details.mjs';
@@ -341,6 +342,9 @@ ${body}
  * `noteLink` is where that sentence leads, a plain text link right after
  * it: on the home page the experience page, which holds the CV. Both buttons
  * there are ways to write to him, and a text link does not compete with them.
+ * A service page that sells websites uses the same line for a client's site a
+ * reader can try. A link that leaves the page carries `attrs` and `hint` with
+ * it, as every external link on the site does.
  * `stack` is the quiet last line of the home hero: the names of the tools,
  * one left-to-right run in either language, for the reader who looks for them.
  *
@@ -349,7 +353,7 @@ ${body}
  * status, kind and year under the headline.
  */
 function heroBlock({ crumbs = null, eyebrow = null, heading, headingClass = '', altName = null, headline = null, facts = null, lead = null, intro = null, note = null, noteAfter = false, noteLink = null, actions = null, stack = null }) {
-  const noteTo = noteLink ? ` <a href="${noteLink.href}">${e(noteLink.label)}</a>` : '';
+  const noteTo = noteLink ? ` <a href="${e(noteLink.href)}"${noteLink.attrs ?? ''}>${e(noteLink.label)}${noteLink.hint ?? ''}</a>` : '';
   const noteLine = note ? `      <p class="hero__note${noteAfter ? ' hero__note--after' : ''}">${e(note)}${noteTo}</p>\n` : '';
   return `  <section class="hero">
     <div class="container">
@@ -387,13 +391,14 @@ const availableNow = (db) => Boolean(db.profile.availability.openToWork);
  * language (`whatsappFirst` in contact.mjs): WhatsApp on the Arabic pages,
  * the contact page on the English ones. The pair is the same in the hero of
  * the home, automation and showcase pages and in the closing block of every
- * page, so the next step never changes its words.
+ * page, so the next step never changes its words. `text` is the first line of
+ * the WhatsApp message, where a page has one of its own (a service page).
  */
-function contactActions(db, lang) {
+function contactActions(db, lang, text) {
   const c = db.copy[lang];
   const first = whatsappFirst(lang);
   const toContact = `<a class="btn${first ? ' btn--ghost' : ''}" href="${rel('contact', lang)}">${e(c.home.ctaButton)}</a>`;
-  const toWhatsapp = B.whatsappButton(db, lang, first ? 'btn' : 'btn btn--ghost');
+  const toWhatsapp = B.whatsappButton(db, lang, first ? 'btn' : 'btn btn--ghost', text);
   return (first ? [toWhatsapp, toContact] : [toContact, toWhatsapp]).map((a) => `        ${a}`).join('\n');
 }
 
@@ -754,8 +759,9 @@ ${B.privacyBody(db, lang)}
  * built and his role, and the workflow behind it when it names one; a system
  * shows what it handles, how it works, the real canvas and the outcome; a
  * site shows its screenshots, the idea, the highlights and the tags, with the
- * button to the live site in the hero. All end with their neighbours and the
- * same call to action as their list page.
+ * button to the live site in the hero. An entry a service stands on leads to
+ * that service right after its own story. All end with their neighbours and
+ * the same call to action as their list page.
  */
 function detailPage(db, lang, d) {
   const c = db.copy[lang];
@@ -780,9 +786,10 @@ function detailPage(db, lang, d) {
     actions,
   });
 
+  const wantOne = B.detailServices(db, lang, d);
   const body = `  <section class="section" id="overview">
     <div class="container">
-${project ? B.projectBody(db, lang, x) : site ? B.siteBody(db, lang, x) : B.systemBody(db, lang, x)}
+${project ? B.projectBody(db, lang, x) : site ? B.siteBody(db, lang, x) : B.systemBody(db, lang, x)}${wantOne ? `\n${wantOne}` : ''}
     </div>
   </section>`;
 
@@ -839,9 +846,16 @@ export function buildDetailPages(db, lang) {
  * detail page is: the trail back through the page it belongs to, the
  * service named in the words a buyer uses as the heading, its lead and the
  * two ways to write to him. Then what a client gets, how it goes, the work
- * on this site behind it, the questions, how it is priced, and the closing
- * block of the page it belongs to. The line above the heading is the one
- * the home page opens with: where he is and in which languages he works.
+ * on this site behind it, the questions, how it is priced, and a closing
+ * block in the words of this service: what the reader needs, and what to
+ * send. A service with no words of its own there closes as the page it
+ * belongs to does. The line above the heading is the one the home page opens
+ * with: where he is and in which languages he works.
+ *
+ * Both WhatsApp buttons open the chat with a first line that names the
+ * service (`whatsappText`), so he knows what a message is about before the
+ * reader has typed a word. Under the first pair, a service that sells
+ * websites links to one that is working (`serviceDemo` in details.mjs).
  *
  * Its markup is the trail, the service as the home page describes each
  * offer, and the questions as they are printed. Nothing states a price.
@@ -850,13 +864,18 @@ function servicePage(db, lang, d) {
   const c = db.copy[lang];
   const s = c.services;
   const t = d.text[lang];
+  const actions = contactActions(db, lang, t.whatsappText);
+  const demo = serviceDemo(db, d);
 
   const main = `${heroBlock({
     crumbs: B.detailCrumbs(db, lang, d),
     eyebrow: c.home.eyebrow,
     heading: t.name,
     lead: t.lead,
-    actions: contactActions(db, lang),
+    actions,
+    note: demo ? s.demoLabel : null,
+    noteAfter: true,
+    noteLink: demo ? { href: demo.url, label: demo.name[lang], attrs: extAttrs(demo.url), hint: newTabHint(c.ui.opensInNewTab) } : null,
   })}
 
 ${section('what-you-get', null, s.getsTitle, null, B.serviceGets(db, lang, d))}
@@ -869,7 +888,7 @@ ${section('questions', null, s.faqTitle, null, `      <div class="stack">\n${B.s
 
 ${section('pricing', null, s.pricingTitle, null, B.servicePricing(db, lang, d))}
 
-${ctaBlock(db, lang, { title: c[d.parent].ctaTitle, body: c[d.parent].ctaBody })}`;
+${ctaBlock(db, lang, { title: t.ctaTitle ?? c[d.parent].ctaTitle, body: t.ctaBody ?? c[d.parent].ctaBody, actions })}`;
 
   return shell(db, d.page, lang, main, {
     section: d.parent,

@@ -2,6 +2,7 @@
   {
     "id": "personal-website",
     "parent": "showcase",
+    "segment": "people",
     "proofs": [
       { "kind": "site", "id": "aya-rady" },
       { "kind": "site", "id": "mohammed-alhabbarah" },
@@ -35,6 +36,7 @@
   {
     "id": "restaurant-website",
     "parent": "showcase",
+    "segment": "shops",
     "proofs": [
       { "kind": "site", "id": "alreem-mashwi" },
       { "kind": "site", "id": "prestige-vip-tailor" }

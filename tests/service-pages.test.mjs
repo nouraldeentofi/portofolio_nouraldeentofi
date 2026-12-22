@@ -28,7 +28,9 @@ import {
   detailIndexable,
   servicePages,
   servicesOf,
+  servicesFor,
   serviceProofs,
+  serviceDemo,
   serviceTitle,
   serviceDescription,
 } from '../scripts/lib/details.mjs';
@@ -138,10 +140,10 @@ test('a service page opens with its name, its lead and the two ways to write to 
       // Where he is and in which languages: the line the home page opens with.
       assert.ok(hero.includes(`<p class="hero__eyebrow">${c.home.eyebrow}</p>`), `${at}: the line above the heading`);
 
-      // The same two buttons as the other pages, WhatsApp first in Arabic.
+      // The same two buttons as the other pages, WhatsApp first in Arabic, with this service's own first line.
       const buttons = [...hero.matchAll(/<a class="(btn(?: btn--ghost)?)" href="([^"]*)"/g)].map((m) => [m[1], m[2]]);
       const contact = pagePath('contact', lang);
-      const wa = whatsappUrl(db.profile, c.contact.whatsappText);
+      const wa = whatsappUrl(db.profile, t.whatsappText);
       assert.deepEqual(buttons, whatsappFirst(lang) ? [['btn', wa], ['btn btn--ghost', contact]] : [['btn', contact], ['btn btn--ghost', wa]], `${at}: the buttons`);
 
       // The trail: home, the page it belongs to, then the service, the same in the page and in the markup.
@@ -189,11 +191,112 @@ test('the parts of a service page come in one order, each saying what its copy s
       assert.equal(new Set(t.faq.map((f) => f.q)).size, t.faq.length, `${at}: a question asked twice`);
       assert.ok(sectionOf(doc, 'pricing').includes(`<h2>${c.services.pricingTitle}</h2>`), at);
 
-      // It ends as the page it belongs to does, with the same two buttons.
+      // It ends in its own words, or as the page it belongs to does, with the same two buttons as the hero.
       const last = unescape(doc.slice(doc.lastIndexOf('<section'), doc.indexOf('</main>')));
-      assert.ok(last.includes('<div class="cta">') && last.includes(`<h2>${c[d.parent].ctaTitle}</h2>`) && last.includes(`<p>${c[d.parent].ctaBody}</p>`), `${at}: the closing block`);
-      assert.ok(last.includes(`href="${pagePath('contact', lang)}"`) && last.includes(`href="${whatsappUrl(db.profile, c.contact.whatsappText)}"`), `${at}: its buttons`);
+      assert.ok(last.includes('<div class="cta">') && last.includes(`<h2>${t.ctaTitle ?? c[d.parent].ctaTitle}</h2>`) && last.includes(`<p>${t.ctaBody ?? c[d.parent].ctaBody}</p>`), `${at}: the closing block`);
+      assert.ok(last.includes(`href="${pagePath('contact', lang)}"`) && last.includes(`href="${whatsappUrl(db.profile, t.whatsappText)}"`), `${at}: its buttons`);
     }
+  }
+});
+
+/* A buyer who lands here from a search asks for one service. The page used to
+   close as its parent does, so a restaurant owner was asked for a LinkedIn
+   profile, and every message opened "I am writing from your website about",
+   whatever it was about. */
+test('a service page closes on its own service, and its WhatsApp message names it', () => {
+  const opening = { en: 'Hello Nour, I am writing from your website about ', ar: 'السلام عليكم نور، أكتب لك من موقعك بخصوص ' };
+  for (const lang of LANGS) {
+    const c = db.copy[lang];
+    assert.equal(c.contact.whatsappText, opening[lang]);
+    const lines = services.map((d) => d.text[lang].whatsappText);
+    for (const line of lines) {
+      assert.ok(line.startsWith(opening[lang]) && line.length > opening[lang].length, `${lang}: "${line}"`);
+      // It stops where the reader goes on: at a colon and one space.
+      assert.match(line, /[^\s:]: $/, `${lang}: "${line}"`);
+    }
+    assert.equal(new Set(lines).size, services.length, `${lang}: two services send the same line`);
+    // No other page sends one of them.
+    for (const page of sitePages(db).filter((x) => !x.startsWith('services/'))) {
+      const doc = unescape(html(page, lang));
+      for (const line of lines) assert.ok(!doc.includes(whatsappUrl(db.profile, line)), `${lang}/${page || 'index'}: "${line}"`);
+    }
+  }
+
+  // The words a page closes in ask for what that service starts from, as its own steps and answers do.
+  const text = (id, lang) => services.find((d) => d.id === id).text[lang];
+  assert.match(text('restaurant-website', 'en').ctaBody, /^Send me your restaurant's or shop's Google Maps listing\./);
+  assert.match(text('restaurant-website', 'ar').ctaBody, /^أرسل لي رابط مطعمك أو محلك على خرائط غوغل\./);
+  assert.match(text('restaurant-website', 'en').steps[0], /^Send me your restaurant's or shop's Google Maps listing\.$/);
+  assert.match(text('whatsapp-ai-assistant', 'en').ctaBody, /^Send me the questions your customers repeat/);
+  assert.match(text('whatsapp-ai-assistant', 'ar').ctaBody, /^أرسل لي الأسئلة التي يكرّرها عملاؤك/);
+  assert.match(text('search-and-ai-visibility', 'en').ctaBody, /^Send me the address of your website\./);
+  assert.match(text('search-and-ai-visibility', 'ar').ctaBody, /^أرسل لي رابط موقعك\./);
+  assert.match(text('personal-website', 'en').ctaBody, /^Send me the link to your LinkedIn profile/);
+  assert.match(text('personal-website', 'ar').ctaBody, /^أرسل لي رابط ملفك الشخصي على LinkedIn/);
+  for (const d of services.filter((x) => x.id !== 'personal-website')) {
+    for (const lang of LANGS) assert.ok(!/LinkedIn/.test(`${d.text[lang].ctaBody ?? ''}${d.text[lang].whatsappText}`), `${lang}: ${d.id} asks for a LinkedIn profile`);
+  }
+});
+
+/* An owner who is offered a website tries one before he reads about it, and
+   the cards of the work are most of a page further down. */
+test('a page that sells websites shows one working, under its first buttons', () => {
+  assert.deepEqual(services.filter((d) => serviceDemo(db, d)).map((d) => [d.id, serviceDemo(db, d).id]), [
+    ['personal-website', 'aya-rady'],
+    ['restaurant-website', 'alreem-mashwi'],
+  ]);
+  for (const d of services) {
+    const demo = serviceDemo(db, d);
+    for (const lang of LANGS) {
+      const at = `${lang}/${d.page}`;
+      const hero = heroOf(html(d.page, lang));
+      const c = db.copy[lang];
+      assert.equal(hero.includes('hero__note'), Boolean(demo), at);
+      if (!demo) continue;
+      const line = `<p class="hero__note hero__note--after">${c.services.demoLabel} <a href="${demo.url}" target="_blank" rel="noopener noreferrer">${demo.name[lang]}<span class="visually-hidden"> (${c.ui.opensInNewTab})</span></a></p>`;
+      assert.ok(hero.includes(line), `${at}: the way to a working site`);
+      assert.ok(hero.indexOf('hero__actions') < hero.indexOf(line), `${at}: above the buttons`);
+      // The kind of site the page sells, one of the pieces of work it names itself.
+      assert.equal(demo.segment, d.entry.segment, at);
+      assert.ok(serviceProofs(db, d).some((p) => p.entry === demo), at);
+    }
+  }
+});
+
+/* The work leads to the service, not only the service to the work: a reader
+   who lands on one restaurant's site finds the page that sells such a site. */
+test('the page of a piece of work leads to the service that offers work like it', () => {
+  const reached = new Set();
+  for (const d of detailPages(db)) {
+    const own = servicesFor(db, d);
+    for (const lang of LANGS) {
+      const at = `${lang}/${d.page}`;
+      const doc = unescape(html(d.page, lang));
+      const rows = [...doc.matchAll(/<p class="service-links" data-reveal>([\s\S]*?)<\/p>/g)].map((m) => m[1]);
+      assert.equal(rows.length, own.length ? 1 : 0, `${at}: rows`);
+      if (!own.length) continue;
+      assert.ok(rows[0].startsWith(`<span>${db.copy[lang].detail.wantOne}</span>`), at);
+      assert.deepEqual([...rows[0].matchAll(/<a href="([^"]*)">([^<]*)<\/a>/g)].map((m) => [m[1], m[2]]), own.map((s) => [pagePath(s.page, lang), s.text[lang].name]), at);
+      // Right after the entry's own story, before its neighbours and the closing block.
+      assert.ok(sectionOf(html(d.page, lang), 'overview').includes('class="service-links"'), `${at}: outside the overview`);
+    }
+    for (const s of own) reached.add(s.id);
+  }
+  assert.deepEqual([...reached].sort(), services.map((s) => s.id).sort(), 'a service no piece of work leads to');
+
+  // Every client site of a kind a service sells leads to it, named as a proof or not.
+  const of = (kind, id) => servicesFor(db, detailPages(db).find((d) => d.kind === kind && d.id === id)).map((s) => s.id);
+  for (const s of db.showcase.sites) {
+    const wanted = { people: ['personal-website'], shops: ['restaurant-website'], companies: [] }[s.segment];
+    assert.deepEqual(of('site', s.id), s.id === 'gambit-tournaments' ? ['frontend-developer'] : wanted, s.id);
+  }
+  assert.deepEqual(of('project', 'circle'), ['frontend-developer', 'search-and-ai-visibility']);
+  assert.deepEqual(of('system', 'whatsapp-booking'), ['whatsapp-ai-assistant']);
+  assert.deepEqual(of('system', 'smart-lead-finder'), []);
+  // A service that sells a kind of site proves it with sites of that kind.
+  for (const d of services.filter((x) => x.entry.segment)) {
+    assert.equal(d.parent, 'showcase', d.id);
+    for (const p of serviceProofs(db, d)) assert.equal(p.entry.segment, d.entry.segment, `${d.id}: ${p.id}`);
   }
 });
 
@@ -403,6 +506,20 @@ test('the frontend page is proved by his own work, credits the backend as the da
   for (const lang of LANGS) {
     const doc = unescape(html(d.page, lang));
     assert.ok(doc.includes(`<h2>${db.copy[lang].projects.ctaTitle}</h2>`), lang);
+  }
+});
+
+/* What an owner asks before he writes, answered the same way wherever a site is sold. */
+test('both pages that sell websites answer the price and who owns the domain, in the same words', () => {
+  for (const lang of LANGS) {
+    const faq = (id) => services.find((d) => d.id === id).text[lang].faq;
+    const personal = faq('personal-website');
+    const restaurant = faq('restaurant-website');
+    const domain = lang === 'en' ? 'Who owns the domain and the hosting?' : 'لمن يكون الدومين والاستضافة؟';
+    assert.equal(restaurant.find((f) => f.q === domain).a, personal.find((f) => f.q === domain).a, `${lang}: the domain`);
+    assert.match(restaurant[0].q, lang === 'en' ? /^How much does a restaurant or shop website cost\?$/ : /^كم تكلفة موقع المطعم أو المحل؟$/);
+    assert.equal(restaurant[0].a, personal[0].a, `${lang}: the price`);
+    assert.ok(!/\d|SAR|ريال/.test(restaurant[0].a), `${lang}: an amount typed into the copy`);
   }
 });
 
@@ -726,6 +843,11 @@ test('the loader refuses a service it cannot write whole', () => {
   assert.match(one((r) => { r[0].parent = 'contact'; }), /"parent" must be one of automation, showcase, projects/);
   assert.match(one((r, w) => { w.ar.services.pages['frontend-developer'].title = ''; }), /"title" is empty/);
   assert.match(one((r, w) => { delete w.ar.services.pages['frontend-developer'].title; }), /frontend-developer has a "title" in one language only/);
+  assert.match(one((r, w) => { delete w.en.services.pages['restaurant-website'].ctaBody; }), /restaurant-website has a "ctaBody" in one language only/);
+  assert.match(one((r, w) => { w.ar.services.pages['restaurant-website'].ctaTitle = ' '; }), /"ctaTitle" is empty: leave it out/);
+  assert.match(one((r, w) => { delete w.ar.services.pages['restaurant-website'].whatsappText; }), /"whatsappText" is missing or empty/);
+  assert.match(one((r, w) => { w.en.services.pages['restaurant-website'].whatsappText = 'Hello Nour, about a site:'; }), /"whatsappText" must end with one space/);
+  assert.match(one((r) => { r[0].segment = 'persons'; }), /"segment" must be one of people, companies, shops/);
   assert.match(one((r) => { r[0].pricing = 'free'; }), /"pricing" must be one of/);
   assert.match(one((r) => { r[0].proofs = []; }), /"proofs" must name the work/);
   assert.match(one((r) => { r[0].proofs[0].kind = 'workflow'; }), /a proof is \{ "kind"/);

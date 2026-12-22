@@ -137,17 +137,22 @@ const sentences = (x) => Array.isArray(x) && x.length > 0 && x.every(sentence);
  *
  * An entry names its page (`id`, an address and a file name), the page it
  * belongs to (`parent`), the work on this site that backs it (`proofs`, each
- * a kind of detail page and an id) and how it is priced (`pricing`). Its
+ * a kind of detail page and an id) and how it is priced (`pricing`). One that
+ * sells a kind of client site names it as `segment`, a segment of the
+ * websites page, and the page of every such site leads to it. Its
  * words are copy, `services.pages.<id>`, in both languages, list for list:
- * a name, a lead, what a client gets, the steps, the line over the work and
- * the questions with their answers. A page priced by its own sentences
- * (`link`, `words`) carries them. A page may carry a `title` of its own,
- * in both languages, when its heading is not the title it is searched by
- * (`serviceTitle` in details.mjs). Copy for a service the data does not hold
- * is a leftover.
+ * a name, a lead, what a client gets, the steps, the line over the work, the
+ * questions with their answers and the first line of the WhatsApp message a
+ * reader of the page sends. A page priced by its own sentences (`link`,
+ * `words`) carries them. Three things are its own only when it needs them,
+ * in both languages or in neither: a `title`, when its heading is not the
+ * title it is searched by (`serviceTitle` in details.mjs), and the `ctaTitle`
+ * and `ctaBody` it closes with, in place of its parent page's. Copy for a
+ * service the data does not hold is a leftover.
  */
 export function servicesProblems(services, copy) {
   if (!Array.isArray(services)) return ['services.json: expected an array'];
+  const segments = Object.keys(copy.en.showcase?.segments ?? {});
   const problems = [];
   const seen = new Set();
   for (const s of services) {
@@ -161,6 +166,7 @@ export function servicesProblems(services, copy) {
     seen.add(s.id);
     if (!SERVICE_PARENTS.includes(s.parent)) problems.push(`${at}: "parent" must be one of ${SERVICE_PARENTS.join(', ')}, the page that sells this kind of work`);
     if (!SERVICE_PRICING.includes(s.pricing)) problems.push(`${at}: "pricing" must be one of ${SERVICE_PRICING.join(', ')}`);
+    if (s.segment !== undefined && !segments.includes(s.segment)) problems.push(`${at}: "segment" must be one of ${segments.join(', ')}, the kind of client site the service sells`);
     if (!Array.isArray(s.proofs) || s.proofs.length === 0) problems.push(`${at}: "proofs" must name the work on this site that backs it`);
     for (const p of Array.isArray(s.proofs) ? s.proofs : []) {
       if (!PROOF_KINDS.includes(p?.kind) || !sentence(p?.id)) problems.push(`${at}: a proof is { "kind": ${PROOF_KINDS.map((k) => `"${k}"`).join(' | ')}, "id": "<id>" }`);
@@ -173,11 +179,14 @@ export function servicesProblems(services, copy) {
         problems.push(`${where}: missing, so the page has no words`);
         continue;
       }
-      for (const key of ['name', 'lead', 'workLead']) if (!sentence(t[key])) problems.push(`${where}: "${key}" is missing or empty`);
+      for (const key of ['name', 'lead', 'workLead', 'whatsappText']) if (!sentence(t[key])) problems.push(`${where}: "${key}" is missing or empty`);
       for (const key of ['gets', 'steps']) if (!sentences(t[key])) problems.push(`${where}: "${key}" must list at least one line`);
       if (!Array.isArray(t.faq) || t.faq.length === 0 || !t.faq.every((f) => sentence(f?.q) && sentence(f?.a))) problems.push(`${where}: "faq" must list questions, each with "q" and "a"`);
       if (['link', 'words'].includes(s.pricing) && !sentences(t.pricing)) problems.push(`${where}: a service priced by its own words carries them in "pricing"`);
       if (t.title !== undefined && !sentence(t.title)) problems.push(`${where}: "title" is empty: leave it out to title the page by its heading`);
+      for (const key of ['ctaTitle', 'ctaBody']) if (t[key] !== undefined && !sentence(t[key])) problems.push(`${where}: "${key}" is empty: leave it out to close the page as its parent page does`);
+      // The reader goes on typing where the first line stops.
+      if (sentence(t.whatsappText) && !/\S $/.test(t.whatsappText)) problems.push(`${where}: "whatsappText" must end with one space, where the reader goes on typing`);
       if (t.getsNote !== undefined && !sentence(t.getsNote)) problems.push(`${where}: "getsNote" is empty`);
       if (t.example !== undefined && !(sentence(t.example?.title) && sentence(t.example?.body))) problems.push(`${where}: "example" needs a "title" and a "body"`);
     }
@@ -185,8 +194,10 @@ export function servicesProblems(services, copy) {
       for (const key of ['gets', 'steps', 'faq', 'pricing']) {
         if ((text.en[key]?.length ?? 0) !== (text.ar[key]?.length ?? 0)) problems.push(`copy: services.pages.${s.id}.${key} has ${text.en[key]?.length ?? 0} lines in English and ${text.ar[key]?.length ?? 0} in Arabic`);
       }
-      // A title of its own is given in both languages or in neither.
-      if (('title' in text.en) !== ('title' in text.ar)) problems.push(`copy: services.pages.${s.id} has a "title" in one language only`);
+      // What is its own is given in both languages or in neither.
+      for (const key of ['title', 'ctaTitle', 'ctaBody']) {
+        if ((key in text.en) !== (key in text.ar)) problems.push(`copy: services.pages.${s.id} has a "${key}" in one language only`);
+      }
     }
   }
   for (const lang of ['en', 'ar']) {

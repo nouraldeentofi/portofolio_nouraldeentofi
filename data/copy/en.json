@@ -367,7 +367,7 @@
     },
     "diagramNote": "Every diagram is drawn from the real node graph, with names simplified and nothing sensitive in it.",
     "ctaTitle": "Have a process that should run itself?",
-    "ctaBody": "Whether it is Arabic document processing, an internal tool nobody enjoys using, or a workflow that quietly eats your team's week, send me a few real samples of it, and I will tell you what I would automate first."
+    "ctaBody": "Send me a few real samples of the work your team repeats by hand, and I will tell you what I would automate first."
   },
   "detail": {
     "shots": "{name} on desktop and phone",
@@ -377,6 +377,7 @@
     "how": "How it works",
     "howNote": "The steps are listed in the order the graph reaches them, so where the diagram splits, its branches follow one another in the list. A step that ends in a question mark is a fork: a run takes a single branch after it, as the diagram shows.",
     "diagramNote": "The diagram is drawn from the real node graph, with names simplified and nothing sensitive in it.",
+    "wantOne": "Want something like this?",
     "moreProjects": "More projects",
     "moreSystems": "More systems",
     "siteShots": "The website of {name} on desktop and phone",
@@ -386,6 +387,7 @@
   },
   "services": {
     "linksLabel": "In detail:",
+    "demoLabel": "See one working now:",
     "getsTitle": "What you get",
     "stepsTitle": "How it goes",
     "workTitle": "Work behind it",
@@ -429,7 +431,9 @@
             "q": "Who owns the domain and the hosting?",
             "a": "You do. The domain and the hosting are in your own name and your own accounts, and the code is yours after handover."
           }
-        ]
+        ],
+        "ctaBody": "Send me the link to your LinkedIn profile, and I will tell you what I would build from your experience.",
+        "whatsappText": "Hello Nour, I am writing from your website about a personal website. My LinkedIn profile: "
       },
       "frontend-developer": {
         "name": "Freelance frontend developer in Saudi Arabia: React, TypeScript, Next.js, with AI features",
@@ -467,7 +471,8 @@
         ],
         "pricing": [
           "Priced per project after a short call."
-        ]
+        ],
+        "whatsappText": "Hello Nour, I am writing from your website about a frontend or an AI feature for my product. The product is: "
       },
       "whatsapp-ai-assistant": {
         "name": "WhatsApp AI chatbot that answers your customers and books appointments, for businesses in Saudi Arabia",
@@ -520,7 +525,10 @@
             "q": "Do you only work in Al Khobar, Dammam and the Eastern Province?",
             "a": "No. I meet business owners in person in Al Khobar, Dammam and Dhahran; with businesses elsewhere in Saudi Arabia and abroad, the whole project runs remotely."
           }
-        ]
+        ],
+        "ctaTitle": "Answering the same WhatsApp questions every day?",
+        "ctaBody": "Send me the questions your customers repeat, and tell me what your business does. I will tell you what the assistant can answer and what it should hand to your staff.",
+        "whatsappText": "Hello Nour, I am writing from your website about a WhatsApp assistant for my business. My business is: "
       },
       "restaurant-website": {
         "name": "Restaurant and Shop Websites with WhatsApp Ordering in Al Khobar",
@@ -540,6 +548,10 @@
         "workLead": "From the sites I built for restaurants and shops in Al Khobar.",
         "faq": [
           {
+            "q": "How much does a restaurant or shop website cost?",
+            "a": "Both options are printed further down this page, each with its price and what it includes."
+          },
+          {
             "q": "What do I need to send?",
             "a": "Your restaurant's or shop's Google Maps listing. The site is built from what it holds: the photos, the opening hours and the location."
           },
@@ -552,10 +564,17 @@
             "a": "Yes. You see it working first, and then you decide."
           },
           {
+            "q": "Who owns the domain and the hosting?",
+            "a": "You do. The domain and the hosting are in your own name and your own accounts, and the code is yours after handover."
+          },
+          {
             "q": "Do you work with shops outside the Eastern Province?",
             "a": "Yes. I meet clients in person in Al Khobar, Dammam and Dhahran; with a restaurant or shop elsewhere in Saudi Arabia, the whole project runs remotely."
           }
-        ]
+        ],
+        "ctaTitle": "Want orders to reach you from a site of your own?",
+        "ctaBody": "Send me your restaurant's or shop's Google Maps listing. I build the site from it, and you see it working before you decide.",
+        "whatsappText": "Hello Nour, I am writing from your website about a site for my restaurant or shop. Our Google Maps link: "
       },
       "search-and-ai-visibility": {
         "name": "Search and AI Visibility: a Website Google and ChatGPT Can Read",
@@ -600,7 +619,10 @@
         ],
         "pricing": [
           "The price depends on how your site is built, so I look at it first."
-        ]
+        ],
+        "ctaTitle": "Want to know what Google and ChatGPT can read on your site?",
+        "ctaBody": "Send me the address of your website. I will look at how it is built and tell you what I would fix first.",
+        "whatsappText": "Hello Nour, I am writing from your website about making my site readable to Google and AI assistants. My website: "
       }
     }
   },
