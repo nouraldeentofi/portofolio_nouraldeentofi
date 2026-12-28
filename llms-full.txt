@@ -910,6 +910,18 @@ Incoming CRM leads arrive scattered (duplicates, malformed emails, missing field
 
 ## Websites he designed and built
 
+### Alaa Tofi: IELTS and STEP teacher, Al Khobar
+
+The tests and the school subjects are books. IELTS is always the orange one and STEP the light blue one, from the menu to the booking page. The home page opens with the two of them under a graduation cap, inside a ring marked with the IELTS score scale.
+
+- Booking from the phone in three steps, ending in a ready WhatsApp message
+- A quick English level check, with the reason for every answer
+- Set up for Google and for AI assistants: Google Search Console, Google Analytics, structured data and llms.txt files
+
+**Live.** https://alaatofi.com/
+
+**Page.** https://nouraldeentofi.com/en/showcase/alaa-tofi
+
 ### Aya Rady: Personal branding strategist for experts and consultants
 
 On arrival a search plays out: look-alike results blur away and one name rises through her three verbs, remembered, trusted, chosen. Inside-Out, her programme drawn as rings, now opens her method.
@@ -1134,7 +1146,7 @@ Live coals: the hero opens at night, then the charcoal catches. Embers and spark
 
 - Built Gambit Tournaments, the tournament platform of a chess club in Dammam, in Next.js, React, Prisma and MySQL: upcoming tournaments with live seats, guest registration in Arabic, English and Urdu, an archive of past tournaments, and an admin dashboard for tournaments, gallery and registrations.
 - Built its payment check in n8n: a vision model reads each uploaded bank-transfer receipt and first says whether it is a transfer at all, so registrations are confirmed without anyone opening a receipt by hand. The secret, contract version and image size are checked before any model call, and successful runs are not stored, because receipts carry personal data.
-- Designed and built eighteen websites for professionals, companies and shops, Gambit Tournaments among them, most of them in Arabic and English, each from its own visual idea, with bookings, orders and quote requests on WhatsApp where a business needs them and structured data that search engines and AI assistants can read.
+- Designed and built nineteen websites for professionals, companies and shops, Gambit Tournaments among them, most of them in Arabic and English, each from its own visual idea, with bookings, orders and quote requests on WhatsApp where a business needs them and structured data that search engines and AI assistants can read.
 
 ### Frontend Developer & Project Coordinator, Distinctive Frontier Co. for Safety Equipment L.L.C
 

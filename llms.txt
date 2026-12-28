@@ -62,6 +62,7 @@ I build the interface people use and the AI behind it, in Arabic and English. Sm
 - [Smart Lead Finder](https://nouraldeentofi.com/en/automation/smart-lead-finder): B2B lead generation for Saudi Arabia and Jordan
 - [Lesson Quality Evaluator](https://nouraldeentofi.com/en/automation/lesson-quality-evaluator): Lesson videos scored for teaching quality
 - [AI Email Campaigns](https://nouraldeentofi.com/en/automation/ai-email-campaign): Personal emails written by AI for every contact
+- [Alaa Tofi](https://nouraldeentofi.com/en/showcase/alaa-tofi): IELTS and STEP teacher, Al Khobar
 - [Aya Rady](https://nouraldeentofi.com/en/showcase/aya-rady): Personal branding strategist for experts and consultants
 - [Mohammed Alhabbarah](https://nouraldeentofi.com/en/showcase/mohammed-alhabbarah): Learning and capability development, Riyadh Metro
 - [Layal Joumaa](https://nouraldeentofi.com/en/showcase/layal-joumaa): CV writer, LinkedIn optimisation and personal branding
@@ -117,6 +118,7 @@ I build the interface people use and the AI behind it, in Arabic and English. Sm
 
 ## Websites he designed and built
 
+- [Alaa Tofi](https://alaatofi.com/): IELTS and STEP teacher, Al Khobar
 - [Aya Rady](https://nouraldeentofi.com/sites/aya-rady/): Personal branding strategist for experts and consultants
 - [Mohammed Alhabbarah](https://nouraldeentofi.com/sites/mohammed-alhabbarah/): Head of Learning & Capability Development, Riyadh Metro
 - [Layal Joumaa](https://nouraldeentofi.com/sites/layal-joumaa/): CV writer, LinkedIn optimisation and personal branding

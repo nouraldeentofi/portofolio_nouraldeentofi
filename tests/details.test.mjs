@@ -224,8 +224,12 @@ test('every client site has a page, and a project placed on the websites page ke
     for (const lang of LANGS) assert.ok(!files.has(pageFile(`showcase/${p.id}`, lang)), `${lang}: showcase/${p.id} was written`);
     assert.ok(details.some((d) => d.page === `projects/${p.id}`), `${p.id}: no project page to lead to`);
   }
-  // He built eighteen websites, and placing a project on the page adds none.
-  assert.equal(db.showcase.sites.length, 18);
+  // He built nineteen websites, and placing a project on the page adds none.
+  assert.equal(db.showcase.sites.length, 19);
+  // The experience page says that number in words: a site added to the list is added there too.
+  const { bullets } = db.experience.find((r) => r.id === 'freelance-ai');
+  assert.match(bullets.en.join(' '), /built nineteen websites/);
+  assert.match(bullets.ar.join(' '), /وبنيت تسعة عشر موقعاً/);
 });
 
 /* The site entries and the field that places a project on the websites page
@@ -247,6 +251,10 @@ test('the loader refuses a site or a placement it cannot use', () => {
     assert.throws(() => load((s) => { at(s, 'aya-rady').id = 'Aya Rady'; }), /an id is lowercase letters, digits and hyphens/);
     assert.throws(() => load((s) => { at(s, 'aya-rady').id = 'index'; }), /"index" is reserved by the host/);
     assert.throws(() => load((s) => { at(s, 'karam').id = 'aya-rady'; }), /showcase\.json: the id "aya-rady" is used twice/);
+    // A site on its owner's domain may say it is kept out of search, and nothing else; the copy decides for a site that has one here.
+    assert.throws(() => load((s) => { at(s, 'gambit-tournaments').index = true; }), /\(gambit-tournaments\): "index" is false or left out/);
+    assert.throws(() => load((s) => { at(s, 'aya-rady').index = false; }), /\(aya-rady\): its copy in hosting\.json decides/);
+    assert.equal(at(load((s) => { at(s, 'gambit-tournaments').index = false; }).showcase.sites, 'gambit-tournaments').index, false);
     assert.throws(() => load((s) => { delete at(s, 'karam').headline.ar; }), /headline needs both "en" and "ar"/);
     assert.throws(() => load((s) => { at(s, 'karam').segment = 'friends'; }), /unknown segment "friends"/);
     assert.throws(() => load((s, p) => { at(p, 'circle').showcase = 'clubs'; }), /showcase names an unknown segment "clubs"/);
@@ -1097,7 +1105,7 @@ test('a card on the websites page is a summary: the idea and the highlights are 
    he built. The owner asked for it on the websites page too, as the very first
    card: whatever is added last is shown first, whatever its segment. Its card has the shape of a site's, says what
    he did in the project's own words and no more, and leads to the one page
-   that tells it. It is shown, not counted: the eighteen sites stay eighteen in
+   that tells it. It is shown, not counted: the number of the sites stays what it was in
    every count and every list that says he built them. */
 test('a project placed on the websites page is the first card, leads to its page and is not counted', () => {
   const circle = db.projects.find((p) => p.id === 'circle');
@@ -1681,12 +1689,14 @@ test('no redirect, noindex or borrowed canonical stands between a detail page an
    about that site, titled with the client's name, would rank for the name
    all the same, so it follows the copy: noindex, follow, and no sitemap
    entry. It stays a page of its own, reached from the list. Both ways are
-   held: a copy meant to be found, or no copy here at all, leaves the page open. */
-test('a site page follows the indexing decision of its copy, in both directions', () => {
+   held: a copy meant to be found, or no copy here at all, leaves the page open.
+   A site on its owner's domain that still asks search engines to stay out says
+   so in its own entry (`index: false`), and its page waits for it. */
+test('a site page follows the indexing decision of its site, in both directions', () => {
   const sitemap = files.get('sitemap.xml');
   for (const d of details.filter((x) => x.kind === 'site')) {
     const copy = copyOfSite(db, d.entry);
-    const open = copy?.index !== false;
+    const open = copy ? copy.index !== false : d.entry.index !== false;
     assert.equal(detailIndexable(db, d), open, d.page);
     if (copy) assert.equal(`${db.hosting.domain.replace(/\/$/, '')}/${copy.path}/`, d.entry.url, `${d.page}: matched to the wrong copy`);
     for (const lang of LANGS) {
@@ -1704,6 +1714,7 @@ test('a site page follows the indexing decision of its copy, in both directions'
     }
   }
   assert.deepEqual([...unlisted].sort(), [
+    'showcase/alaa-tofi',
     'showcase/alhemaya-alkamela',
     'showcase/arabian-access',
     'showcase/ayman-alawwad',
@@ -1720,6 +1731,11 @@ test('a site page follows the indexing decision of its copy, in both directions'
   const gambit = details.find((d) => d.id === 'gambit-tournaments');
   assert.equal(copyOfSite(db, gambit.entry), undefined);
   assert.ok(detailIndexable(db, gambit));
+  // One that is itself still closed to search keeps its page closed, until the line in its entry is taken out.
+  const alaa = details.find((d) => d.id === 'alaa-tofi');
+  assert.equal(copyOfSite(db, alaa.entry), undefined);
+  assert.equal(detailIndexable(db, alaa), false);
+  assert.ok(detailIndexable(db, { ...alaa, entry: { ...alaa.entry, index: undefined } }));
   assert.ok(details.some((d) => d.kind === 'site' && copyOfSite(db, d.entry)?.todo && detailIndexable(db, d)), 'a pending copy that is meant to be found');
 
   // The rule on every value of the decision, and on a project or a system, which no copy decides.

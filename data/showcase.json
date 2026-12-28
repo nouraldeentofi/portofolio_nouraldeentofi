@@ -1,6 +1,57 @@
 {
   "sites": [
     {
+      "id": "alaa-tofi",
+      "name": {
+        "en": "Alaa Tofi",
+        "ar": "آلاء طفي"
+      },
+      "segment": "people",
+      "year": "2026",
+      "role": {
+        "en": "IELTS and STEP teacher, Al Khobar",
+        "ar": "معلمة IELTS وSTEP، الخبر"
+      },
+      "concept": {
+        "en": "The tests and the school subjects are books. IELTS is always the orange one and STEP the light blue one, from the menu to the booking page. The home page opens with the two of them under a graduation cap, inside a ring marked with the IELTS score scale.",
+        "ar": "الاختبارات ومواد المدرسة كتب: كتاب IELTS برتقالي دائماً وكتاب STEP أزرق فاتح، من القائمة إلى صفحة الحجز. وتُفتتح الصفحة الرئيسية بالكتابين تحت قبّعة التخرّج، وسط حلقة عليها سلّم درجات IELTS."
+      },
+      "highlights": {
+        "en": [
+          "Booking from the phone in three steps, ending in a ready WhatsApp message",
+          "A quick English level check, with the reason for every answer",
+          "Set up for Google and for AI assistants: Google Search Console, Google Analytics, structured data and llms.txt files"
+        ],
+        "ar": [
+          "حجز من الجوال بثلاث خطوات، ينتهي برسالة واتساب جاهزة",
+          "اختبار سريع لمستوى الإنجليزية، ومع كل جواب سببه",
+          "مجهّز لغوغل ولمساعدات الذكاء الاصطناعي: Google Search Console وGoogle Analytics وبيانات منظّمة وملفات llms.txt"
+        ]
+      },
+      "tags": [
+        {
+          "en": "Arabic + English",
+          "ar": "عربي وإنجليزي"
+        },
+        {
+          "en": "Set up for Google and AI",
+          "ar": "مجهّز لغوغل والذكاء الاصطناعي"
+        },
+        "WhatsApp",
+        {
+          "en": "Dark mode",
+          "ar": "الوضع الداكن"
+        }
+      ],
+      "url": "https://alaatofi.com/",
+      "index": false,
+      "todo": "alaatofi.com itself still says noindex. When it is opened to Google, take out \"index\" and this line, and put the site first in the proofs of personal-website in data/services.json.",
+      "images": {
+        "desktop": "assets/img/showcase/alaa-tofi-desktop.webp",
+        "phone": "assets/img/showcase/alaa-tofi-phone.webp"
+      }
+    },
+    {
       "id": "aya-rady",
       "name": {
         "en": "Aya Rady",

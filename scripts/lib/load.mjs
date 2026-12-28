@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { imageSize } from './image-size.mjs';
 import { hostingProblems } from './hosting.mjs';
-import { SERVICE_PARENTS, SERVICE_PRICING, PROOF_KINDS } from './details.mjs';
+import { SERVICE_PARENTS, SERVICE_PRICING, PROOF_KINDS, copyOfSite } from './details.mjs';
 
 /**
  * Every asset the pages link to by URL.
@@ -395,6 +395,15 @@ export function loadDb(dir = 'data') {
   const hosting = readJson(dir, 'hosting.json');
   const [unsound] = hostingProblems(hosting);
   if (unsound) throw new Error(unsound);
+
+  // A client site on its owner's domain that is itself kept out of search
+  // says so in its own entry, and its page here waits for it. A site that has
+  // a copy here has its decision in hosting.json already, and one is enough.
+  for (const s of showcase.sites) {
+    if (s.index === undefined) continue;
+    if (s.index !== false) throw new Error(`showcase.json (${s.id}): "index" is false or left out`);
+    if (copyOfSite({ hosting }, s)) throw new Error(`showcase.json (${s.id}): its copy in hosting.json decides whether it is indexed, not "index" here`);
+  }
 
   const copy = {
     en: readJson(join(dir, 'copy'), 'en.json'),

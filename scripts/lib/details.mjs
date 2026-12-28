@@ -111,9 +111,11 @@ export const copyOfSite = (db, s) => (s.url ? (db.hosting?.sites ?? []).find((en
  * address, its canonical and its language links, and the links to it, so a
  * visitor and a crawler still reach it. A copy that is meant to be found
  * (`true`, `"root-only"`) leaves its page open, and so does a site with no
- * copy here, whose own owner decides about its own address.
+ * copy here, on the owner's own domain, unless its entry in
+ * data/showcase.json says `"index": false`: the site itself still asks
+ * search engines to stay out, and the page about it does not go ahead of it.
  */
-export const detailIndexable = (db, d) => d.kind !== 'site' || copyOfSite(db, d.entry)?.index !== false;
+export const detailIndexable = (db, d) => d.kind !== 'site' || (copyOfSite(db, d.entry) ?? d.entry).index !== false;
 
 /**
  * What the websites page lists, in order: every project placed on the page
