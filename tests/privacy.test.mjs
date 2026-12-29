@@ -155,7 +155,7 @@ test('on a wide screen the bar is a small card in the far corner, with two answe
 test('on a phone the bar is one low row above the tabs and leaves the buttons of the home page in view', () => {
   const phone = sheet('phone');
   const bar = ruleOf(phone, '.consent');
-  assert.match(bar, /inset-block-end: calc\(var\(--tabs\) \+ env\(safe-area-inset-bottom, 0px\)\);/);
+  assert.match(bar, /inset-block-end: calc\(var\(--tabs\) - 1px \+ env\(safe-area-inset-bottom, 0px\)\);/);
   assert.match(bar, /inset-inline: 0;/);
   assert.match(ruleOf(phone, '.consent__inner'), /display: flex;\s+flex-wrap: wrap;/);
   assert.match(ruleOf(phone, '.consent__text'), /flex: 999 1 9rem;/);
