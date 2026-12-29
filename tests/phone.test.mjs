@@ -1139,6 +1139,8 @@ const night = () => sheet('tokens').split(":root[data-theme='dark'] {")[1];
 test('the tab bar and the cookie row on it are one solid piece, by day and by night', () => {
   assert.match(phone, /\n:is\(\.site-header, \.mobile-tabs\) \{ background: var\(--panel\); -webkit-backdrop-filter: none; backdrop-filter: none; \}/);
   assert.match(rule('.consent__inner'), /background: var\(--panel\);/);
+  // Where a pixel of the page is not a whole pixel of the screen (most Androids), two edges that only touch let a line of the page through.
+  assert.match(rule('.consent'), /inset-block-end: calc\(var\(--tabs\) - 1px \+ env\(safe-area-inset-bottom, 0px\)\);/, 'the row reaches under the tab bar');
   assert.match(rule('.consent__button'), /background: var\(--raised\);/);
   assert.match(phone, /\n:root:has\(\.consent:not\(\[hidden\]\)\) \.mobile-tabs \{ border-color: transparent; \}/);
   const [button, row] = ['raised', 'panel'].map((name) => light(colour(token(night(), name))));

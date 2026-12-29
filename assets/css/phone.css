@@ -316,10 +316,12 @@ html:has(.sheet:popover-open) :is(.site-header, main, .site-footer, .consent__in
 
 /* One low row that stands on the tab bar as a part of it: the sentence, then
    both answers. Where the sentence has less than nine rems of its own (a very
-   narrow phone, a reader with large text) the answers take a row under it. */
+   narrow phone, a reader with large text) the answers take a row under it.
+   It reaches one pixel under the bar: two edges that only touch let a line of
+   the page through on a screen of two and a half dots to the pixel. */
 .consent {
   inset-inline: 0;
-  inset-block-end: calc(var(--tabs) + env(safe-area-inset-bottom, 0px));
+  inset-block-end: calc(var(--tabs) - 1px + env(safe-area-inset-bottom, 0px));
   z-index: 59;
   max-inline-size: none;
   padding: 0;

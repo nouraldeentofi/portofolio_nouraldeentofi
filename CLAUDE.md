@@ -225,7 +225,7 @@ These are not style preferences — `npm test` and `npm run validate` fail on th
   `@font-face` rule there, never a link to another host. The files that decide how many
   lines the first screen has are asked for early (`FIRST_FONTS` in `pages.mjs`), by the
   very addresses of `fonts.css`: without that the page of a slow phone jumped by a line
-  when they came. They cost it about half a second before the first word, so no third one
+  when they came. They cost it some tenths of a second before the first word, so no third one
   is added.
   `validate` fails on a page with a script, frame or link from Google Tag Manager,
   Google Analytics or Google Fonts, or an inline `dataLayer` or `gtag` start
