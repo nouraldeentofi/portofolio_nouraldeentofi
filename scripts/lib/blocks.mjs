@@ -118,6 +118,18 @@ ${(c.about.interests ?? []).map((i) => `      <li class="badge badge--interest">
 const org = (db, name, lang) => entity(db, 'organizations', name, lang);
 const person = (db, name, lang) => entity(db, 'people', name, lang);
 
+/**
+ * A part that folds on a phone. It is an open `<details>` in the HTML, so a
+ * reader without scripts, a crawler and a laptop have the whole text; a few
+ * lines after the page close it on a phone (`closeFolds` in pages.mjs). Only
+ * what is secondary goes in one: never what a thing is, its status, a price
+ * or a way to write to him.
+ */
+export const fold = (label, body) => `<details class="fold" open>
+<summary>${e(label)}</summary>
+${body}
+</details>`;
+
 const badges = (items) =>
   `<ul class="badges">${items.map((s) => `<li class="badge">${e(s)}</li>`).join('')}</ul>`;
 
@@ -663,22 +675,30 @@ export const aboutFaq = (db, lang) => faqCards(db, db.copy[lang].about.faq, lang
 
 /* ------------------------------------------------------------------ work */
 
+/** How many of the newest jobs and recommendations a phone shows in full. */
+const TOLD_IN_FULL = 2;
+
 export function workTimeline(db, lang) {
   const c = db.copy[lang];
   const current = (end) => (end === null ? ' timeline__item--current' : '');
+  // What he did in a job. The older ones fold on a phone, under what the job was.
+  const told = (x, i) => {
+    const text = `${list(x.bullets[lang].map((b) => prose(db, b, lang)), 'timeline__bullets')}
+    ${badges(x.stack)}`;
+    return i < TOLD_IN_FULL ? text : fold(c.work.jobMore, text);
+  };
 
   // Each role has an id: the logo of an employer on the home page leads to it.
-  const single = (x) => `  <li id="${x.id}" data-reveal class="timeline__item${current(x.end)}">
+  const single = (x, i) => `  <li id="${x.id}" data-reveal class="timeline__item${current(x.end)}">
     <p class="timeline__period">${periodHtml(x.start, x.end, lang, c)}</p>
     <h3 class="timeline__role">${e(x.role[lang])}</h3>
     <p class="timeline__org">${org(db, companyName(x.company, lang), lang)} · ${e(x.location[lang])} · ${e(x.type[lang])}</p>
-    ${list(x.bullets[lang].map((b) => prose(db, b, lang)), 'timeline__bullets')}
-    ${badges(x.stack)}
+    ${told(x, i)}
   </li>`;
 
   // Several roles at one employer: the company and the whole tenure first,
   // then each role with its own dates, newest first.
-  const group = (g) => {
+  const group = (g, i) => {
     const latest = g.roles[0];
     return `  <li data-reveal class="timeline__item timeline__item--group${current(g.end)}">
     <p class="timeline__period">${periodHtml(g.start, g.end, lang, c)}</p>
@@ -690,8 +710,7 @@ ${g.roles
     (x) => `      <li id="${x.id}" class="timeline__step">
         <h4 class="timeline__step-role">${e(x.role[lang])}</h4>
         <p class="timeline__period">${periodHtml(x.start, x.end, lang, c)}</p>
-        ${list(x.bullets[lang].map((b) => prose(db, b, lang)), 'timeline__bullets')}
-        ${badges(x.stack)}
+        ${told(x, i)}
       </li>`,
   )
   .join('\n')}
@@ -701,7 +720,7 @@ ${g.roles
 
   return `<ol class="timeline">
 ${byCompany(db.experience)
-  .map((g) => (g.roles.length === 1 ? single(g.roles[0]) : group(g)))
+  .map((g, i) => (g.roles.length === 1 ? single(g.roles[0], i) : group(g, i)))
   .join('\n')}
 </ol>`;
 }
@@ -711,17 +730,22 @@ ${byCompany(db.experience)
  * wrote it, how they knew Nour and when, and whether this is a translation:
  * a quote shown in the other language from the one its author wrote in is
  * marked as such, so nobody reads a translation as the author's own words.
+ * The name stands before the words in the HTML and after them on a laptop
+ * (components.css): on a phone the older quotes fold under their name.
  */
 export function workTestimonials(db, lang) {
   const c = db.copy[lang];
   return db.testimonials
     .map(
-      (t) => `<figure data-reveal class="quote" lang="${lang}">
-  <blockquote class="quote__body">${e(t.quote[lang])}</blockquote>
+      (t, i) => {
+        const words = `<blockquote class="quote__body">${e(t.quote[lang])}</blockquote>`;
+        return `<figure data-reveal class="quote" lang="${lang}">
   <figcaption class="quote__author">${person(db, t.author, lang)}<span class="quote__role">${e(t.title[lang])}</span><span class="quote__meta">${e(t.relationship[lang])} · ${dateHtml(t.date, lang)}${
-    t.lang !== lang ? ` · ${e(c.work.quoteTranslated)}` : ''
-  }</span></figcaption>
-</figure>`,
+          t.lang !== lang ? ` · ${e(c.work.quoteTranslated)}` : ''
+        }</span></figcaption>
+  ${i < TOLD_IN_FULL ? words : fold(c.work.quoteMore, words)}
+</figure>`;
+      },
     )
     .join('\n');
 }
@@ -1565,6 +1589,9 @@ export function projectEngine(db, lang, p) {
 ${systemBody(db, lang, w, { level: 3 })}`;
 }
 
+/** How many related cards a phone shows (phone.css hides the rest). */
+const MORE_ON_A_PHONE = 4;
+
 /**
  * The foot of a detail page, as groups of cards, each `{ id, title, cards }`:
  * the other projects of the same group, the other systems built for the
@@ -1573,6 +1600,9 @@ ${systemBody(db, lang, w, { level: 3 })}`;
  * the audience of that engine (`engineNeighbours`), so a system page is
  * reached from more than its list page. A group with nothing in it is left
  * out, and the list is empty when there are none.
+ *
+ * A phone shows the first four of a group. One that has more carries `all`,
+ * the way to the page that lists every one of them, for a phone only.
  */
 export function detailRelated(db, lang, d) {
   const c = db.copy[lang];
@@ -1595,14 +1625,20 @@ export function detailRelated(db, lang, d) {
   const groups =
     d.kind === 'project'
       ? [
-          { id: 'more', title: c.detail.moreProjects, cards: relatedProjects(db, d.entry).map(projectCard) },
-          { id: 'more-systems', title: c.detail.moreSystems, cards: engineNeighbours(db, d.entry).map(systemCardShort) },
+          { id: 'more', title: c.detail.moreProjects, cards: relatedProjects(db, d.entry).map(projectCard), all: ['projects', c.ui.allProjects] },
+          { id: 'more-systems', title: c.detail.moreSystems, cards: engineNeighbours(db, d.entry).map(systemCardShort), all: ['automation', c.ui.allSystems] },
         ]
       : d.kind === 'system'
-        ? [{ id: 'more', title: c.detail.moreSystems, cards: relatedSystems(db, d.entry).map(systemCardShort) }]
-        : [{ id: 'more', title: c.detail.moreSites, cards: relatedSites(db, d.entry).map(siteCardShort) }];
+        ? [{ id: 'more', title: c.detail.moreSystems, cards: relatedSystems(db, d.entry).map(systemCardShort), all: ['automation', c.ui.allSystems] }]
+        : [{ id: 'more', title: c.detail.moreSites, cards: relatedSites(db, d.entry).map(siteCardShort), all: ['showcase', c.ui.allSites] }];
 
-  return groups.filter((g) => g.cards.length).map((g) => ({ ...g, cards: g.cards.join('\n') }));
+  return groups
+    .filter((g) => g.cards.length)
+    .map((g) => ({
+      ...g,
+      cards: g.cards.join('\n'),
+      all: g.cards.length > MORE_ON_A_PHONE ? `<a class="more-all" href="${href(g.all[0], lang)}">${e(g.all[1])}</a>` : '',
+    }));
 }
 
 /* --------------------------------------------------------- service pages */

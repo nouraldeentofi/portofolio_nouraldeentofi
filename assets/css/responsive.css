@@ -147,24 +147,6 @@
     background: linear-gradient(90deg, var(--lime), var(--mint));
   }
 
-  /* ---------- the cookie choice ---------- */
-
-  /* Above the tab bar, never over it: the bar is its tallest tab (above)
-     and its top border, then the safe area. The two buttons share the
-     width, one as wide as the other. The card is as low as the sentence and
-     a full target allow: a taller one lay over the WhatsApp button of the
-     home page, the one thing the first screen is there for. */
-  .consent {
-    inset-block-end: calc(61px + env(safe-area-inset-bottom, 0px));
-    padding-inline: var(--space-3);
-    padding-block: var(--space-1);
-  }
-
-  .consent__inner { padding: var(--space-3); gap: var(--space-2); }
-  .consent__text { flex-basis: 100%; font-size: 0.84rem; line-height: 1.5; }
-  .consent__actions { flex: 1 1 100%; }
-  .consent__button { flex: 1 1 0; }
-
   /* ---------- chat ---------- */
 
   /* The chat is the page on a phone — give it real height. `svh` measures the

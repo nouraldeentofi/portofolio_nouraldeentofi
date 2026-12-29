@@ -221,6 +221,25 @@ function portraitDialog(db, lang) {
 }
 
 /**
+ * What closes the folds of a page on a phone (`fold` in blocks.mjs), or
+ * nothing on a page without one.
+ *
+ * Inline and right after the content, so it runs before the first paint: the
+ * page never moves under a reader, and the address of a part of it still
+ * lands on that part. A fold in the part the address asks for stays open. It
+ * writes no word, and without it every fold is open.
+ */
+const closeFolds = (main) =>
+  main.includes('class="fold"')
+    ? `<script>
+(function(){if(typeof matchMedia!=='function'||!matchMedia('(max-width: 767px)').matches)return;
+var t=null;try{t=document.getElementById(decodeURIComponent(location.hash.slice(1)));}catch(e){}
+document.querySelectorAll('.fold').forEach(function(d){if(!(t&&(t.contains(d)||d.contains(t))))d.open=false;});})();
+</script>
+`
+    : '';
+
+/**
  * The document around a page's content.
  *
  * `page` is the key of the page: one of `PAGES`, or `projects/<id>`,
@@ -285,6 +304,7 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
 <link rel="stylesheet" href="${assetV(db, 'assets/css/responsive.css')}">${
     lang === 'ar' ? `\n<link rel="stylesheet" href="${assetV(db, 'assets/css/rtl.css')}">` : ''
   }
+<link rel="stylesheet" href="${assetV(db, 'assets/css/phone.css')}" media="(max-width: 767px)">
 ${B.headLd(db, page, lang, opts)}
 </head>
 <body>
@@ -296,7 +316,7 @@ ${header(db, page, lang, here)}
 <div class="page-spine" aria-hidden="true"><span class="page-spine__fill"></span></div>
 ${main}
 </main>
-${footer(db, lang, here)}
+${closeFolds(main)}${footer(db, lang, here)}
 ${mobileTabs(db, lang, here)}
 ${portraitDialog(db, lang)}
 <script src="${assetV(db, 'assets/js/main.js')}" type="module" onerror="document.documentElement.classList.remove('js')"></script>${
@@ -818,7 +838,7 @@ ${B.projectEngine(db, lang, x)}
       : '';
 
   const more = B.detailRelated(db, lang, d)
-    .map((g) => `\n\n${section(g.id, null, g.title, null, `      <div class="grid grid--3">\n${g.cards}\n      </div>`)}`)
+    .map((g) => `\n\n${section(g.id, null, g.title, null, `      <div class="grid grid--3">\n${g.cards}\n      </div>${g.all ? `\n      ${g.all}` : ''}`)}`)
     .join('');
 
   // A system is an automation offer, so its page ends as the automation page

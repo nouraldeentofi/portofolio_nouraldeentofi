@@ -402,6 +402,9 @@
 .quote__body::before { content: '\201C'; color: var(--mint); font-size: 1.6em; line-height: 0; vertical-align: -0.35em; margin-inline-end: 0.1em; }
 
 .quote__author { font-weight: 800; }
+/* Where the name stands first in the HTML (the experience page), it still
+   closes the quote on screen. Only a phone shows it above the words. */
+.quote__author:first-child { order: 1; }
 .quote__role { color: var(--faint); font-size: 0.85rem; font-weight: 400; display: block; }
 .quote__meta { color: var(--faint); font-size: 0.8rem; font-weight: 400; display: block; margin-block-start: var(--space-1); }
 
@@ -1399,8 +1402,8 @@
 .process__next p { color: var(--fg); font-weight: 600; max-inline-size: var(--measure); }
 
 .steps__num {
-  inline-size: 32px;
-  block-size: 32px;
+  inline-size: 2rem;
+  block-size: 2rem;
   display: grid;
   place-items: center;
   border-radius: 50%;

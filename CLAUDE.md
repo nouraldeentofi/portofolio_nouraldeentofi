@@ -209,9 +209,10 @@ These are not style preferences — `npm test` and `npm run validate` fail on th
   written into every page of the main site (the 404 pages included) with `hidden`, right
   after the skip link: its sentence, the link to the privacy page and both buttons (one
   weight, neither chosen) are in the HTML, and the script only shows it while no choice is
-  stored. On a phone it is kept low (its sentence is at most ninety characters) and the home
-  page shows its buttons above the paragraph, so a first visitor sees the WhatsApp button
-  and not the bar over it. The footer's "Cookie settings" control reopens it, and ships hidden too. The
+  stored. On a wide screen it is a small card in the far corner of the foot of the screen,
+  where the hero keeps nothing. On a phone it is one low row above the tab bar (its sentence
+  is at most ninety characters) and the home page shows its buttons above the paragraph, so a
+  first visitor sees the buttons and not the bar over them. The footer's "Cookie settings" control reopens it, and ships hidden too. The
   copies under `sites/`, `gallery/`, `motion-studio/` and `umrah-guide/` carry no bar.
   The typefaces are served from the site too (`assets/fonts/`, named by
   `assets/css/fonts.css`, with root addresses and a year's cache in `_headers`), so no page
@@ -316,6 +317,16 @@ These are not style preferences — `npm test` and `npm run validate` fail on th
 - ES modules everywhere. Node's built-in test runner only (`node --test`); no framework.
 - CSS uses **logical properties** (`margin-inline`, `inset-inline-start`) so the Arabic
   RTL mirror needs almost no overrides. Never write `left:` or `right:`.
+- What only a phone needs (up to 767px) goes into `assets/css/phone.css`. It is linked last on
+  every page with `media="(max-width: 767px)"`, so nothing in it can change the laptop, and
+  `tests/phone.test.mjs` holds what a photo of the page cannot show.
+- **On a phone a page shows less, and its HTML never holds less.** Most of his visitors come
+  on a phone (his decision, 29 Dec 2026: the site was too long there), so a list shows the
+  name, one line and the way to the page, and the rest is a tap away. What folds is
+  `fold(label, body)` in `scripts/lib/blocks.mjs`: a `<details>` that is **open in the HTML**,
+  closed by a line of script after `</main>` on a phone only, and opened again when the
+  address points inside it. A wide screen shows no trace of it. What is never folded: a
+  status, a price, a name, a date, and any way to write to him.
 - `scripts/lib/*.mjs` are pure transforms — data in, string or object out. Keep them
   side-effect free so they stay unit-testable.
 - `scripts/lib/offers.mjs` ties what he offers to where it leads: each offer on the home

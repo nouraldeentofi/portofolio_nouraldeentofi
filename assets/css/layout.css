@@ -477,22 +477,68 @@
 
 .footer__button:hover { text-decoration-thickness: 2px; }
 
+/* ---------- what folds on a phone ---------- */
+
+/* An open <details> in the HTML (`fold` in blocks.mjs), closed on a phone. A
+   wide window shows its text and no trace of the fold. One that is closed
+   there was a phone a moment ago, a tablet turned on its side: its label
+   stays, for it is the only way to open it. */
+.fold > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: 44px;
+  color: var(--mint);
+  font-size: 0.92rem;
+  font-weight: 700;
+  list-style: none;
+  cursor: pointer;
+}
+
+.fold > summary::-webkit-details-marker { display: none; }
+
+/* An angle that points down, and up once the text is open. */
+.fold > summary::after {
+  content: '';
+  inline-size: 7px;
+  block-size: 7px;
+  margin-block-start: -4px;
+  border-block-end: 2px solid currentColor;
+  border-inline-end: 2px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+[dir='rtl'] .fold > summary::after { transform: rotate(-45deg); }
+.fold[open] > summary::after { margin-block-start: 4px; transform: rotate(225deg); }
+[dir='rtl'] .fold[open] > summary::after { transform: rotate(135deg); }
+
+@media (min-width: 768px) {
+  .fold[open] > summary { display: none; }
+}
+
+/* The way to the whole list, under the few related cards a phone shows
+   (phone.css). A wide screen shows them all. */
+.more-all { display: none; }
+
 /* ---------- the cookie choice ---------- */
 
 /* The bar is in the HTML of every page with `hidden`; consent.js shows it
-   while no choice is stored. It floats at the foot of the screen, above the
-   phone tab bar and never over it (responsive.css), and is not modal: the
-   page behind it stays usable and focus is never held in it. While it is
-   shown the script sets `--consent-space` to its height, and the page gains
-   that much room at its foot, so the bar never covers the last lines or a
-   link that has focus. */
+   while no choice is stored. It is a small card in the far corner of the
+   foot of the screen: the hero keeps its words and its buttons at the start
+   of the line, so nothing a visitor came for is under it. On a phone it is
+   one low row above the tab bar (phone.css). It is not modal: the page behind
+   it stays usable and focus is never held in it. While it is shown the script
+   sets `--consent-space` to its height, and the page gains that much room at
+   its foot, so the bar never covers the last lines or a link that has focus. */
 .consent {
   position: fixed;
-  inset-inline: 0;
+  inset-inline-end: 0;
   inset-block-end: 0;
   z-index: 49;
-  padding-inline: var(--gutter);
-  padding-block: var(--space-3) calc(var(--space-3) + env(safe-area-inset-bottom, 0px));
+  max-inline-size: 24.5rem;
+  padding-inline: var(--space-5);
+  padding-block-end: calc(var(--space-5) + env(safe-area-inset-bottom, 0px));
   /* Only the card takes clicks; the strip around it lets them through. */
   pointer-events: none;
 }
@@ -501,17 +547,12 @@
 
 .consent__inner {
   pointer-events: auto;
-  max-inline-size: 760px;
-  margin-inline: auto;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-3) var(--space-5);
-  padding: var(--space-4) var(--space-5);
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-4);
   background: var(--panel);
-  color: var(--fg);
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
   box-shadow: var(--shadow);
 }
 
@@ -521,30 +562,30 @@
 .consent:focus-visible .consent__inner { outline: 3px solid var(--lime); outline-offset: 3px; }
 
 .consent__text {
-  flex: 1 1 20rem;
-  font-size: 0.92rem;
+  color: var(--dim);
+  font-size: 0.86rem;
+  line-height: 1.6;
 }
 
-.consent__text a { font-weight: 700; white-space: nowrap; }
-
-.consent__actions {
-  display: flex;
-  gap: var(--space-3);
-  flex: 0 0 auto;
-}
+.consent__text a { font-weight: 600; white-space: nowrap; }
 
 /* Accept and decline in one weight, one colour and one size: neither is
    the button the eye is led to. */
+.consent__actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
 .consent__button {
   font: inherit;
-  font-size: 0.9rem;
+  font-size: 0.86rem;
   font-weight: 700;
   min-block-size: 44px;
-  padding-block: var(--space-2);
-  padding-inline: var(--space-5);
+  padding-inline: var(--space-3);
   border-radius: var(--radius-pill);
-  border: 1.5px solid var(--line-strong);
-  background: var(--glass);
+  border: 1px solid transparent;
+  background: var(--raised);
   color: var(--fg);
   cursor: pointer;
 }
@@ -592,10 +633,6 @@ body { padding-block-end: var(--consent-space, 0px); }
   /* The header nav would only repeat the tab bar. */
   .site-nav { display: none; }
 
-  /* Room for the tab bar, and for the cookie bar above it while it is shown:
-     at the foot of the page, and for whatever the keyboard scrolls to. */
-  html { scroll-padding-block-end: calc(61px + env(safe-area-inset-bottom, 0px) + var(--consent-space, 0px)); }
-  body { padding-block-end: calc(61px + env(safe-area-inset-bottom, 0px) + var(--consent-space, 0px)); }
   .site-footer { margin-block-end: 0; }
 }
 

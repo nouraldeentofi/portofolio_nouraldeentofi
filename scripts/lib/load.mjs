@@ -43,6 +43,7 @@ const VERSIONED_ASSETS = [
   'assets/css/detail.css',
   'assets/css/responsive.css',
   'assets/css/rtl.css',
+  'assets/css/phone.css',
   'assets/js/main.js',
   'assets/js/chat/boot.en.js',
   'assets/js/chat/boot.ar.js',

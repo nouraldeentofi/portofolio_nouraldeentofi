@@ -129,25 +129,43 @@ test('the bar says one short sentence, with no figure and no em dash, in both la
   for (const key of ['label', 'accept', 'decline', 'settings']) assert.ok(!/[A-Za-z]/.test(db.copy.ar.consent[key]), `ar: ${key}`);
 });
 
+/** A stylesheet without its comments, and what it says for one selector outside every media query. */
+const sheet = (name) => readFileSync(`assets/css/${name}.css`, 'utf8').replace(/\r\n/g, '\n').replace(/\/\*[\s\S]*?\*\//g, '');
+const ruleOf = (css, selector) => css.split(`\n${selector} {`)[1]?.split('}')[0] ?? '';
+
+/* It used to stand in the middle of the foot of the screen, on the laptop
+   over the WhatsApp button of the home page. The hero keeps its words and
+   buttons at the start of the line, so the far corner is the empty one. */
+test('on a wide screen the bar is a small card in the far corner, with two answers of one size', () => {
+  const css = sheet('layout');
+  const bar = ruleOf(css, '.consent');
+  assert.match(bar, /inset-inline-end: 0;/);
+  assert.ok(!/inset-inline:|inset-inline-start:/.test(bar), 'the bar is not held in the corner');
+  const [, width] = bar.match(/max-inline-size: ([\d.]+)rem;/) ?? [];
+  assert.ok(Number(width) <= 25, `the card is ${width}rem wide`);
+  assert.match(ruleOf(css, '.consent__actions'), /display: grid;\s+grid-template-columns: repeat\(2, minmax\(0, 1fr\)\);/);
+  assert.match(ruleOf(css, '.consent__button'), /min-block-size: 44px;/);
+});
+
 /* On a first visit the bar stands over the phone's first screen. It used to
-   lie on the WhatsApp button of the home page, the one thing that screen is
-   there for: so it is low, and the home page puts its buttons above the
-   paragraph. A phone between the browser's own bars shows about 650px. */
-test('on a phone the bar is low and leaves the first buttons of the home page in view', () => {
-  const phone = readFileSync('assets/css/responsive.css', 'utf8').replace(/\r\n/g, '\n').replace(/\/\*[\s\S]*?\*\//g, '').split('@media (max-width: 767px) {')[1].split('\n}\n')[0];
-  const rule = (selector) => phone.split(`\n  ${selector} {`)[1]?.split('}')[0] ?? '';
-  // Still above the tab bar, and as wide as the sentence needs.
-  assert.match(rule('.consent'), /inset-block-end: calc\(61px \+ env\(safe-area-inset-bottom, 0px\)\)/);
-  assert.match(rule('.consent'), /padding-block: var\(--space-1\)/);
-  assert.match(rule('.consent__inner'), /padding: var\(--space-3\); gap: var\(--space-2\)/);
-  assert.match(rule('.consent__text'), /flex-basis: 100%/);
+   lie on the buttons of the home page, the one thing that screen is there
+   for: so the sentence and both answers share one row, and the home page puts
+   its buttons above the paragraph. A phone between the browser's own bars
+   shows about 650px. */
+test('on a phone the bar is one low row above the tabs and leaves the buttons of the home page in view', () => {
+  const phone = sheet('phone');
+  const bar = ruleOf(phone, '.consent');
+  assert.match(bar, /inset-block-end: calc\(var\(--tabs\) \+ env\(safe-area-inset-bottom, 0px\)\);/);
+  assert.match(bar, /inset-inline: 0;/);
+  assert.match(ruleOf(phone, '.consent__inner'), /display: flex;\s+flex-wrap: wrap;/);
+  assert.match(ruleOf(phone, '.consent__text'), /flex: 999 1 10rem;/);
   // Both answers keep a full target: no height of their own here, so the 44px of the bar stands.
-  assert.ok(!/block-size|padding|font/.test(rule('.consent__button')), 'the buttons shrink on a phone');
-  assert.match(readFileSync('assets/css/layout.css', 'utf8'), /\.consent__button \{[^}]*min-block-size: 44px/);
+  assert.ok(!/block-size/.test(ruleOf(phone, '.consent__button').replace(/min-inline-size/g, '')), 'the buttons shrink on a phone');
   // The buttons follow the headline; what comes after them on the screen comes after them in the HTML
   // too, but for the paragraph, which holds nothing that takes focus.
-  assert.match(rule('.hero .container:has(> .hero__name)'), /display: flex; flex-direction: column;/);
-  assert.match(phone, /\.hero__name ~ \.hero__intro,\s+\.hero__name ~ \.hero__note,\s+\.hero__name ~ \.hero__stack \{ order: 1; \}/);
+  const older = sheet('responsive').split('@media (max-width: 767px) {')[1].split('\n}\n')[0];
+  assert.match(older, /\.hero \.container:has\(> \.hero__name\) \{ display: flex; flex-direction: column; \}/);
+  assert.match(older, /\.hero__name ~ \.hero__intro,\s+\.hero__name ~ \.hero__note,\s+\.hero__name ~ \.hero__stack \{ order: 1; \}/);
   for (const lang of LANGS) {
     const hero = html('', lang).match(/<section class="hero">[\s\S]*?<\/section>/)[0];
     assert.ok(hero.includes('<h1 class="hero__name">'), `${lang}: the rule finds no home page`);

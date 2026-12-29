@@ -1,0 +1,345 @@
+/* ============================================================
+   The phone, up to 767px wide.
+
+   Loaded last, with media="(max-width: 767px)" on its link, so no rule here
+   can reach a tablet or a laptop.
+   ============================================================ */
+
+:root {
+  /* The height of the tab bar with its top border. The room at the foot of
+     the page, what the keyboard scrolls to and the cookie card count it. */
+  --tabs: 61px;
+
+  /* Small grey text at 4.5:1 or more on every ground of the page. */
+  --faint: rgba(16, 24, 32, 0.64);
+}
+
+:root[data-theme='dark'] {
+  --faint: rgba(238, 242, 246, 0.56);
+}
+
+/* ---------- text ---------- */
+
+/* base.css sets a line of 1.85 on every Arabic element, so the phone's own
+   setting on the body reached none of them. */
+:lang(ar) { line-height: inherit; }
+html:lang(ar) body { line-height: 1.7; }
+
+/* ---------- the tab bar over the foot of the page ---------- */
+
+/* Room for the bar, and for the cookie card above it while it is shown. */
+html { scroll-padding-block-end: calc(var(--tabs) + env(safe-area-inset-bottom, 0px) + var(--consent-space, 0px)); }
+body { padding-block-end: calc(var(--tabs) + env(safe-area-inset-bottom, 0px) + var(--consent-space, 0px)); }
+
+/* ---------- the cookie choice ---------- */
+
+/* One low row above the tab bar: the sentence, then both answers. Where the
+   sentence has less than ten rems of its own (a very narrow phone, a reader
+   with large text) the answers take a row under it, as wide as each other. */
+.consent {
+  inset-inline: 0;
+  inset-block-end: calc(var(--tabs) + env(safe-area-inset-bottom, 0px));
+  max-inline-size: none;
+  padding: 0 var(--space-3) var(--space-2);
+}
+
+.consent__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-2) var(--space-3);
+}
+
+.consent__text { flex: 999 1 10rem; font-size: 0.8rem; line-height: 1.5; }
+.consent__actions { flex: 1 1 auto; }
+.consent__button { min-inline-size: 60px; font-size: 0.84rem; }
+
+/* ---------- sizes ---------- */
+
+body { font-size: 1rem; line-height: 1.65; }
+h1 { font-size: 1.85rem; line-height: 1.22; }
+h2 { font-size: 1.375rem; }
+h3,
+.card__title { font-size: 1.0625rem; }
+
+:root { --section-pad: 2.25rem; }
+
+/* ---------- the closing block ---------- */
+
+.cta { padding: var(--space-6) var(--space-4) var(--space-5); gap: var(--space-3); }
+.cta__actions { grid-template-columns: minmax(0, 1fr); margin-block-start: var(--space-2); }
+
+/* ---------- names of tools, as one quiet line ---------- */
+
+/* Twelve pills on six rows are the tallest thing on a card and say the least.
+   On a phone the names run on as text, with a dot between two of them. Each
+   name brings its dot in front of it, and the list is cut where a line
+   starts, so a dot never stands at the start or at the end of a line. */
+#timeline .badges,
+#skills .badges {
+  gap: 0;
+  margin-inline-start: -15px;
+  clip-path: inset(0 0 0 15px);
+}
+
+[dir='rtl'] :is(#timeline, #skills) .badges { clip-path: inset(0 15px 0 0); }
+
+#timeline .badge,
+#skills .badge {
+  position: relative;
+  padding: 0;
+  padding-inline-start: 15px;
+  border: 0;
+  background: none;
+  font-size: 0.84rem;
+  font-weight: 500;
+  line-height: 1.7;
+}
+
+#timeline .badge::before,
+#skills .badge::before {
+  content: '';
+  position: absolute;
+  inset-block-start: calc(50% - 1px);
+  inset-inline-start: 6px;
+  inline-size: 3px;
+  block-size: 3px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.55;
+}
+
+/* ---------- one panel, a line between two rows ---------- */
+
+/* What was a card each: the certificates, the skills, the questions. */
+.creds--grid,
+#skills .stack,
+#faq .stack,
+#questions .stack {
+  gap: 0;
+  background: var(--glass);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+
+.creds--grid .cred,
+#skills .card,
+#faq .card,
+#questions .card {
+  padding: var(--space-3) var(--space-4);
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.creds--grid .cred + .cred,
+#skills .card + .card,
+#faq .card + .card,
+#questions .card + .card { border-block-start: 1px solid var(--line); }
+
+#skills .card::after,
+#faq .card::after,
+#questions .card::after { display: none; }
+
+#faq .card,
+#questions .card { gap: 0; }
+
+/* A question is a row to tap, and its answer opens under it. */
+#faq .card > summary,
+#questions .card > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  min-block-size: 52px;
+  font-size: 0.98rem;
+  line-height: 1.5;
+  list-style: none;
+}
+
+#faq .card > summary::-webkit-details-marker,
+#questions .card > summary::-webkit-details-marker { display: none; }
+
+#faq .card > summary::after,
+#questions .card > summary::after {
+  content: '';
+  flex-shrink: 0;
+  inline-size: 7px;
+  block-size: 7px;
+  margin-block-start: -4px;
+  margin-inline-end: 2px;
+  border-block-end: 2px solid var(--mint);
+  border-inline-end: 2px solid var(--mint);
+  transform: rotate(45deg);
+}
+
+[dir='rtl'] :is(#faq, #questions) .card > summary::after { transform: rotate(-45deg); }
+:is(#faq, #questions) .card[open] > summary::after { margin-block-start: 4px; transform: rotate(225deg); }
+[dir='rtl'] :is(#faq, #questions) .card[open] > summary::after { transform: rotate(135deg); }
+
+#faq .card,
+#questions .card { padding-block: 0; }
+
+#faq .card[open],
+#questions .card[open] { padding-block-end: var(--space-4); }
+
+/* ---------- the experience page ---------- */
+
+.timeline { gap: var(--space-3); }
+.timeline__item { padding: var(--space-4); padding-inline-start: var(--space-5); }
+.timeline__org { font-size: 0.9rem; margin-block-end: var(--space-2); }
+.timeline__bullets { gap: 6px; }
+.timeline__item .badges { margin-block-start: var(--space-3); }
+.timeline__item > .fold { margin-block-end: calc(-1 * var(--space-3)); }
+.timeline__item > .fold[open] { margin-block-end: 0; }
+
+/* Who wrote it, then the words. */
+#testimonials .quote { gap: var(--space-3); }
+#testimonials .quote__author { order: 0; line-height: 1.5; }
+#testimonials .quote__role,
+#testimonials .quote__meta { font-size: 0.8rem; margin-block-start: 2px; }
+#testimonials .quote__body { font-size: 0.95rem; }
+#testimonials .quote:has(.fold:not([open])) { gap: 0; padding-block-end: var(--space-1); }
+.masonry > * { margin-block-end: var(--space-3); }
+
+/* A certificate in two lines: its name, then who gave it and when. */
+.creds--grid .cred { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--space-3); align-items: baseline; }
+.creds--grid .cred__name { grid-column: 1 / -1; order: -1; font-size: 0.95rem; }
+.creds--grid .cred__issuer { font-weight: 600; font-size: 0.78rem; letter-spacing: 0; text-transform: none; }
+.creds--grid .cred__foot { padding: 0; margin: 0; gap: var(--space-2); }
+
+.cred--feature { padding: var(--space-4); }
+.creds--feature { gap: var(--space-3); }
+
+/* ---------- the about page ---------- */
+
+/* His photo is the size of a card one hands over, with his name beside it. */
+.about-portrait {
+  display: grid;
+  grid-template-columns: 116px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-4);
+  max-inline-size: none;
+  margin-inline: 0;
+}
+
+.about-portrait figcaption { margin: 0; text-align: start; font-size: 0.92rem; line-height: 1.6; color: var(--dim); }
+.about-intro { gap: var(--space-5); }
+.narrative { gap: var(--space-4); }
+.narrative__step { font-size: 1rem; }
+.narrative__step--lead { font-size: 1.08rem; }
+
+/* The number of a principle stands at the end of its title. */
+#principles .stack { gap: var(--space-3); }
+#principles .card { grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--space-3); padding: var(--space-4); }
+#principles .card::after { display: none; }
+#principles .card__main { display: contents; }
+#principles .card__title { grid-column: 1; grid-row: 1; align-self: center; }
+#principles .card__aside { grid-column: 2; grid-row: 1; order: 0; padding: 0; border: 0; }
+#principles .card__body { grid-column: 1 / -1; margin-block-start: var(--space-2); }
+#principles .card__index { font-size: 1.35rem; }
+
+/* The count of a group of skills repeats the list under its name. */
+#skills .card__aside { display: none; }
+#skills .card__main { gap: 2px; }
+
+/* ---------- the contact page ---------- */
+
+.linklist { gap: var(--space-2); }
+.linklist a { padding: var(--space-3) var(--space-4); }
+
+/* WhatsApp, email and phone are rows of their own; the accounts stand two by
+   two, by name. Their addresses were cut in the middle on a phone, and the
+   link carries them. */
+.linklist--grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.linklist--grid li:has(a:is([href^='mailto:'], [href^='tel:'], [href*='wa.me'])) { grid-column: 1 / -1; }
+.linklist--grid li:not(:has(a:is([href^='mailto:'], [href^='tel:'], [href*='wa.me']))) .value { display: none; }
+.linklist--grid li:not(:has(a:is([href^='mailto:'], [href^='tel:'], [href*='wa.me']))) a { grid-template-columns: auto minmax(0, 1fr); gap: var(--space-3); min-block-size: 48px; padding-block: var(--space-2); }
+.linklist--grid li:not(:has(a:is([href^='mailto:'], [href^='tel:'], [href*='wa.me']))) a::after { content: none; }
+.linklist .platform { font-size: 0.95rem; }
+.linklist__title { margin-block: var(--space-5) var(--space-3); }
+
+/* ---------- the pages of one thing ---------- */
+
+.detail { gap: var(--space-6); }
+.section__head + .detail { gap: var(--space-5); }
+.detail__steps { gap: var(--space-3); }
+
+/* The other things of the same kind, and the work behind a service: one
+   panel, a row each, and the whole row leads to the page of the thing. A
+   phone shows the first four, then the way to the list that has them all. */
+:is(#more, #more-systems, #work) .grid {
+  gap: 0;
+  background: var(--glass);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+
+:is(#more, #more-systems, #work) .card {
+  gap: 2px;
+  padding: var(--space-3) var(--space-4);
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+:is(#more, #more-systems, #work) .card + .card { border-block-start: 1px solid var(--line); }
+:is(#more, #more-systems, #work) .card::after { display: none; }
+:is(#more, #more-systems, #work) .card__title a::after { content: ''; position: absolute; inset: 0; }
+:is(#more, #more-systems, #work) .card__meta { gap: 0 var(--space-3); }
+:is(#more, #more-systems, #work) .card__body { font-size: 0.92rem; line-height: 1.55; }
+
+:is(#more, #more-systems) .grid > .card:nth-child(n + 5) { display: none; }
+
+.more-all {
+  display: flex;
+  align-items: center;
+  min-block-size: 48px;
+  margin-block-start: var(--space-1);
+  font-weight: 700;
+  color: var(--mint);
+}
+
+/* What starts a system, on one line with its label. */
+#work dl { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-2); }
+#work dt { font-weight: 600; letter-spacing: 0; text-transform: none; }
+#work :is(dt, dd) { margin: 0; }
+
+/* The button to a live site stands above the link that covers its row: at the
+   end of the row, or under the figures of a project. */
+#work .card__foot { position: relative; z-index: 1; padding: var(--space-2) 0 var(--space-1); }
+#work .card__foot .btn { min-block-size: 44px; padding: var(--space-2) var(--space-4); font-size: 0.84rem; }
+#work .card:not(:has(> .proof)):has(> .card__foot) { padding-inline-end: 8.5rem; }
+#work .card:not(:has(> .proof)) > .card__foot { position: absolute; inset-inline-end: var(--space-4); inset-block-start: 50%; transform: translateY(-50%); padding: 0; }
+#work .card:not(:has(> .proof)) > .card__foot .btn { padding-inline: var(--space-3); }
+
+/* Two figures say it, each on a line with its label; the page of the project
+   has them all. */
+#work .proof { gap: 0 var(--space-4); margin-block-start: 2px; }
+#work .proof__item { display: flex; align-items: baseline; gap: 6px; }
+#work .proof__item:nth-child(n + 3) { display: none; }
+#work .proof__value { font-size: 1.05rem; }
+#work .proof__label { margin: 0; font-size: 0.84rem; }
+
+/* ---------- the chat ---------- */
+
+/* The first screen of this page is the chat itself, with the questions to tap
+   in view: one line over it, and a box that ends where the tab bar starts. */
+.hero:has(+ .section .chat) { padding-block: var(--space-4) var(--space-3); }
+.hero:has(+ .section .chat) .hero__eyebrow { display: none; }
+.hero:has(+ .section .chat) h1 { margin-block-end: var(--space-1); }
+.hero:has(+ .section .chat) .hero__headline { font-size: 0.98rem; line-height: 1.55; margin-block-end: 0; }
+.hero + .section:has(.chat) { padding-block-start: var(--space-3); border-block-start: 0; }
+
+.chat { block-size: clamp(23rem, calc(100svh - 17rem), 38rem); }
+@media (max-height: 520px) { .chat { block-size: max(17rem, 78svh); } }
+.chat__head { padding: var(--space-2) var(--space-4); gap: var(--space-3); }
+.chat__head .brand__mark { inline-size: 34px; block-size: 34px; box-shadow: none; }
+.chat__who { line-height: 1.5; }
+.chat__who b { font-size: 0.95rem; }
+.chat__who span { font-size: 0.76rem; }
+.chat__thread { padding: var(--space-3); }
+.chat__msg { padding: var(--space-2) var(--space-3); font-size: 0.95rem; line-height: 1.55; }
+.chat__time { margin-block-start: 0; }

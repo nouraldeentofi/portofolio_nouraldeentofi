@@ -169,6 +169,25 @@ function initFilters() {
   bar.hidden = false;
 }
 
+/* ----------------------------------------------------------------- folds */
+
+/* A link to a part of the page the reader is already on opens what is folded
+   in it: the logo of an employer, at the foot of the experience page, leads to
+   what he did there. The folds themselves need no script. */
+function initFolds() {
+  const folds = [...document.querySelectorAll('.fold')];
+  if (!folds.length) return;
+  window.addEventListener('hashchange', () => {
+    let target = null;
+    try {
+      target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    } catch {
+      return;
+    }
+    if (target) folds.filter((fold) => target.contains(fold)).forEach((fold) => { fold.open = true; });
+  });
+}
+
 /* --------------------------------------------------------------- dialogs */
 
 /* A link to a full-size image that, with scripts on, opens the dialog that is
@@ -221,7 +240,7 @@ const run = (part) => {
 // The cookie choice first, so an accepted tag starts as early as it can; the
 // count of clicks on WhatsApp, a call or an email follows it, and sends
 // nothing unless that choice was to accept.
-[initConsent, initLeads, initTheme, initLang, initPortrait, initFilters, initDialogs, initDiagrams, initLogos, initHeader, initReveal, initCounters, initSpine, initTranscript].forEach(run);
+[initConsent, initLeads, initTheme, initLang, initPortrait, initFilters, initFolds, initDialogs, initDiagrams, initLogos, initHeader, initReveal, initCounters, initSpine, initTranscript].forEach(run);
 
 // Every hero carries a variant of the workflow animation, the page's own
 // metaphor in the shared visual language. One instance per canvas.

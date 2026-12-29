@@ -40,11 +40,14 @@ export function createChat({ script, thread, typing, replies, fallbackNode = 'me
 
   /* Follow the conversation down, but never past the question it is
      answering: an answer with a card is taller than the box, and at the very
-     end only its last line was in view. */
+     end only its last line was in view. Before the first question, never past
+     the top of the last message: on a phone the box is lower than his
+     greeting. */
   const scrollDown = () => {
     const end = thread.scrollHeight - thread.clientHeight;
-    const question = asked ? thread.scrollTop + asked.getBoundingClientRect().top - thread.getBoundingClientRect().top - 12 : end;
-    thread.scrollTop = Math.min(end, question);
+    const first = asked ?? thread.children[thread.children.length - 1];
+    const top = first ? thread.scrollTop + first.getBoundingClientRect().top - thread.getBoundingClientRect().top - 12 : end;
+    thread.scrollTop = Math.min(end, top);
   };
 
   function addMsg(html, who) {
@@ -94,6 +97,8 @@ export function createChat({ script, thread, typing, replies, fallbackNode = 'me
       });
       replies.appendChild(btn);
     });
+    // The buttons take their room from the thread, so its end moved.
+    scrollDown();
   }
 
   async function run(id) {
