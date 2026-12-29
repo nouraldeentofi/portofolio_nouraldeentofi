@@ -93,17 +93,10 @@ export function flowOrder({ nodes, edges }) {
 }
 
 /**
- * @param {{nodes: Array<{id: string, label: {en: string, ar: string}, kind: string, service?: string}>, edges: string[][]}} flow
- * @param {'en'|'ar'} lang
- * @param {{title: string, id: string}} meta
+ * The nodes of a flow in columns, by depth, each column in the order that
+ * keeps its lines from crossing needlessly.
  */
-export function flowDiagram(flow, lang, { title, id }) {
-  const { nodes, edges } = flow;
-  if (!nodes?.length) throw new Error(`diagram ${id}: no nodes`);
-  for (const n of nodes) {
-    if (!KINDS.has(n.kind)) throw new Error(`diagram ${id}: node "${n.id}" has unknown kind "${n.kind}"`);
-  }
-
+function columnsOf(nodes, edges) {
   const depth = layer(nodes, edges);
   const cols = [];
   for (const n of nodes) (cols[depth[n.id]] ??= []).push(n);
@@ -120,6 +113,53 @@ export function flowDiagram(flow, lang, { title, id }) {
     }
     col.forEach((n, i) => (order[n.id] = i));
   });
+  return cols;
+}
+
+/**
+ * The same flow as a small mark: its nodes as dots and its edges as lines,
+ * with no word in it. On a phone every system carries its own, drawn from its
+ * own flow, where the diagram itself is too wide to be read.
+ *
+ * Decoration: it is hidden from a screen reader, and the page of the system
+ * tells the flow in words. Drawn left to right; the stylesheet mirrors it on
+ * the Arabic pages.
+ */
+export function flowGlyph(flow) {
+  const { nodes, edges } = flow;
+  const cols = columnsOf(nodes, edges);
+  const [stepX, stepY, r, pad] = [15, 11, 3.2, 5];
+  const rows = Math.max(...cols.map((c) => c.length));
+  const width = (cols.length - 1) * stepX + pad * 2;
+  const height = (rows - 1) * stepY + pad * 2;
+
+  const at = {};
+  cols.forEach((col, i) => {
+    const top = pad + ((rows - col.length) * stepY) / 2;
+    col.forEach((n, j) => (at[n.id] = { x: pad + i * stepX, y: top + j * stepY }));
+  });
+  const lines = edges.map(([a, b]) => {
+    const [s, t] = [at[a], at[b]];
+    const mid = (s.x + t.x) / 2;
+    return s.y === t.y && t.x - s.x === stepX ? `M${s.x} ${s.y}H${t.x}` : `M${s.x} ${s.y}C${mid} ${s.y} ${mid} ${t.y} ${t.x} ${t.y}`;
+  });
+  const dots = nodes.map((n) => `<circle class="glyph__node glyph__node--${n.kind}" cx="${at[n.id].x}" cy="${at[n.id].y}" r="${r}"/>`);
+  return `<svg class="glyph" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" aria-hidden="true"><path class="glyph__edge" d="${lines.join('')}"/>${dots.join('')}</svg>`;
+}
+
+/**
+ * @param {{nodes: Array<{id: string, label: {en: string, ar: string}, kind: string, service?: string}>, edges: string[][]}} flow
+ * @param {'en'|'ar'} lang
+ * @param {{title: string, id: string}} meta
+ */
+export function flowDiagram(flow, lang, { title, id }) {
+  const { nodes, edges } = flow;
+  if (!nodes?.length) throw new Error(`diagram ${id}: no nodes`);
+  for (const n of nodes) {
+    if (!KINDS.has(n.kind)) throw new Error(`diagram ${id}: node "${n.id}" has unknown kind "${n.kind}"`);
+  }
+
+  const cols = columnsOf(nodes, edges);
 
   // Rows of near-equal length: nine columns become five and four, not five
   // and a lonely four-node stub.

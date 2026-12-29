@@ -41,11 +41,13 @@ export function leadEvent(href) {
 /**
  * The fixed parts of every page, each with the name a link inside it is
  * reported under, checked in this order: the cookie bar, the header, the
- * footer, the hero at the top of a page, and the closing block that ends it.
+ * sheet with every page that a phone opens from its tab bar, the footer, the
+ * hero at the top of a page, and the closing block that ends it.
  */
 export const LOCATIONS = [
   ['#consent', 'consent'],
   ['.site-header', 'header'],
+  ['.sheet', 'menu'],
   ['.site-footer', 'footer'],
   ['.hero', 'hero'],
   ['.cta', 'cta'],

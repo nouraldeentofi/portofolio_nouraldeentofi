@@ -41,7 +41,7 @@ const unescape = (s) => s.replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(
 function visibleText(html) {
   return unescape(
     html
-      .slice(html.indexOf('<body>'))
+      .slice(html.indexOf('<body'))
       .replace(/<script[\s\S]*?<\/script>/g, ' ')
       .replace(/<[^>]+>/g, ' '),
   ).replace(/\s+/g, ' ');
@@ -477,7 +477,7 @@ test('the websites card leads to the prices, the automation page says how it is 
     const c = db.copy[lang];
     const websites = c.home.offers.find((o) => o.id === 'websites');
     const card = unescape(page('', lang).split('id="offer-websites"')[1].split('</article>')[0]);
-    assert.ok(card.includes(`<p class="card__body"><a href="${pagePath('showcase', lang)}#${PRICES_ANCHOR}">${websites.prices}</a></p>`), `${lang}: the card does not lead to the prices`);
+    assert.ok(card.includes(`<p class="card__body offer__prices"><a href="${pagePath('showcase', lang)}#${PRICES_ANCHOR}">${websites.prices}</a></p>`), `${lang}: the card does not lead to the prices`);
     assert.ok(page('showcase', lang).includes(`id="${PRICES_ANCHOR}"`), `${lang}: the link leads nowhere`);
     // The page is called by its one name.
     assert.ok(websites.prices.toLowerCase().includes(c.nav.showcase.toLowerCase()), `${lang}: ${websites.prices}`);
@@ -657,7 +657,9 @@ test('each offer is a schema.org Service, on the home page only of the navigatio
       const offer = homeOffers(db, lang)[i];
       assert.equal(s.name, offer.title);
       assert.equal(s.description, offer.text);
-      assert.ok(text.includes(s.name) && text.includes(s.description), `${lang}: ${offer.id} is described in words the page does not show`);
+      // The page says it a line at a time, with the label of a fold between two of them.
+      const said = [s.name, ...OFFER_PARTS.map((part) => offer[part]).filter(Boolean)];
+      assert.ok(said.every((line) => text.includes(line)), `${lang}: ${offer.id} is described in words the page does not show`);
       assert.equal(s['@id'], `${db.profile.site}${pagePath('', lang)}#offer-${offer.id}`);
       assert.ok(html.includes(` id="offer-${offer.id}"`), `${lang}: the Service points at a card that is not on the page`);
       assert.equal(typeof s.serviceType, 'string');

@@ -208,53 +208,16 @@ test('every generated artefact is serialisable json', () => {
   }
 });
 
-/* The phone tab bar is the only navigation below 768px, so "every page is in
-   it" is a correctness property, not a preference. It used to be built from a
-   hardcoded four and had silently fallen three pages behind. */
-test('the phone tab bar links every page, in both languages', () => {
+/* What a page is called in a navigation is the page's name, and an old label
+   never comes back: "Lab" did not say what the page offers. The tabs of a
+   phone, and the sheet with every page behind them, are held in
+   tests/phone.test.mjs. */
+test('a page is named by what it offers, in every navigation', () => {
   for (const lang of LANGS) {
-    const bar = TEMPLATES[''](db, lang).match(/<nav class="mobile-tabs"[\s\S]*?<\/nav>/)?.[0];
-    assert.ok(bar, `${lang}: no tab bar rendered`);
-
-    for (const page of PAGES) {
-      const href = pagePath(page, lang);
-      assert.ok(bar.includes(`href="${href}"`), `${lang}: tab bar is missing ${href}`);
-    }
+    const { nav } = db.copy[lang];
+    assert.ok(!Object.values(nav).some((l) => /\bLab\b|مختبر|Showcase|معرض/.test(l)), `${lang}: an old label is back`);
   }
-});
-
-test('tab labels come from navShort and are never blank', () => {
-  for (const lang of LANGS) {
-    const bar = TEMPLATES[''](db, lang).match(/<nav class="mobile-tabs"[\s\S]*?<\/nav>/)[0];
-    const labels = [...bar.matchAll(/<span>([^<]*)<\/span>/g)].map((m) => m[1]);
-
-    assert.equal(labels.length, PAGES.length);
-    assert.ok(labels.every((l) => l.trim().length > 0), `${lang}: a tab rendered an empty label`);
-    assert.ok(labels.includes(db.copy[lang].navShort.automation));
-  }
-});
-
-/* Eight tabs share a phone's width, so a tab label has a budget: the longest
-   one the bar has always carried ("Projects", and its Arabic). A tab says
-   the same thing as the navigation, in the same word or a shorter form of
-   it, never a different idea: "Lab" did not say what the page offers. */
-test('a tab label is the navigation label or a shorter form of it, within the budget', () => {
-  const budget = { en: 'Projects'.length, ar: 'المشاريع'.length };
-  for (const lang of LANGS) {
-    const { nav, navShort } = db.copy[lang];
-    assert.deepEqual(Object.keys(navShort), Object.keys(nav));
-    for (const [key, label] of Object.entries(navShort)) {
-      assert.ok(label.length <= budget[lang], `${lang}: the tab "${label}" is longer than the bar has room for`);
-      assert.ok(label === nav[key] || label.length < nav[key].length, `${lang}: the tab "${label}" is not a short form of "${nav[key]}"`);
-    }
-    assert.ok(!Object.values({ ...nav, ...navShort }).some((l) => /\bLab\b|مختبر|Showcase|معرض/.test(l)), `${lang}: an old label is back`);
-  }
-  // Short forms of the same word, or the word the page has always gone by.
-  assert.deepEqual(
-    Object.fromEntries(Object.entries(db.copy.en.navShort).filter(([key, label]) => label !== db.copy.en.nav[key])),
-    { work: 'Work', showcase: 'Sites', automation: 'Auto' },
-  );
-  assert.deepEqual(db.copy.ar.navShort, db.copy.ar.nav, 'every Arabic label fits the bar as it is');
+  assert.deepEqual(Object.keys(db.copy.ar.nav), Object.keys(db.copy.en.nav));
 });
 
 /* A page has two navigation landmarks, and a screen reader lists them by
@@ -411,7 +374,7 @@ test('the 404 page stays out of search and names no address as its own', () => {
     assert.ok(!html.includes('aria-current'), `${lang}: the 404 marks a page as the current one`);
     for (const page of PAGES) assert.ok(html.includes(`<a href="${pagePath(page, lang)}">`), `${lang}: the link to ${page || 'home'} is gone from the header`);
     // The home page itself still is.
-    assert.equal(TEMPLATES[''](db, lang).split('aria-current="page"').length - 1, 2, `${lang}: the home page marks itself in both navigations`);
+    assert.equal(TEMPLATES[''](db, lang).split('aria-current="page"').length - 1, 3, `${lang}: the home page marks itself in the header, the tabs and the sheet`);
   }
 });
 
@@ -437,7 +400,7 @@ test('every page meant for search carries one robots meta that allows a large pr
   }
 });
 
-test('no page ships a hamburger — the tab bar is the whole phone nav', () => {
+test('no page ships a hamburger: the tab bar and its sheet are the whole phone nav', () => {
   for (const lang of LANGS) {
     for (const page of PAGES) {
       const html = TEMPLATES[page](db, lang);

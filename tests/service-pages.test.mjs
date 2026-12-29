@@ -55,7 +55,7 @@ const unescape = (s) => s.replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(
 const visibleText = (doc) =>
   unescape(
     doc
-      .slice(doc.indexOf('<body>'))
+      .slice(doc.indexOf('<body'))
       .replace(/<script[\s\S]*?<\/script>/g, ' ')
       .replace(/<span class="visually-hidden">[^<]*<\/span>/g, '')
       .replace(/<\/?(?:a|em|b|strong)\b[^>]*>/g, '')

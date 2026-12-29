@@ -1,13 +1,14 @@
 /* ============================================================
    Touch layout — phones and tablets.
 
-   Loaded last. Every rule below sits inside a `max-width: 860px`,
+   Loaded after the sheets it changes, and before phone.css, which holds what
+   only a phone needs. Every rule below sits inside a `max-width: 860px`,
    `pointer: coarse`, or `hover: none` query, so a laptop with a mouse
    matches none of them. Desktop rendering is unchanged by construction,
    not by care.
 
    Three tiers:
-     ≤ 767px            phone            drawer nav, tab bar, one column
+     ≤ 767px            phone            tab bar, one column
      768 – 860px        tablet portrait  inline nav, no tab bar, two columns
      ≥ 861px + coarse   tablet landscape desktop layout, larger targets
 
@@ -125,28 +126,6 @@
   .timeline__role { font-size: 1.05rem; }
   .timeline__bullets { font-size: 0.94rem; }
 
-  /* ---------- bottom tab bar ---------- */
-
-  /* Type size stays in layout.css so the seven-across fit is tuned in one
-     place; this only buys a taller target and room for the indicator. */
-  .mobile-tabs a {
-    position: relative;
-    min-block-size: 60px;
-    gap: 4px;
-  }
-
-  /* a real active indicator, not only a colour change */
-  .mobile-tabs a[aria-current]::after {
-    content: '';
-    position: absolute;
-    inset-block-start: 0;
-    inset-inline-start: 22%;
-    inline-size: 56%;
-    block-size: 3px;
-    border-radius: 0 0 3px 3px;
-    background: linear-gradient(90deg, var(--lime), var(--mint));
-  }
-
   /* ---------- chat ---------- */
 
   /* The chat is the page on a phone — give it real height. `svh` measures the
@@ -207,8 +186,8 @@
 
    A tablet is neither a large phone nor a small laptop. It keeps the inline
    nav and loses the bottom tab bar, which returns the full height of the
-   screen to reading. The nav rules come for free: layout.css caps the
-   drawer at 767px, and its 1040px block already tightens the inline nav
+   screen to reading. The nav rules come for free: layout.css ends the
+   tab bar at 767px, and its 1040px block already tightens the inline nav
    and hides the brand name.
    ===================================================================== */
 

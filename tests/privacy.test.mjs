@@ -119,8 +119,8 @@ test('the bar says one short sentence, with no figure and no em dash, in both la
   for (const lang of LANGS) {
     const c = db.copy[lang].consent;
     assert.equal((c.text.match(/[.!?؟]/g) ?? []).length, 1, `${lang}: "${c.text}" is not one sentence`);
-    // Two lines on a phone with the link after it: a longer one made the bar a quarter of the screen.
-    assert.ok(c.text.endsWith('.') && c.text.length <= 90, `${lang}: "${c.text}" (${c.text.length})`);
+    // Three short lines beside the buttons of a phone, with the link after it: a longer one put the buttons on a row of their own, over the buttons of the page.
+    assert.ok(c.text.endsWith('.') && c.text.length <= 80, `${lang}: "${c.text}" (${c.text.length})`);
     for (const words of Object.values(c)) assert.ok(!/\d/.test(words) && !words.includes('—'), `${lang}: "${words}"`);
     assert.ok(c.text.includes('Google Analytics'), `${lang}: the bar does not name what it asks about`);
   }
@@ -158,7 +158,7 @@ test('on a phone the bar is one low row above the tabs and leaves the buttons of
   assert.match(bar, /inset-block-end: calc\(var\(--tabs\) \+ env\(safe-area-inset-bottom, 0px\)\);/);
   assert.match(bar, /inset-inline: 0;/);
   assert.match(ruleOf(phone, '.consent__inner'), /display: flex;\s+flex-wrap: wrap;/);
-  assert.match(ruleOf(phone, '.consent__text'), /flex: 999 1 10rem;/);
+  assert.match(ruleOf(phone, '.consent__text'), /flex: 999 1 9rem;/);
   // Both answers keep a full target: no height of their own here, so the 44px of the bar stands.
   assert.ok(!/block-size/.test(ruleOf(phone, '.consent__button').replace(/min-inline-size/g, '')), 'the buttons shrink on a phone');
   // The buttons follow the headline; what comes after them on the screen comes after them in the HTML
@@ -378,10 +378,11 @@ test('a link to WhatsApp, a call or an email is a lead event; every other link i
   for (const href of ['/en/contact', 'https://www.linkedin.com/in/x/', 'https://example.com/wa.me/', '#pricing', '', null, undefined]) assert.equal(leadEvent(href), null, String(href));
 
   // Where the link stands: a fixed part of the page first, then the id of its section, else the body.
-  assert.deepEqual(LOCATIONS.map(([, name]) => name), ['consent', 'header', 'footer', 'hero', 'cta']);
+  assert.deepEqual(LOCATIONS.map(([, name]) => name), ['consent', 'header', 'menu', 'footer', 'hero', 'cta']);
   assert.equal(linkLocation(fakeLink('x', { inside: ['.hero'], section: null })), 'hero');
   assert.equal(linkLocation(fakeLink('x', { inside: ['.site-footer'] })), 'footer');
   assert.equal(linkLocation(fakeLink('x', { inside: ['.site-header'] })), 'header');
+  assert.equal(linkLocation(fakeLink('x', { inside: ['.sheet'] })), 'menu', 'the sheet with every page, on a phone');
   assert.equal(linkLocation(fakeLink('x', { inside: ['#consent'] })), 'consent');
   assert.equal(linkLocation(fakeLink('x', { inside: ['.cta'] })), 'cta');
   assert.equal(linkLocation(fakeLink('x', { section: 'pricing' })), 'pricing');

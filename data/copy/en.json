@@ -58,21 +58,15 @@
     "contact": "Contact",
     "privacy": "Privacy"
   },
-  "navShort": {
-    "home": "Home",
-    "about": "About",
-    "work": "Work",
-    "projects": "Projects",
-    "showcase": "Sites",
-    "automation": "Auto",
-    "chat": "Chat",
-    "contact": "Contact",
-    "privacy": "Privacy"
-  },
   "ui": {
     "skipToContent": "Skip to content",
     "navMain": "Main menu",
     "navTabs": "Page tabs",
+    "more": "More",
+    "allPages": "All pages",
+    "closeMenu": "Close the menu",
+    "darkMode": "Dark mode",
+    "offerFold": "How we start",
     "toggleTheme": "Toggle colour theme",
     "viewProject": "View project",
     "allProjects": "All projects",
@@ -728,7 +722,7 @@
   },
   "consent": {
     "label": "Cookie choice",
-    "text": "If you accept, Google Analytics sets cookies that show me which pages are useful.",
+    "text": "If you accept, Google Analytics sets cookies that show me which pages help.",
     "accept": "Accept",
     "decline": "Decline",
     "settings": "Cookie settings"

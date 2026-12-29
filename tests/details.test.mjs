@@ -101,7 +101,7 @@ const unescape = (s) => s.replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(
 function visibleText(doc) {
   return unescape(
     doc
-      .slice(doc.indexOf('<body>'))
+      .slice(doc.indexOf('<body'))
       .replace(/<script[\s\S]*?<\/script>/g, ' ')
       .replace(/<span class="visually-hidden">[^<]*<\/span>/g, '')
       // A link inside a sentence adds no space around the name it wraps.
@@ -1517,17 +1517,22 @@ test('on a detail page the navigation marks the list page it belongs to, not a p
       const c = db.copy[lang];
       for (const nav of [doc.match(/<nav class="site-nav"[\s\S]*?<\/nav>/)[0], doc.match(/<nav class="mobile-tabs"[\s\S]*?<\/nav>/)[0]]) {
         assert.ok(!nav.includes('aria-current="page"'), `${lang}/${d.page}: a nav link claims to be this page`);
-        assert.equal(nav.split('aria-current="true"').length - 1, 1);
-        assert.ok(nav.includes(`<a href="${pagePath(d.parent, lang)}" aria-current="true">`), `${lang}/${d.page}: ${d.parent} is not marked`);
+        // Every link that is marked leads to the list page: one in the header, and in the bar its tab and its place in the sheet.
+        const marked = [...nav.matchAll(/<a [^>]*href="([^"]+)"[^>]*aria-current="true"/g)].map((m) => m[1]);
+        assert.deepEqual(marked, Array(nav.includes('mobile-tabs') ? 2 : 1).fill(pagePath(d.parent, lang)), `${lang}/${d.page}: ${d.parent} is not marked`);
       }
       assert.ok(doc.includes(`aria-current="true">${c.nav[d.parent]}</a>`));
     }
   }
   // The highlight follows the attribute, whichever value it holds.
-  const css = ['layout.css', 'responsive.css', 'rtl.css'].map((f) => readFileSync(`assets/css/${f}`, 'utf8')).join('\n');
+  const css = ['layout.css', 'responsive.css', 'rtl.css', 'phone.css'].map((f) => readFileSync(`assets/css/${f}`, 'utf8')).join('\n');
   assert.ok(!css.includes("[aria-current='page']"), 'a style still asks for aria-current="page" only');
   assert.match(css, /\.site-nav a\[aria-current\]/);
-  assert.match(css, /\.mobile-tabs a\[aria-current\]/);
+  // The tab of the page or of its section, and "More" for the pages it holds.
+  assert.match(css, /\.mobile-tabs \.tab:is\(\[aria-current\], \.is-here\)/);
+  assert.match(css, /\.sheet__pages a\[aria-current\]/);
+  // The bar has one description: the seven links it once had are gone from the older sheets.
+  for (const f of ['layout.css', 'responsive.css', 'rtl.css']) assert.ok(!/\.mobile-tabs a\b/.test(readFileSync(`assets/css/${f}`, 'utf8')), `${f} still lays out the old tab bar`);
 });
 
 /* A part of a page is an item of a grid, and a grid column grows to the

@@ -92,16 +92,6 @@
   [dir='rtl'] .section__more:hover .section__more-arrow { transform: scaleX(-1) translateX(3px); }
 }
 
-/* ---------- phone ---------- */
-
-/* Layout mirrors for free through logical properties. Only the tab-bar
-   indicator is drawn with a physical offset and needs help. */
-@media (max-width: 767px) {
-  [dir='rtl'] .mobile-tabs a[aria-current]::after {
-    inset-inline-start: 22%;
-  }
-}
-
 /* ---------- canvas pictures ---------- */
 
 /* A canvas frame stays left to right, so a workflow starts from its trigger,

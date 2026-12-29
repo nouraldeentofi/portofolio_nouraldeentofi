@@ -55,7 +55,7 @@ const unescape = (s) => s.replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(
 const visibleText = (doc) =>
   unescape(
     doc
-      .slice(doc.indexOf('<body>'))
+      .slice(doc.indexOf('<body'))
       .replace(/<script[\s\S]*?<\/script>/g, ' ')
       .replace(/<\/?(?:a|em|b|strong)\b[^>]*>/g, '')
       .replace(/<[^>]+>/g, ' '),
@@ -70,7 +70,8 @@ const ldNodes = (doc) =>
 
 /** Every `<img>` on a page, as `{ src, alt, tag }`. */
 const images = (doc) =>
-  [...doc.matchAll(/<img\s[^>]*>/g)].map(([tag]) => ({ tag, src: tag.match(/src="([^"]*)"/)?.[1], alt: unescape(tag.match(/alt="([^"]*)"/)?.[1] ?? '') }));
+  // Without the row of small pictures over the way down to the list of sites: it repeats pictures of that list and is hidden from a screen reader.
+  [...doc.replace(/<span class="jump__shots" aria-hidden="true">[\s\S]*?<\/span>/g, '').matchAll(/<img\s[^>]*>/g)].map(([tag]) => ({ tag, src: tag.match(/src="([^"]*)"/)?.[1], alt: unescape(tag.match(/alt="([^"]*)"/)?.[1] ?? '') }));
 
 /* ------------------------------------------------- one address per image */
 

@@ -96,6 +96,7 @@ overwritten on the next build. Edit these instead:
 | All prose, both languages | `data/copy/en.json`, `data/copy/ar.json` |
 | The chat conversation | `assets/js/chat/script.en.js`, `script.ar.js` |
 | Colours, spacing, fonts | `assets/css/tokens.css` |
+| What only a phone shows or hides (up to 767px) | `assets/css/phone.css`, linked last and for a phone only, so it cannot change a laptop |
 
 Then: `npm run build && npm run validate`.
 

@@ -48,7 +48,7 @@ function ldNodes(html) {
 /** What a visitor can read: the body, without scripts, tags or attributes. */
 function visibleText(html) {
   return html
-    .slice(html.indexOf('<body>'))
+    .slice(html.indexOf('<body'))
     .replace(/<script[\s\S]*?<\/script>/g, ' ')
     .replace(/<[^>]+>/g, ' ');
 }

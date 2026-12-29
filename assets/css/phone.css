@@ -5,42 +5,324 @@
    can reach a tablet or a laptop.
    ============================================================ */
 
+/* ---------- the scale ---------- */
+
+/* Seven sizes of type and one of space, for every page of the phone. Text is
+   named by what it does, so a page picks a role and not a number. */
 :root {
+  --t-tab: 0.6875rem;     /* 11: the label of a tab, and nothing else */
+  --t-note: 0.8125rem;    /* 13: a caption, a status, a count */
+  --t-text: 0.9375rem;    /* 15: text in a card or a row */
+  --t-read: 1rem;         /* 16: running text on the page */
+  --t-name: 1.0625rem;    /* 17: the name of a card or a row */
+  --t-head: 1.375rem;     /* 22: the heading of a section */
+  --t-page: 1.875rem;     /* 30: the heading of a page */
+
+  --gutter: min(1.25rem, 5.5vw);  /* the edge of the page */
+  --section-pad: 1.75rem;         /* above and below a section */
+  --gap: 0.75rem;                 /* between two cards */
+  --pad: min(1rem, 5vw);          /* inside a card */
+
   /* The height of the tab bar with its top border. The room at the foot of
-     the page, what the keyboard scrolls to and the cookie card count it. */
+     the page, what the keyboard scrolls to and the cookie row count it. */
   --tabs: 61px;
+  --filter: 57px;                 /* the height of the filter bar */
+
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --chevron: 45deg;               /* an angle points the way the page reads */
+  --lift: 0 1px 2px rgba(16, 24, 32, 0.05), 0 8px 22px rgba(16, 24, 32, 0.06);
 
   /* Small grey text at 4.5:1 or more on every ground of the page. */
   --faint: rgba(16, 24, 32, 0.64);
 }
 
+[dir='rtl'] { --chevron: -135deg; }
+
 :root[data-theme='dark'] {
   --faint: rgba(238, 242, 246, 0.56);
+  --dim: rgba(238, 242, 246, 0.72);
+  --lift: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 26px rgba(0, 0, 0, 0.22);
 }
 
-/* ---------- text ---------- */
+/* ---------- text, and the room under the bars ---------- */
+
+html {
+  scroll-padding-block-start: calc(var(--filter) + 0.5rem);
+  scroll-padding-block-end: calc(var(--tabs) + env(safe-area-inset-bottom, 0px) + var(--consent-space, 0px));
+}
+
+body {
+  font-size: var(--t-read);
+  line-height: 1.55;
+  overflow-wrap: break-word; /* an address longer than its line, in large text */
+  padding-block-end: calc(var(--tabs) + env(safe-area-inset-bottom, 0px) + var(--consent-space, 0px));
+}
 
 /* base.css sets a line of 1.85 on every Arabic element, so the phone's own
    setting on the body reached none of them. */
 :lang(ar) { line-height: inherit; }
 html:lang(ar) body { line-height: 1.7; }
 
+/* Where a reader sets text very large, a word of a heading still fits its line. */
+h1 { font-size: min(var(--t-page), 13vw); line-height: 1.22; }
+h2 { font-size: min(var(--t-head), 10vw); }
+h3 { font-size: var(--t-name); }
+:lang(ar) h1 { line-height: 1.28; }
+li, summary, .cred__name, .proof__label { text-wrap: pretty; }
+
+/* Words for a screen reader stand after the words of a link. Where a link
+   fills its line they stood past the edge, and the page could be dragged. */
+.visually-hidden { inset-inline-start: 0; }
+
+/* ---------- a press answers at once ---------- */
+
+a, button, summary { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn, .shot img, .show, .header__chat, .lang-switch, .sheet li a, .tab .icon, .filter, .jump {
+    transition: scale 160ms var(--ease), background-color 160ms var(--ease);
+  }
+  .btn:active, .show:has(a:active), .sheet li a:active, .jump:active { scale: 0.97; }
+  .shot:active img, .filter:active { scale: 0.975; }
+  .tab:active .icon, .header__chat:active, .site-header .lang-switch:active { scale: 0.9; }
+}
+
 /* ---------- the tab bar over the foot of the page ---------- */
 
-/* Room for the bar, and for the cookie card above it while it is shown. */
-html { scroll-padding-block-end: calc(var(--tabs) + env(safe-area-inset-bottom, 0px) + var(--consent-space, 0px)); }
-body { padding-block-end: calc(var(--tabs) + env(safe-area-inset-bottom, 0px) + var(--consent-space, 0px)); }
+.icon {
+  display: block;
+  flex: none;
+  inline-size: 24px;
+  block-size: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon--more { stroke-width: 3; }
+[dir='rtl'] .icon--automation { transform: scaleX(-1); }
+
+.mobile-tabs { z-index: 60; padding-inline: var(--space-1); }
+
+.mobile-tabs .tab {
+  flex: 1 1 0;
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-block-size: 60px;
+  padding: 0;
+  font: inherit;
+  font-size: clamp(11px, var(--t-tab), 3.2vw); /* large text stops where five words still stand side by side */
+  font-weight: 600;
+  line-height: 1.35;
+  white-space: nowrap;
+  color: var(--faint);
+  background: none;
+  border: 0;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.tab .icon { box-sizing: content-box; padding: 3px 15px; border-radius: var(--radius-pill); }
+.mobile-tabs .tab:is([aria-current], .is-here) { color: var(--lime); font-weight: 700; }
+.mobile-tabs .tab:is([aria-current], .is-here) .icon { background: var(--accent-soft); }
+.mobile-tabs :is(a, button):focus-visible { outline-offset: -4px; }
+
+/* ---------- the sheet with every page ---------- */
+
+.sheet { color: var(--fg); }
+
+/* A browser with no popover (iOS 16) shows the sheet over the bar while its
+   button is the last thing that was tapped. */
+@supports not selector(:popover-open) {
+  .tab:is(:hover, :focus) + .sheet,
+  .sheet:is(:hover, :focus-within) {
+    display: block;
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 100%;
+    max-block-size: 75vh;
+    overflow-y: auto;
+    padding: var(--space-4) var(--gutter);
+    background: var(--panel);
+    border-block-start: 1px solid var(--line);
+  }
+  .sheet__close { display: none; }
+}
+
+.sheet:popover-open {
+  display: block;
+  position: fixed;
+  inset: auto 0 0;
+  inline-size: 100%;
+  max-inline-size: none;
+  max-block-size: 88dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: 0;
+  padding: var(--space-5) var(--gutter) calc(var(--space-4) + env(safe-area-inset-bottom, 0px));
+  border: 0;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  background: var(--panel);
+  box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.18);
+}
+
+.sheet::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 8px;
+  inset-inline: 0;
+  margin-inline: auto;
+  inline-size: 36px;
+  block-size: 4px;
+  border-radius: 4px;
+  background: var(--line-strong);
+}
+
+.sheet::backdrop { background: rgba(8, 11, 14, 0.5); }
+
+/* The page behind a sheet stays where it is. */
+html:has(.sheet:popover-open) { overflow: hidden; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .sheet, .sheet::backdrop {
+    transition: translate 320ms var(--ease), opacity 320ms var(--ease), display 320ms allow-discrete, overlay 320ms allow-discrete;
+  }
+  .sheet { translate: 0 100%; }
+  .sheet::backdrop { opacity: 0; }
+  .sheet:popover-open { translate: 0 0; }
+  .sheet:popover-open::backdrop { opacity: 1; }
+  @starting-style {
+    .sheet:popover-open { translate: 0 100%; }
+    .sheet:popover-open::backdrop { opacity: 0; }
+  }
+  @supports not selector(:popover-open) { .sheet { translate: none; } }
+}
+
+.sheet__head { display: flex; align-items: center; justify-content: space-between; margin-block-end: var(--space-2); }
+.sheet__title { font-size: var(--t-name); font-weight: 800; }
+
+.sheet__close {
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  margin-inline-end: -10px;
+  color: var(--dim);
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.sheet__close .icon { inline-size: 32px; block-size: 32px; padding: 6px; border-radius: 50%; background: var(--raised); stroke-width: 2.2; }
+
+/* Eight pages on two rows of four, then the three ways to write to him or to
+   call; fewer to a row where text is set large. */
+.sheet__pages,
+.sheet__reach {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(4.25rem, 100%), 1fr));
+  gap: var(--space-2);
+  padding: 0;
+  list-style: none;
+}
+
+.sheet__reach { grid-template-columns: repeat(auto-fit, minmax(min(5.5rem, 100%), 1fr)); margin-block-start: var(--space-3); }
+
+:is(.sheet__pages, .sheet__reach) a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-block-size: 78px;
+  padding: var(--space-3) 2px var(--space-2);
+  font-size: var(--t-note);
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+  color: var(--fg);
+  background: var(--raised);
+  border-radius: var(--radius);
+}
+
+.sheet__reach a { min-block-size: 68px; background: var(--accent-soft); }
+:is(.sheet__pages, .sheet__reach) .icon { color: var(--lime); }
+.sheet__pages a[aria-current] { color: var(--accent-ink); background: var(--lime); }
+.sheet__pages a[aria-current] .icon { color: inherit; }
+
+.sheet__rows { margin-block-start: var(--space-3); border-radius: var(--radius); background: var(--raised); }
+
+.sheet .sheet__row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--space-3);
+  inline-size: 100%;
+  min-block-size: 52px;
+  padding: 0 var(--space-4);
+  font: inherit;
+  font-size: var(--t-text);
+  font-weight: 600;
+  color: var(--fg);
+  background: none;
+  border: 0;
+  border-radius: 0;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.sheet .sheet__row[hidden] { display: none; }
+.sheet .sheet__row + .sheet__row { border-block-start: 1px solid var(--line); }
+.sheet .sheet__row:lang(en) { font-family: var(--font-sans); }
+.sheet .sheet__row:lang(ar) { font-family: var(--font-arabic); }
+.sheet__row .icon { inline-size: 22px; block-size: 22px; color: var(--dim); }
+.sheet__row.lang-switch::after { margin-inline-start: auto; color: var(--faint); }
+
+.switch {
+  position: relative;
+  flex: none;
+  inline-size: 46px;
+  block-size: 28px;
+  margin-inline-start: auto;
+  border-radius: 28px;
+  background: var(--line-strong);
+}
+
+.switch::after {
+  content: '';
+  position: absolute;
+  inset-block-start: 3px;
+  inset-inline-start: 3px;
+  inline-size: 22px;
+  block-size: 22px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  transition: inset-inline-start 160ms var(--ease);
+}
+
+[aria-checked='true'] .switch { background: var(--lime); }
+[aria-checked='true'] .switch::after { inset-inline-start: 21px; background: var(--accent-ink); }
 
 /* ---------- the cookie choice ---------- */
 
-/* One low row above the tab bar: the sentence, then both answers. Where the
-   sentence has less than ten rems of its own (a very narrow phone, a reader
-   with large text) the answers take a row under it, as wide as each other. */
+/* One low row that stands on the tab bar as a part of it: the sentence, then
+   both answers. Where the sentence has less than nine rems of its own (a very
+   narrow phone, a reader with large text) the answers take a row under it. */
 .consent {
   inset-inline: 0;
   inset-block-end: calc(var(--tabs) + env(safe-area-inset-bottom, 0px));
+  z-index: 59;
   max-inline-size: none;
-  padding: 0 var(--space-3) var(--space-2);
+  padding: 0;
 }
 
 .consent__inner {
@@ -48,57 +330,175 @@ body { padding-block-end: calc(var(--tabs) + env(safe-area-inset-bottom, 0px) + 
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2) var(--space-3);
-  padding: var(--space-2) var(--space-3);
+  padding: var(--space-2) var(--gutter);
+  border: 0;
+  border-block-start: 1px solid var(--line);
+  border-radius: 0;
+  background: var(--raised);
+  box-shadow: none;
 }
 
-.consent__text { flex: 999 1 10rem; font-size: 0.8rem; line-height: 1.5; }
+.consent:focus-visible .consent__inner { outline-offset: -4px; }
+.consent__text { flex: 999 1 9rem; font-size: var(--t-note); line-height: 1.5; }
 .consent__actions { flex: 1 1 auto; }
-.consent__button { min-inline-size: 60px; font-size: 0.84rem; }
+.consent__button { min-inline-size: 60px; padding-inline: 10px; font-size: 0.84rem; background: var(--panel); border-color: var(--line); }
 
-/* ---------- sizes ---------- */
+/* ---------- the header ---------- */
 
-body { font-size: 1rem; line-height: 1.65; }
-h1 { font-size: 1.85rem; line-height: 1.22; }
-h2 { font-size: 1.375rem; }
-h3,
-.card__title { font-size: 1.0625rem; }
+/* Lower than on a laptop, with its controls at the far end. The day and night
+   switch stands in the sheet, and WhatsApp takes its place. */
+.site-header__inner { min-block-size: 52px; padding-block: 2px; gap: var(--space-2); }
+.site-header.is-stuck { box-shadow: none; }
+.site-header .theme-toggle { display: none; }
+.header__tools { flex: none; gap: 2px; margin-inline: auto max(-1 * var(--space-3), -1 * var(--gutter)); }
+.brand { flex: 0 1 auto; min-inline-size: 0; gap: var(--space-2); }
+.brand__mark { inline-size: 34px; block-size: 34px; }
 
-:root { --section-pad: 2.25rem; }
-
-/* ---------- the closing block ---------- */
-
-.cta { padding: var(--space-6) var(--space-4) var(--space-5); gap: var(--space-3); }
-.cta__actions { grid-template-columns: minmax(0, 1fr); margin-block-start: var(--space-2); }
-
-/* ---------- names of tools, as one quiet line ---------- */
-
-/* Twelve pills on six rows are the tallest thing on a card and say the least.
-   On a phone the names run on as text, with a dot between two of them. Each
-   name brings its dot in front of it, and the list is cut where a line
-   starts, so a dot never stands at the start or at the end of a line. */
-#timeline .badges,
-#skills .badges {
-  gap: 0;
-  margin-inline-start: -15px;
-  clip-path: inset(0 0 0 15px);
+/* Two lines at most, and it stops growing where they fill the row. */
+.brand__name {
+  display: inline-flex;
+  align-items: center;
+  min-inline-size: 0;
+  min-block-size: 44px;
+  font-size: min(var(--t-read), 5.6vw);
+  line-height: 1.25;
+  white-space: normal;
 }
 
-[dir='rtl'] :is(#timeline, #skills) .badges { clip-path: inset(0 15px 0 0); }
+.site-header .lang-switch { min-block-size: 44px; padding-inline: var(--space-3); border: 0; font-size: 0.875rem; }
 
-#timeline .badge,
-#skills .badge {
+.header__chat { display: grid; place-items: center; inline-size: 44px; block-size: 44px; color: var(--lime); border-radius: 50%; }
+.header__chat .icon { inline-size: 36px; block-size: 36px; padding: 6px; border-radius: 50%; background: var(--accent-soft); }
+
+/* A blur makes a layer of its own of every section, and a filter inside one
+   could never lie over the header. It is also dear to draw on a phone. */
+.section,
+.site-footer { -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+/* ==================== parts of every page ==================== */
+
+/* ---------- the angle at the end of a row that opens a page ---------- */
+
+.section__more-arrow,
+.more-all::after,
+.service-links a::after,
+.offer__prices a::after,
+.offer .card__foot .btn::after,
+.sheet__row.lang-switch::after,
+.hero__name ~ .hero__note::after,
+:is(.card--summary, .system, #more, #more-systems, #work, [data-page='home'] #automation) .card__title:has(a)::after {
+  content: '';
+  display: inline-block;
+  flex: none;
+  inline-size: 8px;
+  block-size: 8px;
+  border: solid currentColor;
+  border-width: 2px 2px 0 0;
+  border-radius: 1px;
+  rotate: var(--chevron);
+}
+
+:is(.card--summary, .system, #more, #more-systems, #work, [data-page='home'] #automation) .card__title:has(a) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+:is(.card--summary, .system, #more, #more-systems, #work, [data-page='home'] #automation) .card__title:has(a)::after { color: var(--faint); }
+
+/* ---------- a card, a row, a button ---------- */
+
+.card, .quote, .show, .timeline__item, .linklist a, .cred--feature { background: var(--panel); box-shadow: var(--lift); }
+.card, .quote, .show { border-color: var(--line); }
+.card { padding: var(--pad); gap: var(--space-2); }
+.card--row { gap: var(--space-4); }
+.card::after { display: none; }
+.card__meta { align-items: center; gap: var(--space-1) var(--space-3); padding: 0; font-size: var(--t-note); font-weight: 600; letter-spacing: 0; text-transform: none; }
+.card__title, .card > .card__title:first-child { padding: 0; font-size: var(--t-name); line-height: 1.4; }
+.card__body, .card__list { font-size: var(--t-text); }
+.card__body dt { font-size: var(--t-note); }
+.card__tools { font-size: var(--t-note); }
+.btn { justify-content: center; min-block-size: 48px; padding: var(--space-2) var(--space-5); font-size: var(--t-text); }
+
+/* The whole card is the link of its title, and the ring of the keyboard is
+   drawn over whatever the card shows. An offer has links of its own. */
+.card:not(.offer) .card__title a::after,
+.show .card__title a::after { content: ''; position: absolute; inset: 0; z-index: 1; border-radius: var(--radius-lg); }
+.card:not(.offer) .card__title a:focus-visible,
+.show .card__title a:focus-visible { outline: none; }
+.card:not(.offer) .card__title a:focus-visible::after,
+.show .card__title a:focus-visible::after { outline: 3px solid var(--lime); outline-offset: -3px; }
+
+/* What is a link of its own inside such a card stays above it. */
+.card .entity, #featured .card__foot, #work .card__foot { position: relative; z-index: 2; }
+
+/* One panel, a row for each: what was a card each. The rows come together,
+   not one after the other. */
+:is(.creds--grid, .systems, #services .grid, #skills .stack, #faq .stack, #questions .stack, #more .grid, #more-systems .grid, #work .grid, [data-page='home'] #automation .grid) {
+  container-type: inline-size;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  overflow: hidden;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--lift);
+}
+
+:is(.creds--grid, .systems, #services .grid, #skills .stack, #faq .stack, #questions .stack, #more .grid, #more-systems .grid, #work .grid, [data-page='home'] #automation .grid) > * {
+  margin-block-start: -1px;
+  padding: var(--space-3) var(--pad);
+  border: 0;
+  border-block-start: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+:is(.creds--grid, .systems, #services .grid, #skills .stack, #faq .stack, #questions .stack, #more .grid, #more-systems .grid, #work .grid, [data-page='home'] #automation .grid) > :has(a, summary):active { background: var(--raised); }
+
+/* A row of three or four cards that goes sideways: it runs to both edges of
+   the screen, stops on a card, and the next one is always cut by the edge. */
+:is(.shelf, #quotes .grid, [data-page='home'] #projects .grid) {
+  position: relative;
+  display: flex;
+  gap: var(--gap);
+  margin-inline: calc(-1 * var(--gutter));
+  margin-block-end: -28px; /* the room its shadows need below, taken back */
+  padding: 2px var(--gutter) 28px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--gutter);
+  scrollbar-width: none;
+  list-style: none;
+}
+
+:is(.shelf, #quotes .grid, [data-page='home'] #projects .grid)::-webkit-scrollbar { display: none; }
+:is(.shelf, #quotes .grid, [data-page='home'] #projects .grid) > * { flex: none; scroll-snap-align: start; }
+
+/* The names of tools, as one quiet line. Each name brings its dot in front of
+   it, and the list is cut where a line starts, so a dot never stands at the
+   start or at the end of a line. */
+:is(#timeline, #skills, .lab, .system, .card--summary) .badges { gap: 0; margin-inline-start: -15px; clip-path: inset(0 0 0 15px); }
+[dir='rtl'] :is(#timeline, #skills, .lab, .system, .card--summary) .badges { clip-path: inset(0 15px 0 0); }
+
+:is(#timeline, #skills, .lab, .system, .card--summary) .badge {
   position: relative;
   padding: 0;
   padding-inline-start: 15px;
   border: 0;
   background: none;
-  font-size: 0.84rem;
+  font-size: var(--t-note);
   font-weight: 500;
   line-height: 1.7;
 }
 
-#timeline .badge::before,
-#skills .badge::before {
+:is(#timeline, #skills, .lab, .system, .card--summary) .badge::before {
   content: '';
   position: absolute;
   inset-block-start: calc(50% - 1px);
@@ -110,236 +510,520 @@ h3,
   opacity: 0.55;
 }
 
-/* ---------- one panel, a line between two rows ---------- */
+/* What a system's status is: the sign of its node, then the word. */
+.status { gap: 0.5rem; padding: 0; border: 0; font-family: inherit; font-size: var(--t-note); font-weight: 600; letter-spacing: 0; white-space: normal; }
+.status::before { flex: none; inline-size: 9px; block-size: 9px; }
 
-/* What was a card each: the certificates, the skills, the questions. */
-.creds--grid,
-#skills .stack,
-#faq .stack,
-#questions .stack {
-  gap: 0;
-  background: var(--glass);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-}
+.fold > summary { font-size: var(--t-text); font-weight: 600; }
 
-.creds--grid .cred,
-#skills .card,
-#faq .card,
-#questions .card {
-  padding: var(--space-3) var(--space-4);
-  border: 0;
-  border-radius: 0;
-  background: none;
-}
+/* ---------- a section and its heading ---------- */
 
-.creds--grid .cred + .cred,
-#skills .card + .card,
-#faq .card + .card,
-#questions .card + .card { border-block-start: 1px solid var(--line); }
+.section + .section { border: 0; }
+.section__eyebrow { display: none; }
+.section__head { margin-block-end: var(--space-4); }
+.section__titlebar { flex-wrap: wrap; align-items: center; gap: 0 var(--space-3); }
+.section__head h2 { padding-block-end: 11px; }
+.section__head h2::after { inline-size: 46px; }
+.section__lead { margin-block-start: var(--space-2); font-size: var(--t-text); }
+.section__more { flex: none; inline-size: auto; min-block-size: 44px; gap: 7px; padding: 0; font-size: var(--t-text); font-weight: 600; background: none; border: 0; }
+.section__more .section__more-arrow { font-size: 0; transform: none; }
 
-#skills .card::after,
-#faq .card::after,
-#questions .card::after { display: none; }
+/* A name that is a link and stands alone is 44px high to the finger. */
+:is(.section__titlelink, .offer .card__title a, .lab .card__title a, .quote .entity) { position: relative; }
+:is(.section__titlelink, .offer .card__title a, .lab .card__title a, .quote .entity)::before { content: ''; position: absolute; inset: -10px 0; }
 
-#faq .card,
-#questions .card { gap: 0; }
+/* ---------- the head of a page ---------- */
 
-/* A question is a row to tap, and its answer opens under it. */
-#faq .card > summary,
-#questions .card > summary {
+.hero { padding-block: var(--space-4) var(--space-3); }
+.hero h1 { margin-block-end: var(--space-2); }
+.hero__eyebrow { margin-block-end: var(--space-1); font-size: var(--t-note); font-weight: 600; letter-spacing: 0; text-transform: none; }
+body:not([data-page='home'], [data-page='service']) .hero__eyebrow { display: none; }
+.hero__headline, .hero__intro { margin-block-end: var(--space-4); font-size: var(--t-read); }
+.hero .hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-block-start: 0; }
+.hero .hero__actions .btn { flex: 1 1 auto; inline-size: auto; min-block-size: 48px; padding-inline: var(--space-4); font-size: var(--t-text); }
+
+/* The way down to the list of a page. */
+.jump { display: flex; align-items: center; justify-content: center; min-block-size: 44px; margin-block-start: var(--space-2); font-size: var(--t-text); font-weight: 700; color: var(--mint); text-decoration: none; }
+.jump__label { display: inline-flex; align-items: center; gap: var(--space-2); }
+.jump__label::after { content: ''; inline-size: 8px; block-size: 8px; margin-block-start: -5px; border: solid currentColor; border-width: 0 2px 2px 0; rotate: 45deg; }
+.jump--shots { display: block; margin-block-start: var(--space-3); text-align: center; }
+.jump__shots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-2); }
+.jump__shots img { inline-size: 100%; aspect-ratio: 1 / 0.92; object-fit: cover; object-position: top; border-radius: 12px; box-shadow: 0 0 0 1px var(--line), var(--lift); }
+.jump__shots img:nth-child(even) { translate: 0 8px; }
+.jump--shots .jump__label { min-block-size: 32px; margin-block-start: 10px; } /* the pictures over it lead to the list as well */
+
+/* A service page: whoever comes from a search can write at once, so both
+   buttons stand right under the heading and the paragraph follows them. */
+[data-page='service'] .hero .container { display: flex; flex-direction: column; }
+[data-page='service'] .hero :is(.hero__headline, .hero__note) { order: 1; }
+[data-page='service'] .hero .hero__headline { margin-block: var(--space-4) 0; }
+.hero__note--after { margin-block: var(--space-3) 0; font-size: var(--t-text); }
+
+/* ---------- a row of links to the services ---------- */
+
+.offer__prices a,
+.service-links a,
+.offer .card__foot .btn {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
-  padding: var(--space-3) 0;
-  min-block-size: 52px;
-  font-size: 0.98rem;
+  min-block-size: 48px;
+  padding: var(--space-2) 0;
+  font-size: var(--t-text);
+  font-weight: 600;
   line-height: 1.5;
-  list-style: none;
+  color: var(--fg);
+  text-decoration: none;
+  border: 0;
+  border-block-start: 1px solid var(--line);
+  border-radius: 0;
+  background: none;
 }
 
-#faq .card > summary::-webkit-details-marker,
-#questions .card > summary::-webkit-details-marker { display: none; }
+:is(.offer__prices, .service-links) a::after { color: var(--faint); }
+.service-links { display: block; margin-block-start: var(--space-5); font-size: var(--t-text); }
+.service-links span { display: block; padding-block: var(--space-3) var(--space-1); font-size: var(--t-note); }
+.service-links:not(.service-links--card) { padding: 0 var(--pad); background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--lift); }
+.service-links:not(.service-links--card) span + a { border: 0; }
+.service-links--card { margin: 0; }
+.service-links--card span { display: none; }
 
-#faq .card > summary::after,
-#questions .card > summary::after {
-  content: '';
-  flex-shrink: 0;
-  inline-size: 7px;
-  block-size: 7px;
-  margin-block-start: -4px;
-  margin-inline-end: 2px;
-  border-block-end: 2px solid var(--mint);
-  border-inline-end: 2px solid var(--mint);
-  transform: rotate(45deg);
+/* ---------- numbered steps, as nodes on one line ---------- */
+
+.steps { gap: var(--space-3); }
+.steps__item { gap: var(--space-3); font-size: var(--t-text); }
+.steps__num { inline-size: 1.625rem; block-size: 1.625rem; font-size: var(--t-note); }
+.steps--row { gap: 0; }
+.steps--row .steps__item { position: relative; padding-block-end: var(--space-3); }
+.steps--row .steps__item:not(:last-child)::before { content: ''; position: absolute; inset-block: 1.625rem 0; inset-inline-start: calc(0.8125rem - 1px); inline-size: 2px; background: linear-gradient(180deg, var(--mint), var(--lime)); opacity: 0.35; }
+
+/* ---------- pictures ---------- */
+
+/* The shape of a flow: large over a card, small beside a status. */
+.cover {
+  display: grid;
+  place-items: center;
+  padding: var(--space-4) var(--space-5);
+  background:
+    radial-gradient(circle, color-mix(in srgb, var(--fg) 11%, transparent) 1px, transparent 1.4px) 50% 50% / 16px 16px,
+    linear-gradient(150deg, var(--accent-soft), transparent 70%),
+    var(--raised);
 }
 
-[dir='rtl'] :is(#faq, #questions) .card > summary::after { transform: rotate(-45deg); }
-:is(#faq, #questions) .card[open] > summary::after { margin-block-start: 4px; transform: rotate(225deg); }
-[dir='rtl'] :is(#faq, #questions) .card[open] > summary::after { transform: rotate(135deg); }
+.cover .glyph { inline-size: 100%; block-size: auto; max-block-size: 7.5rem; }
+.glyph { display: block; overflow: visible; }
+[dir='rtl'] .glyph { scale: -1 1; }
+.glyph__edge { fill: none; stroke: var(--line-strong); stroke-width: 1.3; }
+.glyph__node { fill: var(--panel); stroke: var(--dim); stroke-width: 1.4; }
+.glyph__node--trigger { stroke: var(--lime); }
+.glyph__node--output { fill: var(--lime); stroke: var(--lime); }
+.glyph__node--ai { fill: var(--mint); stroke: var(--mint); }
+.glyph__node--logic { stroke: var(--mint); }
+.card__meta .glyph { flex: 0 1 auto; min-inline-size: 0; inline-size: auto; max-inline-size: 130px; block-size: auto; max-block-size: 30px; }
+@container (inline-size < 16rem) { .card__meta .glyph { display: none; } }
 
-#faq .card,
-#questions .card { padding-block: 0; }
+/* A product, on both of its screens: the window of a laptop, and a phone that
+   stands before its empty corner. */
+.card__media { overflow: hidden; padding: var(--space-4) var(--space-4) 0; background: linear-gradient(180deg, var(--accent-soft), transparent), var(--raised); border-block-end: 1px solid var(--line); }
+.card__media .show__media { padding: 0; }
+.card__media .browser { inline-size: 81%; margin-inline-start: auto; border: 1px solid var(--line-strong); border-block-end: 0; border-radius: var(--radius) var(--radius) 0 0; box-shadow: none; }
+.card__media .browser__bar { block-size: 18px; }
+.card__media .browser__url { display: none; }
+.card__media .browser img { aspect-ratio: 2 / 1; }
+.card__media .phone { inset-block-end: -1.5rem; inset-inline: 0 auto; inline-size: 25%; padding: 4px; border-radius: 14px; }
+.card__media .phone img { aspect-ratio: 390 / 660; border-radius: 10px; }
 
-#faq .card[open],
-#questions .card[open] { padding-block-end: var(--space-4); }
+/* ==================== home ==================== */
+
+.hero h1.hero__name { margin-block-end: 0; font-size: min(2.125rem, 13vw); line-height: 1.25; }
+.hero__altname { margin-block-end: var(--space-2); font-size: var(--t-text); }
+.hero__name ~ .hero__headline { font-size: var(--t-name); }
+
+/* The pictures follow the buttons, the line for an employer follows them, and
+   the paragraph and the tools come last. Nothing that takes focus moves. */
+.hero__name ~ .hero__intro,
+.hero__name ~ .hero__stack { order: 2; }
+.hero__name ~ .hero__intro { margin-block: var(--space-4) 0; }
+.hero__name ~ .hero__stack { margin-block-start: var(--space-3); font-size: var(--t-note); }
+
+.hero__shelf { display: block; margin-block-start: var(--space-4); }
+.shot { display: block; inline-size: min(58vw, 15rem); color: var(--fg); text-decoration: none; }
+.shot img { inline-size: 100%; aspect-ratio: 390 / 560; object-fit: cover; object-position: top; border-radius: var(--radius-lg); background: var(--raised); box-shadow: 0 0 0 1px var(--line), var(--lift); }
+.shot span { display: block; }
+.shot__name { margin-block-start: 10px; font-size: var(--t-name); font-weight: 700; line-height: 1.4; }
+.shot__role { font-size: var(--t-note); line-height: 1.5; color: var(--dim); }
+
+/* For an employer: one low card that leads to the experience page. */
+.hero__name ~ .hero__note { position: relative; margin-block: var(--space-4) 0; padding: var(--space-3) var(--pad); padding-inline-end: 2.75rem; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--lift); }
+.hero__name ~ .hero__note a { display: block; margin-block-start: 2px; font-weight: 700; text-decoration: none; }
+.hero__name ~ .hero__note a::before { content: ''; position: absolute; inset: 0; border-radius: var(--radius); }
+.hero__name ~ .hero__note::after { position: absolute; inset-block-start: calc(50% - 4px); inset-inline-end: 1.125rem; color: var(--faint); }
+
+/* The pictures of the section further down are the shelf above. */
+[data-page='home'] #showcase { display: none; }
+
+#worked-with { padding-block: var(--space-4) var(--space-3); }
+#worked-with .section__head { margin-block-end: var(--space-2); }
+#worked-with h2 { padding: 0; font-size: var(--t-read); }
+#worked-with h2::after { display: none; }
+.logos__name { font-size: 0.78rem; }
+
+/* What he offers: the job in the open, then every way on as a row. */
+#offers .grid { gap: var(--gap); }
+.offer { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0 var(--space-3); padding-block-end: 0; }
+.offer > * { grid-column: 1 / -1; }
+.offer > .offer__icon { display: grid; place-items: center; grid-area: 1 / 1; inline-size: 44px; block-size: 44px; border-radius: var(--radius); color: var(--lime); background: var(--accent-soft); }
+.offer > .card__title { grid-area: 1 / 2; }
+.offer > :is(.card__body, .card__tools) { margin-block-start: var(--space-3); }
+.offer > :is(.fold, .offer__prices, .service-links, .card__foot) { order: 1; } /* the tools, where they stand alone, come before the rows */
+.offer > .fold { margin-block-start: var(--space-1); }
+.offer > .fold[open] { padding-block-end: var(--space-3); }
+.fold > .card__body + *, .fold > .card__tools { margin-block-start: var(--space-2); }
+.offer > .offer__prices { margin: 0; }
+.offer .card__foot { display: block; margin: 0; padding: 0; }
+.offer .card__foot .btn { color: var(--lime); font-weight: 700; }
+
+/* The figures: one panel, three across. */
+#proof .proof { grid-template-columns: repeat(auto-fit, minmax(min(5.75rem, 100%), 1fr)); gap: var(--space-4) var(--space-2); padding: var(--space-4) var(--space-2); background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--lift); }
+#proof .proof__item { padding: 0; background: none; border: 0; }
+#proof .proof__value { font-size: 1.5rem; }
+#proof .proof__label { margin-block-start: 2px; font-size: var(--t-note); line-height: 1.45; }
+
+/* The featured product: the shape of its engine, what it is, who did what. */
+#featured .card { overflow: hidden; }
+#featured .cover { margin: calc(-1 * var(--pad)) calc(-1 * var(--pad)) var(--space-2); }
+#featured .card__title { font-size: 1.25rem; }
+#featured dl > :is(dt, dd):not(:last-of-type) { display: none; }
+#featured .badges, #featured .btn:not(.btn--ghost) { display: none; }
+#featured .card__foot { padding-block-start: var(--space-2); }
+#featured .card__foot .btn { inline-size: 100%; }
+:is(#featured, .card--summary .card__main) dl :is(dt, dd) { display: inline; margin: 0; font-size: var(--t-text); letter-spacing: 0; text-transform: none; }
+:is(#featured, .card--summary .card__main) dl dt::after { content: ': '; }
+
+/* Products: a shelf, each with its picture. */
+[data-page='home'] #projects .card { inline-size: min(76vw, 19rem); gap: 2px; overflow: hidden; }
+[data-page='home'] #projects .is-told { display: none; }
+[data-page='home'] #projects .card__meta span + span { display: none; }
+[data-page='home'] #projects .card__media { display: block; margin: calc(-1 * var(--pad)) calc(-1 * var(--pad)) var(--space-3); }
+[data-page='home'] #projects :is(.badges, .card__foot) { display: none; }
+[data-page='home'] #projects .proof--inline { margin-block-start: auto; padding-block-start: var(--space-4); border-block-start: 1px solid var(--line); }
+
+/* What people say: two on a shelf. */
+#quotes .grid { align-items: flex-start; }
+#quotes .quote { inline-size: 84vw; }
+.quote { gap: var(--space-3); padding: var(--pad); border-radius: var(--radius-lg); border-inline-start: 1px solid var(--line); }
+.quote__body { font-size: var(--t-text); }
+.quote__role, .quote__meta { font-size: var(--t-note); }
+.quote-source { position: relative; margin-block-start: var(--space-3); }
+.quote-source a { display: inline-flex; align-items: center; min-block-size: 44px; }
+
+/* ==================== the lists ==================== */
+
+/* ---------- the filter: one row, in reach all the way down ---------- */
+
+/* It slides over the header and takes its place: one bar at the top of the
+   screen, never two. */
+.filters {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 51;
+  flex-wrap: nowrap;
+  gap: 0;
+  min-block-size: var(--filter);
+  margin-inline: calc(-1 * var(--gutter));
+  margin-block-end: var(--space-3);
+  padding-block: 6px;
+  padding-inline-start: calc(var(--gutter) - 3px);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: var(--gutter) calc(var(--gutter) + 0.75rem); /* a choice never stops under the fade */
+  scrollbar-width: none;
+  background: var(--bg);
+  border-block-end: 1px solid var(--line);
+}
+
+.filters::-webkit-scrollbar { display: none; }
+.filters__label { display: none; }
+
+/* The row goes on past the edge of the screen: what is cut there fades. */
+.filters::after { content: ''; position: sticky; inset-inline-end: 0; flex: none; align-self: stretch; inline-size: calc(var(--gutter) + 0.75rem); background: linear-gradient(90deg, transparent, var(--bg) 75%); pointer-events: none; }
+[dir='rtl'] .filters::after { transform: scaleX(-1); }
+
+/* Going to a list puts its filter at the very top, where it stays. */
+:is(#sites, #systems):has(.filters:not([hidden])),
+.container:has(> .filters:not([hidden])) { scroll-margin-block-start: calc(-1 * (var(--filter) + 0.5rem)); }
+#sites, #systems, [data-page='projects'] .hero + .section { padding-block-start: 0; }
+
+/* 44px to the finger, 36 to the eye. */
+.filter { flex: none; gap: 6px; min-block-size: 44px; padding: 0 14px; font-size: 0.875rem; color: var(--dim); background: var(--raised); background-clip: padding-box; border: solid transparent; border-width: 4px 3px; border-radius: 22px; }
+.filter:hover { border-color: transparent; }
+.filter[aria-pressed='true'] { background: var(--lime); background-clip: padding-box; border-color: transparent; }
+.filter__count { font-size: var(--t-note); }
+.filter[aria-pressed='true'] .filter__count { opacity: 1; }
+.filter:focus-visible { outline-offset: -2px; }
+
+/* ---------- systems: a row each, on the automation page and on home ---------- */
+
+:is(.system, [data-page='home'] #automation .card) .card__meta { justify-content: space-between; min-block-size: 24px; }
+:is(.system:has(> .card__foot), [data-page='home'] #automation .card) .card__meta > span:not(.status) { display: none; }
+:is(.system, [data-page='home'] #automation .card) { gap: 2px; }
+.system__line { display: block; padding-inline-end: var(--space-5); color: var(--dim); font-size: var(--t-text); }
+[data-page='home'] #automation .card__body { padding-inline-end: var(--space-5); }
+[data-page='home'] #automation .card :is(.badges, .card__foot) { display: none; }
+.system:has(> .card__foot) > :is(.system__diagram, .system__caption, .system__detail, .card__foot, p.card__body) { display: none; }
+.systems .cover { margin: calc(-1 * var(--space-3)) calc(-1 * var(--pad)) var(--space-3); }
+#systems .legend { display: none; }
+
+/* The one system with no page of its own keeps every word. */
+.system:not(:has(> .card__foot)) { gap: var(--space-2); }
+.system:not(:has(> .card__foot)) .card__meta { justify-content: flex-start; }
+.system__detail { gap: var(--space-3); }
+
+/* ---------- automation ---------- */
+
+/* What can be automated: a list of names, each opens in place. The line that
+   opens it lies over the name, so the row is the target. */
+#services .grid > .card { display: block; padding: 0 var(--pad); }
+#services .card__title { display: flex; align-items: center; min-block-size: 54px; padding-block: var(--space-2); padding-inline-end: var(--space-6); font-size: var(--t-read); }
+.fold--title > summary { position: absolute; inset-block-start: 0; inset-inline: 0; min-block-size: 54px; padding-inline: var(--pad); justify-content: flex-end; }
+.fold--title > summary > span:first-child { position: absolute; clip-path: inset(50%); inline-size: 1px; block-size: 1px; overflow: hidden; }
+.fold--title > summary::after { color: var(--faint); }
+.fold--title > summary:focus-visible { outline-offset: -3px; }
+.fold--title[open] { padding-block-end: var(--space-3); }
+.card__links { display: block; padding-block-start: var(--space-2); font-size: var(--t-text); }
+.card__links a { display: flex; align-items: center; min-block-size: 44px; }
+.card__links a::before { content: none; }
+
+.process { margin-block-start: var(--space-6); }
+.process__title { margin-block-end: var(--space-3); font-size: var(--t-name); }
+.process__next { gap: var(--space-2); margin-block-start: var(--space-2); }
+.process__next p { font-size: var(--t-text); }
+.process__actions { display: flex; gap: var(--space-2); margin-block-start: var(--space-1); }
+.process__actions .btn { flex: 1 1 auto; padding-inline: var(--space-4); }
+
+/* The cost case: the saving first and large, the two amounts under it. */
+.case { gap: 0; padding: var(--space-4) var(--pad) 0; background: linear-gradient(160deg, var(--accent-soft), var(--panel) 60%); border: 1px solid color-mix(in srgb, var(--lime) 30%, var(--line)); border-radius: var(--radius-lg); box-shadow: var(--lift); }
+.case__figures { grid-template-columns: repeat(auto-fit, minmax(min(7rem, 100%), 1fr)); gap: var(--space-3) var(--space-4); }
+.figure { padding: 0; border: 0; border-radius: 0; background: none; text-align: start; }
+.figure__value { font-size: 1.375rem; }
+[dir='rtl'] .figure__value { text-align: end; }
+.figure__label { margin-block-start: 2px; color: var(--dim); font-size: var(--t-note); line-height: 1.5; }
+.figure--win { order: -1; grid-column: 1 / -1; padding-block-end: var(--space-4); border-block-end: 1px solid var(--line); background: none; }
+.figure--win .figure__value { font-size: min(4.25rem, 28vw); line-height: 1; }
+.figure--win .figure__label { font-size: var(--t-read); }
+.fold--case > summary { justify-content: space-between; min-block-size: 48px; margin-block-start: var(--space-3); border-block-start: 1px solid var(--line); }
+.fold--case > :not(summary) { margin-block: var(--space-3) var(--space-4); }
+.case__delta { flex-wrap: wrap; }
+.flow { padding: var(--space-5) var(--space-3); background-color: var(--panel); }
+.flow__answer, .flow__cost, .flow__fallback { font-size: var(--t-note); letter-spacing: 0; text-transform: none; }
+.flow__fallback { margin-block-start: var(--space-4); padding: var(--space-3) var(--space-4); border-radius: var(--radius); }
+.case__scale { background: var(--panel); }
+
+/* ---------- websites ---------- */
+
+/* The first price is on the first screen, under four of the sites. */
+[data-page='showcase'] .hero { padding-block: var(--space-3) 0; }
+#offer { padding-block-start: var(--space-3); }
+.plans { gap: var(--gap); }
+.plan { gap: var(--space-1); }
+.plan__price { color: var(--lime); font-size: 1.8125rem; line-height: 1.2; }
+.plan .plan__opens { margin-block-start: var(--space-1); font-size: var(--t-text); }
+.plan__list { gap: var(--space-1); list-style: none; line-height: 1.6; }
+.plan__list li { position: relative; padding-inline-start: 1.5rem; }
+.plan__list li::before { content: ''; position: absolute; inset-block-start: 0.42em; inset-inline-start: 3px; inline-size: 6px; block-size: 11px; border: solid var(--mint); border-width: 0 2px 2px 0; rotate: 42deg; }
+.plans__where { gap: 2px; margin-block-start: var(--space-5); }
+
+/* Two across, by the picture a phone shows of each. One across where the
+   reader's own text is too large for two. */
+.shows { grid-template-columns: repeat(auto-fill, minmax(min(8.5rem, 100%), 1fr)); gap: 1.125rem var(--gap); }
+.shows .show { display: flex; background: none; border: 0; border-radius: var(--radius); box-shadow: none; overflow: visible; }
+.shows .show__media { padding: 0; background: none; border: 0; }
+.shows .browser { display: none; }
+.shows .phone { position: static; display: block; inline-size: 100%; padding: 0; background: none; border-radius: 0; box-shadow: none; }
+.shows .phone img { aspect-ratio: 390 / 450; border-radius: var(--radius); background: var(--raised); box-shadow: 0 0 0 1px var(--line), var(--lift); }
+.shows .show__body { gap: 0; padding: var(--space-2) 2px 0; }
+.shows .show__body > :is(.card__meta, .badges, .card__foot, .card__body) { display: none; }
+.shows .card__title { font-size: var(--t-read); }
+.shows .card__title a::after { border-radius: var(--radius); }
+.shows .show__role { margin: 0; font-size: var(--t-note); font-weight: 400; line-height: 1.5; color: var(--dim); }
+
+.lab { gap: 0; padding: 0; overflow: hidden; background: var(--panel); border-color: var(--line); box-shadow: var(--lift); }
+.lab .show__media { overflow: hidden; }
+.lab .browser { border: 0; border-radius: 0; box-shadow: none; }
+.lab .browser__bar { display: none; }
+.lab .browser img { aspect-ratio: 1200 / 620; }
+.lab .show__body { gap: var(--space-2); padding: var(--pad); }
+.lab__count { gap: var(--space-2); }
+.lab__count b { font-size: 2rem; }
+.lab .btn { inline-size: 100%; }
+
+/* ---------- projects ---------- */
+
+.stack:has(> .card--summary) { gap: var(--gap); }
+.card--summary, .card--summary.has-media { display: block; padding: 0; overflow: hidden; }
+.card--summary .card__main { gap: 2px; padding: 14px var(--pad) var(--space-2); }
+.card--summary .card__main dt { color: var(--fg); font-weight: 600; }
+.card--summary .card__aside { gap: var(--space-3); padding: 0 var(--pad) 14px; border: 0; }
+.card--summary .card__aside > .card__foot, .card--summary .card__aside dt { display: none; }
+.card--summary .card__aside :is(dl, dd) { margin: 0; }
+.card--summary .badge:nth-child(n + 5) { display: none; }
+.card--summary:is(.has-media, :has(.cover)) .proof { display: none; }
+.card--summary .cover { padding: var(--space-3) var(--space-5); }
+.card--summary .cover .glyph { max-block-size: 5rem; }
+
+/* In a card of a list two figures say it; the page of the project has all. */
+.proof--inline { gap: var(--space-2) var(--space-5); }
+.proof--inline .proof__value { font-size: 1.25rem; }
+.proof--inline .proof__label { font-size: var(--t-note); line-height: 1.45; }
+:is(.card--summary, [data-page='home'] #projects, #work) .proof__item:nth-child(n + 3) { display: none; }
+
+/* ==================== the other pages ==================== */
+
+/* ---------- questions: a row to tap, and its answer opens under it ---------- */
+
+:is(#faq, #questions) .stack > .card { gap: 0; padding-block: 0; }
+:is(#faq, #questions) .stack > .card[open] { padding-block-end: var(--space-4); }
+:is(#faq, #questions) .card > summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-block-size: 52px; padding: var(--space-3) 0; font-size: var(--t-text); line-height: 1.5; list-style: none; }
+:is(#faq, #questions) .card > summary::-webkit-details-marker { display: none; }
+:is(#faq, #questions) .card > summary::after { content: ''; flex: none; inline-size: 7px; block-size: 7px; margin-block-start: -4px; margin-inline-end: 2px; border: solid var(--mint); border-width: 0 2px 2px 0; rotate: 45deg; }
+:is(#faq, #questions) .card[open] > summary::after { margin-block-start: 4px; rotate: 225deg; }
 
 /* ---------- the experience page ---------- */
 
-.timeline { gap: var(--space-3); }
-.timeline__item { padding: var(--space-4); padding-inline-start: var(--space-5); }
-.timeline__org { font-size: 0.9rem; margin-block-end: var(--space-2); }
-.timeline__bullets { gap: 6px; }
+.timeline { gap: var(--gap); }
+.timeline__item { padding: var(--pad); padding-inline-start: 1.25rem; }
+.timeline__item--current { background: linear-gradient(135deg, var(--accent-soft), var(--panel) 45%); }
+.timeline__period { font-size: var(--t-note); font-weight: 600; letter-spacing: 0; text-transform: none; }
+.timeline__role { font-size: var(--t-name); }
+.timeline__org { margin-block-end: var(--space-2); font-size: var(--t-text); }
+.timeline__bullets { gap: 6px; font-size: var(--t-text); }
 .timeline__item .badges { margin-block-start: var(--space-3); }
 .timeline__item > .fold { margin-block-end: calc(-1 * var(--space-3)); }
 .timeline__item > .fold[open] { margin-block-end: 0; }
 
 /* Who wrote it, then the words. */
-#testimonials .quote { gap: var(--space-3); }
 #testimonials .quote__author { order: 0; line-height: 1.5; }
-#testimonials .quote__role,
-#testimonials .quote__meta { font-size: 0.8rem; margin-block-start: 2px; }
-#testimonials .quote__body { font-size: 0.95rem; }
+#testimonials :is(.quote__role, .quote__meta) { margin-block-start: 2px; }
 #testimonials .quote:has(.fold:not([open])) { gap: 0; padding-block-end: var(--space-1); }
-.masonry > * { margin-block-end: var(--space-3); }
+.masonry > * { margin-block-end: var(--gap); }
 
-/* A certificate in two lines: its name, then who gave it and when. */
-.creds--grid .cred { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px var(--space-3); align-items: baseline; }
-.creds--grid .cred__name { grid-column: 1 / -1; order: -1; font-size: 0.95rem; }
-.creds--grid .cred__issuer { font-weight: 600; font-size: 0.78rem; letter-spacing: 0; text-transform: none; }
-.creds--grid .cred__foot { padding: 0; margin: 0; gap: var(--space-2); }
-
-.cred--feature { padding: var(--space-4); }
-.creds--feature { gap: var(--space-3); }
+/* A certificate: its name, then who gave it and when, on as many lines as
+   the reader's text needs. */
+.creds--grid .cred { display: flex; flex-flow: row wrap; align-items: baseline; gap: 2px var(--space-3); }
+.creds--grid .cred__name { flex: 1 0 100%; order: -1; font-size: var(--t-text); }
+.creds--grid .cred__issuer { flex: 1 1 auto; font-size: var(--t-note); font-weight: 600; letter-spacing: 0; text-transform: none; }
+.creds--grid .cred__foot { flex: 0 1 auto; margin: 0; padding: 0; gap: 2px var(--space-2); }
+.creds--feature { gap: var(--gap); }
+.cred--feature { padding: var(--pad); }
 
 /* ---------- the about page ---------- */
 
-/* His photo is the size of a card one hands over, with his name beside it. */
-.about-portrait {
-  display: grid;
-  grid-template-columns: 116px minmax(0, 1fr);
-  align-items: center;
-  gap: var(--space-4);
-  max-inline-size: none;
-  margin-inline: 0;
-}
-
-.about-portrait figcaption { margin: 0; text-align: start; font-size: 0.92rem; line-height: 1.6; color: var(--dim); }
+.about-portrait { display: grid; grid-template-columns: 116px minmax(0, 1fr); align-items: center; gap: var(--space-4); max-inline-size: none; margin-inline: 0; }
+.about-portrait figcaption { margin: 0; text-align: start; font-size: var(--t-text); line-height: 1.6; color: var(--dim); }
 .about-intro { gap: var(--space-5); }
 .narrative { gap: var(--space-4); }
-.narrative__step { font-size: 1rem; }
+.narrative__step { font-size: var(--t-read); }
 .narrative__step--lead { font-size: 1.08rem; }
 
 /* The number of a principle stands at the end of its title. */
-#principles .stack { gap: var(--space-3); }
-#principles .card { grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--space-3); padding: var(--space-4); }
-#principles .card::after { display: none; }
+#principles .stack { gap: var(--gap); }
+#principles .card { grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--space-3); }
 #principles .card__main { display: contents; }
 #principles .card__title { grid-column: 1; grid-row: 1; align-self: center; }
 #principles .card__aside { grid-column: 2; grid-row: 1; order: 0; padding: 0; border: 0; }
 #principles .card__body { grid-column: 1 / -1; margin-block-start: var(--space-2); }
 #principles .card__index { font-size: 1.35rem; }
 
-/* The count of a group of skills repeats the list under its name. */
-#skills .card__aside { display: none; }
+#skills .card__aside { display: none; } /* the count repeats the list under the name */
 #skills .card__main { gap: 2px; }
 
 /* ---------- the contact page ---------- */
 
 .linklist { gap: var(--space-2); }
-.linklist a { padding: var(--space-3) var(--space-4); }
-
-/* WhatsApp, email and phone are rows of their own; the accounts stand two by
-   two, by name. Their addresses were cut in the middle on a phone, and the
-   link carries them. */
-.linklist--grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.linklist a { grid-template-columns: minmax(0, 1fr) auto; padding: var(--space-3) var(--pad); }
+.linklist a:has(.linklist__mark--download) { grid-template-columns: auto minmax(0, 1fr) auto; }
+.linklist__mark:not(.linklist__mark--download) { display: none; }
+.linklist .platform { font-size: var(--t-text); }
+.linklist .value { overflow: visible; overflow-wrap: anywhere; white-space: normal; font-size: var(--t-note); }
+.linklist--grid { grid-template-columns: repeat(auto-fill, minmax(min(8.75rem, 100%), 1fr)); }
 .linklist--grid li:has(a:is([href^='mailto:'], [href^='tel:'], [href*='wa.me'])) { grid-column: 1 / -1; }
 .linklist--grid li:not(:has(a:is([href^='mailto:'], [href^='tel:'], [href*='wa.me']))) .value { display: none; }
-.linklist--grid li:not(:has(a:is([href^='mailto:'], [href^='tel:'], [href*='wa.me']))) a { grid-template-columns: auto minmax(0, 1fr); gap: var(--space-3); min-block-size: 48px; padding-block: var(--space-2); }
+.linklist--grid li:not(:has(a:is([href^='mailto:'], [href^='tel:'], [href*='wa.me']))) a { min-block-size: 48px; padding-block: var(--space-2); }
 .linklist--grid li:not(:has(a:is([href^='mailto:'], [href^='tel:'], [href*='wa.me']))) a::after { content: none; }
-.linklist .platform { font-size: 0.95rem; }
 .linklist__title { margin-block: var(--space-5) var(--space-3); }
 
 /* ---------- the pages of one thing ---------- */
 
 .detail { gap: var(--space-6); }
 .section__head + .detail { gap: var(--space-5); }
-.detail__steps { gap: var(--space-3); }
 
-/* The other things of the same kind, and the work behind a service: one
-   panel, a row each, and the whole row leads to the page of the thing. A
-   phone shows the first four, then the way to the list that has them all. */
-:is(#more, #more-systems, #work) .grid {
-  gap: 0;
-  background: var(--glass);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-}
-
-:is(#more, #more-systems, #work) .card {
-  gap: 2px;
-  padding: var(--space-3) var(--space-4);
-  border: 0;
-  border-radius: 0;
-  background: none;
-}
-
-:is(#more, #more-systems, #work) .card + .card { border-block-start: 1px solid var(--line); }
-:is(#more, #more-systems, #work) .card::after { display: none; }
-:is(#more, #more-systems, #work) .card__title a::after { content: ''; position: absolute; inset: 0; }
-:is(#more, #more-systems, #work) .card__meta { gap: 0 var(--space-3); }
-:is(#more, #more-systems, #work) .card__body { font-size: 0.92rem; line-height: 1.55; }
-
+:is(#more, #more-systems, #work) .card { gap: 2px; }
+:is(#more, #more-systems, #work) .card__body { line-height: 1.55; }
 :is(#more, #more-systems) .grid > .card:nth-child(n + 5) { display: none; }
-
-.more-all {
-  display: flex;
-  align-items: center;
-  min-block-size: 48px;
-  margin-block-start: var(--space-1);
-  font-weight: 700;
-  color: var(--mint);
-}
+.more-all { display: flex; align-items: center; gap: 7px; min-block-size: 48px; margin-block-start: var(--space-1); font-size: var(--t-text); font-weight: 700; color: var(--mint); text-decoration: none; }
 
 /* What starts a system, on one line with its label. */
 #work dl { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-2); }
 #work dt { font-weight: 600; letter-spacing: 0; text-transform: none; }
 #work :is(dt, dd) { margin: 0; }
 
-/* The button to a live site stands above the link that covers its row: at the
-   end of the row, or under the figures of a project. */
-#work .card__foot { position: relative; z-index: 1; padding: var(--space-2) 0 var(--space-1); }
+/* The button to a live site: under the text, or at the end of the row where
+   the row has room for both. */
+#work .card__foot { padding: var(--space-2) 0 var(--space-1); }
 #work .card__foot .btn { min-block-size: 44px; padding: var(--space-2) var(--space-4); font-size: 0.84rem; }
-#work .card:not(:has(> .proof)):has(> .card__foot) { padding-inline-end: 8.5rem; }
-#work .card:not(:has(> .proof)) > .card__foot { position: absolute; inset-inline-end: var(--space-4); inset-block-start: 50%; transform: translateY(-50%); padding: 0; }
-#work .card:not(:has(> .proof)) > .card__foot .btn { padding-inline: var(--space-3); }
-
-/* Two figures say it, each on a line with its label; the page of the project
-   has them all. */
+@container (inline-size >= 19rem) {
+  #work .card:not(:has(> .proof)):has(> .card__foot) { padding-inline-end: 8.5rem; }
+  #work .card:not(:has(> .proof)) > .card__foot { position: absolute; inset-inline-end: var(--space-4); inset-block-start: 50%; transform: translateY(-50%); padding: 0; }
+  #work .card:not(:has(> .proof)) > .card__foot .btn { padding-inline: var(--space-3); }
+  #work .card:not(:has(> .proof)):has(> .card__foot) .card__title::after { content: none; } /* the button stands where the angle would */
+}
 #work .proof { gap: 0 var(--space-4); margin-block-start: 2px; }
 #work .proof__item { display: flex; align-items: baseline; gap: 6px; }
-#work .proof__item:nth-child(n + 3) { display: none; }
 #work .proof__value { font-size: 1.05rem; }
-#work .proof__label { margin: 0; font-size: 0.84rem; }
+#work .proof__label { margin: 0; font-size: var(--t-note); }
+
+.policy { grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+.policy__part h2 { margin-block-end: var(--space-2); font-size: 1.125rem; }
+.policy__part p { font-size: var(--t-read); }
 
 /* ---------- the chat ---------- */
 
 /* The first screen of this page is the chat itself, with the questions to tap
    in view: one line over it, and a box that ends where the tab bar starts. */
-.hero:has(+ .section .chat) { padding-block: var(--space-4) var(--space-3); }
-.hero:has(+ .section .chat) .hero__eyebrow { display: none; }
-.hero:has(+ .section .chat) h1 { margin-block-end: var(--space-1); }
-.hero:has(+ .section .chat) .hero__headline { font-size: 0.98rem; line-height: 1.55; margin-block-end: 0; }
-.hero + .section:has(.chat) { padding-block-start: var(--space-3); border-block-start: 0; }
-
-.chat { block-size: clamp(23rem, calc(100svh - 17rem), 38rem); }
-@media (max-height: 520px) { .chat { block-size: max(17rem, 78svh); } }
+[data-page='chat'] .hero h1 { margin-block-end: var(--space-1); }
+[data-page='chat'] .hero__headline { margin-block-end: 0; font-size: var(--t-text); line-height: 1.55; }
+.hero + .section:has(.chat) { padding-block-start: var(--space-3); }
+.chat { block-size: clamp(23rem, calc(100svh - 17rem), 38rem); background: var(--panel); }
 .chat__head { padding: var(--space-2) var(--space-4); gap: var(--space-3); }
 .chat__head .brand__mark { inline-size: 34px; block-size: 34px; box-shadow: none; }
 .chat__who { line-height: 1.5; }
-.chat__who b { font-size: 0.95rem; }
+.chat__who b { font-size: var(--t-text); }
 .chat__who span { font-size: 0.76rem; }
 .chat__thread { padding: var(--space-3); }
-.chat__msg { padding: var(--space-2) var(--space-3); font-size: 0.95rem; line-height: 1.55; }
+.chat__msg { padding: var(--space-2) var(--space-3); font-size: var(--t-text); line-height: 1.55; }
 .chat__time { margin-block-start: 0; }
+
+/* ==================== the end of every page ==================== */
+
+.cta { gap: var(--space-3); padding: var(--space-5) var(--pad); background: linear-gradient(150deg, var(--accent-soft), var(--panel) 65%); box-shadow: var(--lift); }
+.cta p { font-size: var(--t-text); }
+.cta__actions { display: flex; gap: var(--space-2); inline-size: 100%; }
+.cta__actions .btn { flex: 1 1 auto; padding-inline: var(--space-4); }
+
+.site-footer { margin-block-start: var(--space-5); padding-block: var(--space-5) var(--space-6); font-size: var(--t-note); }
+.site-footer .logos { margin-block-end: var(--space-4); }
+.footer__links { gap: 0 var(--space-4); }
+.footer__links :is(a, button) { display: inline-flex; align-items: center; min-block-size: 44px; font-size: var(--t-note); }
+
+@media (max-width: 360px) {
+  .brand__name { font-size: min(var(--t-text), 5.6vw); }
+  .site-header .lang-switch { padding-inline: var(--space-2); }
+}
+
+/* A phone on its side has width, not height. */
+@media (max-height: 520px) {
+  .chat { block-size: max(15rem, calc(100svh - 8rem)); }
+  .consent { inset-inline: auto 0; max-inline-size: 26rem; padding: 0 var(--space-3) var(--space-2); }
+  .consent__inner { border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
+}

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { flowDiagram, layer, MAX_PER_ROW } from '../scripts/lib/diagram.mjs';
+import { flowDiagram, flowGlyph, layer, MAX_PER_ROW } from '../scripts/lib/diagram.mjs';
 import { loadDb } from '../scripts/lib/load.mjs';
 
 const N = (id, kind = 'logic') => ({ id, kind, label: { en: `Step ${id}`, ar: `خطوة ${id}` } });
@@ -53,5 +53,20 @@ test('every system flow in the data draws in both languages', () => {
     for (const lang of ['en', 'ar']) {
       assert.doesNotThrow(() => flowDiagram(w.flow, lang, { id: w.id, title: w.name[lang] }), `${w.id} (${lang})`);
     }
+  }
+});
+
+/* The small mark a phone shows of a system is its own flow with the words left
+   out: as many dots as it has steps, a line for each edge. */
+test('the mark of a flow has a dot for each step and a line for each edge, and says nothing', () => {
+  for (const flow of [chain(3), ...loadDb('data').workflows.map((w) => w.flow).filter(Boolean)]) {
+    const mark = flowGlyph(flow);
+    assert.equal((mark.match(/<circle /g) ?? []).length, flow.nodes.length);
+    assert.equal(mark.match(/<path class="glyph__edge" d="([^"]*)"/)[1].split('M').length - 1, flow.edges.length);
+    assert.match(mark, /^<svg class="glyph" [^>]*aria-hidden="true">/);
+    assert.ok(!/<text|<title|NaN|undefined/.test(mark));
+    // Nothing is drawn outside its own box.
+    const [, w, h] = mark.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/).map(Number);
+    for (const [, x, y, r] of mark.matchAll(/cx="([\d.]+)" cy="([\d.]+)" r="([\d.]+)"/g)) assert.ok(x - r >= 0 && y - r >= 0 && +x + +r <= w && +y + +r <= h);
   }
 });

@@ -7,7 +7,8 @@
 
 import { escapeHtml, extAttrs, newTabHint, linkifyPeople } from './render.mjs';
 import * as ld from './jsonld.mjs';
-import { flowDiagram, flowOrder } from './diagram.mjs';
+import { flowDiagram, flowGlyph, flowOrder } from './diagram.mjs';
+import { icon } from './icons.mjs';
 import { PAGES, pagePath, X_DEFAULT } from './sitemap.mjs';
 import { byCompany, companyName } from './experience.mjs';
 import { homeOffers as offersOf, automationServices as servicesOf, websitePrices, PRICES_ANCHOR } from './offers.mjs';
@@ -124,9 +125,15 @@ const person = (db, name, lang) => entity(db, 'people', name, lang);
  * lines after the page close it on a phone (`closeFolds` in pages.mjs). Only
  * what is secondary goes in one: never what a thing is, its status, a price
  * or a way to write to him.
+ *
+ * On a wide screen neither the box nor its label is in the layout (`.fold` in
+ * layout.css), so what it holds stands where it would without it.
+ *
+ * `name` is what the fold belongs to, for a reader who hears a list of three
+ * folds with one label; `cls` is for a fold a phone lays out in its own way.
  */
-export const fold = (label, body) => `<details class="fold" open>
-<summary>${e(label)}</summary>
+export const fold = (label, body, { name = '', cls = '' } = {}) => `<details class="fold${cls && ` ${cls}`}" open>
+<summary><span>${e(label)}</span>${name ? `<span class="visually-hidden">: ${e(name)}</span>` : ''}</summary>
 ${body}
 </details>`;
 
@@ -314,6 +321,7 @@ export const liveLabel = (c, url, status) =>
 export const liveLink = (c, url, cls = 'btn', status) =>
   `<a class="${cls}" href="${e(url)}"${extAttrs(url)}>${e(liveLabel(c, url, status))}${newTabHint(c.ui.opensInNewTab)}</a>`;
 
+
 /**
  * What he offers, right under the hero: one card per offer, each leading to
  * the page that covers it. The title is the link, so the page it points at
@@ -328,15 +336,23 @@ export const liveLink = (c, url, cls = 'btn', status) =>
  * (`services` in `OFFERS`, read against `parent` in data/services.json), in
  * the row the pages that sell the work use, so a reader who came for one
  * service reaches its page from the first screen.
+ *
+ * A phone folds the first step (and the tools, where they follow at once):
+ * the job, the example that proves it and every way on stay in the open.
  */
 export function homeOffers(db, lang) {
+  const c = db.copy[lang];
   const line = (cls, text) => (text ? `\n  <p class="${cls}">${e(text)}</p>` : '');
   return offersOf(db, lang)
     .map((o) => {
       const to = href(o.page, lang);
-      const prices = o.prices ? `\n  <p class="card__body"><a href="${to}#${PRICES_ANCHOR}">${e(o.prices)}</a></p>` : '';
-      return `<article data-reveal class="card" id="offer-${e(o.id)}">
-  <h3 class="card__title"><a href="${to}">${e(o.title)}</a></h3>${line('card__body', o.body)}${line('card__body', o.example)}${line('card__body', o.next)}${prices}${line('card__tools', o.tools)}${offerServiceLinks(db, o, lang)}
+      const prices = o.prices ? `\n  <p class="card__body offer__prices"><a href="${to}#${PRICES_ANCHOR}">${e(o.prices)}</a></p>` : '';
+      const tools = line('card__tools', o.tools);
+      const start = `${line('card__body', o.next)}${prices ? '' : tools}`.trim();
+      return `<article data-reveal class="card offer" id="offer-${e(o.id)}">
+  <h3 class="card__title"><a href="${to}">${e(o.title)}</a></h3>
+  <span class="offer__icon">${icon(PAGE_KEY[o.page])}</span>${line('card__body', o.body)}${line('card__body', o.example)}
+  ${fold(c.ui.offerFold, start, { name: o.title })}${prices}${prices ? tools : ''}${offerServiceLinks(db, o, lang)}
   <div class="card__foot"><a class="btn btn--ghost" href="${to}">${e(o.cta)}</a></div>
 </article>`;
     })
@@ -461,11 +477,19 @@ ${picks
 </ul>`;
 }
 
+/* The shape of a flow, its real nodes and lines (`flowGlyph`), large: the
+   picture a phone shows of a thing that runs and has no screen of its own. */
+const cover = (flow) => (flow ? `<div class="cover" aria-hidden="true">${flowGlyph(flow)}</div>` : '');
+
+/** A product with no screenshot opens with the shape of its engine; nothing for one with neither. */
+const flowCover = (db, p) => (p.images ? '' : cover(engineOf(db, p)?.flow));
+
 export function homeFeatured(db, lang) {
   const p = db.projects.find((x) => x.featured);
   const c = db.copy[lang];
 
   return `<article data-reveal class="card card--featured">
+  ${flowCover(db, p)}
   <p class="card__meta"><span>${e(p.category[lang])}</span><span>${e(yearOf(p.year, lang))}</span></p>
   <h3 class="card__title"><a href="${projectHref(p, lang)}">${e(p.name)}</a></h3>
   <p class="card__body">${e(p.tagline[lang])}</p>
@@ -493,6 +517,9 @@ function systemButton(db, w, lang) {
   return product ? namedLink(c.ui.viewProject, systemHref(db, w, lang), product.name) : detailsLink(c, systemHref(db, w, lang), w.name[lang]);
 }
 
+/** How many systems the home page shows. */
+const HOME_SYSTEMS = 3;
+
 /**
  * Three systems on the home page, each told by what it changed.
  *
@@ -504,10 +531,10 @@ function systemButton(db, w, lang) {
 export function homeAutomation(db, lang) {
   const c = db.copy[lang];
   return db.workflows
-    .slice(0, 3)
+    .slice(0, HOME_SYSTEMS)
     .map(
       (w) => `<article data-reveal class="card">
-  <p class="card__meta"><span class="status status--${e(w.status)}">${e(c.ui.status[w.status])}</span><span>${e(w.kind[lang])}</span><span>${e(yearOf(w.year, lang))}</span></p>
+  <p class="card__meta"><span class="status status--${e(w.status)}">${e(c.ui.status[w.status])}</span><span>${e(w.kind[lang])}</span><span>${e(yearOf(w.year, lang))}</span>${w.flow ? flowGlyph(w.flow) : ''}</p>
   <h3 class="card__title"><a href="${systemHref(db, w, lang)}">${e(w.name[lang])}</a></h3>
   <p class="card__body">${prose(db, w.outcome[lang], lang)}</p>
   ${badges(w.services.slice(0, 4))}
@@ -520,16 +547,24 @@ export function homeAutomation(db, lang) {
 /** The home page shows a handful; the projects page has every one. */
 const HOME_PROJECTS = 6;
 
+/**
+ * The cards are a shelf on a phone, and open with the project's screenshots
+ * there. A product whose engine is one of the systems in the section above
+ * (`is-told`) leads to the page that system already leads to, so a phone
+ * shows it once.
+ */
 export function homeProjects(db, lang) {
   const c = db.copy[lang];
+  const told = db.workflows.slice(0, HOME_SYSTEMS).map((w) => w.id);
   return db.projects
     .filter((p) => !p.featured)
     .slice(0, HOME_PROJECTS)
     .map(
-      (p) => `<article data-reveal class="card">
+      (p) => `<article data-reveal class="card${told.includes(p.workflow) ? ' is-told' : ''}">
+  ${p.images ? `<div class="card__media only-phone">${deviceStage(db, p, lang)}</div>` : ''}
   <p class="card__meta"><span>${e(p.category[lang])}</span><span>${e(yearOf(p.year, lang))}</span></p>
   <h3 class="card__title"><a href="${projectHref(p, lang)}">${e(p.name)}</a></h3>
-  <p class="card__body">${e(p.tagline[lang])}</p>
+  <p class="card__body">${e(p.tagline[lang])}</p>${p.images ? '' : inlineMetrics(p.metrics, lang, ' only-phone')}
   ${badges(p.stack.slice(0, 4))}
   <div class="card__foot">${p.url ? liveLink(c, p.url, 'btn btn--ghost', productStatus(db, p)) : ''}</div>
 </article>`,
@@ -567,6 +602,16 @@ export function quoteExcerpt(quote, lang, limit = QUOTE_LIMIT) {
   return parts[lang].slice(0, n).join(' ');
 }
 
+/**
+ * What a recommender does, each part of it apart from the others: in an
+ * Arabic line two Latin names on either side of the dot would change places.
+ */
+const personTitle = (title) =>
+  title
+    .split(' · ')
+    .map((part) => `<bdi>${e(part)}</bdi>`)
+    .join(' · ');
+
 export function homeQuote(db, lang) {
   return db.testimonials
     .filter((t) => t.featured)
@@ -574,7 +619,7 @@ export function homeQuote(db, lang) {
     .map(
       (t) => `<figure data-reveal class="quote">
   <blockquote class="quote__body">${e(quoteExcerpt(t.quote, lang))}</blockquote>
-  <figcaption class="quote__author">${person(db, t.author, lang)}<span class="quote__role">${e(t.title[lang])}</span></figcaption>
+  <figcaption class="quote__author">${person(db, t.author, lang)}<span class="quote__role">${personTitle(t.title[lang])}</span></figcaption>
 </figure>`,
     )
     .join('\n');
@@ -685,7 +730,7 @@ export function workTimeline(db, lang) {
   const told = (x, i) => {
     const text = `${list(x.bullets[lang].map((b) => prose(db, b, lang)), 'timeline__bullets')}
     ${badges(x.stack)}`;
-    return i < TOLD_IN_FULL ? text : fold(c.work.jobMore, text);
+    return i < TOLD_IN_FULL ? text : fold(c.work.jobMore, text, { name: companyName(x.company, lang) });
   };
 
   // Each role has an id: the logo of an employer on the home page leads to it.
@@ -740,10 +785,10 @@ export function workTestimonials(db, lang) {
       (t, i) => {
         const words = `<blockquote class="quote__body">${e(t.quote[lang])}</blockquote>`;
         return `<figure data-reveal class="quote" lang="${lang}">
-  <figcaption class="quote__author">${person(db, t.author, lang)}<span class="quote__role">${e(t.title[lang])}</span><span class="quote__meta">${e(t.relationship[lang])} · ${dateHtml(t.date, lang)}${
+  <figcaption class="quote__author">${person(db, t.author, lang)}<span class="quote__role">${personTitle(t.title[lang])}</span><span class="quote__meta">${e(t.relationship[lang])} · ${dateHtml(t.date, lang)}${
           t.lang !== lang ? ` · ${e(c.work.quoteTranslated)}` : ''
         }</span></figcaption>
-  ${i < TOLD_IN_FULL ? words : fold(c.work.quoteMore, words)}
+  ${i < TOLD_IN_FULL ? words : fold(c.work.quoteMore, words, { name: t.author })}
 </figure>`;
       },
     )
@@ -805,7 +850,7 @@ export function projectsList(db, lang) {
       (p) => `<article data-reveal data-filter-item data-group="${e(p.group)}" class="card card--row card--summary${p.featured ? ' card--featured' : ''}${
         p.images ? ' has-media' : ''
       }" id="${e(p.id)}">${p.images ? `
-  <div class="card__media">${deviceStage(db, p, lang)}</div>` : ''}
+  <div class="card__media">${deviceStage(db, p, lang)}</div>` : flowCover(db, p)}
   <div class="card__main">
     <p class="card__meta"><span>${e(p.category[lang])}</span><span>${e(yearOf(p.year, lang))}</span></p>
     <h2 class="card__title"><a href="${projectHref(p, lang)}">${e(p.name)}</a></h2>
@@ -1070,18 +1115,78 @@ ${planCards(db, lang)}
       </div>`;
 }
 
+/* The newest site of each kind asked for, in that order, none of them twice. */
+function sitesOfKinds(db, kinds) {
+  const picks = [];
+  for (const kind of kinds) {
+    const s = db.showcase.sites.find((x) => x.segment === kind && x.url && !picks.includes(x));
+    if (s) picks.push(s);
+  }
+  return picks;
+}
+
+/* The four sites a phone opens with: the newest of each kind and one more
+   shop, always in the order of the data, so the latest one stands first. Only
+   sites he built: a project placed on the websites page is not among them. */
+const openingSites = (db) => {
+  const picks = sitesOfKinds(db, ['people', 'companies', 'shops', 'shops']);
+  return db.showcase.sites.filter((s) => picks.includes(s));
+};
+
+/**
+ * The shelf of websites on a phone, right under the buttons of the home page:
+ * each a tall picture of the site on a phone, with its name and what its owner
+ * does. A shop owner knows a picture of a website at once, and the section
+ * that shows them on a laptop (`homeShowcase`) came fifteen screens down.
+ * Only one of the two is ever shown.
+ */
+export function homeShelf(db, lang) {
+  const c = db.copy[lang];
+  const to = href('showcase', lang);
+  return `      <div class="only-phone hero__shelf">
+        <div class="section__titlebar">
+          <h2><a class="section__titlelink" href="${to}">${e(c.home.showcaseLabel)}</a></h2>
+          <a class="section__more" href="${to}">${e(c.ui.allSites)}<span class="section__more-arrow" aria-hidden="true">→</span></a>
+        </div>
+        <ul class="shelf">
+${openingSites(db)
+  .map(
+    (s) => `          <li><a class="shot" href="${siteHref(s, lang)}">
+            <img src="${img(db, s.images.phone)}" alt="${e(shotAlt(db, s, 'shotPhone', lang))}" width="390" height="844" loading="lazy" decoding="async">
+            <span class="shot__name">${e(s.name[lang])}</span>
+            <span class="shot__role">${e(s.role[lang])}</span>
+          </a></li>`,
+  )
+  .join('\n')}
+        </ul>
+      </div>`;
+}
+
+/**
+ * On a phone, under the buttons of the websites page: a row of the sites it
+ * lists, as one link down to them. The pictures repeat ones further down the
+ * page, so they are decoration and the words of the link say where it goes.
+ */
+export function sitesPreview(db, lang) {
+  return `      <a class="only-phone jump jump--shots" href="#sites">
+        <span class="jump__shots" aria-hidden="true">${openingSites(db)
+          .map((s) => `<img src="${img(db, s.images.phone)}" alt="" width="390" height="844" loading="lazy" decoding="async">`)
+          .join('')}</span>
+        <span class="jump__label">${e(db.copy[lang].ui.allSites)}</span>
+      </a>`;
+}
+
+/** The same way down on the automation page, to the list of systems. */
+export const systemsJump = (db, lang) =>
+  `      <a class="only-phone jump" href="#systems"><span class="jump__label">${e(db.copy[lang].ui.allSystems)}</span></a>`;
+
 /**
  * Three sites on the home page, one of each kind where possible. Each title
  * leads to the site's own page, where it is told in full.
  */
 export function homeShowcase(db, lang) {
   const c = db.copy[lang];
-  const { sites } = db.showcase;
-  const picks = [];
-  for (const seg of ['people', 'shops', 'companies']) {
-    const s = sites.find((x) => x.segment === seg && x.url && !picks.includes(x));
-    if (s) picks.push(s);
-  }
+  const picks = sitesOfKinds(db, ['people', 'shops', 'companies']);
   return picks
     .map(
       (s) => `<article data-reveal class="show">
@@ -1165,6 +1270,11 @@ function systemDiagram(db, w, lang) {
   </figure>`;
 }
 
+/* On a phone the card is a row: the status, the name and one line, what the
+   system changed (`outcome`), with the shape of its flow beside the status,
+   or as a picture over the row of the featured one, which runs for a client.
+   All the rest is on the page the row leads to. A system with no page keeps
+   every word of its card at every width. */
 function systemCard(db, w, lang, { compact = false } = {}) {
   const c = db.copy[lang];
   const name = w.name[lang];
@@ -1172,9 +1282,11 @@ function systemCard(db, w, lang, { compact = false } = {}) {
   // page nor a product page has only this card, so its title stays plain.
   const to = hasDetail(db, w) ? systemHref(db, w, lang) : null;
 
-  return `<article data-reveal data-filter-item data-group="${e((w.audience ?? []).join(' '))}" class="card system${w.featured ? ' card--featured' : ''}" id="${e(w.id)}">
-  <p class="card__meta"><span class="status status--${e(w.status)}">${e(c.ui.status[w.status])}</span><span>${e(w.kind[lang])}</span><span>${e(yearOf(w.year, lang))}</span></p>
-  <h3 class="card__title">${to ? `<a href="${to}">${e(name)}</a>` : e(name)}</h3>
+  return `<article data-reveal data-filter-item data-group="${e((w.audience ?? []).join(' '))}" class="card system${w.featured ? ' card--featured' : ''}" id="${e(w.id)}">${w.featured ? `
+  ${cover(w.flow)}` : ''}
+  <p class="card__meta"><span class="status status--${e(w.status)}">${e(c.ui.status[w.status])}</span><span>${e(w.kind[lang])}</span><span>${e(yearOf(w.year, lang))}</span>${w.flow && !w.featured ? flowGlyph(w.flow) : ''}</p>
+  <h3 class="card__title">${to ? `<a href="${to}">${e(name)}</a>` : e(name)}</h3>${to ? `
+  <p class="system__line">${prose(db, w.outcome[lang], lang)}</p>` : ''}
   <p class="card__body">${prose(db, w.summary[lang], lang)}</p>
   ${systemDiagram(db, w, lang)}
   <div class="system__detail">
@@ -1203,10 +1315,14 @@ export function automationServices(db, lang) {
     .map(
       (s) => `<article data-reveal class="card" id="service-${e(s.id)}">
   <h3 class="card__title">${e(s.title)}</h3>
-  <p class="card__body">${e(s.body)}</p>
+  ${fold(
+    db.copy[lang].ui.details,
+    `<p class="card__body">${e(s.body)}</p>
   <ul class="card__links">
 ${s.systems.map((w) => `    <li><a href="${systemHref(db, w, lang)}">${e(w.name[lang])}</a></li>`).join('\n')}
-  </ul>
+  </ul>`,
+    { name: s.title, cls: 'fold--title' },
+  )}
 </article>`,
     )
     .join('\n');
@@ -1290,7 +1406,9 @@ export function automationCase(db, lang) {
 ${figures}
   </ul>
 
-  <figure class="flow" data-reveal>
+  ${fold(
+    db.copy[lang].ui.details,
+    `<figure class="flow" data-reveal>
     <span class="flow__node flow__node--trigger">${e(f.trigger[lang])}</span>
     <span class="flow__stem" aria-hidden="true"></span>
     <span class="flow__node flow__node--decision">${e(f.decision[lang])}</span>
@@ -1311,7 +1429,9 @@ ${branches}
 
   <ol class="steps">
 ${steps}
-  </ol>
+  </ol>`,
+    { name: db.copy[lang].automation.caseTitle, cls: 'fold--case' },
+  )}
 </div>`;
 }
 
@@ -1681,9 +1801,9 @@ ${d.text[lang].steps
 }
 
 /* A project's figures in the row the project page prints them in. */
-const inlineMetrics = (metrics, lang) =>
+const inlineMetrics = (metrics, lang, cls = '') =>
   metrics?.length
-    ? `\n  <ul class="proof proof--inline">${metrics
+    ? `\n  <ul class="proof proof--inline${cls}">${metrics
         .map((m) => `<li class="proof__item"><span class="proof__value" data-count>${e(m.value)}</span><span class="proof__label">${e(m.label[lang])}</span></li>`)
         .join('')}</ul>`
     : '';
@@ -1817,6 +1937,13 @@ export function whatsappButton(db, lang, cls = 'btn', text = undefined) {
   const c = db.copy[lang];
   const url = whatsappHref(db, lang, text);
   return `<a class="${cls}" href="${e(url)}"${extAttrs(url)}>${e(c.ui.whatsappMe)}${newTabHint(c.ui.opensInNewTab)}</a>`;
+}
+
+/** The same chat as an icon in the header, on a phone only: one tap away on every page. */
+export function whatsappIcon(db, lang) {
+  const c = db.copy[lang];
+  const url = whatsappHref(db, lang);
+  return `<a class="header__chat" href="${e(url)}"${extAttrs(url)} aria-label="${e(c.ui.whatsappMe)} (${e(c.ui.opensInNewTab)})">${icon('whatsapp')}</a>`;
 }
 
 export function contactLinks(db, lang) {

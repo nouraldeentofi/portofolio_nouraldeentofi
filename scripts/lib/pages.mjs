@@ -10,6 +10,7 @@ import * as B from './blocks.mjs';
 import * as ld from './jsonld.mjs';
 import { PAGES, LANGS, pagePath } from './sitemap.mjs';
 import { whatsappFirst } from './contact.mjs';
+import { icon } from './icons.mjs';
 import {
   ENGINE_ANCHOR,
   detailPages,
@@ -28,6 +29,14 @@ import {
 
 const e = escapeHtml;
 const PAGE_KEY = { '': 'home', about: 'about', work: 'work', projects: 'projects', showcase: 'showcase', automation: 'automation', chat: 'chat', contact: 'contact', privacy: 'privacy' };
+
+/* What the stylesheets call a page (`data-page` on the body): its own name,
+   or the kind of thing a page one level down is about. */
+const DETAIL_KIND = { projects: 'project', automation: 'system', showcase: 'site', services: 'service' };
+const nameOf = (page, lost = false) => {
+  const [list, id] = page.split('/');
+  return lost ? 'not-found' : id ? DETAIL_KIND[list] : PAGE_KEY[page];
+};
 
 /* Which whole-page background each page runs — one visual family, one
    metaphor per page. */
@@ -134,6 +143,7 @@ function header(db, page, lang, here = { page, section: page }) {
 ${nav}
       </nav>
       <div class="header__tools">
+        ${B.whatsappIcon(db, lang)}
         <a class="lang-switch" href="${otherHref}" lang="${lang === 'en' ? 'ar' : 'en'}" hreflang="${lang === 'en' ? 'ar' : 'en'}">${e(c.meta.langLabel)}</a>
         <button class="theme-toggle" type="button" aria-label="${e(c.ui.toggleTheme)}" aria-pressed="false"><span class="theme-toggle__icon" aria-hidden="true">☀</span></button>
       </div>
@@ -179,14 +189,28 @@ ${B.logoStrip(db, lang, { names: false })}
   </footer>`;
 }
 
+/* The four pages a phone keeps in reach: the home page and the three that
+   show the work. The others stand one tap further, in the sheet. */
+const TABS = ['', 'showcase', 'automation', 'projects'];
+
 /**
- * The phone navigation — the only one below 768px, so it carries every page.
+ * The phone navigation, the only one below 768px, in two parts.
  *
- * It walks `PAGES` rather than a list of its own. An earlier version kept a
- * hardcoded four, which is exactly how About, Work and Chat came to be
- * unreachable on a phone: a second copy of the page list drifts the moment a
- * page is added. Labels come from `navShort`, which differs from `nav` only
- * where the full wording will not fit at 320px.
+ * Four tabs and "More". Five places, because eight left no room for a word
+ * that can be read or for an icon that says something. More opens a sheet
+ * that lists every page of `PAGES`, the four tabs among them, so a page added
+ * to the site is in it with no other change: a bar with a list of its own is
+ * how About, Work and Chat once came to be unreachable on a phone. Under the
+ * pages stand the three ways to reach him, in the order the page's language
+ * gives them everywhere else.
+ *
+ * The sheet is a native `popover`: the browser opens it, closes it on a tap
+ * outside or on Escape, and hands the focus back, with no script. Where a
+ * browser has no popover the sheet is simply the last block of the page.
+ * On a page that has no tab of its own, More is the tab that is marked.
+ *
+ * The language stands in the header too. The dark mode switch needs a script,
+ * so it ships hidden, as the filters do, and main.js shows it.
  *
  * The two navigation landmarks of a page are told apart by their labels
  * (`ui.navMain` in the header, `ui.navTabs` here): both used to carry the
@@ -194,11 +218,35 @@ ${B.logoStrip(db, lang, { names: false })}
  */
 function mobileTabs(db, lang, here) {
   const c = db.copy[lang];
+  const { email, phone } = db.profile;
+  const other = lang === 'ar' ? 'en' : 'ar';
+  const inSheet = PAGES.includes(here.section) && !TABS.includes(here.section);
+  const chat = B.whatsappHref(db, lang);
+  const reach = {
+    whatsapp: `<a href="${e(chat)}"${extAttrs(chat)}>${icon('whatsapp')}<span>${e(c.contact.whatsappLabel)}</span>${newTabHint(c.ui.opensInNewTab)}</a>`,
+    email: `<a href="mailto:${e(email)}">${icon('email')}<span>${e(c.contact.emailLabel)}</span></a>`,
+    phone: `<a href="tel:${e(phone)}">${icon('phone')}<span>${e(c.contact.phoneLabel)}</span></a>`,
+  };
 
   return `  <nav class="mobile-tabs" aria-label="${e(c.ui.navTabs)}">
-${PAGES.map((t) => {
-    return `    <a href="${rel(t, lang)}"${currentMark(t, here.page, here.section)}><span>${e(c.navShort[PAGE_KEY[t]])}</span></a>`;
-  }).join('\n')}
+${TABS.map((t) => `    <a class="tab" href="${rel(t, lang)}"${currentMark(t, here.page, here.section)}>${icon(PAGE_KEY[t])}<span>${e(c.nav[PAGE_KEY[t]])}</span></a>`).join('\n')}
+    <button class="tab${inSheet ? ' is-here' : ''}" type="button" popovertarget="all-pages">${icon('more')}<span>${e(c.ui.more)}</span></button>
+    <div class="sheet" id="all-pages" popover>
+      <div class="sheet__head">
+        <p class="sheet__title" id="all-pages-title">${e(c.ui.allPages)}</p>
+        <button class="sheet__close" type="button" popovertarget="all-pages" popovertargetaction="hide" aria-label="${e(c.ui.closeMenu)}">${icon('close')}</button>
+      </div>
+      <ul class="sheet__pages" aria-labelledby="all-pages-title">
+${PAGES.map((p) => `        <li><a href="${rel(p, lang)}"${currentMark(p, here.page, here.section)}>${icon(PAGE_KEY[p])}<span>${e(c.nav[PAGE_KEY[p]])}</span></a></li>`).join('\n')}
+      </ul>
+      <ul class="sheet__reach">
+${(whatsappFirst(lang) ? ['whatsapp', 'email', 'phone'] : ['email', 'whatsapp', 'phone']).map((way) => `        <li>${reach[way]}</li>`).join('\n')}
+      </ul>
+      <div class="sheet__rows">
+        <a class="sheet__row lang-switch" href="${pagePath(here.page ?? '', other)}" lang="${other}" hreflang="${other}">${icon('language')}<span>${e(c.meta.langLabel)}</span></a>
+        <button class="sheet__row theme-toggle" type="button" role="switch" aria-checked="false" hidden>${icon('dark')}<span>${e(c.ui.darkMode)}</span><i class="switch" aria-hidden="true"></i></button>
+      </div>
+    </div>
   </nav>`;
 }
 
@@ -230,7 +278,7 @@ function portraitDialog(db, lang) {
  * writes no word, and without it every fold is open.
  */
 const closeFolds = (main) =>
-  main.includes('class="fold"')
+  main.includes('<details class="fold')
     ? `<script>
 (function(){if(typeof matchMedia!=='function'||!matchMedia('(max-width: 767px)').matches)return;
 var t=null;try{t=document.getElementById(decodeURIComponent(location.hash.slice(1)));}catch(e){}
@@ -307,7 +355,7 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
 <link rel="stylesheet" href="${assetV(db, 'assets/css/phone.css')}" media="(max-width: 767px)">
 ${B.headLd(db, page, lang, opts)}
 </head>
-<body>
+<body data-page="${nameOf(page, opts.noindex)}">
 <canvas class="site-bg" data-workflow data-variant="${PAGE_VARIANT[section] ?? 'drift'}" aria-hidden="true"></canvas>
 <a class="skip-link" href="#main">${e(c.ui.skipToContent)}</a>
 ${B.consentBar(db, lang)}
@@ -379,17 +427,21 @@ ${wide ? `    </div>\n${body}` : `${body}\n    </div>`}
  * `stack` is the quiet last line of the home hero: the names of the tools,
  * one left-to-right run in either language, for the reader who looks for them.
  *
+ * `shelf` is what only a phone shows under the buttons: pictures of the work,
+ * on the first screen instead of at the foot of the page. Already markup, and
+ * hidden on every wider screen (layout.css).
+ *
  * A detail page adds two things, both already markup: `crumbs`, the trail
  * back to its list page, above the heading, and `facts`, the quiet line of
  * status, kind and year under the headline.
  */
-function heroBlock({ crumbs = null, eyebrow = null, heading, headingClass = '', altName = null, headline = null, facts = null, lead = null, intro = null, note = null, noteAfter = false, noteLink = null, actions = null, stack = null }) {
+function heroBlock({ crumbs = null, eyebrow = null, heading, headingClass = '', altName = null, headline = null, facts = null, lead = null, intro = null, note = null, noteAfter = false, noteLink = null, actions = null, shelf = null, stack = null }) {
   const noteTo = noteLink ? ` <a href="${e(noteLink.href)}"${noteLink.attrs ?? ''}>${e(noteLink.label)}${noteLink.hint ?? ''}</a>` : '';
   const noteLine = note ? `      <p class="hero__note${noteAfter ? ' hero__note--after' : ''}">${e(note)}${noteTo}</p>\n` : '';
   return `  <section class="hero">
     <div class="container">
 ${crumbs ? `      ${crumbs}\n` : ''}${eyebrow ? `      <p class="hero__eyebrow">${e(eyebrow)}</p>\n` : ''}      <h1${headingClass ? ` class="${headingClass}"` : ''}>${e(heading)}</h1>
-${altName ? `      <p class="hero__altname" lang="${altName.lang}" dir="${altName.dir}">${e(altName.text)}</p>\n` : ''}${headline ? `      <p class="hero__headline">${e(headline)}</p>\n` : ''}${facts ? `      ${facts}\n` : ''}${lead ? `      <p class="hero__headline hero__headline--lead">${e(lead)}</p>\n` : ''}${intro ? `      <p class="hero__intro">${e(intro)}</p>\n` : ''}${noteAfter ? '' : noteLine}${actions ? `      <div class="hero__actions">\n${actions}\n      </div>\n` : ''}${noteAfter ? noteLine : ''}${stack ? `      <p class="hero__stack"><span dir="ltr">${e(stack)}</span></p>\n` : ''}    </div>
+${altName ? `      <p class="hero__altname" lang="${altName.lang}" dir="${altName.dir}">${e(altName.text)}</p>\n` : ''}${headline ? `      <p class="hero__headline">${e(headline)}</p>\n` : ''}${facts ? `      ${facts}\n` : ''}${lead ? `      <p class="hero__headline hero__headline--lead">${e(lead)}</p>\n` : ''}${intro ? `      <p class="hero__intro">${e(intro)}</p>\n` : ''}${noteAfter ? '' : noteLine}${actions ? `      <div class="hero__actions">\n${actions}\n      </div>\n` : ''}${shelf ? `${shelf}\n` : ''}${noteAfter ? noteLine : ''}${stack ? `      <p class="hero__stack"><span dir="ltr">${e(stack)}</span></p>\n` : ''}    </div>
   </section>`;
 }
 
@@ -490,6 +542,7 @@ function home(db, lang) {
     headline: c.home.headline,
     intro: c.home.intro,
     actions: contactActions(db, lang),
+    shelf: B.homeShelf(db, lang),
     note: availableNow(db) ? c.home.availability : null,
     noteAfter: true,
     // The one sentence for an employer leads to the page with the CV.
@@ -606,7 +659,7 @@ ${ctaBlock(db, lang, { title: c.projects.ctaTitle, body: c.projects.ctaBody })}`
 function showcase(db, lang) {
   const c = db.copy[lang];
 
-  const main = `${heroBlock({ eyebrow: eyebrowOf(db, lang, 'showcase'), heading: c.showcase.title, lead: c.showcase.lead, actions: contactActions(db, lang) })}
+  const main = `${heroBlock({ eyebrow: eyebrowOf(db, lang, 'showcase'), heading: c.showcase.title, lead: c.showcase.lead, actions: contactActions(db, lang), shelf: B.sitesPreview(db, lang) })}
 
 ${section('offer', null, c.showcase.offerTitle, null, `${B.showcaseOffer(db, lang)}${serviceRow(db, 'showcase', lang)}`)}
 
@@ -629,7 +682,7 @@ ${ctaBlock(db, lang, { title: c.showcase.ctaTitle, body: c.showcase.ctaBody })}`
 function automation(db, lang) {
   const c = db.copy[lang];
 
-  const main = `${heroBlock({ eyebrow: eyebrowOf(db, lang, 'automation'), heading: c.automation.title, lead: c.automation.lead, actions: contactActions(db, lang) })}
+  const main = `${heroBlock({ eyebrow: eyebrowOf(db, lang, 'automation'), heading: c.automation.title, lead: c.automation.lead, actions: contactActions(db, lang), shelf: B.systemsJump(db, lang) })}
 
 ${section('services', null, c.automation.servicesTitle, null, `      <div class="grid grid--3">
 ${B.automationServices(db, lang)}

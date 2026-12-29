@@ -49,14 +49,14 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
 <link rel="stylesheet" href="/assets/css/fonts.css?v=ad8a5f4c">
 <link rel="stylesheet" href="/assets/css/tokens.css?v=9e291487">
 <link rel="stylesheet" href="/assets/css/base.css?v=52040e91">
-<link rel="stylesheet" href="/assets/css/layout.css?v=e409a83a">
+<link rel="stylesheet" href="/assets/css/layout.css?v=3ab42212">
 <link rel="stylesheet" href="/assets/css/components.css?v=24bc8a41">
 <link rel="stylesheet" href="/assets/css/logos.css?v=1509141f">
-<link rel="stylesheet" href="/assets/css/motion.css?v=420949c3">
-<link rel="stylesheet" href="/assets/css/gallery.css?v=e488b1cb">
-<link rel="stylesheet" href="/assets/css/responsive.css?v=231ecba4">
-<link rel="stylesheet" href="/assets/css/rtl.css?v=1d207351">
-<link rel="stylesheet" href="/assets/css/phone.css?v=63317883" media="(max-width: 767px)">
+<link rel="stylesheet" href="/assets/css/motion.css?v=3756081a">
+<link rel="stylesheet" href="/assets/css/gallery.css?v=6b7949dc">
+<link rel="stylesheet" href="/assets/css/responsive.css?v=8c2e93de">
+<link rel="stylesheet" href="/assets/css/rtl.css?v=1ca75958">
+<link rel="stylesheet" href="/assets/css/phone.css?v=7e56f329" media="(max-width: 767px)">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -246,7 +246,7 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
 }
 </script>
 </head>
-<body>
+<body data-page="automation">
 <canvas class="site-bg" data-workflow data-variant="branch" aria-hidden="true"></canvas>
 <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
 <div class="consent" id="consent" role="region" aria-label="اختيار ملفات تعريف الارتباط" tabindex="-1" data-tag="GTM-5FG7CGJF" hidden>
@@ -277,6 +277,7 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
           <a href="/contact">تواصل</a>
       </nav>
       <div class="header__tools">
+        <a class="header__chat" href="https://wa.me/966547972944?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%86%D9%88%D8%B1%D8%8C%20%D8%A3%D9%83%D8%AA%D8%A8%20%D9%84%D9%83%20%D9%85%D9%86%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20" target="_blank" rel="noopener noreferrer" aria-label="راسلني على واتساب (يفتح في تبويب جديد)"><svg class="icon icon--whatsapp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.7a8.3 8.3 0 0 0-7.2 12.4L3.7 20.3l4.3-1.1A8.3 8.3 0 1 0 12 3.7z"/><path d="M9.1 8.5c-.7.5-.9 1.3-.7 2.1.6 2.3 2.7 4.4 5 5 .8.2 1.6 0 2.1-.7l.2-.7-1.9-1.2-1 .8c-1-.4-2.1-1.5-2.5-2.5l.8-1-1.2-1.9z"/></svg></a>
         <a class="lang-switch" href="/en/automation" lang="en" hreflang="en">English</a>
         <button class="theme-toggle" type="button" aria-label="تبديل نمط الألوان" aria-pressed="false"><span class="theme-toggle__icon" aria-hidden="true">☀</span></button>
       </div>
@@ -293,6 +294,7 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
         <a class="btn" href="https://wa.me/966547972944?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%86%D9%88%D8%B1%D8%8C%20%D8%A3%D9%83%D8%AA%D8%A8%20%D9%84%D9%83%20%D9%85%D9%86%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20" target="_blank" rel="noopener noreferrer">راسلني على واتساب<span class="visually-hidden"> (يفتح في تبويب جديد)</span></a>
         <a class="btn btn--ghost" href="/contact">تواصل معي</a>
       </div>
+      <a class="only-phone jump" href="#systems"><span class="jump__label">كل الأنظمة</span></a>
     </div>
   </section>
 
@@ -309,42 +311,57 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
       <div class="grid grid--3">
 <article data-reveal class="card" id="service-invoices">
   <h3 class="card__title">الفواتير والمستندات العربية</h3>
-  <p class="card__body">صورة الفاتورة أو ملف PDF يدخل، وتخرج بيانات منظّمة ومدقّقة: المورّد والمبالغ والضريبة وبنود الفاتورة، بالعربية والإنجليزية، وحتى الفواتير المكتوبة بخط اليد. هذا هو المحرّك الذي يقرأ الفواتير داخل Smart Scanner.</p>
+  <details class="fold fold--title" open>
+<summary><span>التفاصيل</span><span class="visually-hidden">: الفواتير والمستندات العربية</span></summary>
+<p class="card__body">صورة الفاتورة أو ملف PDF يدخل، وتخرج بيانات منظّمة ومدقّقة: المورّد والمبالغ والضريبة وبنود الفاتورة، بالعربية والإنجليزية، وحتى الفواتير المكتوبة بخط اليد. هذا هو المحرّك الذي يقرأ الفواتير داخل Smart Scanner.</p>
   <ul class="card__links">
     <li><a href="/projects/smart-scanner#automation">خط استخراج البيانات في Smart Scanner</a></li>
   </ul>
+</details>
 </article>
 <article data-reveal class="card" id="service-bots">
   <h3 class="card__title">بوتات واتساب وتيليجرام</h3>
-  <p class="card__body">يختار عميلك الخدمة ثم الموعد من أزرار واتساب، فيُكتب الحجز في Google Calendar ويصله التأكيد على واتساب. وعلى تيليجرام مساعد يدير العمل اليومي من المحادثة: مدرّس خصوصي في السعودية يدير به طلابه وجداوله ومستحقاته، والذكاء الاصطناعي فيه لا يتصرّف إلا عبر أدوات محدّدة وضمن قواعد صارمة.</p>
+  <details class="fold fold--title" open>
+<summary><span>التفاصيل</span><span class="visually-hidden">: بوتات واتساب وتيليجرام</span></summary>
+<p class="card__body">يختار عميلك الخدمة ثم الموعد من أزرار واتساب، فيُكتب الحجز في Google Calendar ويصله التأكيد على واتساب. وعلى تيليجرام مساعد يدير العمل اليومي من المحادثة: مدرّس خصوصي في السعودية يدير به طلابه وجداوله ومستحقاته، والذكاء الاصطناعي فيه لا يتصرّف إلا عبر أدوات محدّدة وضمن قواعد صارمة.</p>
   <ul class="card__links">
     <li><a href="/automation/whatsapp-booking">بوت الحجز على واتساب</a></li>
     <li><a href="/automation/teacher-assistant-bot">بوت المساعد التعليمي بالذكاء الاصطناعي</a></li>
   </ul>
+</details>
 </article>
 <article data-reveal class="card" id="service-reviews">
   <h3 class="card__title">تقييمات العملاء ورسائلهم</h3>
-  <p class="card__body">ردود على تقييمات غوغل تُكتب تلقائياً، ويوافق صاحب العمل عبر تيليجرام على الرد على أي تقييم سلبي قبل نشره، وصندوق وارد واحد يجمع كل القنوات ويقترح رداً بلهجة العميل.</p>
+  <details class="fold fold--title" open>
+<summary><span>التفاصيل</span><span class="visually-hidden">: تقييمات العملاء ورسائلهم</span></summary>
+<p class="card__body">ردود على تقييمات غوغل تُكتب تلقائياً، ويوافق صاحب العمل عبر تيليجرام على الرد على أي تقييم سلبي قبل نشره، وصندوق وارد واحد يجمع كل القنوات ويقترح رداً بلهجة العميل.</p>
   <ul class="card__links">
     <li><a href="/automation/google-review-reply">مدير الردود على تقييمات غوغل</a></li>
     <li><a href="/automation/unified-inbox">صندوق الوارد الموحّد</a></li>
   </ul>
+</details>
 </article>
 <article data-reveal class="card" id="service-hiring">
   <h3 class="card__title">التوظيف</h3>
-  <p class="card__body">فرز السير الذاتية بالعربية والإنجليزية، مع تقييم كل مرشّح حسب متطلبات الوظيفة، واقتباس السطر الذي بُني عليه كل تقييم من السيرة نفسها.</p>
+  <details class="fold fold--title" open>
+<summary><span>التفاصيل</span><span class="visually-hidden">: التوظيف</span></summary>
+<p class="card__body">فرز السير الذاتية بالعربية والإنجليزية، مع تقييم كل مرشّح حسب متطلبات الوظيفة، واقتباس السطر الذي بُني عليه كل تقييم من السيرة نفسها.</p>
   <ul class="card__links">
     <li><a href="/projects/cv-screener#automation">وكلاء CV Screener</a></li>
   </ul>
+</details>
 </article>
 <article data-reveal class="card" id="service-data">
   <h3 class="card__title">البيانات والعملاء المحتملون</h3>
-  <p class="card__body">سحب بيانات موقع كامل إلى جدول، والبحث عن عملاء محتملين من الشركات وتقييمهم، وتنظيف قوائم جهات الاتصال مع تسجيل سبب الرفض لكل صف مرفوض.</p>
+  <details class="fold fold--title" open>
+<summary><span>التفاصيل</span><span class="visually-hidden">: البيانات والعملاء المحتملون</span></summary>
+<p class="card__body">سحب بيانات موقع كامل إلى جدول، والبحث عن عملاء محتملين من الشركات وتقييمهم، وتنظيف قوائم جهات الاتصال مع تسجيل سبب الرفض لكل صف مرفوض.</p>
   <ul class="card__links">
     <li><a href="/projects/universal-web-scraper#automation">محرّك Universal Web Scraper</a></li>
     <li><a href="/automation/smart-lead-finder">الباحث الذكي عن العملاء المحتملين</a></li>
     <li><a href="/automation#crm-lead-cleaner">منقّي بيانات العملاء المحتملين</a></li>
   </ul>
+</details>
 </article>
       </div>
       <p class="service-links" data-reveal><span>بالتفصيل:</span> <a href="/services/whatsapp-ai-assistant">شات بوت واتساب بالذكاء الاصطناعي يرد على عملائك ويحجز المواعيد</a></p>
@@ -404,8 +421,9 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
       </div>
       <div class="systems">
 <article data-reveal data-filter-item data-group="data" class="card system" id="universal-web-scraper">
-  <p class="card__meta"><span class="status status--live">يعمل الآن</span><span>محرّك سحب بيانات بالذكاء الاصطناعي</span><span>2026</span></p>
+  <p class="card__meta"><span class="status status--live">يعمل الآن</span><span>محرّك سحب بيانات بالذكاء الاصطناعي</span><span>2026</span><svg class="glyph" viewBox="0 0 130 21" width="130" height="21" aria-hidden="true"><path class="glyph__edge" d="M5 5C12.5 5 12.5 10.5 20 10.5M20 10.5H35M35 10.5H50M5 16C27.5 16 27.5 10.5 50 10.5M50 10.5H65M65 10.5H80M65 10.5C80 10.5 80 10.5 95 10.5M80 10.5H95M95 10.5H110M110 10.5H125"/><circle class="glyph__node glyph__node--trigger" cx="5" cy="5" r="3.2"/><circle class="glyph__node glyph__node--trigger" cx="5" cy="16" r="3.2"/><circle class="glyph__node glyph__node--logic" cx="20" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--logic" cx="35" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--io" cx="50" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--logic" cx="65" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--ai" cx="80" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--data" cx="95" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--logic" cx="110" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--output" cx="125" cy="10.5" r="3.2"/></svg></p>
   <h3 class="card__title"><a href="/projects/universal-web-scraper#automation">محرّك Universal Web Scraper</a></h3>
+  <p class="system__line">لم يعد جمع موقع في ملف Excel نسخاً ولصقاً ولا أداة جديدة لكل موقع.</p>
   <p class="card__body">محرّك مشترك يجلب الصفحات ويتصاعد بقدر الحاجة فقط، ويقرأ البيانات المنظّمة قبل أن ينفق شيئاً على الذكاء الاصطناعي، ثم يكتب الصفوف في جدول. والمهام السريعة والزحف الطويل يعملان كعمّال منفصلين يمكن التحكّم بهم.</p>
   <figure class="system__diagram">
     <div class="wf-frame">
@@ -509,8 +527,9 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
   </dialog>
 </article>
 <article data-reveal data-filter-item data-group="hr" class="card system" id="cv-screener">
-  <p class="card__meta"><span class="status status--live">يعمل الآن</span><span>وكلاء ذكاء اصطناعي خلف منتج</span><span>2026</span></p>
+  <p class="card__meta"><span class="status status--live">يعمل الآن</span><span>وكلاء ذكاء اصطناعي خلف منتج</span><span>2026</span><svg class="glyph" viewBox="0 0 100 21" width="100" height="21" aria-hidden="true"><path class="glyph__edge" d="M5 10.5H20M20 10.5H35M20 10.5C42.5 10.5 42.5 16 65 16M35 10.5H50M50 10.5C57.5 10.5 57.5 5 65 5M50 10.5C57.5 10.5 57.5 16 65 16M65 5C72.5 5 72.5 10.5 80 10.5M80 10.5H95"/><circle class="glyph__node glyph__node--trigger" cx="5" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--logic" cx="20" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--logic" cx="35" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--logic" cx="50" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--ai" cx="65" cy="5" r="3.2"/><circle class="glyph__node glyph__node--output" cx="65" cy="16" r="3.2"/><circle class="glyph__node glyph__node--logic" cx="80" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--output" cx="95" cy="10.5" r="3.2"/></svg></p>
   <h3 class="card__title"><a href="/projects/cv-screener#automation">وكلاء CV Screener</a></h3>
+  <p class="system__line">تتحوّل مئات السير الذاتية إلى مجموعة مرتّبة وقابلة للتفسير يستطيع المسؤول عن التوظيف الدفاع عنها.</p>
   <p class="card__body">محرّك الذكاء الاصطناعي في CV Screener: وكلاء متشابهون، من مهامّهم تحليل سيرة واحدة، وتقييمها مقابل وظيفة، وتلخيص مجموعة كاملة. يستدعيهم خادم المنتج، وكلٌّ منهم يتحقّق من المفتاح السري أولاً، ويعزل نص السيرة كبيانات، ويُعيد JSON محدّد البنية أو خطأً محدّداً.</p>
   <figure class="system__diagram">
     <div class="wf-frame">
@@ -600,8 +619,10 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
   </dialog>
 </article>
 <article data-reveal data-filter-item data-group="education" class="card system card--featured" id="teacher-assistant-bot">
+  <div class="cover" aria-hidden="true"><svg class="glyph" viewBox="0 0 85 32" width="85" height="32" aria-hidden="true"><path class="glyph__edge" d="M5 16H20M20 16H35M35 16C42.5 16 42.5 10.5 50 10.5M50 10.5C57.5 10.5 57.5 5 65 5M35 16C42.5 16 42.5 21.5 50 21.5M50 21.5C57.5 21.5 57.5 16 65 16M50 21.5C57.5 21.5 57.5 27 65 27M65 27C72.5 27 72.5 16 80 16"/><circle class="glyph__node glyph__node--trigger" cx="5" cy="16" r="3.2"/><circle class="glyph__node glyph__node--logic" cx="20" cy="16" r="3.2"/><circle class="glyph__node glyph__node--logic" cx="35" cy="16" r="3.2"/><circle class="glyph__node glyph__node--data" cx="50" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--logic" cx="50" cy="21.5" r="3.2"/><circle class="glyph__node glyph__node--output" cx="65" cy="5" r="3.2"/><circle class="glyph__node glyph__node--output" cx="65" cy="16" r="3.2"/><circle class="glyph__node glyph__node--ai" cx="65" cy="27" r="3.2"/><circle class="glyph__node glyph__node--output" cx="80" cy="16" r="3.2"/></svg></div>
   <p class="card__meta"><span class="status status--client">يعمل لدى عميل</span><span>وكيل ذكاء اصطناعي على تيليجرام · مشروع عميل</span><span>2026 حتى الآن</span></p>
   <h3 class="card__title"><a href="/automation/teacher-assistant-bot">بوت المساعد التعليمي بالذكاء الاصطناعي</a></h3>
+  <p class="system__line">يدير المدرّس عمله كاملاً من نافذة محادثة، دون تطبيق يتعلّمه ولا جدول بيانات يصونه.</p>
   <p class="card__body">مساعد عربي بلغة طبيعية سُلّم لمدرّس خصوصي في السعودية. يدير المدرّس الطلاب والجداول والإلغاءات والمستحقات عبر المحادثة بالكامل، والوكيل الذكي يستدعي أدوات CRUD مخصّصة وفق قواعد عمل صارمة بدل التخمين.</p>
   <figure class="system__diagram">
     <div class="wf-frame">
@@ -699,8 +720,9 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
   </dialog>
 </article>
 <article data-reveal data-filter-item data-group="data" class="card system" id="smart-scanner-pipeline">
-  <p class="card__meta"><span class="status status--beta">نسخة تجريبية خاصة</span><span>خط لمعالجة المستندات بالذكاء الاصطناعي</span><span>2026</span></p>
+  <p class="card__meta"><span class="status status--beta">نسخة تجريبية خاصة</span><span>خط لمعالجة المستندات بالذكاء الاصطناعي</span><span>2026</span><svg class="glyph" viewBox="0 0 115 21" width="115" height="21" aria-hidden="true"><path class="glyph__edge" d="M5 10.5H20M20 10.5H35M35 10.5C42.5 10.5 42.5 5 50 5M35 10.5C42.5 10.5 42.5 16 50 16M50 5C57.5 5 57.5 10.5 65 10.5M50 16C57.5 16 57.5 10.5 65 10.5M65 10.5H80M80 10.5C87.5 10.5 87.5 5 95 5M80 10.5C87.5 10.5 87.5 16 95 16M95 5C102.5 5 102.5 10.5 110 10.5"/><circle class="glyph__node glyph__node--trigger" cx="5" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--logic" cx="20" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--logic" cx="35" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--ai" cx="50" cy="5" r="3.2"/><circle class="glyph__node glyph__node--ai" cx="50" cy="16" r="3.2"/><circle class="glyph__node glyph__node--logic" cx="65" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--logic" cx="80" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--output" cx="95" cy="5" r="3.2"/><circle class="glyph__node glyph__node--output" cx="95" cy="16" r="3.2"/><circle class="glyph__node glyph__node--io" cx="110" cy="10.5" r="3.2"/></svg></p>
   <h3 class="card__title"><a href="/projects/smart-scanner#automation">خط استخراج البيانات في Smart Scanner</a></h3>
+  <p class="system__line">يختفي الإدخال اليدوي للفواتير تماماً؛ وتتحوّل الصورة إلى بيانات محاسبية منظّمة خلال نحو عشر ثوانٍ.</p>
   <p class="card__body">خط الاستخراج خلف Smart Scanner. كل فاتورة، سواء كانت صورة أو ملف PDF، يُتحقّق أولاً من كونها فاتورة حقيقية، ثم تُحلّل بـ GPT-4.1 Vision، ويُتحقّق من بياناتها، وتُنقّى من التكرار، وتُحفظ. يقرأ العربية والإنجليزية والمستندات المختلطة، ومضبوط للفواتير العربية المكتوبة بخط اليد ولحقول الفوترة الإلكترونية السعودية.</p>
   <figure class="system__diagram">
     <div class="wf-frame">
@@ -804,8 +826,9 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
   </dialog>
 </article>
 <article data-reveal data-filter-item data-group="content" class="card system" id="telegram-publisher">
-  <p class="card__meta"><span class="status status--built">مبني ومُختبر</span><span>نظام محتوى يُدار من محادثة</span><span>2026</span></p>
+  <p class="card__meta"><span class="status status--built">مبني ومُختبر</span><span>نظام محتوى يُدار من محادثة</span><span>2026</span><svg class="glyph" viewBox="0 0 115 21" width="115" height="21" aria-hidden="true"><path class="glyph__edge" d="M5 5H20M20 5C27.5 5 27.5 10.5 35 10.5M35 10.5H50M35 10.5C50 10.5 50 10.5 65 10.5M50 10.5H65M65 10.5H80M80 10.5H95M95 10.5H110M5 16C57.5 16 57.5 10.5 110 10.5M5 16H20"/><circle class="glyph__node glyph__node--trigger" cx="5" cy="5" r="3.2"/><circle class="glyph__node glyph__node--logic" cx="20" cy="5" r="3.2"/><circle class="glyph__node glyph__node--data" cx="35" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--ai" cx="50" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--logic" cx="65" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--data" cx="80" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--output" cx="95" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--trigger" cx="5" cy="16" r="3.2"/><circle class="glyph__node glyph__node--ai" cx="110" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--output" cx="20" cy="16" r="3.2"/></svg></p>
   <h3 class="card__title"><a href="/automation/telegram-publisher">نظام النشر عبر تيليجرام</a></h3>
+  <p class="system__line">تقويم محتوى يعيش في محادثة، وإنسان يعتمد كل منشور.</p>
   <p class="card__body">خطّط لمنشوراتك وراجعها واعتمدها وانشرها على LinkedIn وInstagram وReddit من محادثة تيليجرام. الذكاء الاصطناعي يفهم ما تقصده فقط؛ وكل قرار بعد ذلك تتّخذه آلة حالة محدّدة النتائج.</p>
   <figure class="system__diagram">
     <div class="wf-frame">
@@ -909,8 +932,9 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
   </dialog>
 </article>
 <article data-reveal data-filter-item data-group="content" class="card system" id="unified-inbox">
-  <p class="card__meta"><span class="status status--built">مبني ومُختبر</span><span>صندوق وارد بفرز ذكي</span><span>2026</span></p>
+  <p class="card__meta"><span class="status status--built">مبني ومُختبر</span><span>صندوق وارد بفرز ذكي</span><span>2026</span><svg class="glyph" viewBox="0 0 55 32" width="55" height="32" aria-hidden="true"><path class="glyph__edge" d="M5 5H20M5 16H20M20 16C27.5 16 27.5 5 35 5M20 16H35M35 5C42.5 5 42.5 16 50 16M35 16H50M5 27H20M20 27H35"/><circle class="glyph__node glyph__node--trigger" cx="5" cy="5" r="3.2"/><circle class="glyph__node glyph__node--trigger" cx="5" cy="16" r="3.2"/><circle class="glyph__node glyph__node--trigger" cx="5" cy="27" r="3.2"/><circle class="glyph__node glyph__node--data" cx="20" cy="5" r="3.2"/><circle class="glyph__node glyph__node--logic" cx="20" cy="16" r="3.2"/><circle class="glyph__node glyph__node--output" cx="20" cy="27" r="3.2"/><circle class="glyph__node glyph__node--ai" cx="35" cy="5" r="3.2"/><circle class="glyph__node glyph__node--logic" cx="35" cy="16" r="3.2"/><circle class="glyph__node glyph__node--data" cx="35" cy="27" r="3.2"/><circle class="glyph__node glyph__node--data" cx="50" cy="16" r="3.2"/></svg></p>
   <h3 class="card__title"><a href="/automation/unified-inbox">صندوق الوارد الموحّد</a></h3>
+  <p class="system__line">يردّ الفريق على كل عميل من مكان واحد، بدءاً من مسودة تشبه لهجته أصلاً.</p>
   <p class="card__body">تصل الرسائل من كل القنوات إلى صندوق واحد. تُثرى كل رسالة بلهجتها ونيّتها وأولويتها وملخّصها، مع مسودة ردّ بلهجة المرسل نفسه. وتخرج الردود عبر صندوق صادر يسجّل نتيجة كل إرسال.</p>
   <figure class="system__diagram">
     <div class="wf-frame">
@@ -1013,8 +1037,9 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
   </dialog>
 </article>
 <article data-reveal data-filter-item data-group="shops" class="card system" id="google-review-reply">
-  <p class="card__meta"><span class="status status--built">مبني ومُختبر</span><span>إدارة التقييمات للمحلات</span><span>2026</span></p>
+  <p class="card__meta"><span class="status status--built">مبني ومُختبر</span><span>إدارة التقييمات للمحلات</span><span>2026</span><svg class="glyph" viewBox="0 0 70 32" width="70" height="32" aria-hidden="true"><path class="glyph__edge" d="M5 10.5H20M20 10.5C27.5 10.5 27.5 5 35 5M35 5C42.5 5 42.5 16 50 16M50 16C57.5 16 57.5 10.5 65 10.5M50 16C57.5 16 57.5 21.5 65 21.5M5 21.5H20M20 21.5C27.5 21.5 27.5 16 35 16M20 21.5C27.5 21.5 27.5 27 35 27"/><circle class="glyph__node glyph__node--trigger" cx="5" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--io" cx="20" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--ai" cx="35" cy="5" r="3.2"/><circle class="glyph__node glyph__node--logic" cx="50" cy="16" r="3.2"/><circle class="glyph__node glyph__node--output" cx="65" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--human" cx="65" cy="21.5" r="3.2"/><circle class="glyph__node glyph__node--trigger" cx="5" cy="21.5" r="3.2"/><circle class="glyph__node glyph__node--logic" cx="20" cy="21.5" r="3.2"/><circle class="glyph__node glyph__node--output" cx="35" cy="16" r="3.2"/><circle class="glyph__node glyph__node--data" cx="35" cy="27" r="3.2"/></svg></p>
   <h3 class="card__title"><a href="/automation/google-review-reply">مدير الردود على تقييمات غوغل</a></h3>
+  <p class="system__line">كل تقييم يحصل على رد، والمالك لا يصرف وقته إلا على ما يحتاجه.</p>
   <p class="card__body">تُلتقط تقييمات غوغل الجديدة دورياً ويُردّ عليها بلغة صاحب التقييم. التقييمات الراضية تحصل على ردّها تلقائياً؛ أما غير الراضية فتصل إلى المالك على تيليجرام ليعتمدها أو يتجاوزها بضغطة واحدة.</p>
   <figure class="system__diagram">
     <div class="wf-frame">
@@ -1116,8 +1141,9 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
   </dialog>
 </article>
 <article data-reveal data-filter-item data-group="data" class="card system" id="ai-job-match">
-  <p class="card__meta"><span class="status status--live">يعمل الآن</span><span>وكيل مجدول مع تدخّل بشري</span><span>2026</span></p>
+  <p class="card__meta"><span class="status status--live">يعمل الآن</span><span>وكيل مجدول مع تدخّل بشري</span><span>2026</span><svg class="glyph" viewBox="0 0 130 21" width="130" height="21" aria-hidden="true"><path class="glyph__edge" d="M5 10.5H20M20 10.5H35M35 10.5H50M50 10.5H65M65 10.5H80M80 10.5H95M95 10.5C102.5 10.5 102.5 5 110 5M95 10.5C102.5 10.5 102.5 16 110 16M110 5C117.5 5 117.5 10.5 125 10.5"/><circle class="glyph__node glyph__node--trigger" cx="5" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--io" cx="20" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--logic" cx="35" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--ai" cx="50" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--data" cx="65" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--logic" cx="80" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--logic" cx="95" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--human" cx="110" cy="5" r="3.2"/><circle class="glyph__node glyph__node--output" cx="110" cy="16" r="3.2"/><circle class="glyph__node glyph__node--output" cx="125" cy="10.5" r="3.2"/></svg></p>
   <h3 class="card__title"><a href="/automation/ai-job-match">خط مطابقة الوظائف بالذكاء الاصطناعي</a></h3>
+  <p class="system__line">تتحوّل إعلانات الوظائف اليومية إلى قائمة قصيرة مقيّمة مسبقاً.</p>
   <p class="card__body">خط مجدول ينفّذ خمسة استعلامات بحث يومياً عبر LinkedIn وIndeed وGlassdoor، ويقيّم ملاءمة كل وظيفة من واحد إلى عشرة عبر مُقيّم LLM يُخرج JSON منظّماً، ولا يسلّم إلا الأعلى تقييماً.</p>
   <figure class="system__diagram">
     <div class="wf-frame">
@@ -1231,8 +1257,9 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
       </div>
       <div class="systems systems--compact">
 <article data-reveal data-filter-item data-group="shops" class="card system" id="receipt-verify">
-  <p class="card__meta"><span class="status status--client">يعمل لدى عميل</span><span>فحص الدفع للتسجيلات</span><span>2026</span></p>
+  <p class="card__meta"><span class="status status--client">يعمل لدى عميل</span><span>فحص الدفع للتسجيلات</span><span>2026</span><svg class="glyph" viewBox="0 0 85 21" width="85" height="21" aria-hidden="true"><path class="glyph__edge" d="M5 10.5H20M20 10.5H35M35 10.5H50M35 10.5C57.5 10.5 57.5 10.5 80 10.5M50 10.5C57.5 10.5 57.5 5 65 5M50 10.5C57.5 10.5 57.5 16 65 16M65 5C72.5 5 72.5 10.5 80 10.5M65 16C72.5 16 72.5 10.5 80 10.5"/><circle class="glyph__node glyph__node--trigger" cx="5" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--logic" cx="20" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--logic" cx="35" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--ai" cx="50" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--logic" cx="65" cy="5" r="3.2"/><circle class="glyph__node glyph__node--logic" cx="65" cy="16" r="3.2"/><circle class="glyph__node glyph__node--output" cx="80" cy="10.5" r="3.2"/></svg></p>
   <h3 class="card__title"><a href="/automation/receipt-verify">فحص إيصالات التحويل</a></h3>
+  <p class="system__line">تُؤكَّد التسجيلات دون أن يفتح أحد إيصالاً بيده.</p>
   <p class="card__body">خلف التسجيل في بطولات نادٍ للشطرنج: نموذج رؤية يقرأ إيصال التحويل المرفوع، ويقول أيضاً إن كان تحويلاً أصلاً. الموقع يطبّق القواعد؛ ومسار العمل يقرأ فقط.</p>
   <figure class="system__diagram">
     <div class="wf-frame">
@@ -1316,8 +1343,9 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
   </dialog>
 </article>
 <article data-reveal data-filter-item data-group="shops" class="card system" id="whatsapp-booking">
-  <p class="card__meta"><span class="status status--built">مبني ومُختبر</span><span>بوت حجز للمحلات</span><span>2026</span></p>
+  <p class="card__meta"><span class="status status--built">مبني ومُختبر</span><span>بوت حجز للمحلات</span><span>2026</span><svg class="glyph" viewBox="0 0 70 32" width="70" height="32" aria-hidden="true"><path class="glyph__edge" d="M5 16H20M20 16H35M35 16C42.5 16 42.5 5 50 5M35 16H50M35 16C42.5 16 42.5 27 50 27M50 27C57.5 27 57.5 16 65 16"/><circle class="glyph__node glyph__node--trigger" cx="5" cy="16" r="3.2"/><circle class="glyph__node glyph__node--logic" cx="20" cy="16" r="3.2"/><circle class="glyph__node glyph__node--logic" cx="35" cy="16" r="3.2"/><circle class="glyph__node glyph__node--io" cx="50" cy="5" r="3.2"/><circle class="glyph__node glyph__node--io" cx="50" cy="16" r="3.2"/><circle class="glyph__node glyph__node--data" cx="50" cy="27" r="3.2"/><circle class="glyph__node glyph__node--output" cx="65" cy="16" r="3.2"/></svg></p>
   <h3 class="card__title"><a href="/automation/whatsapp-booking">بوت الحجز على واتساب</a></h3>
+  <p class="system__line">يستقبل المحل الحجوزات طوال اليوم دون أن يردّ على الهاتف.</p>
   <p class="card__body">يختار الزبون الخدمة ثم الموعد من أزرار واتساب. يُكتب الموعد المؤكَّد في تقويم غوغل، ويصل التأكيد على واتساب.</p>
   <figure class="system__diagram">
     <div class="wf-frame">
@@ -1399,8 +1427,9 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
   </dialog>
 </article>
 <article data-reveal data-filter-item data-group="content" class="card system" id="whatsapp-group">
-  <p class="card__meta"><span class="status status--built">مبني ومُختبر</span><span>أداة مراسلة تعمل من نموذج</span><span>2026</span></p>
+  <p class="card__meta"><span class="status status--built">مبني ومُختبر</span><span>أداة مراسلة تعمل من نموذج</span><span>2026</span><svg class="glyph" viewBox="0 0 100 21" width="100" height="21" aria-hidden="true"><path class="glyph__edge" d="M5 10.5H20M20 10.5H35M35 10.5H50M50 10.5H65M65 10.5C72.5 10.5 72.5 5 80 5M65 10.5C72.5 10.5 72.5 16 80 16M80 16C87.5 16 87.5 10.5 95 10.5"/><circle class="glyph__node glyph__node--trigger" cx="5" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--data" cx="20" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--logic" cx="35" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--io" cx="50" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--logic" cx="65" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--io" cx="80" cy="5" r="3.2"/><circle class="glyph__node glyph__node--logic" cx="80" cy="16" r="3.2"/><circle class="glyph__node glyph__node--output" cx="95" cy="10.5" r="3.2"/></svg></p>
   <h3 class="card__title"><a href="/automation/whatsapp-group">مجموعة واتساب من جدول</a></h3>
+  <p class="system__line">تتحوّل قائمة في جدول إلى مجموعة فعّالة خلال دقائق.</p>
   <p class="card__body">ارفع ملف Excel أو CSV بجهات الاتصال واسم المجموعة: تُنشأ المجموعة، ويُضاف الجميع على دفعات متمهّلة، ومن يرفض واتساب إضافته يصله رابط الدعوة بدلاً من ذلك.</p>
   <figure class="system__diagram">
     <div class="wf-frame">
@@ -1488,8 +1517,9 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
   </dialog>
 </article>
 <article data-reveal data-filter-item data-group="content shops" class="card system" id="social-auto-publisher">
-  <p class="card__meta"><span class="status status--built">مبني ومُختبر</span><span>استوديو محتوى بالذكاء الاصطناعي</span><span>2026</span></p>
+  <p class="card__meta"><span class="status status--built">مبني ومُختبر</span><span>استوديو محتوى بالذكاء الاصطناعي</span><span>2026</span><svg class="glyph" viewBox="0 0 130 21" width="130" height="21" aria-hidden="true"><path class="glyph__edge" d="M5 10.5H20M20 10.5H35M35 10.5H50M50 10.5C57.5 10.5 57.5 5 65 5M50 10.5C57.5 10.5 57.5 16 65 16M65 16C72.5 16 72.5 10.5 80 10.5M80 10.5H95M95 10.5H110M110 10.5H125"/><circle class="glyph__node glyph__node--trigger" cx="5" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--data" cx="20" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--ai" cx="35" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--logic" cx="50" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--data" cx="65" cy="5" r="3.2"/><circle class="glyph__node glyph__node--ai" cx="65" cy="16" r="3.2"/><circle class="glyph__node glyph__node--ai" cx="80" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--io" cx="95" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--human" cx="110" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--output" cx="125" cy="10.5" r="3.2"/></svg></p>
   <h3 class="card__title"><a href="/automation/social-auto-publisher">الناشر الاجتماعي الآلي</a></h3>
+  <p class="system__line">منشورات أسبوع كامل بهوية ثابتة، من بضع رسائل في محادثة.</p>
   <p class="card__body">أرسل فكرة منشور إلى بوت تيليجرام، فتعود إليك نصوص لكل منصّة وصورة بهويتك: ألوانك وخطوطك وشعارك. ولا يُجدول شيء قبل أن تعتمد المعاينة.</p>
   <figure class="system__diagram">
     <div class="wf-frame">
@@ -1594,8 +1624,9 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
   </dialog>
 </article>
 <article data-reveal data-filter-item data-group="data" class="card system" id="smart-lead-finder">
-  <p class="card__meta"><span class="status status--built">مبني ومُختبر</span><span>خط استخراج وإثراء بيانات</span><span>2025</span></p>
+  <p class="card__meta"><span class="status status--built">مبني ومُختبر</span><span>خط استخراج وإثراء بيانات</span><span>2025</span><svg class="glyph" viewBox="0 0 130 21" width="130" height="21" aria-hidden="true"><path class="glyph__edge" d="M5 10.5C12.5 10.5 12.5 5 20 5M5 10.5C12.5 10.5 12.5 16 20 16M20 5C27.5 5 27.5 10.5 35 10.5M35 10.5H50M50 10.5H65M65 10.5H80M65 10.5C80 10.5 80 10.5 95 10.5M80 10.5H95M95 10.5H110M20 16C65 16 65 10.5 110 10.5M110 10.5H125"/><circle class="glyph__node glyph__node--trigger" cx="5" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--logic" cx="20" cy="5" r="3.2"/><circle class="glyph__node glyph__node--data" cx="20" cy="16" r="3.2"/><circle class="glyph__node glyph__node--io" cx="35" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--logic" cx="50" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--logic" cx="65" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--io" cx="80" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--logic" cx="95" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--logic" cx="110" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--output" cx="125" cy="10.5" r="3.2"/></svg></p>
   <h3 class="card__title"><a href="/automation/smart-lead-finder">الباحث الذكي عن العملاء المحتملين</a></h3>
+  <p class="system__line">يتحوّل البحث عن العملاء المحتملين إلى تشغيل واحد يُنتج قوائم مرتّبة حسب الأولوية وخالية من التكرار.</p>
   <p class="card__body">توليد آلي للعملاء المحتملين في السوقين السعودي والأردني: بحث متعدّد الاستعلامات عن الأماكن، واستخراج البريد وأرقام واتساب من المواقع، وترتيب حسب الأولوية، وإضافة آمنة من التكرار إلى جداول مقسّمة.</p>
   <figure class="system__diagram">
     <div class="wf-frame">
@@ -1700,8 +1731,9 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
   </dialog>
 </article>
 <article data-reveal data-filter-item data-group="education" class="card system" id="lesson-quality-evaluator">
-  <p class="card__meta"><span class="status status--built">مبني ومُختبر</span><span>خدمة webhook تحوّل الفيديو إلى بيانات</span><span>2026</span></p>
+  <p class="card__meta"><span class="status status--built">مبني ومُختبر</span><span>خدمة webhook تحوّل الفيديو إلى بيانات</span><span>2026</span><svg class="glyph" viewBox="0 0 130 21" width="130" height="21" aria-hidden="true"><path class="glyph__edge" d="M5 10.5H20M20 10.5H35M35 10.5H50M50 10.5H65M65 10.5H80M80 10.5H95M95 10.5C102.5 10.5 102.5 5 110 5M95 10.5C102.5 10.5 102.5 16 110 16M110 5C117.5 5 117.5 10.5 125 10.5"/><circle class="glyph__node glyph__node--trigger" cx="5" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--logic" cx="20" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--io" cx="35" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--logic" cx="50" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--logic" cx="65" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--logic" cx="80" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--logic" cx="95" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--ai" cx="110" cy="5" r="3.2"/><circle class="glyph__node glyph__node--output" cx="110" cy="16" r="3.2"/><circle class="glyph__node glyph__node--output" cx="125" cy="10.5" r="3.2"/></svg></p>
   <h3 class="card__title"><a href="/automation/lesson-quality-evaluator">مُقيّم جودة الدروس</a></h3>
+  <p class="system__line">تصبح مراجعة الدروس قابلة للقياس بدل أن تكون انطباعية.</p>
   <p class="card__body">خدمة webhook تفرّغ فيديوهات الدروس نصياً مع فصل المتحدّثين، وتُعيد JSON منظّماً يقيّم جودة المعلّم وتفاعل الطالب.</p>
   <figure class="system__diagram">
     <div class="wf-frame">
@@ -1805,8 +1837,9 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
   </dialog>
 </article>
 <article data-reveal data-filter-item data-group="content" class="card system" id="ai-email-campaign">
-  <p class="card__meta"><span class="status status--built">مبني ومُختبر</span><span>تواصل مخصّص</span><span>2026</span></p>
+  <p class="card__meta"><span class="status status--built">مبني ومُختبر</span><span>تواصل مخصّص</span><span>2026</span><svg class="glyph" viewBox="0 0 100 21" width="100" height="21" aria-hidden="true"><path class="glyph__edge" d="M5 10.5C12.5 10.5 12.5 5 20 5M5 10.5C12.5 10.5 12.5 16 20 16M20 5C27.5 5 27.5 10.5 35 10.5M35 10.5H50M20 16C35 16 35 10.5 50 10.5M50 10.5H65M65 10.5C72.5 10.5 72.5 5 80 5M65 10.5C72.5 10.5 72.5 16 80 16M80 5C87.5 5 87.5 10.5 95 10.5"/><circle class="glyph__node glyph__node--trigger" cx="5" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--logic" cx="20" cy="5" r="3.2"/><circle class="glyph__node glyph__node--data" cx="20" cy="16" r="3.2"/><circle class="glyph__node glyph__node--data" cx="35" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--logic" cx="50" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--logic" cx="65" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--ai" cx="80" cy="5" r="3.2"/><circle class="glyph__node glyph__node--output" cx="80" cy="16" r="3.2"/><circle class="glyph__node glyph__node--output" cx="95" cy="10.5" r="3.2"/></svg></p>
   <h3 class="card__title"><a href="/automation/ai-email-campaign">حملات البريد بالذكاء الاصطناعي</a></h3>
+  <p class="system__line">تواصل شخصي بحجم الرسائل الجماعية.</p>
   <p class="card__body">املأ نموذجاً بقائمة جهات الاتصال، وسيرتك الذاتية إن كان البحث عن عمل. يحصل كل شخص على بريد مكتوب له، يُرسل واحداً تلو الآخر عبر Gmail بمهلة عشوائية، ويصلك تقرير حين ينتهي.</p>
   <figure class="system__diagram">
     <div class="wf-frame">
@@ -1946,7 +1979,9 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
       </li>
   </ul>
 
-  <figure class="flow" data-reveal>
+  <details class="fold fold--case" open>
+<summary><span>التفاصيل</span><span class="visually-hidden">: دراسة حالة في التكلفة: تفريع واحد، وثلاثة أرباع موفّرة</span></summary>
+<figure class="flow" data-reveal>
     <span class="flow__node flow__node--trigger">‏Webhook: يصل الملف</span>
     <span class="flow__stem" aria-hidden="true"></span>
     <span class="flow__node flow__node--decision">‏PDF بنص قابل للاستخراج؟</span>
@@ -1996,6 +2031,7 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
         <p>وثمّة تفصيل أهمّ من التفريع نفسه: احتفظ دائماً بمسار احتياطي. فإن عاد استخراج النص فارغاً، لأن ملف PDF ليس في حقيقته إلا صورة ممسوحة، وجب أن يعود الملف إلى فرع الرؤية. وبدون ذلك، ينتج المسار الرخيص لا شيء، بصمت.</p>
       </li>
   </ol>
+</details>
 </div>
     </div>
   </section>
@@ -2013,6 +2049,11 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
     </div>
   </section>
 </main>
+<script>
+(function(){if(typeof matchMedia!=='function'||!matchMedia('(max-width: 767px)').matches)return;
+var t=null;try{t=document.getElementById(decodeURIComponent(location.hash.slice(1)));}catch(e){}
+document.querySelectorAll('.fold').forEach(function(d){if(!(t&&(t.contains(d)||d.contains(t))))d.open=false;});})();
+</script>
   <footer class="site-footer">
     <div class="container site-footer__label"><p>شركات وعملاء عملت معهم</p><button class="logos__pause" type="button" data-logos-pause aria-pressed="false" aria-label="إيقاف حركة الشعارات" hidden></button></div>
 <div class="logos logos--quiet" data-logos>
@@ -2071,14 +2112,36 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
     </div>
   </footer>
   <nav class="mobile-tabs" aria-label="تبويبات الصفحات">
-    <a href="/"><span>الرئيسية</span></a>
-    <a href="/about"><span>نبذة</span></a>
-    <a href="/work"><span>الخبرة</span></a>
-    <a href="/projects"><span>المشاريع</span></a>
-    <a href="/showcase"><span>المواقع</span></a>
-    <a href="/automation" aria-current="page"><span>الأتمتة</span></a>
-    <a href="/chat"><span>محادثة</span></a>
-    <a href="/contact"><span>تواصل</span></a>
+    <a class="tab" href="/"><svg class="icon icon--home" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.7 12 4l8 6.7v7.8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M9.6 20.3v-5.2h4.8v5.2"/></svg><span>الرئيسية</span></a>
+    <a class="tab" href="/showcase"><svg class="icon icon--showcase" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.8"/><path d="M3.5 9.3h17M6.9 6.9h.01M9.6 6.9h.01"/></svg><span>المواقع</span></a>
+    <a class="tab" href="/automation" aria-current="page"><svg class="icon icon--automation" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.7" cy="12" r="2.4"/><circle cx="18.3" cy="6" r="2.4"/><circle cx="18.3" cy="18" r="2.4"/><path d="M8.1 12h1.6c3.2 0 2.2-6 6.2-6M9.7 12c3.2 0 2.2 6 6.2 6"/></svg><span>الأتمتة</span></a>
+    <a class="tab" href="/projects"><svg class="icon icon--projects" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.8 20.4 8.3 12 12.8 3.6 8.3z"/><path d="M3.6 12.3 12 16.8l8.4-4.5"/><path d="M3.6 16.3 12 20.8l8.4-4.5"/></svg><span>المشاريع</span></a>
+    <button class="tab" type="button" popovertarget="all-pages"><svg class="icon icon--more" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12h.01M12 12h.01M18.5 12h.01"/></svg><span>المزيد</span></button>
+    <div class="sheet" id="all-pages" popover>
+      <div class="sheet__head">
+        <p class="sheet__title" id="all-pages-title">كل الصفحات</p>
+        <button class="sheet__close" type="button" popovertarget="all-pages" popovertargetaction="hide" aria-label="إغلاق القائمة"><svg class="icon icon--close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
+      </div>
+      <ul class="sheet__pages" aria-labelledby="all-pages-title">
+        <li><a href="/"><svg class="icon icon--home" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.7 12 4l8 6.7v7.8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M9.6 20.3v-5.2h4.8v5.2"/></svg><span>الرئيسية</span></a></li>
+        <li><a href="/about"><svg class="icon icon--about" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.9"/><path d="M4.7 20.2c.7-3.7 3.6-5.9 7.3-5.9s6.6 2.2 7.3 5.9"/></svg><span>نبذة</span></a></li>
+        <li><a href="/work"><svg class="icon icon--work" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="7.5" width="17" height="12.5" rx="2.5"/><path d="M8.8 7.5V6a2 2 0 0 1 2-2h2.4a2 2 0 0 1 2 2v1.5M3.5 12.7h17"/></svg><span>الخبرة</span></a></li>
+        <li><a href="/projects"><svg class="icon icon--projects" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.8 20.4 8.3 12 12.8 3.6 8.3z"/><path d="M3.6 12.3 12 16.8l8.4-4.5"/><path d="M3.6 16.3 12 20.8l8.4-4.5"/></svg><span>المشاريع</span></a></li>
+        <li><a href="/showcase"><svg class="icon icon--showcase" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.8"/><path d="M3.5 9.3h17M6.9 6.9h.01M9.6 6.9h.01"/></svg><span>المواقع</span></a></li>
+        <li><a href="/automation" aria-current="page"><svg class="icon icon--automation" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5.7" cy="12" r="2.4"/><circle cx="18.3" cy="6" r="2.4"/><circle cx="18.3" cy="18" r="2.4"/><path d="M8.1 12h1.6c3.2 0 2.2-6 6.2-6M9.7 12c3.2 0 2.2 6 6.2 6"/></svg><span>الأتمتة</span></a></li>
+        <li><a href="/chat"><svg class="icon icon--chat" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.2c4.8 0 8.5 3.2 8.5 7.3s-3.7 7.3-8.5 7.3c-1 0-2-.1-2.9-.4L4.7 20l.9-3.6a6.8 6.8 0 0 1-2.1-4.9c0-4.1 3.7-7.3 8.5-7.3z"/><path d="M8.6 11.5h.01M12 11.5h.01M15.4 11.5h.01"/></svg><span>محادثة</span></a></li>
+        <li><a href="/contact"><svg class="icon icon--contact" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.6"/><circle cx="9.2" cy="10.4" r="1.9"/><path d="M6 15.6c.5-1.5 1.7-2.3 3.2-2.3s2.7.8 3.2 2.3M14.9 10h2.4M14.9 13.6h2.4"/></svg><span>تواصل</span></a></li>
+      </ul>
+      <ul class="sheet__reach">
+        <li><a href="https://wa.me/966547972944?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%86%D9%88%D8%B1%D8%8C%20%D8%A3%D9%83%D8%AA%D8%A8%20%D9%84%D9%83%20%D9%85%D9%86%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20" target="_blank" rel="noopener noreferrer"><svg class="icon icon--whatsapp" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.7a8.3 8.3 0 0 0-7.2 12.4L3.7 20.3l4.3-1.1A8.3 8.3 0 1 0 12 3.7z"/><path d="M9.1 8.5c-.7.5-.9 1.3-.7 2.1.6 2.3 2.7 4.4 5 5 .8.2 1.6 0 2.1-.7l.2-.7-1.9-1.2-1 .8c-1-.4-2.1-1.5-2.5-2.5l.8-1-1.2-1.9z"/></svg><span>واتساب</span><span class="visually-hidden"> (يفتح في تبويب جديد)</span></a></li>
+        <li><a href="mailto:nouraldeentofi@gmail.com"><svg class="icon icon--email" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2.6"/><path d="m4.3 7.5 6.4 5a2.1 2.1 0 0 0 2.6 0l6.4-5"/></svg><span>البريد الإلكتروني</span></a></li>
+        <li><a href="tel:+966547972944"><svg class="icon icon--phone" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.5h2.8l1.4 3.6-1.9 1.3a11 11 0 0 0 5.3 5.3l1.3-1.9 3.6 1.4V17a1.9 1.9 0 0 1-2 1.9A14.6 14.6 0 0 1 4.6 6.5a1.9 1.9 0 0 1 1.9-2z"/></svg><span>الهاتف</span></a></li>
+      </ul>
+      <div class="sheet__rows">
+        <a class="sheet__row lang-switch" href="/en/automation" lang="en" hreflang="en"><svg class="icon icon--language" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.3 2.4 3.5 5.3 3.5 8.5s-1.2 6.1-3.5 8.5c-2.3-2.4-3.5-5.3-3.5-8.5s1.2-6.1 3.5-8.5z"/></svg><span>English</span></a>
+        <button class="sheet__row theme-toggle" type="button" role="switch" aria-checked="false" hidden><svg class="icon icon--dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.3A8.2 8.2 0 0 1 9.7 4 8.3 8.3 0 1 0 20 14.3z"/></svg><span>الوضع الليلي</span><i class="switch" aria-hidden="true"></i></button>
+      </div>
+    </div>
   </nav>
   <dialog class="portrait" id="portrait" aria-label="نور الدين طفي">
     <form method="dialog">
@@ -2086,6 +2149,6 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
     </form>
     <img src="/assets/img/nour.jpg" alt="نور الدين طفي" width="720" height="720" loading="lazy" decoding="async">
   </dialog>
-<script src="/assets/js/main.js?v=ecaa05c5" type="module" onerror="document.documentElement.classList.remove('js')"></script>
+<script src="/assets/js/main.js?v=db65187d" type="module" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>

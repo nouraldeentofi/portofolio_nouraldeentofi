@@ -115,8 +115,8 @@ main { position: relative; }
   box-shadow: 0 0 10px color-mix(in srgb, var(--mint) 55%, transparent);
 }
 
-/* On phones the margin is too narrow for the spine — the drawer nav and
-   hero variants carry the motif there instead. */
+/* On phones the margin is too narrow for the spine: the hero variants carry
+   the motif there instead. */
 @media (max-width: 860px) {
   .page-spine { display: none; }
   .section::before { display: none; }

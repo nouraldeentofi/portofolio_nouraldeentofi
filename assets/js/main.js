@@ -9,7 +9,8 @@
  * who accepted only (leads.js).
  *
  * Navigation is deliberately absent: the phone tab bar and the desktop nav are
- * both plain links, so they work with scripts disabled.
+ * both plain links, and the sheet behind the last tab is a native popover, so
+ * they work with scripts disabled.
  */
 
 import {
@@ -35,24 +36,35 @@ import { createWorkflowBackground } from './workflow-bg.js';
 const KEY = 'nt-theme';
 const root = document.documentElement;
 
+/* The width phone.css is for. */
+const PHONE = window.matchMedia('(max-width: 767px)');
+
 function currentTheme() {
   // Light is the site default; dark only ever comes from the user's toggle.
   return root.dataset.theme || 'light';
 }
 
 function initTheme() {
-  const button = document.querySelector('.theme-toggle');
-  if (!button) return;
-
-  const icon = button.querySelector('.theme-toggle__icon');
+  // The button of the header, and the switch in the sheet of a phone, which
+  // ships hidden because it does nothing without this script.
+  const buttons = [...document.querySelectorAll('.theme-toggle')];
+  if (!buttons.length) return;
 
   const sync = () => {
     const isLight = currentTheme() === 'light';
-    button.setAttribute('aria-pressed', String(isLight));
-    if (icon) icon.textContent = isLight ? '☀' : '☾';
+    buttons.forEach((button) => {
+      if (button.getAttribute('role') === 'switch') {
+        button.setAttribute('aria-checked', String(!isLight));
+        button.hidden = false;
+        return;
+      }
+      button.setAttribute('aria-pressed', String(isLight));
+      const icon = button.querySelector('.theme-toggle__icon');
+      if (icon) icon.textContent = isLight ? '☀' : '☾';
+    });
   };
 
-  button.addEventListener('click', () => {
+  const flip = () => {
     const next = currentTheme() === 'light' ? 'dark' : 'light';
     root.dataset.theme = next;
     try {
@@ -61,8 +73,9 @@ function initTheme() {
       /* private browsing — the toggle still works for this session */
     }
     sync();
-  });
+  };
 
+  buttons.forEach((button) => button.addEventListener('click', flip));
   sync();
 }
 
@@ -71,15 +84,44 @@ function initTheme() {
 /* The head script redirects arrivals to the stored language; this remembers
    the choice whenever the visitor uses the switch. */
 function initLang() {
-  const s = document.querySelector('.lang-switch');
-  if (!s) return;
-  s.addEventListener('click', () => {
-    try {
-      localStorage.setItem('nt-lang', s.getAttribute('hreflang') || 'ar');
-    } catch {
-      /* private browsing — the link still navigates */
-    }
+  document.querySelectorAll('.lang-switch').forEach((s) =>
+    s.addEventListener('click', () => {
+      try {
+        localStorage.setItem('nt-lang', s.getAttribute('hreflang') || 'ar');
+      } catch {
+        /* private browsing — the link still navigates */
+      }
+    }),
+  );
+}
+
+/* ----------------------------------------------------------------- phone */
+
+/* The sheet with every page opens, and closes on a tap outside, without a
+   script (`mobileTabs` in pages.mjs). It is closed here when the page is left,
+   or the back button would come back to an open one, and when the keyboard
+   moves on from it, or it would cover what has the focus. */
+function initSheet() {
+  const sheet = document.getElementById('all-pages');
+  if (!sheet?.hidePopover) return;
+  const close = () => {
+    if (sheet.matches(':popover-open')) sheet.hidePopover();
+  };
+  window.addEventListener('pagehide', close);
+  sheet.addEventListener('focusout', (event) => {
+    if (event.relatedTarget && !sheet.contains(event.relatedTarget)) close();
   });
+}
+
+/* A row that scrolls sideways brings the whole card into view with the focus,
+   not only the edge of the link in it. And iOS shows what is pressed only on
+   a page that listens for a touch. */
+function initTouch() {
+  document.addEventListener('focusin', ({ target }) => {
+    if (!PHONE.matches || !target.matches(':focus-visible')) return;
+    target.closest('.shelf > *, .filter')?.scrollIntoView({ inline: 'start', block: 'nearest', behavior: 'instant' });
+  });
+  document.addEventListener('touchstart', () => {}, { passive: true });
 }
 
 /* -------------------------------------------------------------- portrait */
@@ -134,7 +176,14 @@ function initFilters() {
 
   bar.addEventListener('click', (event) => {
     const button = event.target.closest('[data-filter]');
-    if (button) apply(button.dataset.filter);
+    if (!button) return;
+    // On a phone the bar stays at the top of the screen while the list goes
+    // by. A choice made further down shortens the list, so the page goes back
+    // to where it starts instead of leaving the reader past its end.
+    const stuck = getComputedStyle(bar).position === 'sticky' && bar.nextElementSibling.getBoundingClientRect().top < bar.getBoundingClientRect().bottom;
+    apply(button.dataset.filter);
+    if (stuck) bar.parentElement.scrollIntoView({ block: 'start' });
+    button.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   });
 
   /* A link to a card the filter is hiding would land on nothing: the card is
@@ -177,14 +226,26 @@ function initFilters() {
 function initFolds() {
   const folds = [...document.querySelectorAll('.fold')];
   if (!folds.length) return;
-  window.addEventListener('hashchange', () => {
+
+  const openIn = (hash) => {
     let target = null;
     try {
-      target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      target = document.getElementById(decodeURIComponent(hash.slice(1)));
     } catch {
       return;
     }
     if (target) folds.filter((fold) => target.contains(fold)).forEach((fold) => { fold.open = true; });
+  };
+  window.addEventListener('hashchange', () => openIn(location.hash));
+  // Heard on the click as well: the same link followed twice changes no hash.
+  document.addEventListener('click', (event) => {
+    const link = event.target.closest('a[href*="#"]');
+    if (link && link.pathname === location.pathname) openIn(link.hash);
+  });
+
+  // A phone turned on its side may be a wide window: nothing folds there.
+  PHONE.addEventListener?.('change', () => {
+    if (!PHONE.matches) folds.forEach((fold) => { fold.open = true; });
   });
 }
 
@@ -240,7 +301,7 @@ const run = (part) => {
 // The cookie choice first, so an accepted tag starts as early as it can; the
 // count of clicks on WhatsApp, a call or an email follows it, and sends
 // nothing unless that choice was to accept.
-[initConsent, initLeads, initTheme, initLang, initPortrait, initFilters, initFolds, initDialogs, initDiagrams, initLogos, initHeader, initReveal, initCounters, initSpine, initTranscript].forEach(run);
+[initConsent, initLeads, initTheme, initLang, initSheet, initTouch, initPortrait, initFilters, initFolds, initDialogs, initDiagrams, initLogos, initHeader, initReveal, initCounters, initSpine, initTranscript].forEach(run);
 
 // Every hero carries a variant of the workflow animation, the page's own
 // metaphor in the shared visual language. One instance per canvas.

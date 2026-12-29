@@ -89,9 +89,9 @@
 
 /* ---------- mobile tab bar (hidden on desktop) ---------- */
 
-/* On phones this is the whole navigation: every section, one tap away, in an
-   app-style bottom bar. Seven across is tight, which is what the sizing below
-   is negotiating — and why `navShort` exists in the copy. */
+/* On a phone this is the whole navigation: four pages one tap away, and a
+   fifth place that opens the sheet with all of them. The bar and the glass
+   under it are here; what stands on it is laid out by phone.css. */
 .mobile-tabs {
   display: none;
   position: fixed;
@@ -109,55 +109,6 @@
     -webkit-backdrop-filter: blur(14px) saturate(1.4);
     backdrop-filter: blur(14px) saturate(1.4);
   }
-}
-
-.mobile-tabs a {
-  flex: 1 1 0;
-  /* flex items refuse to shrink below their content without this, which is
-     what pushes a seven-item bar wider than the screen. */
-  min-inline-size: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 5px;
-  padding-block: var(--space-2) var(--space-3);
-  padding-inline: 2px;
-  min-block-size: 56px;
-  justify-content: center;
-  font-size: 0.62rem;
-  font-weight: 700;
-  color: var(--faint);
-  text-decoration: none;
-}
-
-/* One line per label, always. A wrapped label would make its tab taller than
-   its neighbours and break the row. */
-.mobile-tabs a span {
-  inline-size: 100%;
-  text-align: center;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-/* each tab is a node on the pipeline */
-.mobile-tabs a::before {
-  content: '';
-  inline-size: 8px;
-  block-size: 8px;
-  border-radius: 50%;
-  border: 2px solid currentColor;
-  transition: background-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.mobile-tabs a[aria-current] {
-  color: var(--lime);
-}
-
-.mobile-tabs a[aria-current]::before {
-  background: var(--lime);
-  border-color: var(--lime);
-  box-shadow: 0 0 8px color-mix(in srgb, var(--lime) 55%, transparent);
 }
 
 .site-nav a {
@@ -621,11 +572,10 @@ body { padding-block-end: var(--consent-space, 0px); }
    inherits from the 1040px block above: tightened nav padding and a hidden
    brand name.
 
-   There was a drawer here once, opened by a hamburger. It listed the same seven
-   links the tab bar now carries, so it was deleted rather than repaired — with
-   no overlay there is no dismiss-on-outside-tap to get wrong, no focus trap, no
-   scroll lock, and nothing that can be left stuck open. It also means phone
-   navigation is plain links again, working with scripts disabled. */
+   There was a drawer here once, opened by a hamburger and moved by a script.
+   The sheet behind the last tab is no such thing: it is a native popover, so
+   the browser closes it on a tap outside and hands the focus back, and it
+   works with scripts disabled. */
 @media (max-width: 767px) {
   .brand__name { display: inline; }
   .mobile-tabs { display: flex; }
@@ -643,12 +593,7 @@ body { padding-block-end: var(--consent-space, 0px); }
 
 /* Very small screens — Galaxy Fold and similar. */
 @media (max-width: 360px) {
-  .brand__name { display: none; }
   .lang-switch { padding-inline: var(--space-2); }
-
-  /* seven tabs across ~45px each — the labels need the last notch down */
-  .mobile-tabs a { font-size: 0.56rem; gap: 3px; }
-  .mobile-tabs a::before { inline-size: 7px; block-size: 7px; }
 }
 
 /* Landscape phones — reclaim vertical space. */
@@ -708,4 +653,32 @@ body { padding-block-end: var(--consent-space, 0px); }
 @media (max-width: 560px) {
   .section__titlebar { align-items: flex-start; }
   .section__more { inline-size: 100%; justify-content: center; }
+}
+
+/* ---------- what only a phone shows ---------- */
+
+/* Written into the page for the phone and laid out by phone.css: pictures of
+   the work under the hero, the icon to WhatsApp, the shape of a system's
+   flow, the one line of a system, the sheet with every page. */
+.only-phone,
+.header__chat,
+.offer__icon,
+.system__line,
+.glyph,
+.cover,
+.sheet { display: none; }
+
+@media (min-width: 768px) {
+  /* Whatever else the element is (a row of figures, a picture), and whichever sheet comes after this one. */
+  .only-phone { display: none !important; }
+
+  /* A fold is not there: neither its box nor its label is in the layout, and
+     what it holds stands in the card as it would without it. */
+  .fold,
+  .fold::details-content { display: contents; }
+
+  @supports not selector(::details-content) {
+    .fold { display: grid; gap: var(--space-3); }
+    .fold--case { gap: var(--space-7); }
+  }
 }
