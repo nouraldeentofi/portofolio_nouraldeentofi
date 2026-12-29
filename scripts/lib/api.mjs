@@ -180,9 +180,9 @@ export function buildResumeJson(db, lang = 'en') {
         name: c.name[lang],
         issuer: c.issuer,
         date: iso(c.issued),
-        // Only a real verification URL goes in `url` — JSON Resume defines it as
-        // one, and a parser will render whatever is here as a link. The
-        // credential ID travels in the JSON-LD `identifier` and llms-full.txt.
+        // Only the page that confirms it goes in `url`: JSON Resume defines the
+        // field as an address, and a parser will render whatever is here as a
+        // link. The ID itself is in the JSON-LD `identifier` and llms-full.txt.
         ...(c.url ? { url: c.url } : {}),
       })),
     awards: db.credentials

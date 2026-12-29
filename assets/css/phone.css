@@ -18,7 +18,8 @@
   --t-head: 1.375rem;     /* 22: the heading of a section */
   --t-page: 1.875rem;     /* 30: the heading of a page */
 
-  --gutter: min(1.25rem, 5.5vw);  /* the edge of the page */
+  /* The edge of the page, and past what is cut out of the screen (tokens.css). */
+  --gutter: max(min(1.25rem, 5.5vw), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
   --section-pad: 1.75rem;         /* above and below a section */
   --gap: 0.75rem;                 /* between two cards */
   --pad: min(1rem, 5vw);          /* inside a card */
@@ -73,7 +74,10 @@ li, summary, .cred__name, .proof__label { text-wrap: pretty; }
 
 /* Words for a screen reader stand after the words of a link. Where a link
    fills its line they stood past the edge, and the page could be dragged. */
-.visually-hidden { inset-inline-start: 0; }
+.visually-hidden { inset-inline-start: 0; margin: 0; }
+
+/* What is in the page for the phone alone, and has no look of its own. */
+p.only-phone, img.only-phone { display: block; }
 
 /* ---------- a press answers at once ---------- */
 
@@ -87,6 +91,10 @@ a, button, summary { -webkit-tap-highlight-color: transparent; touch-action: man
   .shot:active img, .filter:active { scale: 0.975; }
   .tab:active .icon, .header__chat:active, .site-header .lang-switch:active { scale: 0.9; }
 }
+
+/* Both bars are solid: under glass they took on the colours of every picture
+   that went by. */
+:is(.site-header, .mobile-tabs) { background: var(--panel); -webkit-backdrop-filter: none; backdrop-filter: none; }
 
 /* ---------- the tab bar over the foot of the page ---------- */
 
@@ -166,29 +174,20 @@ a, button, summary { -webkit-tap-highlight-color: transparent; touch-action: man
   overflow-y: auto;
   overscroll-behavior: contain;
   margin: 0;
-  padding: var(--space-5) var(--gutter) calc(var(--space-4) + env(safe-area-inset-bottom, 0px));
+  padding: var(--space-3) var(--gutter) calc(var(--space-4) + env(safe-area-inset-bottom, 0px));
   border: 0;
   border-radius: var(--radius-lg) var(--radius-lg) 0 0;
   background: var(--panel);
   box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.18);
 }
 
-.sheet::before {
-  content: '';
-  position: absolute;
-  inset-block-start: 8px;
-  inset-inline: 0;
-  margin-inline: auto;
-  inline-size: 36px;
-  block-size: 4px;
-  border-radius: 4px;
-  background: var(--line-strong);
-}
-
 .sheet::backdrop { background: rgba(8, 11, 14, 0.5); }
 
-/* The page behind a sheet stays where it is. */
+/* The page behind a sheet stays where it is, and a tap on it does one thing:
+   the browser closes the sheet, and lets the same tap through to whatever
+   lies under the finger. */
 html:has(.sheet:popover-open) { overflow: hidden; }
+html:has(.sheet:popover-open) :is(.site-header, main, .site-footer, .consent__inner) { pointer-events: none; }
 
 @media (prefers-reduced-motion: no-preference) {
   .sheet, .sheet::backdrop {
@@ -294,7 +293,7 @@ html:has(.sheet:popover-open) { overflow: hidden; }
   block-size: 28px;
   margin-inline-start: auto;
   border-radius: 28px;
-  background: var(--line-strong);
+  background: #7d858d; /* off, and still seen: the night always has it on */
 }
 
 .switch::after {
@@ -335,14 +334,17 @@ html:has(.sheet:popover-open) { overflow: hidden; }
   border: 0;
   border-block-start: 1px solid var(--line);
   border-radius: 0;
-  background: var(--raised);
+  background: var(--panel);
   box-shadow: none;
 }
 
 .consent:focus-visible .consent__inner { outline-offset: -4px; }
 .consent__text { flex: 999 1 9rem; font-size: var(--t-note); line-height: 1.5; }
 .consent__actions { flex: 1 1 auto; }
-.consent__button { min-inline-size: 60px; padding-inline: 10px; font-size: 0.84rem; background: var(--panel); border-color: var(--line); }
+.consent__button { min-inline-size: 60px; padding-inline: 10px; font-size: 0.84rem; background: var(--raised); border-color: var(--line); }
+
+/* One line over the row, and none between it and the tabs. */
+:root:has(.consent:not([hidden])) .mobile-tabs { border-color: transparent; }
 
 /* ---------- the header ---------- */
 
@@ -380,11 +382,20 @@ html:has(.sheet:popover-open) { overflow: hidden; }
 
 /* ---------- the angle at the end of a row that opens a page ---------- */
 
+/* Two looks for all that opens or leads on. A row: its words, and the angle at
+   the far end, onward to a page and down over what it opens. A link in the
+   text: green words, and the same angle right behind them. */
 .section__more-arrow,
 .more-all::after,
+.quote-source a::after,
+.card__go a::after,
+.card__links a::after,
 .service-links a::after,
 .offer__prices a::after,
-.offer .card__foot .btn::after,
+.linklist li a::after,
+:is(.offer, #featured) .card__foot .btn::after,
+.creds--grid .cred:has(.cred__check)::after,
+.hero__note--after a:has(img)::after,
 .sheet__row.lang-switch::after,
 .hero__name ~ .hero__note::after,
 :is(.card--summary, .system, #more, #more-systems, #work, [data-page='home'] #automation) .card__title:has(a)::after {
@@ -398,6 +409,42 @@ html:has(.sheet:popover-open) { overflow: hidden; }
   border-radius: 1px;
   rotate: var(--chevron);
 }
+
+:is(.fold > summary, .more-rows > summary, .card--faq > summary, .transcript > summary, .js .transcript__toggle)::after {
+  content: '';
+  flex: none;
+  inline-size: 8px;
+  block-size: 8px;
+  margin-block-start: -5px;
+  margin-inline-end: 1px;
+  border: solid var(--faint);
+  border-width: 0 2px 2px 0;
+  border-radius: 1px;
+  rotate: 45deg;
+  transition: rotate 160ms var(--ease), margin 160ms var(--ease);
+}
+
+:is(details[open] > summary, .js .transcript__toggle[aria-expanded='true'])::after { margin-block-start: 4px; rotate: 225deg; }
+
+/* The row itself, wherever it stands. */
+:is(.fold, .more-rows, .card--faq, .transcript) > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-block-size: 48px;
+  font-size: var(--t-text);
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--fg);
+  list-style: none;
+  cursor: pointer;
+}
+
+:is(.more-rows, .card--faq) > summary::-webkit-details-marker { display: none; }
+
+/* At the foot of a card a line sets it apart from the words over it. */
+:is(.offer, .timeline__item, .timeline__step, .quote, .system) > .fold > summary { border-block-start: 1px solid var(--line); }
 
 :is(.card--summary, .system, #more, #more-systems, #work, [data-page='home'] #automation) .card__title:has(a) {
   display: flex;
@@ -432,11 +479,11 @@ html:has(.sheet:popover-open) { overflow: hidden; }
 .show .card__title a:focus-visible::after { outline: 3px solid var(--lime); outline-offset: -3px; }
 
 /* What is a link of its own inside such a card stays above it. */
-.card .entity, #featured .card__foot, #work .card__foot { position: relative; z-index: 2; }
+#featured .card__foot, #work .card__foot { position: relative; z-index: 2; }
 
 /* One panel, a row for each: what was a card each. The rows come together,
    not one after the other. */
-:is(.creds--grid, .systems, #services .grid, #principles .stack, #skills .stack, #faq .stack, #questions .stack, #more .grid, #more-systems .grid, #work .grid, [data-page='home'] #automation .grid) {
+:is(.creds--grid, .systems, .creds--feature, .linklist, #services .grid, #principles .stack, #skills .stack, #faq .stack, #questions .stack, #more .grid, #more-systems .grid, #work .grid, [data-page='home'] #automation .grid) {
   container-type: inline-size;
   grid-template-columns: minmax(0, 1fr);
   gap: 0;
@@ -447,7 +494,7 @@ html:has(.sheet:popover-open) { overflow: hidden; }
   box-shadow: var(--lift);
 }
 
-:is(.creds--grid, .systems, #services .grid, #principles .stack, #skills .stack, #faq .stack, #questions .stack, #more .grid, #more-systems .grid, #work .grid, [data-page='home'] #automation .grid) > * {
+:is(.creds--grid, .systems, .creds--feature, .linklist, #services .grid, #principles .stack, #skills .stack, #faq .stack, #questions .stack, #more .grid, #more-systems .grid, #work .grid, [data-page='home'] #automation .grid) > * {
   margin-block-start: -1px;
   padding: var(--space-3) var(--pad);
   border: 0;
@@ -460,7 +507,7 @@ html:has(.sheet:popover-open) { overflow: hidden; }
   transition: none;
 }
 
-:is(.creds--grid, .systems, #services .grid, #principles .stack, #skills .stack, #faq .stack, #questions .stack, #more .grid, #more-systems .grid, #work .grid, [data-page='home'] #automation .grid) > :has(a, summary):active { background: var(--raised); }
+:is(.creds--grid, .systems, .linklist, #services .grid, #principles .stack, #skills .stack, #faq .stack, #questions .stack, #more .grid, #more-systems .grid, #work .grid, [data-page='home'] #automation .grid) > :has(a, summary):active { background: var(--raised); }
 
 /* A row of three or four cards that goes sideways: it runs to both edges of
    the screen, stops on a card, and the next one is always cut by the edge. */
@@ -482,24 +529,25 @@ html:has(.sheet:popover-open) { overflow: hidden; }
 :is(.shelf, #quotes .grid, [data-page='home'] #projects .grid)::-webkit-scrollbar { display: none; }
 :is(.shelf, #quotes .grid, [data-page='home'] #projects .grid) > * { flex: none; scroll-snap-align: start; }
 
-/* The names of tools, as one quiet line. Each name brings its dot in front of
-   it, and the list is cut where a line starts, so a dot never stands at the
-   start or at the end of a line. */
-:is(#timeline, #skills, .lab, .system, .card--summary) .badges { gap: 0; margin-inline-start: -15px; clip-path: inset(0 0 0 15px); }
-[dir='rtl'] :is(#timeline, #skills, .lab, .system, .card--summary) .badges { clip-path: inset(0 15px 0 0); }
+/* Names that cannot be tapped are one quiet line, so a pill is always a
+   button. Each name brings its dot in front of it, and the list is cut where
+   a line starts, so a dot never stands at the start or at the end of a line. */
+.badges { gap: 0; margin-inline-start: -15px; clip-path: inset(0 0 0 15px); }
+[dir='rtl'] .badges { clip-path: inset(0 15px 0 0); }
 
-:is(#timeline, #skills, .lab, .system, .card--summary) .badge {
+.badges .badge {
   position: relative;
   padding: 0;
   padding-inline-start: 15px;
   border: 0;
   background: none;
+  color: var(--dim);
   font-size: var(--t-note);
   font-weight: 500;
   line-height: 1.7;
 }
 
-:is(#timeline, #skills, .lab, .system, .card--summary) .badge::before {
+.badges .badge::before {
   content: '';
   position: absolute;
   inset-block-start: calc(50% - 1px);
@@ -511,9 +559,10 @@ html:has(.sheet:popover-open) { overflow: hidden; }
   opacity: 0.55;
 }
 
-/* The line under the title of a job, cut the same way. */
-.timeline__org { display: flex; flex-wrap: wrap; margin-inline-start: -15px; clip-path: inset(0 0 0 15px); }
-[dir='rtl'] .timeline__org { clip-path: inset(0 15px 0 0); }
+/* The line under the title of a job, cut the same way, but not above and
+   below: the name of the employer is 44px high to the finger. */
+.timeline__org { display: flex; flex-wrap: wrap; margin-inline-start: -15px; clip-path: inset(-12px 0 -12px 15px); }
+[dir='rtl'] .timeline__org { clip-path: inset(-12px 15px -12px 0); }
 .timeline__org:has(:focus-visible) { clip-path: none; }
 .timeline__fact { position: relative; padding-inline-start: 15px; }
 .timeline__dot { position: absolute; inset-inline-start: 5px; }
@@ -522,7 +571,6 @@ html:has(.sheet:popover-open) { overflow: hidden; }
 .status { gap: 0.5rem; padding: 0; border: 0; font-family: inherit; font-size: var(--t-note); font-weight: 600; letter-spacing: 0; white-space: normal; }
 .status::before { flex: none; inline-size: 9px; block-size: 9px; }
 
-.fold > summary { font-size: var(--t-text); font-weight: 600; }
 
 /* ---------- a section and its heading ---------- */
 
@@ -545,14 +593,22 @@ html:has(.sheet:popover-open) { overflow: hidden; }
 .creds--grid:has(+ .more-rows:not([open])) > :nth-child(n + 5),
 .linklist--grid:has(+ .more-rows:not([open])) > :nth-child(n + 5 of :not(.linklist__direct)) { display: none; }
 
+/* That line, and the way to the whole list, are the last row of the panel. */
 @supports selector(:has(a)) and selector(:nth-child(1 of a)) {
   .more-rows { display: block; overflow-anchor: none; }
+  :is(.creds--grid, .linklist--grid, #more .grid, #more-systems .grid):has(+ :is(.more-rows, .more-all)) { border-block-end: 0; border-end-start-radius: 0; border-end-end-radius: 0; box-shadow: none; }
 }
 
-.more-rows > summary { display: flex; align-items: center; gap: 10px; min-block-size: 48px; font-size: var(--t-text); font-weight: 700; color: var(--mint); list-style: none; cursor: pointer; }
-.more-rows > summary::-webkit-details-marker { display: none; }
-:is(.more-rows > summary, .js .transcript__toggle)::after { content: ''; flex: none; inline-size: 8px; block-size: 8px; margin-block-start: -5px; border: solid currentColor; border-width: 0 2px 2px 0; border-radius: 1px; rotate: 45deg; }
-:is(.more-rows[open] > summary, .js .transcript__toggle[aria-expanded='true'])::after { content: ''; margin-block-start: 4px; rotate: 225deg; }
+:is(.more-rows > summary, .more-all) {
+  min-block-size: 52px;
+  padding-inline: var(--pad);
+  color: var(--mint);
+  font-weight: 700;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+  box-shadow: var(--lift);
+}
 
 /* A title that opens what stands under it, in place. The line that opens it
    lies over the title, so the whole row is the target. */
@@ -561,7 +617,6 @@ html:has(.sheet:popover-open) { overflow: hidden; }
 .detail__part:has(> .fold--title) :is(h2, h3) { display: flex; align-items: center; min-block-size: 54px; margin: 0; padding-block: var(--space-2); padding-inline-end: var(--space-6); font-size: var(--t-read); }
 .fold--title > summary { position: absolute; inset-block-start: 0; inset-inline: 0; min-block-size: 54px; padding-inline: var(--pad); justify-content: flex-end; }
 .fold--title > summary > span:first-child { position: absolute; clip-path: inset(50%); inline-size: 1px; block-size: 1px; overflow: hidden; }
-.fold--title > summary::after { color: var(--faint); }
 .fold--title > summary:focus-visible { outline-offset: -3px; }
 .fold--title[open] { padding-block-end: var(--space-3); }
 
@@ -573,17 +628,28 @@ html:has(.sheet:popover-open) { overflow: hidden; }
 body:not([data-page='home'], [data-page='service']) .hero__eyebrow { display: none; }
 .hero__headline, .hero__intro { margin-block-end: var(--space-4); font-size: var(--t-read); }
 .hero .hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-block-start: 0; }
-.hero .hero__actions .btn { flex: 1 1 auto; inline-size: auto; min-block-size: 48px; padding-inline: var(--space-4); font-size: var(--t-text); }
+.hero .hero__actions .btn { flex: 1 1 auto; inline-size: auto; min-block-size: 48px; padding-inline: min(var(--space-4), 2.6vw); font-size: min(var(--t-text), 4vw); }
+
+/* What a project says of itself in its first lines: his part in it. */
+.hero__role { margin-block-end: var(--space-3); font-size: var(--t-text); line-height: 1.55; color: var(--dim); }
+.hero__role b { color: var(--fg); font-weight: 600; }
 
 /* The way down to the list of a page. */
 .jump { display: flex; align-items: center; justify-content: center; min-block-size: 44px; margin-block-start: var(--space-2); font-size: var(--t-text); font-weight: 700; color: var(--mint); text-decoration: none; }
 .jump__label { display: inline-flex; align-items: center; gap: var(--space-2); }
-.jump__label::after { content: ''; inline-size: 8px; block-size: 8px; margin-block-start: -5px; border: solid currentColor; border-width: 0 2px 2px 0; rotate: 45deg; }
-.jump--shots { display: block; margin-block-start: var(--space-3); text-align: center; }
-.jump__shots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-2); }
-.jump__shots img { inline-size: 100%; aspect-ratio: 1 / 0.92; object-fit: cover; object-position: top; border-radius: 12px; box-shadow: 0 0 0 1px var(--line), var(--lift); }
-.jump__shots img:nth-child(even) { translate: 0 8px; }
-.jump--shots .jump__label { min-block-size: 32px; margin-block-start: 10px; } /* the pictures over it lead to the list as well */
+:is(.jump__label, .jumps a)::after { content: ''; flex: none; inline-size: 8px; block-size: 8px; margin-block-start: -5px; border: solid currentColor; border-width: 0 2px 2px 0; border-radius: 1px; rotate: 45deg; }
+
+/* Four of the sites, each the way to its own page. */
+.jump__shots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-2); margin-block-start: var(--space-3); padding: 0; list-style: none; }
+.jump__shots li:nth-child(even) { translate: 0 8px; }
+.jump__shots a { display: block; border-radius: 12px; }
+.jump__shots img { display: block; inline-size: 100%; aspect-ratio: 1 / 0.92; object-fit: cover; object-position: top; border-radius: 12px; box-shadow: 0 0 0 1px var(--line), var(--lift); }
+.jump__shots + .jump { margin-block-start: var(--space-3); }
+
+/* What the page holds, two by two. */
+.jumps { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(8.5rem, 100%), 1fr)); gap: 0 var(--space-4); margin-block-start: var(--space-3); }
+.jumps a { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); min-block-size: 44px; font-size: var(--t-text); font-weight: 600; color: var(--fg); text-decoration: none; border-block-end: 1px solid var(--line); }
+.jumps a::after { color: var(--faint); }
 
 /* A service page: whoever comes from a search can write at once, so both
    buttons stand right under the heading and the paragraph follows them. */
@@ -591,12 +657,18 @@ body:not([data-page='home'], [data-page='service']) .hero__eyebrow { display: no
 [data-page='service'] .hero :is(.hero__headline, .hero__note) { order: 1; }
 [data-page='service'] .hero .hero__headline { margin-block: var(--space-4) 0; }
 .hero__note--after { margin-block: var(--space-3) 0; font-size: var(--t-text); }
+.hero__note--after a { font-weight: 700; }
+
+/* The site a service is proved by, as a phone shows it. */
+.hero__note--after a:has(img) { display: flex; align-items: center; gap: var(--space-3); margin-block-start: var(--space-2); padding: 10px var(--pad) 10px 10px; padding-inline: 10px var(--pad); color: var(--fg); text-decoration: none; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--lift); }
+.hero__note--after a:has(img)::after { margin-inline-start: auto; color: var(--faint); }
+:is(.hero__note--after a, #work .card) > img { flex: none; inline-size: 52px; block-size: 64px; object-fit: cover; object-position: top; border-radius: 10px; box-shadow: 0 0 0 1px var(--line); }
 
 /* ---------- a row of links to the services ---------- */
 
 .offer__prices a,
 .service-links a,
-.offer .card__foot .btn {
+:is(.offer, #featured) .card__foot .btn {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -614,20 +686,23 @@ body:not([data-page='home'], [data-page='service']) .hero__eyebrow { display: no
   background: none;
 }
 
-:is(.offer__prices, .service-links) a::after { color: var(--faint); }
+:is(.offer__prices, .service-links) a::after, .more-all::after { color: var(--faint); }
 .service-links { display: block; margin-block-start: var(--space-5); font-size: var(--t-text); }
 .service-links span { display: block; padding-block: var(--space-3) var(--space-1); font-size: var(--t-note); }
 .service-links:not(.service-links--card) { padding: 0 var(--pad); background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--lift); }
 .service-links:not(.service-links--card) span + a { border: 0; }
-.service-links--card { margin: 0; }
-.service-links--card span { display: none; }
+/* In a card they stand under a label of their own, or they would read as what
+   the row over them opens. */
+.service-links--card { margin: 0; border-block-start: 1px solid var(--line); }
+.service-links--card span { padding-block: var(--space-3) 0; }
+.service-links--card span + a { border: 0; }
 
 /* ---------- numbered steps, as nodes on one line ---------- */
 
 .steps { gap: var(--space-3); }
 .steps__item { gap: var(--space-3); font-size: var(--t-text); }
 .steps__num { inline-size: 1.625rem; block-size: 1.625rem; font-size: var(--t-note); }
-.steps--row { gap: 0; }
+.steps--row { grid-template-columns: minmax(0, 1fr); gap: 0; } /* the line that joins them runs down one column */
 .steps--row .steps__item { position: relative; padding-block-end: var(--space-3); }
 .steps--row .steps__item:not(:last-child)::before { content: ''; position: absolute; inset-block: 1.625rem 0; inset-inline-start: calc(0.8125rem - 1px); inline-size: 2px; background: linear-gradient(180deg, var(--mint), var(--lime)); opacity: 0.35; }
 
@@ -660,12 +735,17 @@ body:not([data-page='home'], [data-page='service']) .hero__eyebrow { display: no
    stands before its empty corner. */
 .card__media { overflow: hidden; padding: var(--space-4) var(--space-4) 0; background: linear-gradient(180deg, var(--accent-soft), transparent), var(--raised); border-block-end: 1px solid var(--line); }
 .card__media .show__media { padding: 0; }
-.card__media .browser { inline-size: 81%; margin-inline-start: auto; border: 1px solid var(--line-strong); border-block-end: 0; border-radius: var(--radius) var(--radius) 0 0; box-shadow: none; }
+.card__media .browser { inline-size: 81%; margin-inline: 0 auto; border: 1px solid var(--line-strong); border-block-end: 0; border-radius: var(--radius) var(--radius) 0 0; box-shadow: none; }
 .card__media .browser__bar { block-size: 18px; }
 .card__media .browser__url { display: none; }
 .card__media .browser img { aspect-ratio: 2 / 1; }
-.card__media .phone { inset-block-end: -1.5rem; inset-inline: 0 auto; inline-size: 25%; padding: 4px; border-radius: 14px; }
+.card__media .phone { inset-block-end: -1.5rem; inset-inline: auto 0; inline-size: 25%; padding: 4px; border-radius: 14px; }
 .card__media .phone img { aspect-ratio: 390 / 660; border-radius: 10px; }
+
+/* The phone stands on the right in both languages: a headline on the left was
+   under it on the English pages. */
+[dir='rtl'] .card__media .browser { margin-inline: auto 0; }
+[dir='rtl'] .card__media .phone { inset-inline: 0 auto; }
 
 /* ==================== home ==================== */
 
@@ -710,18 +790,19 @@ body:not([data-page='home'], [data-page='service']) .hero__eyebrow { display: no
 .offer > .card__title { grid-area: 1 / 2; }
 .offer > :is(.card__body, .card__tools) { margin-block-start: var(--space-3); }
 .offer > :is(.fold, .offer__prices, .service-links, .card__foot) { order: 1; } /* the tools, where they stand alone, come before the rows */
-.offer > .fold { margin-block-start: var(--space-1); }
+.offer > .fold { margin-block-start: var(--space-3); }
 .offer > .fold[open] { padding-block-end: var(--space-3); }
 .fold > .card__body + *, .fold > .card__tools { margin-block-start: var(--space-2); }
 .offer > .offer__prices { margin: 0; }
-.offer .card__foot { display: block; margin: 0; padding: 0; }
-.offer .card__foot .btn { color: var(--lime); font-weight: 700; }
+:is(.offer, #featured) .card__foot { display: block; margin: 0; padding: 0; }
+:is(.offer, #featured) .card__foot .btn { color: var(--lime); font-weight: 700; }
 
-/* The figures: one panel, three across. */
-#proof .proof { grid-template-columns: repeat(auto-fit, minmax(min(5.75rem, 100%), 1fr)); gap: var(--space-4) var(--space-2); padding: var(--space-4) var(--space-2); background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--lift); }
+/* The figures: one panel, two across, and what each of them counts. */
+#proof .proof { grid-template-columns: repeat(auto-fit, minmax(max(min(7.5rem, 100%), 30%), 1fr)); gap: var(--space-4) var(--space-3); padding: var(--space-4) var(--space-3); background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--lift); }
 #proof .proof__item { padding: 0; background: none; border: 0; }
 #proof .proof__value { font-size: 1.5rem; }
 #proof .proof__label { margin-block-start: 2px; font-size: var(--t-note); line-height: 1.45; }
+.proof__of { display: block; font-size: var(--t-note); line-height: 1.45; color: var(--faint); }
 
 /* The featured product: the shape of its engine, what it is, who did what. */
 #featured .card { overflow: hidden; }
@@ -729,8 +810,8 @@ body:not([data-page='home'], [data-page='service']) .hero__eyebrow { display: no
 #featured .card__title { font-size: 1.25rem; }
 #featured dl > :is(dt, dd):not(:last-of-type) { display: none; }
 #featured .badges, #featured .btn:not(.btn--ghost) { display: none; }
-#featured .card__foot { padding-block-start: var(--space-2); }
-#featured .card__foot .btn { inline-size: 100%; }
+#featured .card { padding-block-end: 0; }
+#featured .card__foot { margin-block-start: var(--space-3); }
 :is(#featured, .card--summary .card__main) dl :is(dt, dd) { display: inline; margin: 0; font-size: var(--t-text); letter-spacing: 0; text-transform: none; }
 :is(#featured, .card--summary .card__main) dl dt::after { content: ': '; }
 
@@ -749,11 +830,11 @@ body:not([data-page='home'], [data-page='service']) .hero__eyebrow { display: no
 .quote__body { font-size: var(--t-text); }
 .quote__role, .quote__meta { font-size: var(--t-note); }
 .quote-source { position: relative; margin-block-start: var(--space-3); }
-.quote-source a { display: inline-flex; align-items: center; min-block-size: 44px; }
+:is(.quote-source, .card__go, .card__links) a { display: inline-flex; align-items: center; gap: 7px; min-block-size: 44px; font-size: var(--t-text); font-weight: 600; color: var(--mint); text-decoration: none; }
 
 /* ==================== the lists ==================== */
 
-/* ---------- the filter: one row, in reach all the way down ---------- */
+/* ---------- the filter: one row, in reach while its list goes by ---------- */
 
 /* It slides over the header and takes its place: one bar at the top of the
    screen, never two. */
@@ -788,8 +869,10 @@ body:not([data-page='home'], [data-page='service']) .hero__eyebrow { display: no
 .container:has(> .filters:not([hidden])) { scroll-margin-block-start: calc(-1 * (var(--filter) + 0.5rem)); }
 #sites, #systems, [data-page='projects'] .hero + .section { padding-block-start: 0; }
 
-/* 44px to the finger, 36 to the eye. */
-.filter { flex: none; gap: 6px; min-block-size: 44px; padding: 0 14px; font-size: 0.875rem; color: var(--dim); background: var(--raised); background-clip: padding-box; border: solid transparent; border-width: 4px 3px; border-radius: 22px; }
+/* 44px to the finger, 36 to the eye. The room beside the words is a few pixels
+   more or less, so that the edge of the screen cuts a filter in two and never
+   falls between them (`initFilters` in main.js). */
+.filter { flex: none; gap: 6px; min-block-size: 44px; padding: 0 var(--room, 14px); font-size: 0.875rem; color: var(--dim); background: var(--raised); background-clip: padding-box; border: solid transparent; border-width: 4px 3px; border-radius: 22px; }
 .filter:hover { border-color: transparent; }
 .filter[aria-pressed='true'] { background: var(--lime); background-clip: padding-box; border-color: transparent; }
 .filter__count { font-size: var(--t-note); }
@@ -799,25 +882,23 @@ body:not([data-page='home'], [data-page='service']) .hero__eyebrow { display: no
 /* ---------- systems: a row each, on the automation page and on home ---------- */
 
 :is(.system, [data-page='home'] #automation .card) .card__meta { justify-content: space-between; min-block-size: 24px; }
-:is(.system:has(> .card__foot), [data-page='home'] #automation .card) .card__meta > span:not(.status) { display: none; }
+:is(.system, [data-page='home'] #automation .card) .card__meta > span:not(.status) { display: none; }
 :is(.system, [data-page='home'] #automation .card) { gap: 2px; }
 .system__line { display: block; padding-inline-end: var(--space-5); color: var(--dim); font-size: var(--t-text); }
 [data-page='home'] #automation .card__body { padding-inline-end: var(--space-5); }
 [data-page='home'] #automation .card :is(.badges, .card__foot) { display: none; }
-.system:has(> .card__foot) > :is(.system__diagram, .system__caption, .system__detail, .card__foot, p.card__body) { display: none; }
-.systems .cover { margin: calc(-1 * var(--space-3)) calc(-1 * var(--pad)) var(--space-3); }
+.system > :is(.system__diagram, .system__caption, .system__detail, .card__foot, p.card__body) { display: none; }
 #systems .legend { display: none; }
 
-/* The one system with no page of its own keeps every word. */
-.system:not(:has(> .card__foot)) { gap: var(--space-2); }
-.system:not(:has(> .card__foot)) .card__meta { justify-content: flex-start; }
-.system__detail { gap: var(--space-3); }
+/* The one with no page of its own has the rest of its words right here. */
+.system > .fold { margin-block: var(--space-2) calc(-1 * var(--space-3)); }
+.system > .fold[open] { padding-block-end: var(--space-4); }
+.system__detail { gap: var(--space-3); margin-block-start: var(--space-3); }
 
 /* ---------- automation ---------- */
 
 /* The systems behind each thing he automates, under its words. */
-.card__links { display: block; padding-block-start: var(--space-2); font-size: var(--t-text); }
-.card__links a { display: flex; align-items: center; min-block-size: 44px; }
+.card__links { display: grid; justify-items: start; padding-block-start: var(--space-2); font-size: var(--t-text); }
 .card__links a::before { content: none; }
 
 .process { margin-block-start: var(--space-6); }
@@ -837,7 +918,7 @@ body:not([data-page='home'], [data-page='service']) .hero__eyebrow { display: no
 .figure--win { order: -1; grid-column: 1 / -1; padding-block-end: var(--space-4); border-block-end: 1px solid var(--line); background: none; }
 .figure--win .figure__value { font-size: min(4.25rem, 28vw); line-height: 1; }
 .figure--win .figure__label { font-size: var(--t-read); }
-.fold--case > summary { justify-content: space-between; min-block-size: 48px; margin-block-start: var(--space-3); border-block-start: 1px solid var(--line); }
+.fold--case > summary { margin-block-start: var(--space-3); border-block-start: 1px solid var(--line); }
 .fold--case > :not(summary) { margin-block: var(--space-3) var(--space-4); }
 .case__delta { flex-wrap: wrap; }
 .flow { padding: var(--space-5) var(--space-3); background-color: var(--panel); }
@@ -854,7 +935,7 @@ body:not([data-page='home'], [data-page='service']) .hero__eyebrow { display: no
 .plan { gap: var(--space-1); }
 .plan__price { color: var(--lime); font-size: 1.8125rem; line-height: 1.2; }
 .plan .plan__opens { margin-block-start: var(--space-1); font-size: var(--t-text); }
-.plan__list { gap: var(--space-1); list-style: none; line-height: 1.6; }
+.plan__list { gap: var(--space-1); padding: 0; list-style: none; line-height: 1.6; }
 .plan__list li { position: relative; padding-inline-start: 1.5rem; }
 .plan__list li::before { content: ''; position: absolute; inset-block-start: 0.42em; inset-inline-start: 3px; inline-size: 6px; block-size: 11px; border: solid var(--mint); border-width: 0 2px 2px 0; rotate: 42deg; }
 .plans__where { gap: 2px; margin-block-start: var(--space-5); }
@@ -892,16 +973,17 @@ body:not([data-page='home'], [data-page='service']) .hero__eyebrow { display: no
 .card--summary .card__aside { gap: var(--space-3); padding: 0 var(--pad) 14px; border: 0; }
 .card--summary .card__aside > .card__foot, .card--summary .card__aside dt { display: none; }
 .card--summary .card__aside :is(dl, dd) { margin: 0; }
-.card--summary .badge:nth-child(n + 5) { display: none; }
-.card--summary:is(.has-media, :has(.cover)) .proof { display: none; }
-.card--summary .cover { padding: var(--space-3) var(--space-5); }
-.card--summary .cover .glyph { max-block-size: 5rem; }
+.card--summary .badge:nth-child(n + 4) { display: none; }
 
-/* In a card of a list two figures say it; the page of the project has all. */
+/* In a card of a list two figures say it; the page of the project has all. The
+   two products with no picture of a screen open with their two best ones. */
 .proof--inline { gap: var(--space-2) var(--space-5); }
 .proof--inline .proof__value { font-size: 1.25rem; }
 .proof--inline .proof__label { font-size: var(--t-note); line-height: 1.45; }
-:is(.card--summary, [data-page='home'] #projects, #work) .proof__item:nth-child(n + 3) { display: none; }
+.card--summary .proof:not(:has(.is-best)), .card--summary .proof__item:not(.is-best) { display: none; }
+.card--summary .proof { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(7.5rem, 100%), 1fr)); padding-block-start: var(--space-3); border-block-start: 1px solid var(--line); }
+.card--summary .proof__value { font-size: 1.75rem; line-height: 1.2; }
+:is([data-page='home'] #projects, #work) .proof__item:nth-child(n + 3) { display: none; }
 
 /* ==================== the other pages ==================== */
 
@@ -909,40 +991,48 @@ body:not([data-page='home'], [data-page='service']) .hero__eyebrow { display: no
 
 :is(#faq, #questions) .stack > .card { gap: 0; padding-block: 0; }
 :is(#faq, #questions) .stack > .card[open] { padding-block-end: var(--space-4); }
-:is(#faq, #questions) .card > summary { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); min-block-size: 52px; padding: var(--space-3) 0; font-size: var(--t-text); line-height: 1.5; list-style: none; }
-:is(#faq, #questions) .card > summary::-webkit-details-marker { display: none; }
-:is(#faq, #questions) .card > summary::after { content: ''; flex: none; inline-size: 7px; block-size: 7px; margin-block-start: -4px; margin-inline-end: 2px; border: solid var(--mint); border-width: 0 2px 2px 0; rotate: 45deg; }
-:is(#faq, #questions) .card[open] > summary::after { margin-block-start: 4px; rotate: 225deg; }
-
-/* Its link to the part of the page that answers in full. */
-.card__go a { display: inline-flex; align-items: center; min-block-size: 44px; font-size: var(--t-text); }
+.card--faq > summary { min-block-size: 52px; padding: var(--space-3) 0; }
 
 /* ---------- the experience page ---------- */
 
 .timeline { gap: var(--gap); }
-.timeline__item { padding: var(--pad); padding-inline-start: 1.25rem; }
+.timeline__item { padding: var(--pad); padding-inline-start: 1.25rem; border-radius: var(--radius-lg); }
 .timeline__item--current { background: linear-gradient(135deg, var(--accent-soft), var(--panel) 45%); }
 .timeline__period { font-size: var(--t-note); font-weight: 600; letter-spacing: 0; text-transform: none; }
 .timeline__role { font-size: var(--t-name); }
 .timeline__org { margin-block-end: var(--space-2); font-size: var(--t-text); }
 .timeline__bullets { gap: 6px; font-size: var(--t-text); }
-.timeline__item > .fold { margin-block: var(--space-1) calc(-1 * var(--space-3)); }
+.timeline__item > .fold { margin-block: var(--space-3) calc(-1 * var(--pad)); }
 .timeline__item > .fold[open] { margin-block-end: 0; }
 
 /* Who wrote it, then the words. */
 #testimonials .quote__author { order: 0; line-height: 1.5; }
 #testimonials :is(.quote__role, .quote__meta) { margin-block-start: 2px; }
-#testimonials .quote:has(.fold:not([open])) { gap: 0; padding-block-end: var(--space-1); }
+#testimonials .quote:has(.fold:not([open])) { padding-block-end: 0; }
 .masonry > * { margin-block-end: var(--gap); }
 
 /* A certificate: its name, then who gave it and when, on as many lines as
    the reader's text needs. */
-.creds--grid .cred { display: flex; flex-flow: row wrap; align-items: baseline; gap: 2px var(--space-3); }
+.creds--grid .cred { display: flex; flex-flow: row wrap; align-items: baseline; gap: 2px var(--space-3); position: relative; }
 .creds--grid .cred__name { flex: 1 0 100%; order: -1; font-size: var(--t-text); }
 .creds--grid .cred__issuer { flex: 1 0 100%; font-size: var(--t-note); font-weight: 600; letter-spacing: 0; text-transform: none; }
 .creds--grid .cred__foot { flex: 0 1 auto; margin: 0; padding: 0; gap: 2px var(--space-2); }
-.creds--feature { gap: var(--gap); }
-.cred--feature { padding: var(--pad); }
+.creds--grid .cred__id { margin: 0; padding: 0; color: var(--faint); background: none; font-size: var(--t-note); }
+
+/* The page that confirms it opens from the whole row. */
+.creds--grid .cred:has(.cred__check) { padding-inline-end: 2.75rem; }
+.creds--grid .cred:has(.cred__check) .entity { color: inherit; text-decoration: none; border: 0; }
+.creds--grid .cred:has(.cred__check)::after { position: absolute; inset-block-start: calc(50% - 4px); inset-inline-end: 1.125rem; color: var(--faint); }
+.cred__check::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+.cred__check:focus-visible { outline: none; }
+.creds--grid .cred:has(.cred__check:focus-visible) { outline: 2px solid var(--lime); outline-offset: -3px; }
+
+/* What he studied, and the award: rows of the same kind. */
+.creds--feature .cred { display: block; }
+.creds--feature .cred__kind { display: none; }
+.creds--feature .cred__body { gap: 2px; }
+.creds--feature .cred__name { font-size: var(--t-text); }
+.creds--feature :is(.cred__issuer, .cred__note) { font-size: var(--t-note); line-height: 1.6; }
 
 /* ---------- the about page ---------- */
 
@@ -961,18 +1051,20 @@ body:not([data-page='home'], [data-page='service']) .hero__eyebrow { display: no
 
 /* ---------- the contact page ---------- */
 
-.linklist { gap: var(--space-2); }
-.linklist a { grid-template-columns: minmax(0, 1fr) auto; padding: var(--space-3) var(--pad); }
-.linklist a:has(.linklist__mark--download) { grid-template-columns: auto minmax(0, 1fr) auto; }
-.linklist__mark:not(.linklist__mark--download) { display: none; }
+/* The first button, and the chat, on rows of their own; the others share one
+   in equal parts, as far as their words fit. */
+[data-page='contact'] .hero__actions .btn { flex: 1 1 26%; min-inline-size: fit-content; padding-inline: var(--space-3); }
+[data-page='contact'] .hero__actions .btn:is(:first-child, [href*='wa.me']) { flex-basis: 100%; }
+
+[data-page='contact'] :is(#details, #links) .linklist > li { padding: 0; }
+.linklist a { grid-template-columns: minmax(0, 1fr) auto; min-block-size: 52px; padding: var(--space-2) var(--pad); border: 0; border-radius: 0; background: none; box-shadow: none; }
+.linklist a:focus-visible { outline-offset: -3px; }
+.linklist a::after { color: var(--faint); }
+.linklist__mark { display: none; }
 .linklist .platform { font-size: var(--t-text); }
-.linklist .value { overflow: visible; overflow-wrap: anywhere; white-space: normal; font-size: var(--t-note); }
-.linklist--grid { grid-template-columns: repeat(auto-fill, minmax(min(8.75rem, 100%), 1fr)); }
-.linklist__direct { grid-column: 1 / -1; }
+.linklist .value { overflow: visible; overflow-wrap: anywhere; white-space: normal; font-family: inherit; font-size: var(--t-note); }
 .linklist--grid > :not(.linklist__direct) .value { display: none; }
-.linklist--grid > :not(.linklist__direct) a { min-block-size: 48px; padding-block: var(--space-2); }
-.linklist--grid > :not(.linklist__direct) a::after { content: none; }
-.linklist__title { margin-block: var(--space-4) var(--space-3); }
+.linklist__title { margin-block: var(--space-5) var(--space-3); }
 
 /* The CV is one row: its card said the same words three times. */
 #details .card:has(> .linklist) { padding: 0; border: 0; background: none; box-shadow: none; }
@@ -986,8 +1078,10 @@ body:not([data-page='home'], [data-page='service']) .hero__eyebrow { display: no
 /* What a system changes comes before how it is built. */
 .detail__part:has(> .detail__steps), .detail__part:has(.canvas-shot) { order: 1; }
 .detail__steps { margin-block-end: 0; }
-.detail__steps + .fold > summary { color: var(--mint); font-weight: 700; }
+.detail__steps + .fold > summary { border-block-start: 1px solid var(--line); }
 .detail__note { font-size: var(--t-note); }
+.detail__part:has(> .detail__steps) :is(.section__lead, .detail__lead) { display: none; } /* they say how to read the drawing, and stand beside it in the fold */
+.detail__role { display: none; } /* it stands in the first lines of the page */
 .wf { min-inline-size: calc(var(--wf-w) * 1.1); max-inline-size: none; } /* it scrolls in its frame, and its smallest word is read */
 .detail__part:has(> .fold--title) { position: relative; padding: 0 var(--pad); background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--lift); }
 .detail__part:has(> .fold--title) .section__head { margin: 0; }
@@ -996,23 +1090,19 @@ body:not([data-page='home'], [data-page='service']) .hero__eyebrow { display: no
 :is(#more, #more-systems, #work) .card { gap: 2px; }
 :is(#more, #more-systems, #work) .card__body { line-height: 1.55; }
 :is(#more, #more-systems) .grid > .card:nth-child(n + 5) { display: none; }
-.more-all { display: flex; align-items: center; gap: 7px; min-block-size: 48px; margin-block-start: var(--space-1); font-size: var(--t-text); font-weight: 700; color: var(--mint); text-decoration: none; }
+.more-all { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); font-size: var(--t-text); text-decoration: none; }
 
 /* What starts a system, on one line with its label. */
 #work dl { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-2); }
 #work dt { font-weight: 600; letter-spacing: 0; text-transform: none; }
 #work :is(dt, dd) { margin: 0; }
 
-/* The button to a live site: under the text, or at the end of the row where
-   the row has room for both. */
-#work .card__foot { padding: var(--space-2) 0 var(--space-1); }
+/* The button to a live site stands under the text. A site shows its picture
+   too, beside all of it. */
+#work .card__foot { justify-self: start; margin: 0; padding: var(--space-2) 0 var(--space-1); }
 #work .card__foot .btn { min-block-size: 44px; padding: var(--space-2) var(--space-4); font-size: 0.84rem; }
-@container (inline-size >= 19rem) {
-  #work .card:not(:has(> .proof)):has(> .card__foot) { padding-inline-end: 8.5rem; }
-  #work .card:not(:has(> .proof)) > .card__foot { position: absolute; inset-inline-end: var(--space-4); inset-block-start: 50%; transform: translateY(-50%); padding: 0; }
-  #work .card:not(:has(> .proof)) > .card__foot .btn { padding-inline: var(--space-3); }
-  #work .card:not(:has(> .proof)):has(> .card__foot) .card__title::after { content: none; } /* the button stands where the angle would */
-}
+#work .card:has(> img) { display: grid; grid-template-columns: 76px minmax(0, 1fr); align-content: center; column-gap: var(--space-4); padding-block: var(--space-4); }
+#work .card > img { grid-row: 1 / span 4; inline-size: 76px; block-size: 124px; }
 #work .proof { gap: 0 var(--space-4); margin-block-start: 2px; }
 #work .proof__item { display: flex; align-items: baseline; gap: 6px; }
 #work .proof__value { font-size: 1.05rem; }
@@ -1034,6 +1124,7 @@ body:not([data-page='home'], [data-page='service']) .hero__eyebrow { display: no
 /* Once a question is asked the conversation takes the room between the header
    and the tabs (engine.js brings it there). */
 .chat:has(.chat__msg--user) { block-size: max(15rem, calc(100svh - var(--filter) - var(--tabs) - env(safe-area-inset-bottom, 0px) - var(--consent-space, 0px) - 1.5rem)); }
+.chat:has(.chat__msg--user) .chat__head { display: none; }
 .chat__head { padding: var(--space-2) var(--space-4); gap: var(--space-3); }
 .chat__head .brand__mark { inline-size: 34px; block-size: 34px; box-shadow: none; }
 .chat__who { line-height: 1.5; }
@@ -1042,10 +1133,19 @@ body:not([data-page='home'], [data-page='service']) .hero__eyebrow { display: no
 .chat__thread { padding: var(--space-3); }
 .chat__msg { padding: var(--space-2) var(--space-3); font-size: var(--t-text); line-height: 1.55; }
 .chat__time { margin-block-start: 0; }
+.chat__thread:focus-visible { outline-offset: -3px; }
+
+/* The questions to tap: every one of them in view at first, and one row that
+   goes on past the edge once a conversation needs the room. */
+.chat__sign { display: none; }
+.chat__replies { gap: 0; max-block-size: none; padding: 6px 9px; background: none; }
+.chat__reply { flex: none; min-block-size: 44px; max-inline-size: 100%; padding: 0 11px; font-size: var(--t-note); line-height: 1.35; color: var(--fg); background: var(--raised); background-clip: padding-box; border: solid transparent; border-width: 4px 3px; border-radius: 22px; }
+.chat:has(.chat__msg--user) .chat__replies { flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; }
 
 /* The transcript: a row for each question, and its answer opens under it. */
 .transcript { padding: 0; }
-.transcript > summary { min-block-size: 52px; padding-inline: var(--pad); font-size: var(--t-text); }
+.transcript > summary { min-block-size: 52px; padding-inline: var(--pad); }
+.transcript > summary::before { content: none; }
 .transcript[open] > summary { margin: 0; }
 .table-wrap { max-block-size: none; overflow: visible; border: 0; border-radius: 0; background: none; }
 .transcript__table { min-inline-size: 0; font-size: var(--t-text); }
@@ -1069,8 +1169,12 @@ body:not([data-page='home'], [data-page='service']) .hero__eyebrow { display: no
 .cta__actions { display: flex; gap: var(--space-2); inline-size: 100%; }
 .cta__actions .btn { flex: 1 1 auto; padding-inline: var(--space-4); }
 
-.site-footer { margin-block-start: var(--space-5); padding-block: var(--space-5) var(--space-6); font-size: var(--t-note); }
+/* His name, and the links a visitor may need: how the site is built, and the
+   two files for machines, are on a wider window. */
+.site-footer { margin-block-start: var(--space-5); padding-block: var(--space-5) var(--space-3); font-size: var(--t-note); }
 .site-footer .logos { margin-block-end: var(--space-4); }
+.site-footer__inner { gap: var(--space-2); }
+.footer__built, .footer__links li:has([href$='llms.txt'], [href$='resume.json']) { display: none; }
 .footer__links { gap: 0 var(--space-4); }
 .footer__links :is(a, button) { display: inline-flex; align-items: center; min-block-size: 44px; font-size: var(--t-note); }
 
@@ -1079,9 +1183,13 @@ body:not([data-page='home'], [data-page='service']) .hero__eyebrow { display: no
   .site-header .lang-switch { padding-inline: var(--space-2); }
 }
 
+/* Zoomed in until the tabs would run into each other, the one the reader is on
+   keeps its word, and the icons say the rest. */
+@media (max-width: 270px) {
+  .mobile-tabs .tab:not([aria-current], .is-here) span { position: absolute; clip-path: inset(50%); inline-size: 1px; block-size: 1px; overflow: hidden; }
+}
+
 /* A phone on its side has width, not height. */
 @media (max-height: 520px) {
   .chat { block-size: max(15rem, calc(100svh - 8rem)); }
-  .consent { inset-inline: auto 0; max-inline-size: 26rem; padding: 0 var(--space-3) var(--space-2); }
-  .consent__inner { border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
 }

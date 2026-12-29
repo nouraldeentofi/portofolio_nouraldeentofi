@@ -47,10 +47,12 @@ export const engineOf = (db, p) => (p.workflow ? db.workflows.find((w) => w.id =
 
 /**
  * Where a product stands is where its engine stands: Smart Scanner is in
- * private beta because its pipeline is. A project with no engine has no
- * status of its own.
+ * private beta because its pipeline is. A project with no engine says it in
+ * its own entry (`status`), or says nothing: one built for the inside of a
+ * company is named so by its kind, and one that left the store it was on
+ * makes no claim.
  */
-export const productStatus = (db, p) => engineOf(db, p)?.status;
+export const productStatus = (db, p) => engineOf(db, p)?.status ?? p.status;
 
 /**
  * Whether a workflow gets a page of its own.

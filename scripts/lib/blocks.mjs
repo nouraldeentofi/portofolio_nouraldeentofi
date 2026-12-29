@@ -145,9 +145,9 @@ const badges = (items) =>
  * list, and the rest once this is open (`.more-rows` in phone.css). The whole
  * list is in the HTML, in one piece, and there is nothing in here: a wide
  * screen, and a browser that does not know the rule, show every row and no
- * control.
+ * control. `count` is how many rows the whole list has.
  */
-const moreRows = (label) => `<details class="more-rows only-phone"><summary><span>${e(label)}</span></summary></details>`;
+const moreRows = (label, count) => `<details class="more-rows only-phone"><summary><span>${e(label)} (${count})</span></summary></details>`;
 
 /* A showcase tag in the language of the page: see `tagsOf` in details.mjs,
    where the page of a site and its structured data read it too. */
@@ -346,8 +346,8 @@ export const liveLink = (c, url, name, cls = 'btn', status) =>
  * the row the pages that sell the work use, so a reader who came for one
  * service reaches its page from the first screen.
  *
- * A phone folds the first step (and the tools, where they follow at once):
- * the job, the example that proves it and every way on stay in the open.
+ * A phone folds the example and the first step (and the tools, where they
+ * follow at once): the job, the prices and every way on stay in the open.
  */
 export function homeOffers(db, lang) {
   const c = db.copy[lang];
@@ -357,10 +357,10 @@ export function homeOffers(db, lang) {
       const to = href(o.page, lang);
       const prices = o.prices ? `\n  <p class="card__body offer__prices"><a href="${to}#${PRICES_ANCHOR}">${e(o.prices)}</a></p>` : '';
       const tools = line('card__tools', o.tools);
-      const start = `${line('card__body', o.next)}${prices ? '' : tools}`.trim();
+      const start = `${line('card__body', o.example)}${line('card__body', o.next)}${prices ? '' : tools}`.trim();
       return `<article data-reveal class="card offer" id="offer-${e(o.id)}">
   <h3 class="card__title"><a href="${to}">${e(o.title)}</a></h3>
-  <span class="offer__icon">${icon(PAGE_KEY[o.page])}</span>${line('card__body', o.body)}${line('card__body', o.example)}
+  <span class="offer__icon">${icon(PAGE_KEY[o.page])}</span>${line('card__body', o.body)}
   ${fold(c.ui.offerFold, start, { name: o.title })}${prices}${prices ? tools : ''}${offerServiceLinks(db, o, lang)}
   <div class="card__foot"><a class="btn btn--ghost" href="${to}">${e(o.cta)}</a></div>
 </article>`;
@@ -390,7 +390,9 @@ function offerServiceLinks(db, o, lang) {
  *
  * A product figure is named by its project and its value, and keeps the
  * label the project page prints, so the two cannot disagree. One that has
- * left the data stops the build instead of leaving a gap in the strip.
+ * left the data stops the build instead of leaving a gap in the strip. A
+ * phone prints the name of the product under it (`of`): "494 automated
+ * tests" says nothing until it says of what.
  *
  * The Arabic noun after the number of sites is the form for eleven to
  * ninety-nine. Outside that range the label has to be rewritten.
@@ -404,9 +406,10 @@ const HOME_PROOF = [
 
 export function homeProofFigures(db) {
   const metric = ([id, value]) => {
-    const found = db.projects.find((p) => p.id === id)?.metrics?.find((m) => m.value === value);
+    const project = db.projects.find((p) => p.id === id);
+    const found = project?.metrics?.find((m) => m.value === value);
     if (!found) throw new Error(`blocks.mjs: the home page shows "${value}" of ${id}, which is not in projects.json`);
-    return found;
+    return { ...found, of: project.name };
   };
   const saving = db.caseStudy?.figures?.find((f) => f.id === 'saving');
   if (!saving) throw new Error('blocks.mjs: the home page shows the saving of the cost case study, which is not in case-study.json');
@@ -422,6 +425,13 @@ export function homeProofFigures(db) {
     cvs,
   ];
 }
+
+/**
+ * What a picture in a link carries where the name stands beside it: the link
+ * is read out once, by its words. The alt text stays in the page, for whoever
+ * searches pictures.
+ */
+const heard = (yes) => (yes ? '' : ' aria-hidden="true"');
 
 /** The size a logo is shown at. Every file is drawn on one canvas, three pixels to each of these. */
 const LOGO_BOX = 'width="96" height="64"';
@@ -446,7 +456,7 @@ const LOGO_BOX = 'width="96" height="64"';
 export function logoStrip(db, lang, { names = true } = {}) {
   const c = db.copy[lang];
   const picture = (file, name, theme = '') =>
-    `<img class="logos__img${theme && ` logos__img--${theme}`}" src="${img(db, file)}" alt="${e(c.ui.logoOf.replace('{name}', name))}" ${LOGO_BOX} loading="lazy" decoding="async">`;
+    `<img class="logos__img${theme && ` logos__img--${theme}`}" src="${img(db, file)}" alt="${e(c.ui.logoOf.replace('{name}', name))}"${heard(!names)} ${LOGO_BOX} loading="lazy" decoding="async">`;
 
   return `<div class="logos${names ? '' : ' logos--quiet'}" data-logos>
 <ul class="logos__row" style="--n:${db.workedWith.length}">
@@ -479,7 +489,8 @@ ${picks
   .map(
     (m) => `  <li class="proof__item">
     <span class="proof__value" data-count>${e(m.value)}</span>
-    <span class="proof__label">${e(m.label[lang])}</span>
+    <span class="proof__label">${e(m.label[lang])}</span>${m.of ? `
+    <span class="proof__of only-phone">${e(m.of)}</span>` : ''}
   </li>`,
   )
   .join('\n')}
@@ -660,13 +671,15 @@ export function aboutPortrait(db, lang) {
 
 export function aboutBody(db, lang) {
   // The story is told as a pipeline: each paragraph is a node on a line,
-  // the same motif the background and the page spine use.
+  // the same motif the background and the page spine use. A phone opens with
+  // the first one, and the rest of the story is a tap away.
+  const c = db.copy[lang].about;
+  const [first, ...rest] = c.body.map(
+    (p, i) => `  <p class="narrative__step${i === 0 ? ' narrative__step--lead' : ''}" data-reveal>${prose(db, p, lang)}</p>`,
+  );
   return `<div class="narrative">
-${db.copy[lang].about.body
-    .map(
-      (p, i) => `  <p class="narrative__step${i === 0 ? ' narrative__step--lead' : ''}" data-reveal>${prose(db, p, lang)}</p>`,
-    )
-    .join('\n')}
+${first}
+${fold(c.storyMore, rest.join('\n'))}
 </div>`;
 }
 
@@ -717,16 +730,15 @@ export function aboutSkills(db, lang) {
  * words (`faqPageLd` in jsonld.mjs).
  *
  * An answer that sends the reader to a part of a service page (`to`, the id
- * of that part) is followed by a link there, named by its heading.
+ * of that part) is followed by a link there, named by its heading (`parts`).
  */
-export function faqCards(db, items, lang) {
-  const { services } = db.copy[lang];
+export function faqCards(db, items, lang, parts = {}) {
   return items
     .map(
       (f) => `<details data-reveal class="card card--faq">
   <summary><strong>${e(f.q)}</strong></summary>
   <p class="card__body">${prose(db, f.a, lang)}</p>${f.to ? `
-  <p class="card__go"><a href="#${e(f.to)}">${e(services[`${f.to}Title`])}</a></p>` : ''}
+  <p class="card__go"><a href="#${e(f.to)}">${e(parts[f.to])}</a></p>` : ''}
 </details>`,
     )
     .join('\n');
@@ -739,7 +751,7 @@ export const aboutFaq = (db, lang) => faqCards(db, db.copy[lang].about.faq, lang
 /** How many of the newest jobs a phone opens with a few lines, and how many of
     the newest recommendations it shows in full. */
 const TOLD_IN_FULL = 2;
-/** How many lines of such a job. */
+/** How many lines of such a job. Every other one has its first line. */
 const FIRST_LINES = 2;
 
 /* The line under the title of a job: the employer, where and how. A word the
@@ -757,13 +769,15 @@ function jobLine(role, facts, html) {
 export function workTimeline(db, lang) {
   const c = db.copy[lang];
   const current = (end) => (end === null ? ' timeline__item--current' : '');
-  // What he did in a job. On a phone it folds under what the job was, and the
-  // newest ones keep their first lines above the fold.
-  const told = (x, i) => {
+  // What he did in a job. On a phone it folds under its first line, or its
+  // first two in the newest jobs: a title over a closed fold said nothing. A
+  // job with no more lines than that has no rest to fold.
+  const told = (x, i, name) => {
     const lines = x.bullets[lang].map((b) => prose(db, b, lang));
-    const first = i < TOLD_IN_FULL ? lines.splice(0, FIRST_LINES) : [];
-    const bullets = (items) => (items.length ? `${list(items, 'timeline__bullets')}\n    ` : '');
-    return `${bullets(first)}${fold(first.length ? c.work.jobRest : c.work.jobMore, `    ${bullets(lines)}${badges(x.stack)}`, { name: companyName(x.company, lang) })}`;
+    const first = lines.splice(0, i < TOLD_IN_FULL ? FIRST_LINES : 1);
+    const bullets = (items) => `${list(items, 'timeline__bullets')}\n    `;
+    const rest = lines.length ? fold(c.work.jobRest, `    ${bullets(lines)}${badges(x.stack)}`, { name }) : badges(x.stack);
+    return `${bullets(first)}${rest}`;
   };
 
   // Each role has an id: the logo of an employer on the home page leads to it.
@@ -771,7 +785,7 @@ export function workTimeline(db, lang) {
     <p class="timeline__period">${periodHtml(x.start, x.end, lang, c)}</p>
     <h3 class="timeline__role">${e(x.role[lang])}</h3>
     ${jobLine(x.role[lang], [companyName(x.company, lang), x.location[lang], ...x.type[lang].split(' · ')], [org(db, companyName(x.company, lang), lang)])}
-    ${told(x, i)}
+    ${told(x, i, companyName(x.company, lang))}
   </li>`;
 
   // Several roles at one employer: the company and the whole tenure first,
@@ -788,7 +802,7 @@ ${g.roles
     (x) => `      <li id="${x.id}" class="timeline__step">
         <h4 class="timeline__step-role">${e(x.role[lang])}</h4>
         <p class="timeline__period">${periodHtml(x.start, x.end, lang, c)}</p>
-        ${told(x, i)}
+        ${told(x, i, `${x.role[lang]}, ${companyName(g.company, lang)}`)}
       </li>`,
   )
   .join('\n')}
@@ -828,24 +842,34 @@ export function workTestimonials(db, lang) {
     .join('\n');
 }
 
+/**
+ * The certificates, newest first. The number of one leads to the public page
+ * of Coursera that says whose it is, where the data has its address: a number
+ * nobody can check proves little. On a phone the whole row is that link.
+ */
 export function workCredentials(db, lang) {
   const c = db.copy[lang];
+  const number = (x) => {
+    if (!x.credentialId) return '';
+    const id = `<span class="cred__id"><span class="visually-hidden">${e(c.ui.credentialId)}: </span>${e(x.credentialId)}</span>`;
+    return x.url ? `<a class="cred__check" href="${e(x.url)}"${extAttrs(x.url)}>${id}${newTabHint(c.ui.opensInNewTab)}</a>` : id;
+  };
+  const taken = db.credentials.filter((x) => x.kind === 'certification');
   return `<ul class="creds creds--grid">
-${db.credentials
-  .filter((x) => x.kind === 'certification')
+${taken
   .map(
     (x) => `  <li class="cred" data-reveal>
     <span class="cred__issuer">${org(db, x.issuer, lang)}</span>
     <span class="cred__name">${e(x.name[lang])}</span>
     <span class="cred__foot">
       ${dateHtml(x.issued, lang, 'cred__date')}
-      ${x.credentialId ? `<span class="cred__id"><span class="visually-hidden">${e(c.ui.credentialId)}: </span>${e(x.credentialId)}</span>` : ''}
+      ${number(x)}
     </span>
   </li>`,
   )
   .join('\n')}
 </ul>
-${moreRows(c.work.allCertificates)}`;
+${moreRows(c.work.allCertificates, taken.length)}`;
 }
 
 export function workEducation(db, lang) {
@@ -870,6 +894,34 @@ ${db.credentials
 /* -------------------------------------------------------------- projects */
 
 /**
+ * The two figures a phone sets large at the head of a card that has no
+ * picture, by their value in projects.json: the ones that prove the most. A
+ * small tool has none worth that size, and is not here.
+ */
+const BEST_FIGURES = {
+  'smart-scanner': ['494', '~10'],
+  'cv-screener': ['1,189', '5,000'],
+  'universal-web-scraper': ['1', '7'],
+  'dfs-dashboard': ['<2', '15'],
+  goldentag: ['4', '3'],
+};
+
+function bestFigures(p) {
+  const best = p.images ? [] : (BEST_FIGURES[p.id] ?? []);
+  for (const value of best) {
+    if (!p.metrics?.some((m) => m.value === value)) throw new Error(`blocks.mjs: the card of ${p.id} shows "${value}", which is not in projects.json`);
+  }
+  return best;
+}
+
+/** What his part in a project was, for the hero of its page on a phone. */
+export const projectRole = (db, lang, p) =>
+  `<p class="hero__role only-phone"><b>${e(db.copy[lang].ui.role)}:</b> ${prose(db, p.role[lang], lang)}</p>`;
+
+/** Where a project stands, for a phone: on a laptop the button of the card says it. */
+const statusMark = (c, status, cls = '') => (status ? `<span class="status status--${e(status)}${cls}">${e(c.ui.status[status])}</span>` : '');
+
+/**
  * The list of projects. A card is a summary: what the thing is, his role,
  * the figures, the stack and the way to its page. The problem, what he built
  * and the context are told once, on `/projects/<id>` (`projectBody`), so the
@@ -880,13 +932,14 @@ export function projectsList(db, lang) {
   const counts = {};
   for (const p of db.projects) counts[p.group] = (counts[p.group] ?? 0) + 1;
   const cards = db.projects
-    .map(
-      (p) => `<article data-reveal data-filter-item data-group="${e(p.group)}" class="card card--row card--summary${p.featured ? ' card--featured' : ''}${
+    .map((p) => {
+      const best = bestFigures(p);
+      return `<article data-reveal data-filter-item data-group="${e(p.group)}" class="card card--row card--summary${p.featured ? ' card--featured' : ''}${
         p.images ? ' has-media' : ''
       }" id="${e(p.id)}">${p.images ? `
-  <div class="card__media">${deviceStage(db, p, lang)}</div>` : flowCover(db, p)}
+  <div class="card__media">${deviceStage(db, p, lang)}</div>` : ''}
   <div class="card__main">
-    <p class="card__meta"><span>${e(p.category[lang])}</span><span>${e(yearOf(p.year, lang))}</span></p>
+    <p class="card__meta">${statusMark(c, productStatus(db, p), ' only-phone')}<span>${e(p.category[lang])}</span><span>${e(yearOf(p.year, lang))}</span></p>
     <h2 class="card__title"><a href="${projectHref(p, lang)}">${e(p.name)}</a></h2>
     <p class="card__body">${e(p.tagline[lang])}</p>
     <dl class="card__body">
@@ -899,7 +952,7 @@ export function projectsList(db, lang) {
         ? `<ul class="proof proof--inline">${p.metrics
             .map(
               (m) =>
-                `<li class="proof__item"><span class="proof__value" data-count>${e(m.value)}</span><span class="proof__label">${e(m.label[lang])}</span></li>`,
+                `<li class="proof__item${best.includes(m.value) ? ' is-best' : ''}"><span class="proof__value" data-count>${e(m.value)}</span><span class="proof__label">${e(m.label[lang])}</span></li>`,
             )
             .join('')}</ul>`
         : ''
@@ -907,8 +960,8 @@ export function projectsList(db, lang) {
     <dl class="card__body"><dt>${e(c.ui.stack)}</dt><dd>${badges(p.stack)}</dd></dl>
     <div class="card__foot">${p.url ? liveLink(c, p.url, p.name, 'btn', productStatus(db, p)) : ''}${detailsLink(c, projectHref(p, lang), p.name)}</div>
   </aside>
-</article>`,
-    )
+</article>`;
+    })
     .join('\n');
   return `${filterBar(c, Object.entries(c.projects.groups), counts, db.projects.length)}
 <div class="stack" data-filter-list>
@@ -1187,7 +1240,7 @@ export function homeShelf(db, lang) {
 ${openingSites(db)
   .map(
     (s) => `          <li><a class="shot" href="${siteHref(s, lang)}">
-            <img src="${img(db, s.images.phone)}" alt="${e(shotAlt(db, s, 'shotPhone', lang))}" width="390" height="844" loading="lazy" decoding="async">
+            <img src="${img(db, s.images.phone)}" alt="${e(shotAlt(db, s, 'shotPhone', lang))}"${heard(false)} width="390" height="844" loading="lazy" decoding="async">
             <span class="shot__name">${e(s.name[lang])}</span>
             <span class="shot__role">${e(s.role[lang])}</span>
           </a></li>`,
@@ -1198,17 +1251,20 @@ ${openingSites(db)
 }
 
 /**
- * On a phone, under the buttons of the websites page: a row of the sites it
- * lists, as one link down to them. The pictures repeat ones further down the
- * page, so they are decoration and the words of the link say where it goes.
+ * On a phone, under the buttons of the websites page: four of the sites it
+ * lists, each a picture that leads to its page, and the way down to all of
+ * them. As one link to the list they sent whoever tapped the restaurant to
+ * another client, five swipes above it.
  */
 export function sitesPreview(db, lang) {
-  return `      <a class="only-phone jump jump--shots" href="#sites">
-        <span class="jump__shots" aria-hidden="true">${openingSites(db)
-          .map((s) => `<img src="${img(db, s.images.phone)}" alt="" width="390" height="844" loading="lazy" decoding="async">`)
-          .join('')}</span>
-        <span class="jump__label">${e(db.copy[lang].ui.allSites)}</span>
-      </a>`;
+  return `      <ul class="only-phone jump__shots">
+${openingSites(db)
+  .map(
+    (s) => `        <li><a href="${siteHref(s, lang)}"><img src="${img(db, s.images.phone)}" alt="${e(shotAlt(db, s, 'shotPhone', lang))}" width="390" height="844" loading="lazy" decoding="async"></a></li>`,
+  )
+  .join('\n')}
+      </ul>
+      <a class="only-phone jump" href="#sites"><span class="jump__label">${e(db.copy[lang].ui.allSites)}</span></a>`;
 }
 
 /** The same way down on the automation page, to the list of systems. */
@@ -1306,23 +1362,16 @@ function systemDiagram(db, w, lang) {
 }
 
 /* On a phone the card is a row: the status, the name and one line, what the
-   system changed (`outcome`), with the shape of its flow beside the status,
-   or as a picture over the row of the featured one, which runs for a client.
-   All the rest is on the page the row leads to. A system with no page keeps
-   every word of its card at every width. */
+   system changed (`outcome`), with the shape of its flow beside the status.
+   All the rest is on the page the row leads to. A system with no page has
+   the rest in the row itself, folded: open it was as tall as four rows. */
 function systemCard(db, w, lang, { compact = false } = {}) {
   const c = db.copy[lang];
   const name = w.name[lang];
   // The title leads to where the system is read in full. One with neither a
   // page nor a product page has only this card, so its title stays plain.
   const to = hasDetail(db, w) ? systemHref(db, w, lang) : null;
-
-  return `<article data-reveal data-filter-item data-group="${e((w.audience ?? []).join(' '))}" class="card system${w.featured ? ' card--featured' : ''}" id="${e(w.id)}">${w.featured ? `
-  ${cover(w.flow)}` : ''}
-  <p class="card__meta"><span class="status status--${e(w.status)}">${e(c.ui.status[w.status])}</span><span>${e(w.kind[lang])}</span><span>${e(yearOf(w.year, lang))}</span>${w.flow && !w.featured ? flowGlyph(w.flow) : ''}</p>
-  <h3 class="card__title">${to ? `<a href="${to}">${e(name)}</a>` : e(name)}</h3>${to ? `
-  <p class="system__line">${prose(db, w.outcome[lang], lang)}</p>` : ''}
-  <p class="card__body">${prose(db, w.summary[lang], lang)}</p>
+  const rest = `<p class="card__body">${prose(db, w.summary[lang], lang)}</p>
   ${systemDiagram(db, w, lang)}
   <div class="system__detail">
     ${list(w.highlights[lang].slice(0, compact ? 3 : undefined).map((h) => prose(db, h, lang)), 'card__list')}
@@ -1331,7 +1380,13 @@ function systemCard(db, w, lang, { compact = false } = {}) {
       <dt>${e(c.ui.services)}</dt><dd>${badges(w.services)}</dd>
       ${compact ? '' : `<dt>${e(c.ui.outcome)}</dt><dd>${prose(db, w.outcome[lang], lang)}</dd>`}
     </dl>
-  </div>${to ? `
+  </div>`;
+
+  return `<article data-reveal data-filter-item data-group="${e((w.audience ?? []).join(' '))}" class="card system${w.featured ? ' card--featured' : ''}" id="${e(w.id)}">
+  <p class="card__meta">${statusMark(c, w.status)}<span>${e(w.kind[lang])}</span><span>${e(yearOf(w.year, lang))}</span>${w.flow ? flowGlyph(w.flow) : ''}</p>
+  <h3 class="card__title">${to ? `<a href="${to}">${e(name)}</a>` : e(name)}</h3>
+  <p class="system__line">${prose(db, w.outcome[lang], lang)}</p>
+  ${to ? rest : fold(c.detail.how, rest, { name })}${to ? `
   <div class="card__foot">${detailsLink(c, to, name)}</div>` : ''}${canvasDialog(db, w, lang)}
 </article>`;
 }
@@ -1494,9 +1549,10 @@ export function detailCrumbs(db, lang, d) {
 }
 
 /**
- * The quiet line under the headline: for a system its honest status and who
- * it is for, for a client site the segment of the websites page it is filed
- * under, then what kind of thing this is and the year.
+ * The quiet line under the headline: for a project or a system its honest
+ * status, for a system who it is for as well, for a client site the segment
+ * of the websites page it is filed under, then what kind of thing this is and
+ * the year.
  *
  * The category or kind is left out when the entry has no search headline,
  * because the line above it is then already the category. A site's line
@@ -1506,8 +1562,9 @@ export function detailFacts(db, lang, d) {
   const c = db.copy[lang];
   const x = d.entry;
   const parts = [];
+  if (d.kind === 'project') parts.push(statusMark(c, productStatus(db, x)));
   if (d.kind === 'system') {
-    parts.push(`<span class="status status--${e(x.status)}">${e(c.ui.status[x.status])}</span>`);
+    parts.push(statusMark(c, x.status));
     for (const a of x.audience ?? []) parts.push(`<span>${e(c.automation.audiences[a])}</span>`);
   }
   if (d.kind === 'site') parts.push(`<span>${e(c.showcase.segments[x.segment])}</span>`);
@@ -1597,8 +1654,9 @@ function canvasFigure(db, w, lang) {
  *
  * A graph that branches is flattened by that list, so the alternatives after
  * a fork read as one step after another. The note above the list says so
- * (`detail.howNote`), and the note about where the diagram comes from sits
- * with the diagram, in the singular: this page has one.
+ * (`detail.howNote`), on a phone beside the diagram it speaks of, and the
+ * note about where the diagram comes from sits with the diagram, in the
+ * singular: this page has one.
  *
  * On a phone the outcome follows what the system handles (phone.css), before
  * how it is built, and the two drawings, each wider than the screen, fold.
@@ -1635,7 +1693,8 @@ ${flowOrder(w.flow)
   )
   .join('\n')}
     </ol>
-    ${fold(c.detail.seeDiagram, `<p class="detail__note" data-reveal>${e(c.detail.diagramNote)}</p>
+    ${fold(c.detail.seeDiagram, `<p class="detail__note only-phone">${e(c.detail.howNote)}</p>
+    <p class="detail__note" data-reveal>${e(c.detail.diagramNote)}</p>
     ${systemDiagram(db, w, lang)}`)}
   </div>`
     : '';
@@ -1665,7 +1724,8 @@ ${flowOrder(w.flow)
  *
  * The heading over the figures says "In numbers", so it is printed only when
  * every one of them is a number: "Live" and "MCP" are facts worth showing,
- * but not under that heading.
+ * but not under that heading. On a phone his role stands in the hero, where
+ * it is asked (`hero__role`), and not a second time down here.
  */
 export function projectBody(db, lang, p) {
   const c = db.copy[lang];
@@ -1689,8 +1749,8 @@ export function projectBody(db, lang, p) {
       <p class="detail__text"><em>${prose(db, p.context[lang], lang)}</em></p>` : ''}
       <h2 class="detail__title">${e(p.credit === 'contributor' ? c.ui.did : c.ui.built)}</h2>
       <p class="detail__text">${prose(db, p.built[lang], lang)}</p>
-      <h2 class="detail__title">${e(c.ui.role)}</h2>
-      <p class="detail__text">${prose(db, p.role[lang], lang)}</p>
+      <h2 class="detail__title detail__role">${e(c.ui.role)}</h2>
+      <p class="detail__text detail__role">${prose(db, p.role[lang], lang)}</p>
     </div>
     <aside class="card__aside">
       ${metrics}<h2 class="detail__title">${e(c.ui.stack)}</h2>
@@ -1846,6 +1906,13 @@ const inlineMetrics = (metrics, lang, cls = '') =>
         .join('')}</ul>`
     : '';
 
+/** The picture of a site on a phone, for a phone: a wide screen has the site itself one click away. */
+export const phoneShot = (db, s, lang, { named = false } = {}) =>
+  `<img class="only-phone" src="${img(db, s.images.phone)}" alt="${e(shotAlt(db, s, 'shotPhone', lang))}"${heard(!named)} width="390" height="844" loading="lazy" decoding="async">`;
+
+/** What the part of a service page about money is called: the prices, where they are fixed, and how one is set, where they are not. */
+export const pricingTitle = (db, lang, d) => db.copy[lang].services[d.entry.pricing === 'plans' ? 'plansTitle' : 'pricingTitle'];
+
 /**
  * One piece of work behind a service, as a card that leads to its page on
  * this site. It says nothing the entry does not: its name, and for a system
@@ -1853,7 +1920,8 @@ const inlineMetrics = (metrics, lang, cls = '') =>
  * what starts it, so a booking bot that is built and tested never reads as
  * one running for a client, and a bot on Telegram never reads as one on
  * WhatsApp; for a client site its segment and what its owner does, with the
- * button to the live site; for a project the role he had and its figures.
+ * button to the live site, and on a phone, where the card is a row, the
+ * picture of the site; for a project the role he had and its figures.
  */
 export function proofCard(db, lang, d) {
   const c = db.copy[lang];
@@ -1871,6 +1939,7 @@ export function proofCard(db, lang, d) {
   }
   if (d.kind === 'site') {
     return `<article data-reveal class="card">
+  ${phoneShot(db, x, lang)}
   <p class="card__meta"><span>${e(c.showcase.segments[x.segment])}</span><span>${e(yearOf(x.year, lang))}</span></p>
   ${title}
   <p class="card__body">${e(x.role[lang])}</p>
@@ -1904,7 +1973,7 @@ export function serviceWork(db, lang, d) {
 }
 
 /** The questions of a service, in the rows the about page uses. */
-export const serviceFaq = (db, lang, d) => faqCards(db, d.text[lang].faq, lang);
+export const serviceFaq = (db, lang, d) => faqCards(db, d.text[lang].faq, lang, { pricing: pricingTitle(db, lang, d) });
 
 /**
  * How a service is priced (`pricing` in data/services.json). An automation
@@ -2028,7 +2097,7 @@ ${rows
   )
   .join('\n')}
 </ul>
-${moreRows(more)}`;
+${moreRows(more, rows.filter((r) => !r.direct).length)}`;
 }
 
 export function contactCv(db, lang) {

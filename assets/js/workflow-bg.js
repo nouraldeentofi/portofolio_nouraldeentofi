@@ -49,6 +49,11 @@ const MAX_PIXELS = 4_500_000;
 const MOBILE = window.matchMedia('(max-width: 860px)').matches;
 const MAX_NODES = MOBILE ? 90 : 320;
 
+/* On a phone the words run from edge to edge, and a dot beside one of them
+   read as a mark of its own ("Home /• Projects"). There the dots, those that
+   travel too, are as quiet as the lines. */
+const DOT = window.matchMedia('(max-width: 767px)').matches ? 0.45 : 1;
+
 function readTokens(el) {
   const s = getComputedStyle(el);
   return {
@@ -196,8 +201,8 @@ export function createWorkflowBackground(canvas) {
     for (const n of nodes) {
       if (n.y < y0 - 24 || n.y > y1 + 24) continue;
       const breath = REDUCED ? 0.5 : Math.sin(time * 0.0012 + n.phase) * 0.5 + 0.5;
-      dot(n.x, n.y, n.r + breath * 1.2, colors.mint, (0.28 + breath * 0.3) * n.z);
-      if (n.z > 0.85) halo(n.x, n.y, (n.r + breath) * 2.5, colors.mint, 0.1 + breath * 0.07);
+      dot(n.x, n.y, n.r + breath * 1.2, colors.mint, (0.28 + breath * 0.3) * n.z * DOT);
+      if (n.z > 0.85) halo(n.x, n.y, (n.r + breath) * 2.5, colors.mint, (0.1 + breath * 0.07) * DOT);
     }
 
     if (!REDUCED) {
@@ -208,7 +213,7 @@ export function createWorkflowBackground(canvas) {
         const x = a.x + (b.x - a.x) * p.t;
         const y = a.y + (b.y - a.y) * p.t;
         if (y >= y0 && y <= y1) {
-          dot(x, y, 2.4, colors.lime, Math.sin(p.t * Math.PI) * 0.9);
+          dot(x, y, 2.4, colors.lime, Math.sin(p.t * Math.PI) * 0.9 * DOT);
         }
         p.t += p.speed;
         if (p.t >= 1) {

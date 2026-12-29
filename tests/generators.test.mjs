@@ -192,6 +192,11 @@ test('resume.json never puts a non-URL in a certificate url field', () => {
     if (!('url' in c)) continue;
     assert.match(c.url, /^https?:\/\//, `${c.name} has a non-URL url: ${c.url}`);
   }
+  // Where a page confirms a certificate, whoever reads the API or the llms file can open it too.
+  const confirmed = db.credentials.filter((c) => c.kind === 'certification' && c.url);
+  assert.deepEqual(r.certificates.filter((c) => c.url).map((c) => c.url), confirmed.map((c) => c.url));
+  const full = buildLlmsFullTxt(db);
+  for (const c of confirmed) assert.ok(full.includes(` · ID ${c.credentialId}, ${c.url}\n`), c.id);
 });
 
 test('the public api never leaks an unresolved link', () => {

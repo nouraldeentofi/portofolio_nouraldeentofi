@@ -46,18 +46,20 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
 <link rel="icon" type="image/png" sizes="180x180" href="/assets/img/icon-180.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/icon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/icon-180.png">
+<link rel="preload" href="/assets/fonts/ibm-plex-sans-arabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/ibm-plex-sans-arabic-700-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/fonts.css?v=ad8a5f4c">
-<link rel="stylesheet" href="/assets/css/tokens.css?v=918b7916">
+<link rel="stylesheet" href="/assets/css/tokens.css?v=82fc5320">
 <link rel="stylesheet" href="/assets/css/base.css?v=4eff423b">
-<link rel="stylesheet" href="/assets/css/layout.css?v=afc2f0a3">
-<link rel="stylesheet" href="/assets/css/components.css?v=b58dcfd5">
+<link rel="stylesheet" href="/assets/css/layout.css?v=d325bf4f">
+<link rel="stylesheet" href="/assets/css/components.css?v=807aa0b5">
 <link rel="stylesheet" href="/assets/css/logos.css?v=5a9f9976">
 <link rel="stylesheet" href="/assets/css/motion.css?v=3756081a">
-<link rel="stylesheet" href="/assets/css/gallery.css?v=6b7949dc">
+<link rel="stylesheet" href="/assets/css/gallery.css?v=2c861bb7">
 <link rel="stylesheet" href="/assets/css/detail.css?v=42f6e94d">
-<link rel="stylesheet" href="/assets/css/responsive.css?v=17f43e06">
-<link rel="stylesheet" href="/assets/css/rtl.css?v=1ca75958">
-<link rel="stylesheet" href="/assets/css/phone.css?v=b80e06be" media="screen and (max-width: 767px)">
+<link rel="stylesheet" href="/assets/css/responsive.css?v=6c0a6f43">
+<link rel="stylesheet" href="/assets/css/rtl.css?v=1071a8f8">
+<link rel="stylesheet" href="/assets/css/phone.css?v=64fdeffd" media="screen and (max-width: 767px)">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -207,6 +209,14 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
         },
         {
           "@type": "Question",
+          "name": "كم يستغرق تنفيذ الموقع؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "تعتمد المدة على حجم الموقع وعلى جاهزية معلوماتك، ونتّفق عليها قبل أن أبدأ."
+          }
+        },
+        {
+          "@type": "Question",
           "name": "لمن يكون الدومين والاستضافة؟",
           "acceptedAnswer": {
             "@type": "Answer",
@@ -279,10 +289,10 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
       <h1>موقع لمطعمك أو محلك مع الطلب عبر واتساب في الخبر بالسعودية</h1>
       <p class="hero__headline hero__headline--lead">تصميم مواقع للمطاعم والمحلات في الخبر والدمام: موقع يُبنى من ملف نشاطك على خرائط غوغل، ويصل منه الطلب أو الحجز على واتساب. يفتح على الجوال كتطبيق، وتراه يعمل قبل أن توافق على أي شيء.</p>
       <div class="hero__actions">
-        <a class="btn" href="https://wa.me/966547972944?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%86%D9%88%D8%B1%D8%8C%20%D8%A3%D9%83%D8%AA%D8%A8%20%D9%84%D9%83%20%D9%85%D9%86%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D9%85%D9%88%D9%82%D8%B9%20%D9%84%D9%85%D8%B7%D8%B9%D9%85%D9%8A%20%D8%A3%D9%88%20%D9%85%D8%AD%D9%84%D9%8A.%20%D8%B1%D8%A7%D8%A8%D8%B7%D9%86%D8%A7%20%D8%B9%D9%84%D9%89%20%D8%AE%D8%B1%D8%A7%D8%A6%D8%B7%20%D8%BA%D9%88%D8%BA%D9%84%3A%20" target="_blank" rel="noopener noreferrer">راسلني على واتساب<span class="visually-hidden"> (يفتح في تبويب جديد)</span></a>
+        <a class="btn" href="https://wa.me/966547972944?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%86%D9%88%D8%B1%D8%8C%20%D8%A3%D9%83%D8%AA%D8%A8%20%D9%84%D9%83%20%D9%85%D9%86%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D9%85%D9%88%D9%82%D8%B9%20%D9%84%D9%86%D8%B4%D8%A7%D8%B7%D9%8A.%20%D8%B1%D8%A7%D8%A8%D8%B7%D9%86%D8%A7%20%D8%B9%D9%84%D9%89%20%D8%AE%D8%B1%D8%A7%D8%A6%D8%B7%20%D8%BA%D9%88%D8%BA%D9%84%3A%20" target="_blank" rel="noopener noreferrer">راسلني على واتساب<span class="visually-hidden"> (يفتح في تبويب جديد)</span></a>
         <a class="btn btn--ghost" href="/contact">تواصل معي</a>
       </div>
-      <p class="hero__note hero__note--after">مثال يعمل الآن: <a href="https://nouraldeentofi.com/sites/alreem-mashwi/" target="_blank" rel="noopener noreferrer">الريم الخروف المشوي<span class="visually-hidden"> (يفتح في تبويب جديد)</span></a></p>
+      <p class="hero__note hero__note--after">مثال يعمل الآن: <a href="https://nouraldeentofi.com/sites/alreem-mashwi/" target="_blank" rel="noopener noreferrer"><img class="only-phone" src="/assets/img/showcase/alreem-mashwi-phone.webp" alt="لقطة شاشة من موقع الريم الخروف المشوي، خروف مشوي على الفحم، الخبر، نسخة الجوال" aria-hidden="true" width="390" height="844" loading="lazy" decoding="async">الريم الخروف المشوي<span class="visually-hidden"> (يفتح في تبويب جديد)</span></a></p>
     </div>
   </section>
 
@@ -343,12 +353,14 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
       </div>
       <div class="grid grid--3">
 <article data-reveal class="card">
+  <img class="only-phone" src="/assets/img/showcase/alreem-mashwi-phone.webp" alt="لقطة شاشة من موقع الريم الخروف المشوي، خروف مشوي على الفحم، الخبر، نسخة الجوال" width="390" height="844" loading="lazy" decoding="async">
   <p class="card__meta"><span>محلات</span><span>2026</span></p>
   <h3 class="card__title"><a href="/showcase/alreem-mashwi">الريم الخروف المشوي</a></h3>
   <p class="card__body">خروف مشوي على الفحم، الخبر</p>
   <div class="card__foot"><a class="btn btn--ghost" href="https://nouraldeentofi.com/sites/alreem-mashwi/" target="_blank" rel="noopener noreferrer">زيارة الموقع<span class="visually-hidden">: الريم الخروف المشوي</span><span class="visually-hidden"> (يفتح في تبويب جديد)</span></a></div>
 </article>
 <article data-reveal class="card">
+  <img class="only-phone" src="/assets/img/showcase/prestige-vip-tailor-phone.webp" alt="لقطة شاشة من موقع خياط برستيج VIP، خياط ثياب رجالية، الخبر، نسخة الجوال" width="390" height="844" loading="lazy" decoding="async">
   <p class="card__meta"><span>محلات</span><span>2026</span></p>
   <h3 class="card__title"><a href="/showcase/prestige-vip-tailor">خياط برستيج VIP</a></h3>
   <p class="card__body">خياط ثياب رجالية، الخبر</p>
@@ -372,7 +384,7 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
 <details data-reveal class="card card--faq">
   <summary><strong>كم تكلفة موقع المطعم أو المحل؟</strong></summary>
   <p class="card__body">الخياران معروضان في أسفل هذه الصفحة، كلٌّ بسعره وما يشمله.</p>
-  <p class="card__go"><a href="#pricing">كيف يُحدَّد السعر</a></p>
+  <p class="card__go"><a href="#pricing">الأسعار وما تشمله</a></p>
 </details>
 <details data-reveal class="card card--faq">
   <summary><strong>ماذا أرسل لك؟</strong></summary>
@@ -385,6 +397,10 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
 <details data-reveal class="card card--faq">
   <summary><strong>هل أرى الموقع قبل أن أوافق؟</strong></summary>
   <p class="card__body">نعم. تراه يعمل أولاً، ثم تقرّر.</p>
+</details>
+<details data-reveal class="card card--faq">
+  <summary><strong>كم يستغرق تنفيذ الموقع؟</strong></summary>
+  <p class="card__body">تعتمد المدة على حجم الموقع وعلى جاهزية معلوماتك، ونتّفق عليها قبل أن أبدأ.</p>
 </details>
 <details data-reveal class="card card--faq">
   <summary><strong>لمن يكون الدومين والاستضافة؟</strong></summary>
@@ -403,7 +419,7 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
       <div class="section__head" data-reveal>
         
         <div class="section__titlebar">
-          <h2>كيف يُحدَّد السعر</h2>
+          <h2>الأسعار وما تشمله</h2>
           
         </div>
         
@@ -430,7 +446,7 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
         <h2>تريد أن يصلك الطلب من موقع باسم محلك؟</h2>
         <p>أرسل لي رابط مطعمك أو محلك على خرائط غوغل. أبني الموقع منه، وتراه يعمل قبل أن تقرّر.</p>
         <div class="cta__actions">
-        <a class="btn" href="https://wa.me/966547972944?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%86%D9%88%D8%B1%D8%8C%20%D8%A3%D9%83%D8%AA%D8%A8%20%D9%84%D9%83%20%D9%85%D9%86%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D9%85%D9%88%D9%82%D8%B9%20%D9%84%D9%85%D8%B7%D8%B9%D9%85%D9%8A%20%D8%A3%D9%88%20%D9%85%D8%AD%D9%84%D9%8A.%20%D8%B1%D8%A7%D8%A8%D8%B7%D9%86%D8%A7%20%D8%B9%D9%84%D9%89%20%D8%AE%D8%B1%D8%A7%D8%A6%D8%B7%20%D8%BA%D9%88%D8%BA%D9%84%3A%20" target="_blank" rel="noopener noreferrer">راسلني على واتساب<span class="visually-hidden"> (يفتح في تبويب جديد)</span></a>
+        <a class="btn" href="https://wa.me/966547972944?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%86%D9%88%D8%B1%D8%8C%20%D8%A3%D9%83%D8%AA%D8%A8%20%D9%84%D9%83%20%D9%85%D9%86%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D9%85%D9%88%D9%82%D8%B9%20%D9%84%D9%86%D8%B4%D8%A7%D8%B7%D9%8A.%20%D8%B1%D8%A7%D8%A8%D8%B7%D9%86%D8%A7%20%D8%B9%D9%84%D9%89%20%D8%AE%D8%B1%D8%A7%D8%A6%D8%B7%20%D8%BA%D9%88%D8%BA%D9%84%3A%20" target="_blank" rel="noopener noreferrer">راسلني على واتساب<span class="visually-hidden"> (يفتح في تبويب جديد)</span></a>
         <a class="btn btn--ghost" href="/contact">تواصل معي</a>
         </div>
       </div>
@@ -482,8 +498,8 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
 </div>
     <div class="container site-footer__inner">
       <div>
-        <p>بُني موقعاً ثابتاً بلا أي إطار عمل، حتى تكون كل كلمة فيه مقروءة للبشر والآلات على حدّ سواء.</p>
-        <p>© 2026 نور الدين طفي · <span lang="en" dir="ltr">Nour Aldeen Tofi</span> · ‏HTML وCSS ووحدات ES مكتوبة يدوياً</p>
+        <p class="footer__built">بُني موقعاً ثابتاً بلا أي إطار عمل، حتى تكون كل كلمة فيه مقروءة للبشر والآلات على حدّ سواء.</p>
+        <p>© 2026 نور الدين طفي · <span lang="en" dir="ltr">Nour Aldeen Tofi</span><span class="footer__built"> · ‏HTML وCSS ووحدات ES مكتوبة يدوياً</span></p>
       </div>
       <ul class="footer__links">
         <li><a href="/llms.txt" target="_blank" rel="noopener">llms.txt<span class="visually-hidden"> (يفتح في تبويب جديد)</span></a></li>
@@ -502,7 +518,7 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
     <button class="tab" type="button" popovertarget="all-pages"><svg class="icon icon--more" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12h.01M12 12h.01M18.5 12h.01"/></svg><span>المزيد</span></button>
     <div class="sheet" id="all-pages" popover>
       <div class="sheet__head">
-        <p class="sheet__title" id="all-pages-title">كل الصفحات</p>
+        <p class="sheet__title" id="all-pages-title">الصفحات الرئيسية</p>
         <button class="sheet__close" type="button" popovertarget="all-pages" popovertargetaction="hide" aria-label="إغلاق القائمة"><svg class="icon icon--close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
       </div>
       <ul class="sheet__pages" aria-labelledby="all-pages-title">
@@ -521,6 +537,7 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
         <li><a href="tel:+966547972944"><svg class="icon icon--phone" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.5h2.8l1.4 3.6-1.9 1.3a11 11 0 0 0 5.3 5.3l1.3-1.9 3.6 1.4V17a1.9 1.9 0 0 1-2 1.9A14.6 14.6 0 0 1 4.6 6.5a1.9 1.9 0 0 1 1.9-2z"/></svg><span>الهاتف</span></a></li>
       </ul>
       <div class="sheet__rows">
+        <a class="sheet__row" href="/assets/cv/Nour_Aldeen_Tofi.pdf?v=263630d6" download><svg class="icon icon--cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.4 3.5H7.2a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h9.6a2 2 0 0 0 2-2V8.9z"/><path d="M13.4 3.5v5.4h5.4M12 11.6v5M9.7 14.4l2.3 2.3 2.3-2.3"/></svg><span>حمّل السيرة الذاتية</span></a>
         <a class="sheet__row lang-switch" href="/en/services/restaurant-website" lang="en" hreflang="en"><svg class="icon icon--language" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.3 2.4 3.5 5.3 3.5 8.5s-1.2 6.1-3.5 8.5c-2.3-2.4-3.5-5.3-3.5-8.5s1.2-6.1 3.5-8.5z"/></svg><span>English</span></a>
         <button class="sheet__row theme-toggle" type="button" role="switch" aria-checked="false" hidden><svg class="icon icon--dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.3A8.2 8.2 0 0 1 9.7 4 8.3 8.3 0 1 0 20 14.3z"/></svg><span>الوضع الليلي</span><i class="switch" aria-hidden="true"></i></button>
       </div>
@@ -532,6 +549,6 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
     </form>
     <img src="/assets/img/nour.jpg" alt="نور الدين طفي" width="720" height="720" loading="lazy" decoding="async">
   </dialog>
-<script src="/assets/js/main.js?v=f78df932" type="module" onerror="document.documentElement.classList.remove('js')"></script>
+<script src="/assets/js/main.js?v=d870a4f1" type="module" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>

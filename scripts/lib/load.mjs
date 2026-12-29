@@ -128,6 +128,13 @@ export const RESERVED_IDS = ['index', '404'];
  */
 export const STATUSES = ['client', 'live', 'beta', 'built'];
 
+/**
+ * What the `status` of a project may claim. One with an engine stands where
+ * the engine stands and says nothing itself; the others may also be a proof
+ * of concept, which no system on the automation page is.
+ */
+export const PROJECT_STATUSES = [...STATUSES, 'concept'];
+
 /* A sentence of copy: a string with something in it. */
 const sentence = (x) => typeof x === 'string' && x.trim().length > 0;
 /* A list of copy: sentences, at least one. */
@@ -342,6 +349,13 @@ export function loadDb(dir = 'data') {
     engines.set(p.workflow, p.id);
   }
 
+  // Where a project stands: said by its engine, or by its own entry.
+  for (const p of projects) {
+    if (p.status === undefined) continue;
+    if (!PROJECT_STATUSES.includes(p.status)) throw new Error(`projects.json (${p.id}): unknown status "${p.status}"`);
+    if (p.workflow) throw new Error(`projects.json (${p.id}): its status is the one of its workflow "${p.workflow}", so it carries none`);
+  }
+
   // A status is a claim about a real system. Only the ones the page can
   // explain are allowed, and a flow, when present, must be drawable.
   for (const w of workflows) {
@@ -479,8 +493,8 @@ export function loadDb(dir = 'data') {
   // languages, and a label for a status the data cannot carry is a leftover.
   for (const lang of ['en', 'ar']) {
     const labels = Object.keys(copy[lang].ui?.status ?? {});
-    if (labels.join() !== STATUSES.join()) {
-      throw new Error(`copy/${lang}.json: ui.status must label ${STATUSES.join(', ')} in that order, not ${labels.join(', ')}`);
+    if (labels.join() !== PROJECT_STATUSES.join()) {
+      throw new Error(`copy/${lang}.json: ui.status must label ${PROJECT_STATUSES.join(', ')} in that order, not ${labels.join(', ')}`);
     }
   }
 

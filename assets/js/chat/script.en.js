@@ -6,14 +6,14 @@
  */
 
 export const MENU = [
-  ['🤖 What do you actually build?', 'automation'],
-  ['🧾 Tell me about Smart Scanner', 'smartscanner'],
+  ['🤖 What do you build?', 'automation'],
+  ['🤝 What can I hire you for?', 'hire'],
+  ['🧾 What is Smart Scanner?', 'smartscanner'],
   ['👤 Who are you?', 'who'],
   ['📜 Work history', 'history'],
   ['🛠 Stack & certifications', 'skills'],
-  ['🤝 What can I hire you for?', 'hire'],
-  ['♞ Chess me', 'chess'],
   ['📬 Let us talk', 'contact'],
+  ['♞ Chess me', 'chess'],
 ];
 
 export const SCRIPT = {
@@ -139,7 +139,10 @@ export const SCRIPT = {
   },
 
   hire: {
-    msgs: ['Here is what I can do for you 👇'],
+    msgs: [
+      'Open to a full-time role as a frontend and AI engineer, in Saudi Arabia or remote. <a href="/assets/cv/Nour_Aldeen_Tofi.pdf" download>Download my CV</a>, or see <a href="/en/work">my experience</a>.',
+      'And for a project, here is what I can do for you 👇',
+    ],
     card: `<div class="chat__card-head">🤝 What I offer</div>
 <div class="chat__card-body">
   <b><a href="/en/showcase">Websites</a></b>: for professionals, companies, shops and restaurants, in Arabic and English, with orders and bookings on WhatsApp<br>
@@ -189,8 +192,9 @@ export const SCRIPT = {
     msgs: ['Best move of the game 🤝'],
     card: `<div class="chat__card-head">📬 Reach Nour</div>
 <div class="chat__card-body">
-  Write by <b>email</b> or on <b>WhatsApp</b>, both on the <a href="/en/contact">contact page</a>. Formal: <b>LinkedIn</b>. For an AI assistant: this site ships an
-  <b>MCP server</b> and a machine-readable profile, so it can just look me up.
+  <b><a href="mailto:nouraldeentofi@gmail.com">Email</a></b> · <b><a href="https://wa.me/966547972944?text=Hello%20Nour%2C%20I%20am%20writing%20from%20your%20website%20about%20" target="_blank" rel="noopener noreferrer">WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a></b> · <b><a href="https://www.linkedin.com/in/nouraldeentofi/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a></b><br>
+  The phone number and everything else are on the <a href="/en/contact">contact page</a>.<br>
+  For an AI assistant: this site ships an <b>MCP server</b> and a machine-readable profile, so it can just look me up.
 </div>`,
     msgs2: ['Based in Al Khobar 🇸🇦 · write in Arabic or English · bonus points if you mention anime.'],
     opts: [

@@ -7,6 +7,7 @@ import { buildTranscript, textOf } from '../scripts/lib/transcript.mjs';
 import { loadDb } from '../scripts/lib/load.mjs';
 import { PAGES, pagePath } from '../scripts/lib/sitemap.mjs';
 import { detailPages, servicePages } from '../scripts/lib/details.mjs';
+import { whatsappUrl } from '../scripts/lib/contact.mjs';
 
 for (const [name, SCRIPT] of [['en', EN], ['ar', AR]]) {
   test(`[${name}] every option points at a node that exists`, () => {
@@ -98,9 +99,9 @@ test('the chat offers what the site sells, leads to it, and promises no reply ti
     assert.ok(offer[0].includes(`<b><a href="${pagePath('showcase', lang)}">`), `${lang}: websites`);
     assert.ok(offer[1].includes(`<b><a href="${pagePath('services/whatsapp-ai-assistant', lang)}">`), `${lang}: the WhatsApp assistant`);
     assert.ok(SCRIPT.contact.card.includes(`<a href="${pagePath('contact', lang)}">`), `${lang}: the contact page is named and not linked`);
-    // Every address in the chat is a page of this site, in the language of the chat.
+    // Every address in the chat is a page of this site, in the language of the chat, or one of his own in the data.
     const pages = new Set([...PAGES, ...servicePages(db).map((d) => d.page), ...detailPages(db).map((d) => d.page)].map((p) => pagePath(p, lang)));
-    for (const [, to] of JSON.stringify(SCRIPT).matchAll(/<a href=\\"([^"\\]*)\\"/g)) assert.ok(pages.has(to), `${lang}: ${to}`);
+    for (const [, to] of JSON.stringify(SCRIPT).matchAll(/<a href=\\"([^"\\]*)\\"/g)) assert.ok(pages.has(to) || his(db, lang).includes(to), `${lang}: ${to}`);
 
     assert.ok(!/repl(?:y|ies) fast|faster if|see you in the inbox|أردّ بسرعة|وأسرع/i.test(JSON.stringify(SCRIPT)), `${lang}: a reply time`);
     // The certificates: no count to fall behind, and the newest one is on the card, first.
@@ -108,6 +109,30 @@ test('the chat offers what the site sells, leads to it, and promises no reply ti
     const newest = db.credentials.filter((c) => c.kind === 'certification').sort((a, b) => b.issued.localeCompare(a.issued))[0];
     assert.ok(SCRIPT.skills.card.split('<br>')[0].includes(newest.name[lang]), `${lang}: "${newest.name[lang]}" is not first`);
     assert.ok(db.credentials.filter((c) => c.kind === 'certification').every((c) => c.credentialId), 'a certificate with no ID, and the chat says every one has it');
+  }
+});
+
+/* The addresses of the chat are typed into a script, so the data holds them. */
+const his = (db, lang) => [
+  `mailto:${db.profile.email}`,
+  whatsappUrl(db.profile, db.copy[lang].contact.whatsappText),
+  db.profile.sameAs.find((s) => s.platform === 'LinkedIn').url,
+  `/${db.profile.cv[0].file}`,
+];
+
+/* "What can I hire you for?" answered an employer with websites for shops,
+   the chat never named the CV, and the ways to reach him were words to look
+   up on another page. */
+test('the chat tells an employer he is open to a role, and every way to reach him is a link', () => {
+  const db = loadDb('data');
+  for (const [lang, SCRIPT] of [['en', EN], ['ar', AR]]) {
+    const [first] = SCRIPT.hire.msgs;
+    // The sentence of the home page, while the data says it is true.
+    assert.equal(first.includes(db.copy[lang].home.availability), db.profile.availability.openToWork, `${lang}: "${first}"`);
+    const [mail, whatsapp, linkedin, cv] = his(db, lang);
+    for (const to of [cv, pagePath('work', lang)]) assert.ok(first.includes(`<a href="${to}"`), `${lang}: ${to}`);
+    for (const to of [mail, whatsapp, linkedin]) assert.ok(SCRIPT.contact.card.includes(`<a href="${to}"`), `${lang}: ${to}`);
+    assert.ok(SCRIPT.start.opts.slice(0, 3).some(([, to]) => to === 'hire'), `${lang}: he is not asked about it first`);
   }
 });
 
@@ -136,6 +161,8 @@ async function openChat(script, talk) {
     set innerHTML(html) { this.html = html; if (html === '') this.children = []; },
     appendChild(el) { el.parent = this; this.children.push(el); },
     addEventListener(name, fn) { this.listeners[name] = fn; },
+    contains(el) { return this.children.includes(el); },
+    focus() { globalThis.document.activeElement = this; },
     get height() { return this.className === 'chat__card' ? 500 : this.html?.startsWith('a long message') ? 400 : 60; },
     getBoundingClientRect() {
       const above = this.parent.children.slice(0, this.parent.children.indexOf(this)).reduce((sum, el) => sum + el.height, 0);
@@ -156,7 +183,7 @@ async function openChat(script, talk) {
       replies.children.find((b) => b.html === label).listeners.click();
       await new Promise((resolve) => setTimeout(resolve, 5));
     };
-    await talk({ thread, ask, end: () => thread.scrollHeight - thread.clientHeight });
+    await talk({ thread, replies, ask, end: () => thread.scrollHeight - thread.clientHeight });
   } finally {
     Object.assign(globalThis, saved);
   }
@@ -180,17 +207,54 @@ test('an answer taller than the box is shown from its question, a short one to i
   });
 });
 
-/* On a phone the chat opens in a low box, and his first long message lost its
-   opening lines above the edge: nobody has asked anything yet, so the thread
-   went to the very end. */
+/* On a phone the chat opens in a low box, and who he is had gone above the
+   edge by the time anyone looked: the thread followed the greeting down to
+   its last line, with nobody having asked anything yet. */
 test('the greeting is read from its first line, in a box lower than the greeting', async () => {
-  await openChat({ menu: { msgs: ['hello', 'a long message, who he is'], opts: [['More', 'menu']] } }, ({ thread }) => {
-    assert.equal(thread.children[1].getBoundingClientRect().top - 200, 12, 'the last message is cut at its top');
+  const script = { menu: { msgs: ['hello', 'a long message, who he is', 'and a short one'], opts: [['More', 'more']] }, more: { msgs: ['yes'], opts: [['More', 'more']] } };
+  await openChat(script, async ({ thread, ask, end }) => {
+    assert.equal(thread.scrollTop, 0, 'the greeting is no longer at its first line');
+    await ask('More');
+    assert.equal(thread.scrollTop, end(), 'the thread does not follow a question');
   });
-  // One that fits is shown to its end, with what was said before it.
-  await openChat({ menu: { msgs: ['hello', 'a long message', 'and a short one'], opts: [['More', 'menu']] } }, ({ thread, end }) => {
-    assert.equal(thread.scrollTop, end(), 'the questions to tap came up over the end of what he said');
+});
+
+/* The question that was chosen is taken off the page, and the focus went with
+   it: the next Tab began again at the head of the chat, before everything
+   that had been said. */
+test('whoever asks with the keyboard stays in the conversation', async () => {
+  const script = { menu: { msgs: ['hello'], opts: [['More', 'more']] }, more: { msgs: ['yes'], opts: [['Menu', 'menu']] } };
+  await openChat(script, async ({ thread, replies, ask }) => {
+    const elsewhere = {};
+    globalThis.document.activeElement = elsewhere;
+    await ask('More');
+    assert.equal(globalThis.document.activeElement, elsewhere, 'a tap with a finger moves no focus');
+    replies.children[0].focus();
+    await ask('Menu');
+    assert.equal(globalThis.document.activeElement, thread);
   });
+  // It can hold the focus, and says what it is.
+  for (const lang of ['ar', 'en']) {
+    const box = readFileSync(lang === 'ar' ? 'chat.html' : 'en/chat.html', 'utf8').match(/<div class="chat__thread"[^>]*>/)[0];
+    assert.match(box, / tabindex="0"/);
+    assert.ok(box.includes(` aria-label="${loadDb('data').copy[lang].nav.chat}"`), box);
+  }
+});
+
+/* A sign before a question is decoration: it was read out as "robot face",
+   and on a phone eight of them cost a row. */
+test('the sign before a question is hidden from a screen reader, and on a phone from everyone', async () => {
+  const sign = (s) => `<span class="chat__sign" aria-hidden="true">${s} </span>`;
+  await openChat({ menu: { msgs: ['hello'], opts: [['🤖 Work', 'menu'], ['🛠 Tools', 'menu'], ['⌂ Menu', 'menu'], ['♞ Chess', 'menu'], ['1… d5', 'menu'], ['Run', 'menu']] } }, async ({ thread, replies, ask }) => {
+    assert.deepEqual(replies.children.map((b) => b.html), [`${sign('🤖')}Work`, `${sign('🛠')}Tools`, `${sign('⌂')}Menu`, `${sign('♞')}Chess`, '1… d5', 'Run']);
+    await ask(`${sign('🤖')}Work`);
+    assert.ok(thread.children[1].html.startsWith(`${sign('🤖')}Work`), 'the question as it was asked');
+  });
+  for (const [name, SCRIPT] of [['en', EN], ['ar', AR]]) for (const [label] of SCRIPT.start.opts) assert.match(label, /^\P{L}+ \p{L}/u, `${name}: "${label}"`);
+  assert.match(readFileSync('assets/css/phone.css', 'utf8').replace(/\r\n/g, '\n'), /\n\.chat__sign \{ display: none; \}/);
+  // Unicode has moved the chess pieces in and out of the pictographs: Node
+  // counts the knight and Chrome does not, so the engine names it.
+  assert.ok(readFileSync('assets/js/chat/engine.js', 'utf8').includes('[⌂♞]'));
 });
 
 /* The questions to tap came up only when his whole greeting had been typed:
@@ -201,7 +265,7 @@ test('the questions of the greeting can be tapped while it is still being typed'
   const said = (thread) => thread.children.map((el) => el.html.split('<span')[0]);
   const node = () => {
     const el = { children: [], listeners: {}, style: {}, classList: { on: false, add() { this.on = true; }, remove() { this.on = false; } }, scrollTop: 0, scrollHeight: 0, clientHeight: 0,
-      set innerHTML(html) { this.html = html; if (html === '') this.children = []; }, appendChild(child) { this.children.push(child); }, addEventListener(name, fn) { this.listeners[name] = fn; }, getBoundingClientRect: () => ({ top: 0 }) };
+      set innerHTML(html) { this.html = html; if (html === '') this.children = []; }, appendChild(child) { this.children.push(child); }, addEventListener(name, fn) { this.listeners[name] = fn; }, contains(child) { return this.children.includes(child); }, getBoundingClientRect: () => ({ top: 0 }) };
     return el;
   };
   const saved = { window: globalThis.window, document: globalThis.document };
@@ -246,6 +310,11 @@ test('on a phone the conversation takes the screen once it has begun', () => {
   const rule = css.match(/\n\.chat:has\(\.chat__msg--user\) \{ block-size: ([^;]+); \}/)?.[1] ?? '';
   for (const part of ['100svh', 'var(--filter)', 'var(--tabs)', 'env(safe-area-inset-bottom, 0px)', 'var(--consent-space, 0px)']) assert.ok(rule.includes(part), `${part} is not counted: "${rule}"`);
   for (const lang of ['ar', 'en']) assert.match(readFileSync(`assets/js/chat/boot.${lang}.js`, 'utf8'), /box: document\.querySelector\('\.chat'\)/, lang);
+  // The first questions stand there whole, with no scroll of their own, and the next ones take one row.
+  assert.match(css, /\n\.chat__replies \{[^}]*max-block-size: none;[^}]*\}/);
+  assert.match(css, /\n\.chat:has\(\.chat__msg--user\) \.chat__replies \{[^}]*flex-wrap: nowrap;[^}]*overflow-x: auto;[^}]*\}/);
+  // On a small phone the answer had a window three lines high between who he is and what to ask next.
+  assert.match(css, /\n\.chat:has\(\.chat__msg--user\) \.chat__head \{ display: none; \}/);
 });
 
 test('the time beside a message can be read', () => {
@@ -330,8 +399,9 @@ test('transcript rows carry a readable topic taken from the chat buttons', () =>
   assert.match(t, /<button type="button" class="transcript__toggle" aria-controls="answer-start">Opening<\/button>/);
   assert.ok(!t.includes('aria-expanded'), 'the HTML says a row is collapsed while it is shown whole');
   assert.match(readFileSync('assets/js/motion.js', 'utf8'), /querySelectorAll\('\.transcript__toggle'\)\.forEach\(\(toggle\) => toggle\.setAttribute\('aria-expanded', 'false'\)\)/);
-  // a node reached by a button borrows that button's wording
+  // a node reached by a button borrows that button's wording, without the sign before it
   assert.match(t, /class="transcript__toggle"[^>]*>[^<]*Smart Scanner[^<]*<\/button>/);
+  for (const lang of ['en', 'ar']) for (const [, topic] of buildTranscript(lang).matchAll(/class="transcript__toggle"[^>]*>([^<]*)<\/button>/g)) assert.ok(!/\p{Extended_Pictographic}|⌂/u.test(topic), `${lang}: "${topic}"`);
 });
 
 test('every transcript toggle controls a real answer cell', () => {
@@ -353,12 +423,19 @@ test('transcript rejects an unknown language', () => {
   assert.throws(() => buildTranscript('fr'), /unknown language/);
 });
 
-test('a chat link that opens a new tab carries noopener', () => {
+test('a chat link that leaves the site opens a new tab, carries noopener and says so', () => {
+  const db = loadDb('data');
   for (const [name, SCRIPT] of [['en', EN], ['ar', AR]]) {
-    const blob = JSON.stringify(SCRIPT);
-    for (const a of blob.match(/<a [^>]*>/g) ?? []) {
-      if (/target=\\"_blank\\"/.test(a)) assert.match(a, /rel=\\"noopener noreferrer\\"/, `${name}: ${a}`);
+    const links = [...JSON.stringify(SCRIPT).replaceAll('\\"', '"').matchAll(/<a ([^>]*)>([\s\S]*?)<\/a>/g)];
+    const away = links.filter(([, attrs]) => attrs.includes('href="http'));
+    assert.ok(away.length >= 2, `${name}: no link leaves the site, so this proves nothing`);
+    for (const [link, attrs, words] of links) {
+      const out = away.some((a) => a[0] === link);
+      assert.equal(attrs.includes('target="_blank" rel="noopener noreferrer"'), out, `${name}: ${link}`);
+      assert.equal(words.includes(`<span class="visually-hidden"> (${db.copy[name].ui.opensInNewTab})</span>`), out, `${name}: ${link}`);
     }
+    // The hint belongs to the link, and the transcript has none.
+    assert.ok(!buildTranscript(name).includes(db.copy[name].ui.opensInNewTab), name);
   }
 });
 

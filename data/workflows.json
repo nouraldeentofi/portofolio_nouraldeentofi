@@ -47,7 +47,7 @@
     },
     "outcome": {
       "en": "Collecting a website into Excel stops being copy-and-paste or a new script per site.",
-      "ar": "لم يعد جمع موقع في ملف Excel نسخاً ولصقاً ولا أداة جديدة لكل موقع."
+      "ar": "تصل بيانات الموقع كله إلى ملف Excel دون نسخ ولصق، ودون أداة جديدة لكل موقع."
     },
     "workflowCount": 7,
     "nodeCount": 136,
@@ -233,7 +233,7 @@
     },
     "outcome": {
       "en": "Hundreds of CVs become a ranked, explainable pool that a recruiter can defend.",
-      "ar": "تتحوّل مئات السير الذاتية إلى مجموعة مرتّبة وقابلة للتفسير يستطيع المسؤول عن التوظيف الدفاع عنها."
+      "ar": "مئات السير الذاتية تصبح قائمة مرتّبة، وسبب كل ترتيب مكتوب."
     },
     "workflowCount": 4,
     "nodeCount": 38,
@@ -407,7 +407,7 @@
     },
     "outcome": {
       "en": "A tutor runs an entire practice from a chat window, with no app to learn and no spreadsheet to maintain.",
-      "ar": "يدير المدرّس عمله كاملاً من نافذة محادثة، دون تطبيق يتعلّمه ولا جدول بيانات يصونه."
+      "ar": "يدير المدرّس عمله كاملاً من نافذة محادثة، دون تطبيق يتعلّمه ولا جدول بيانات يحدّثه."
     },
     "workflowCount": 5,
     "nodeCount": 74,
@@ -775,7 +775,7 @@
     },
     "outcome": {
       "en": "A content calendar that lives in a chat, with a human approving every post.",
-      "ar": "تقويم محتوى يعيش في محادثة، وإنسان يعتمد كل منشور."
+      "ar": "تدير منشوراتك من محادثة، ولا يُنشر شيء قبل موافقتك."
     },
     "workflowCount": 4,
     "nodeCount": 75,

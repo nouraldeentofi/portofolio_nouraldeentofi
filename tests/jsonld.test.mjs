@@ -155,6 +155,8 @@ test('certifications become credentials with their identifier', () => {
   assert.equal(advancedReact['@type'], 'EducationalOccupationalCredential');
   assert.equal(advancedReact.recognizedBy.name, 'Meta');
   assert.equal(advancedReact.identifier, '1OMX1QZY5G5Q');
+  // The page that confirms it, where there is one: the row of the experience page links to it.
+  assert.deepEqual(creds.map((c) => c.url ?? null), db.credentials.filter((c) => c.kind === 'certification').map((c) => c.url));
 });
 
 /* Google reported every one as an invalid review: a person cannot be the

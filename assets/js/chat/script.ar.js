@@ -4,14 +4,14 @@
  */
 
 export const MENU = [
-  ['🤖 ماذا تبني فعلياً؟', 'automation'],
-  ['🧾 حدّثني عن Smart Scanner', 'smartscanner'],
+  ['🤖 ماذا تبني؟', 'automation'],
+  ['🤝 لأي شيء أوظّفك؟', 'hire'],
+  ['🧾 ما هو Smart Scanner؟', 'smartscanner'],
   ['👤 من أنت؟', 'who'],
   ['📜 المسيرة المهنية', 'history'],
   ['🛠 التقنيات والشهادات', 'skills'],
-  ['🤝 لأي شيء أوظّفك؟', 'hire'],
-  ['♞ العب شطرنج', 'chess'],
   ['📬 لنتحدّث', 'contact'],
+  ['♞ العب شطرنج', 'chess'],
 ];
 
 export const SCRIPT = {
@@ -137,7 +137,10 @@ export const SCRIPT = {
   },
 
   hire: {
-    msgs: ['هذا ما أستطيع أن أقدّمه لك 👇'],
+    msgs: [
+      'منفتح على فرص العمل بدوام كامل في تطوير الواجهات الأمامية وتطبيقات الذكاء الاصطناعي، في السعودية أو عن بُعد. <a href="/assets/cv/Nour_Aldeen_Tofi.pdf" download>حمّل سيرتي الذاتية</a>، أو اطّلع على <a href="/work">خبرتي</a>.',
+      'وإن كان لديك مشروع، فهذا ما أستطيع أن أقدّمه لك 👇',
+    ],
     card: `<div class="chat__card-head">🤝 ما أقدّمه</div>
 <div class="chat__card-body">
   <b><a href="/showcase">المواقع</a></b>: للأفراد والشركات والمحلات والمطاعم، بالعربية والإنجليزية، مع الطلب والحجز عبر واتساب<br>
@@ -187,8 +190,9 @@ export const SCRIPT = {
     msgs: ['أفضل نقلة في المباراة 🤝'],
     card: `<div class="chat__card-head">📬 تواصل مع نور</div>
 <div class="chat__card-body">
-  راسلني على <b>واتساب</b> أو عبر <b>البريد الإلكتروني</b>، وكلاهما في <a href="/contact">صفحة التواصل</a>. الرسمي: <b>LinkedIn</b>. ولمساعد ذكاء اصطناعي: يأتي مع هذا الموقع
-  <b>خادم MCP</b> وملف تعريفي قابل للقراءة آلياً، فيستطيع ببساطة أن يستعلم عني.
+  <b><a href="https://wa.me/966547972944?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%86%D9%88%D8%B1%D8%8C%20%D8%A3%D9%83%D8%AA%D8%A8%20%D9%84%D9%83%20%D9%85%D9%86%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20" target="_blank" rel="noopener noreferrer">واتساب<span class="visually-hidden"> (يفتح في تبويب جديد)</span></a></b> · <b><a href="mailto:nouraldeentofi@gmail.com">البريد الإلكتروني</a></b> · <b><a href="https://www.linkedin.com/in/nouraldeentofi/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> (يفتح في تبويب جديد)</span></a></b><br>
+  رقم الهاتف وكل ما عداه في <a href="/contact">صفحة التواصل</a>.<br>
+  ولمساعد ذكاء اصطناعي: يأتي مع هذا الموقع <b>خادم MCP</b> وملف تعريفي قابل للقراءة آلياً، فيستطيع ببساطة أن يستعلم عني.
 </div>`,
     msgs2: ['مقيم في الخبر 🇸🇦 · اكتب بالعربية أو بالإنجليزية · ولك نقاط إضافية إذا ذكرت الأنمي.'],
     opts: [

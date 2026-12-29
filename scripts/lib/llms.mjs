@@ -459,7 +459,7 @@ export function buildLlmsFullTxt(db, lang = 'en') {
   L.push('## Certifications');
   L.push('');
   for (const cr of db.credentials.filter((x) => x.kind === 'certification')) {
-    L.push(`- **${cr.name[lang]}**, ${cr.issuer} (${cr.issued})${cr.credentialId ? ` · ID ${cr.credentialId}` : ''}`);
+    L.push(`- **${cr.name[lang]}**, ${cr.issuer} (${cr.issued})${cr.credentialId ? ` · ID ${cr.credentialId}${cr.url ? `, ${cr.url}` : ''}` : ''}`);
   }
   L.push('');
 

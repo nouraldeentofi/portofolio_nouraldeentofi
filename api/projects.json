@@ -61,7 +61,7 @@
         "Bing Webmaster Tools"
       ],
       "url": "https://www.movewithcircle.com/",
-      "status": null,
+      "status": "live",
       "page": {
         "en": "https://nouraldeentofi.com/en/projects/circle",
         "ar": "https://nouraldeentofi.com/projects/circle"
@@ -371,7 +371,7 @@
         "RTL"
       ],
       "url": "https://nouraldeentofi.com/motion-studio/",
-      "status": null,
+      "status": "live",
       "page": {
         "en": "https://nouraldeentofi.com/en/projects/motion-studio",
         "ar": "https://nouraldeentofi.com/projects/motion-studio"
@@ -445,7 +445,7 @@
         "RTL"
       ],
       "url": "https://braille.nouraldeentofi.com/",
-      "status": null,
+      "status": "live",
       "page": {
         "en": "https://nouraldeentofi.com/en/projects/braille-certificate",
         "ar": "https://nouraldeentofi.com/projects/braille-certificate"
@@ -577,7 +577,7 @@
         "GitHub Actions"
       ],
       "url": "https://khatm.nouraldeentofi.com/",
-      "status": null,
+      "status": "live",
       "page": {
         "en": "https://nouraldeentofi.com/en/projects/khatm",
         "ar": "https://nouraldeentofi.com/projects/khatm"
@@ -649,7 +649,7 @@
         "JSON-LD"
       ],
       "url": "https://nouraldeentofi.com/umrah-guide/",
-      "status": null,
+      "status": "live",
       "page": {
         "en": "https://nouraldeentofi.com/en/projects/umrah-guide",
         "ar": "https://nouraldeentofi.com/projects/umrah-guide"
@@ -760,7 +760,7 @@
         "vCard"
       ],
       "url": null,
-      "status": null,
+      "status": "concept",
       "page": {
         "en": "https://nouraldeentofi.com/en/projects/business-card-extractor",
         "ar": "https://nouraldeentofi.com/projects/business-card-extractor"
@@ -807,7 +807,7 @@
         "JSON Schema"
       ],
       "url": null,
-      "status": null,
+      "status": "built",
       "page": {
         "en": "https://nouraldeentofi.com/en/projects/mcp-search-server",
         "ar": "https://nouraldeentofi.com/projects/mcp-search-server"
@@ -858,7 +858,7 @@
       },
       "outcome": {
         "en": "Collecting a website into Excel stops being copy-and-paste or a new script per site.",
-        "ar": "لم يعد جمع موقع في ملف Excel نسخاً ولصقاً ولا أداة جديدة لكل موقع."
+        "ar": "تصل بيانات الموقع كله إلى ملف Excel دون نسخ ولصق، ودون أداة جديدة لكل موقع."
       },
       "status": "live",
       "workflowCount": 7,
@@ -1038,7 +1038,7 @@
       },
       "outcome": {
         "en": "Hundreds of CVs become a ranked, explainable pool that a recruiter can defend.",
-        "ar": "تتحوّل مئات السير الذاتية إلى مجموعة مرتّبة وقابلة للتفسير يستطيع المسؤول عن التوظيف الدفاع عنها."
+        "ar": "مئات السير الذاتية تصبح قائمة مرتّبة، وسبب كل ترتيب مكتوب."
       },
       "status": "live",
       "workflowCount": 4,
@@ -1201,7 +1201,7 @@
       },
       "outcome": {
         "en": "A tutor runs an entire practice from a chat window, with no app to learn and no spreadsheet to maintain.",
-        "ar": "يدير المدرّس عمله كاملاً من نافذة محادثة، دون تطبيق يتعلّمه ولا جدول بيانات يصونه."
+        "ar": "يدير المدرّس عمله كاملاً من نافذة محادثة، دون تطبيق يتعلّمه ولا جدول بيانات يحدّثه."
       },
       "status": "client",
       "workflowCount": 5,
@@ -1553,7 +1553,7 @@
       },
       "outcome": {
         "en": "A content calendar that lives in a chat, with a human approving every post.",
-        "ar": "تقويم محتوى يعيش في محادثة، وإنسان يعتمد كل منشور."
+        "ar": "تدير منشوراتك من محادثة، ولا يُنشر شيء قبل موافقتك."
       },
       "status": "built",
       "workflowCount": 4,
@@ -4086,7 +4086,7 @@
     "count": "120",
     "tagline": {
       "en": "Personas, scroll stories, interactive machines and whole worlds (a city builder, a solar system, a museum, a stock exchange), each one a single hand-crafted HTML file.",
-      "ar": "شخصيات، وقصص تمرير، وآلات تفاعلية، وعوالم كاملة (مدينة تُبنى، ومجموعة شمسية، ومتحف، وبورصة)، وكل واحد منها ملف HTML واحد مصنوع يدوياً."
+      "ar": "شخصيات، وقصص تتكشّف كلما مرّرت الصفحة، وآلات تفاعلية، وعوالم كاملة (مدينة تُبنى، ومجموعة شمسية، ومتحف، وبورصة)، وكل واحد منها ملف HTML واحد مصنوع يدوياً."
     },
     "url": "https://nouraldeentofi.com/gallery/"
   }

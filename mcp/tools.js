@@ -69,8 +69,8 @@ export function searchProjects(db, { query = '', tech = null, limit = db.project
       built: p.built[lang],
       role: p.role[lang],
       metrics: (p.metrics ?? []).map((m) => `${m.value} ${m.label[lang]}`),
-      // The status of the workflow that is its engine: a product in private beta says so.
-      status: db.workflows.find((w) => w.id === p.workflow)?.status ?? null,
+      // The status of the workflow that is its engine: a product in private beta says so. Without an engine, its own.
+      status: db.workflows.find((w) => w.id === p.workflow)?.status ?? p.status ?? null,
       stack: p.stack,
       url: p.url,
     }));
@@ -127,6 +127,7 @@ export function getCredentials(db, { kind = null, lang = 'en' } = {}) {
     issuer: c.issuer,
     issued: c.issued,
     credentialId: c.credentialId,
+    url: c.url,
   }));
 }
 
@@ -178,7 +179,7 @@ export const TOOLS = [
   {
     name: 'search_projects',
     description:
-      'Search his products and applications, such as Smart Scanner, CV Screener, the Universal Web Scraper, Khatm and the Umrah Guide. Returns the problem, what he built, his role, measured outcomes, stack and status. Use an empty query to list everything.',
+      'Search his products and applications, such as Smart Scanner, CV Screener, the Universal Web Scraper, Khatm and the Umrah Guide. Returns the problem, what he built, his role, measured outcomes, stack and status: "client" (running for a client), "live", "beta" (in private beta), "built" (built and tested), "concept" (a proof of concept) or none. Use an empty query to list everything.',
     inputSchema: {
       type: 'object',
       properties: {

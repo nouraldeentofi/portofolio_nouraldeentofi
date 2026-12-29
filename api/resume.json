@@ -100,8 +100,9 @@
       "startDate": "2026-11-01",
       "highlights": [
         "Built Gambit Tournaments, the tournament platform of a chess club in Dammam, in Next.js, React, Prisma and MySQL: upcoming tournaments with live seats, guest registration in Arabic, English and Urdu, an archive of past tournaments, and an admin dashboard for tournaments, gallery and registrations.",
-        "Built its payment check in n8n: a vision model reads each uploaded bank-transfer receipt and first says whether it is a transfer at all, so registrations are confirmed without anyone opening a receipt by hand. The secret, contract version and image size are checked before any model call, and successful runs are not stored, because receipts carry personal data.",
-        "Designed and built nineteen websites for professionals, companies and shops, Gambit Tournaments among them, most of them in Arabic and English, each from its own visual idea, with bookings, orders and quote requests on WhatsApp where a business needs them and structured data that search engines and AI assistants can read."
+        "Built its payment check in n8n: a vision model reads each uploaded bank-transfer receipt and first says whether it is a transfer at all, so registrations are confirmed without anyone opening a receipt by hand.",
+        "Designed and built nineteen websites for professionals, companies and shops, Gambit Tournaments among them, most of them in Arabic and English, each from its own visual idea, with bookings, orders and quote requests on WhatsApp where a business needs them and structured data that search engines and AI assistants can read.",
+        "In that payment check, the secret, the contract version and the image size are checked before any model call, and successful runs are not stored, because receipts carry personal data."
       ]
     },
     {
@@ -169,12 +170,14 @@
     {
       "name": "Building Apps and AI Agents with Claude Code",
       "issuer": "Coursera",
-      "date": "2026-10-01"
+      "date": "2026-10-01",
+      "url": "https://www.coursera.org/account/accomplishments/verify/NR6XYML8054R"
     },
     {
       "name": "How to use roadmaps in Jira",
       "issuer": "Coursera Project Network",
-      "date": "2025-05-01"
+      "date": "2025-05-01",
+      "url": "https://www.coursera.org/account/accomplishments/verify/LK38V6C4Z8JI"
     },
     {
       "name": "Create User Stories in Jira",
@@ -184,52 +187,62 @@
     {
       "name": "Get started with Jira",
       "issuer": "Coursera Project Network",
-      "date": "2025-05-01"
+      "date": "2025-05-01",
+      "url": "https://www.coursera.org/account/accomplishments/verify/UJB8ZR6XQQIQ"
     },
     {
       "name": "TypeScript in React: Get started",
       "issuer": "Coursera Project Network",
-      "date": "2025-05-01"
+      "date": "2025-05-01",
+      "url": "https://www.coursera.org/account/accomplishments/verify/O5Q2441FNT75"
     },
     {
       "name": "Learn Markdown",
       "issuer": "Scrimba",
-      "date": "2025-04-01"
+      "date": "2025-04-01",
+      "url": "https://www.coursera.org/account/accomplishments/verify/2ZF1TPIS79DV"
     },
     {
       "name": "Project Initiation: Starting a Successful Project",
       "issuer": "Google",
-      "date": "2025-04-01"
+      "date": "2025-04-01",
+      "url": "https://www.coursera.org/account/accomplishments/verify/E2FQ4VK5Y8E1"
     },
     {
       "name": "Foundations of Project Management",
       "issuer": "Google",
-      "date": "2025-03-01"
+      "date": "2025-03-01",
+      "url": "https://www.coursera.org/account/accomplishments/verify/4Y8FUR9QHWM4"
     },
     {
       "name": "Advanced React",
       "issuer": "Meta",
-      "date": "2025-01-01"
+      "date": "2025-01-01",
+      "url": "https://www.coursera.org/account/accomplishments/verify/1OMX1QZY5G5Q"
     },
     {
       "name": "Clean Code Basics: How to Write Maintainable Code",
       "issuer": "Scrimba",
-      "date": "2024-11-01"
+      "date": "2024-11-01",
+      "url": "https://www.coursera.org/account/accomplishments/verify/F72A6F85NYPT"
     },
     {
       "name": "Python for Data Science, AI & Development",
       "issuer": "IBM",
-      "date": "2024-11-01"
+      "date": "2024-11-01",
+      "url": "https://www.coursera.org/account/accomplishments/verify/UCC3I1P3TIIU"
     },
     {
       "name": "Tailwind CSS From Scratch: Learn by Building Projects",
       "issuer": "Packt",
-      "date": "2024-10-01"
+      "date": "2024-10-01",
+      "url": "https://www.coursera.org/account/accomplishments/verify/VWW2LONJ33FO"
     },
     {
       "name": "Generative AI: Prompt Engineering Basics",
       "issuer": "IBM",
-      "date": "2024-10-01"
+      "date": "2024-10-01",
+      "url": "https://www.coursera.org/account/accomplishments/verify/7RRDE0FY184F"
     }
   ],
   "awards": [

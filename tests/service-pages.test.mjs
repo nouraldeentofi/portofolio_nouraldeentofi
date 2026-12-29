@@ -189,7 +189,8 @@ test('the parts of a service page come in one order, each saying what its copy s
       // The questions a buyer asks, no more: the WhatsApp page answers eight.
       assert.ok(t.faq.length >= 3 && t.faq.length <= 8, `${at}: ${t.faq.length} questions`);
       assert.equal(new Set(t.faq.map((f) => f.q)).size, t.faq.length, `${at}: a question asked twice`);
-      assert.ok(sectionOf(doc, 'pricing').includes(`<h2>${c.services.pricingTitle}</h2>`), at);
+      // Fixed prices stand under their own name: "How it is priced" over them sounded like "it depends".
+      assert.ok(sectionOf(doc, 'pricing').includes(`<h2>${c.services[d.entry.pricing === 'plans' ? 'plansTitle' : 'pricingTitle']}</h2>`), at);
 
       // It ends in its own words, or as the page it belongs to does, with the same two buttons as the hero.
       const last = unescape(doc.slice(doc.lastIndexOf('<section'), doc.indexOf('</main>')));
@@ -254,8 +255,9 @@ test('a page that sells websites shows one working, under its first buttons', ()
       assert.equal(hero.includes('hero__note'), Boolean(demo), at);
       if (!demo) continue;
       const line = `<p class="hero__note hero__note--after">${c.services.demoLabel} <a href="${demo.url}" target="_blank" rel="noopener noreferrer">${demo.name[lang]}<span class="visually-hidden"> (${c.ui.opensInNewTab})</span></a></p>`;
-      assert.ok(hero.includes(line), `${at}: the way to a working site`);
-      assert.ok(hero.indexOf('hero__actions') < hero.indexOf(line), `${at}: above the buttons`);
+      // A phone shows its picture in the same link.
+      assert.ok(hero.replace(/<img class="only-phone"[^>]*>/, '').includes(line), `${at}: the way to a working site`);
+      assert.ok(hero.indexOf('hero__actions') < hero.indexOf('hero__note--after'), `${at}: above the buttons`);
       // The kind of site the page sells, one of the pieces of work it names itself.
       assert.equal(demo.segment, d.entry.segment, at);
       assert.ok(serviceProofs(db, d).some((p) => p.entry === demo), at);
@@ -846,7 +848,8 @@ test('an answer that sends the reader to a part of the page takes them there', (
         if (!f.to) return;
         found += 1;
         assert.ok(doc.includes(`<section class="section" id="${f.to}">`), `${lang}/${d.page}: no part "${f.to}"`);
-        assert.equal(link[2], db.copy[lang].services[`${f.to}Title`], `${lang}/${d.page}`);
+        // The link carries the heading it leads to.
+        assert.ok(sectionOf(doc, f.to).includes(`<h2>${link[2]}</h2>`), `${lang}/${d.page}: "${link[2]}"`);
       });
       // Where the plans are printed, the question about the price leads to them.
       if (d.entry.pricing === 'plans') assert.equal(d.text[lang].faq[0].to, 'pricing', `${lang}/${d.page}`);

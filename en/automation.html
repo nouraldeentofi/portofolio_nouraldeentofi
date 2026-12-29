@@ -46,16 +46,17 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
 <link rel="icon" type="image/png" sizes="180x180" href="/assets/img/icon-180.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/icon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/icon-180.png">
+<link rel="preload" href="/assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/fonts.css?v=ad8a5f4c">
-<link rel="stylesheet" href="/assets/css/tokens.css?v=918b7916">
+<link rel="stylesheet" href="/assets/css/tokens.css?v=82fc5320">
 <link rel="stylesheet" href="/assets/css/base.css?v=4eff423b">
-<link rel="stylesheet" href="/assets/css/layout.css?v=afc2f0a3">
-<link rel="stylesheet" href="/assets/css/components.css?v=b58dcfd5">
+<link rel="stylesheet" href="/assets/css/layout.css?v=d325bf4f">
+<link rel="stylesheet" href="/assets/css/components.css?v=807aa0b5">
 <link rel="stylesheet" href="/assets/css/logos.css?v=5a9f9976">
 <link rel="stylesheet" href="/assets/css/motion.css?v=3756081a">
-<link rel="stylesheet" href="/assets/css/gallery.css?v=6b7949dc">
-<link rel="stylesheet" href="/assets/css/responsive.css?v=17f43e06">
-<link rel="stylesheet" href="/assets/css/phone.css?v=b80e06be" media="screen and (max-width: 767px)">
+<link rel="stylesheet" href="/assets/css/gallery.css?v=2c861bb7">
+<link rel="stylesheet" href="/assets/css/responsive.css?v=6c0a6f43">
+<link rel="stylesheet" href="/assets/css/phone.css?v=64fdeffd" media="screen and (max-width: 767px)">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -618,8 +619,7 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
   </dialog>
 </article>
 <article data-reveal data-filter-item data-group="education" class="card system card--featured" id="teacher-assistant-bot">
-  <div class="cover" aria-hidden="true"><svg class="glyph" viewBox="0 0 85 32" width="85" height="32" aria-hidden="true"><path class="glyph__edge" d="M5 16H20M20 16H35M35 16C42.5 16 42.5 10.5 50 10.5M50 10.5C57.5 10.5 57.5 5 65 5M35 16C42.5 16 42.5 21.5 50 21.5M50 21.5C57.5 21.5 57.5 16 65 16M50 21.5C57.5 21.5 57.5 27 65 27M65 27C72.5 27 72.5 16 80 16"/><circle class="glyph__node glyph__node--trigger" cx="5" cy="16" r="3.2"/><circle class="glyph__node glyph__node--logic" cx="20" cy="16" r="3.2"/><circle class="glyph__node glyph__node--logic" cx="35" cy="16" r="3.2"/><circle class="glyph__node glyph__node--data" cx="50" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--logic" cx="50" cy="21.5" r="3.2"/><circle class="glyph__node glyph__node--output" cx="65" cy="5" r="3.2"/><circle class="glyph__node glyph__node--output" cx="65" cy="16" r="3.2"/><circle class="glyph__node glyph__node--ai" cx="65" cy="27" r="3.2"/><circle class="glyph__node glyph__node--output" cx="80" cy="16" r="3.2"/></svg></div>
-  <p class="card__meta"><span class="status status--client">Running for a client</span><span>Telegram AI agent · client project</span><span>2026 to present</span></p>
+  <p class="card__meta"><span class="status status--client">Running for a client</span><span>Telegram AI agent · client project</span><span>2026 to present</span><svg class="glyph" viewBox="0 0 85 32" width="85" height="32" aria-hidden="true"><path class="glyph__edge" d="M5 16H20M20 16H35M35 16C42.5 16 42.5 10.5 50 10.5M50 10.5C57.5 10.5 57.5 5 65 5M35 16C42.5 16 42.5 21.5 50 21.5M50 21.5C57.5 21.5 57.5 16 65 16M50 21.5C57.5 21.5 57.5 27 65 27M65 27C72.5 27 72.5 16 80 16"/><circle class="glyph__node glyph__node--trigger" cx="5" cy="16" r="3.2"/><circle class="glyph__node glyph__node--logic" cx="20" cy="16" r="3.2"/><circle class="glyph__node glyph__node--logic" cx="35" cy="16" r="3.2"/><circle class="glyph__node glyph__node--data" cx="50" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--logic" cx="50" cy="21.5" r="3.2"/><circle class="glyph__node glyph__node--output" cx="65" cy="5" r="3.2"/><circle class="glyph__node glyph__node--output" cx="65" cy="16" r="3.2"/><circle class="glyph__node glyph__node--ai" cx="65" cy="27" r="3.2"/><circle class="glyph__node glyph__node--output" cx="80" cy="16" r="3.2"/></svg></p>
   <h3 class="card__title"><a href="/en/automation/teacher-assistant-bot">Teacher Assistant AI Bot</a></h3>
   <p class="system__line">A tutor runs an entire practice from a chat window, with no app to learn and no spreadsheet to maintain.</p>
   <p class="card__body">A natural-language Arabic assistant delivered to a private tutor in Saudi Arabia. The tutor manages students, schedules, cancellations, and dues entirely through chat. The AI agent calls custom CRUD tools under strict business rules rather than guessing.</p>
@@ -1937,7 +1937,10 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
 <article data-reveal data-filter-item data-group="data" class="card system" id="crm-lead-cleaner">
   <p class="card__meta"><span class="status status--built">Built and tested</span><span>Data quality pipeline · proof of concept</span><span>2026</span></p>
   <h3 class="card__title">CRM Lead Cleaner</h3>
-  <p class="card__body">Incoming CRM leads arrive scattered (duplicates, malformed emails, missing fields) and cost sales teams hours of manual triage. This pipeline cleans them automatically and reports on what it did.</p>
+  <p class="system__line">Designed to plug straight into a CRM, turning hours of manual triage into a summary line.</p>
+  <details class="fold" open>
+<summary><span>How it works</span><span class="visually-hidden">: CRM Lead Cleaner</span></summary>
+<p class="card__body">Incoming CRM leads arrive scattered (duplicates, malformed emails, missing fields) and cost sales teams hours of manual triage. This pipeline cleans them automatically and reports on what it did.</p>
   
   <div class="system__detail">
     <ul class="card__list"><li>Removes duplicates and validates email addresses</li><li>Flags missing fields rather than silently dropping records</li><li>Splits results into Clean and Rejected, with a reason on every rejection</li></ul>
@@ -1947,6 +1950,7 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
       
     </dl>
   </div>
+</details>
 </article>
       </div>
     </div>
@@ -1957,7 +1961,7 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
       <div class="section__head" data-reveal>
         
         <div class="section__titlebar">
-          <h2>A case study in cost: one branch, three quarters saved</h2>
+          <h2>How the cost of reading one document fell by three quarters</h2>
           
         </div>
         
@@ -1979,7 +1983,7 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
   </ul>
 
   <details class="fold fold--case" open>
-<summary><span>Details</span><span class="visually-hidden">: A case study in cost: one branch, three quarters saved</span></summary>
+<summary><span>Details</span><span class="visually-hidden">: How the cost of reading one document fell by three quarters</span></summary>
 <figure class="flow" data-reveal>
     <span class="flow__node flow__node--trigger">Webhook: file arrives</span>
     <span class="flow__stem" aria-hidden="true"></span>
@@ -2051,7 +2055,8 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
 <script>
 (function(){if(typeof matchMedia!=='function'||!matchMedia('(max-width: 767px)').matches)return;
 var t=null;try{t=document.getElementById(decodeURIComponent(location.hash.slice(1)));}catch(e){}
-document.querySelectorAll('.fold').forEach(function(d){if(!(t&&(t.contains(d)||d.contains(t))))d.open=false;});})();
+var one=t&&!t.matches('main, section');
+document.querySelectorAll('.fold').forEach(function(d){if(!(t&&(d.contains(t)||one&&t.contains(d))))d.open=false;});})();
 </script>
   <footer class="site-footer">
     <div class="container site-footer__label"><p>Companies and clients I have worked with</p><button class="logos__pause" type="button" data-logos-pause aria-pressed="false" aria-label="Pause the moving logos" hidden></button></div>
@@ -2098,8 +2103,8 @@ document.querySelectorAll('.fold').forEach(function(d){if(!(t&&(t.contains(d)||d
 </div>
     <div class="container site-footer__inner">
       <div>
-        <p>Built as a static site with no framework, so every word is readable by people and machines alike.</p>
-        <p>© 2026 Nour Aldeen Tofi · <span lang="ar" dir="rtl">نور الدين طفي</span> · Hand-written HTML, CSS, and ES modules</p>
+        <p class="footer__built">Built as a static site with no framework, so every word is readable by people and machines alike.</p>
+        <p>© 2026 Nour Aldeen Tofi · <span lang="ar" dir="rtl">نور الدين طفي</span><span class="footer__built"> · Hand-written HTML, CSS, and ES modules</span></p>
       </div>
       <ul class="footer__links">
         <li><a href="/llms.txt" target="_blank" rel="noopener">llms.txt<span class="visually-hidden"> (opens in a new tab)</span></a></li>
@@ -2118,7 +2123,7 @@ document.querySelectorAll('.fold').forEach(function(d){if(!(t&&(t.contains(d)||d
     <button class="tab" type="button" popovertarget="all-pages"><svg class="icon icon--more" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12h.01M12 12h.01M18.5 12h.01"/></svg><span>More</span></button>
     <div class="sheet" id="all-pages" popover>
       <div class="sheet__head">
-        <p class="sheet__title" id="all-pages-title">All pages</p>
+        <p class="sheet__title" id="all-pages-title">Main pages</p>
         <button class="sheet__close" type="button" popovertarget="all-pages" popovertargetaction="hide" aria-label="Close the menu"><svg class="icon icon--close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
       </div>
       <ul class="sheet__pages" aria-labelledby="all-pages-title">
@@ -2137,6 +2142,7 @@ document.querySelectorAll('.fold').forEach(function(d){if(!(t&&(t.contains(d)||d
         <li><a href="tel:+966547972944"><svg class="icon icon--phone" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.5h2.8l1.4 3.6-1.9 1.3a11 11 0 0 0 5.3 5.3l1.3-1.9 3.6 1.4V17a1.9 1.9 0 0 1-2 1.9A14.6 14.6 0 0 1 4.6 6.5a1.9 1.9 0 0 1 1.9-2z"/></svg><span>Phone</span></a></li>
       </ul>
       <div class="sheet__rows">
+        <a class="sheet__row" href="/assets/cv/Nour_Aldeen_Tofi.pdf?v=263630d6" download><svg class="icon icon--cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.4 3.5H7.2a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h9.6a2 2 0 0 0 2-2V8.9z"/><path d="M13.4 3.5v5.4h5.4M12 11.6v5M9.7 14.4l2.3 2.3 2.3-2.3"/></svg><span>Download CV</span></a>
         <a class="sheet__row lang-switch" href="/automation" lang="ar" hreflang="ar"><svg class="icon icon--language" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.3 2.4 3.5 5.3 3.5 8.5s-1.2 6.1-3.5 8.5c-2.3-2.4-3.5-5.3-3.5-8.5s1.2-6.1 3.5-8.5z"/></svg><span>العربية</span></a>
         <button class="sheet__row theme-toggle" type="button" role="switch" aria-checked="false" hidden><svg class="icon icon--dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.3A8.2 8.2 0 0 1 9.7 4 8.3 8.3 0 1 0 20 14.3z"/></svg><span>Dark mode</span><i class="switch" aria-hidden="true"></i></button>
       </div>
@@ -2148,6 +2154,6 @@ document.querySelectorAll('.fold').forEach(function(d){if(!(t&&(t.contains(d)||d
     </form>
     <img src="/assets/img/nour.jpg" alt="Nour Aldeen Tofi" width="720" height="720" loading="lazy" decoding="async">
   </dialog>
-<script src="/assets/js/main.js?v=f78df932" type="module" onerror="document.documentElement.classList.remove('js')"></script>
+<script src="/assets/js/main.js?v=d870a4f1" type="module" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>

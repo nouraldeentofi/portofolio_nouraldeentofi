@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { loadDb, isCalendarDay, RESERVED_IDS, STATUSES } from '../scripts/lib/load.mjs';
+import { loadDb, isCalendarDay, PROJECT_STATUSES, RESERVED_IDS, STATUSES } from '../scripts/lib/load.mjs';
 import { byCompany } from '../scripts/lib/experience.mjs';
 import { existsSync, cpSync, mkdtempSync, readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -76,6 +76,15 @@ test('every certification records its issuer and credential id', () => {
   assert.equal(claude.issued, '2026-10');
 });
 
+/* Coursera keeps a public page for each certificate, with the name on it. The
+   address ends in the number of the certificate, so one that names another
+   number would confirm somebody else's. */
+test('the page that confirms a certificate is the page of its own number', () => {
+  const certs = loadDb('data').credentials.filter((c) => c.kind === 'certification');
+  for (const c of certs.filter((x) => x.url)) assert.equal(c.url, `https://www.coursera.org/account/accomplishments/verify/${c.credentialId}`, c.id);
+  assert.ok(certs.filter((c) => c.url).length >= 12, 'a certificate lost its page');
+});
+
 /* The prices are printed on the websites page, and a price printed online
    binds the seller: one with half a label or an amount that is not a whole
    number stops the build instead of reaching the page. */
@@ -135,6 +144,28 @@ test('the loader accepts only the statuses it can label', () => {
     assert.throws(() => load((w) => { w[0].status = 'production'; }), /workflows\.json \(universal-web-scraper\): unknown status "production"/);
     assert.throws(() => load((w, c) => { delete c.ar.ui.status.beta; }), /copy\/ar\.json: ui\.status must label client, live, beta, built/);
     assert.throws(() => load((w, c) => { c.en.ui.status.demo = 'Demo'; }), /copy\/en\.json: ui\.status must label/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+/* A project that a workflow drives stands where the workflow stands, so its
+   own entry says nothing. One without an engine says it itself, and may be a
+   proof of concept, which no system on the automation page is. */
+test('a project may carry a status of its own only where no engine gives it one', () => {
+  assert.deepEqual(PROJECT_STATUSES, [...STATUSES, 'concept']);
+  const dir = mkdtempSync(join(tmpdir(), 'portfolio-project-status-'));
+  try {
+    const load = (id, status) => {
+      cpSync('data', dir, { recursive: true });
+      const projects = JSON.parse(readFileSync('data/projects.json', 'utf8'));
+      projects.find((p) => p.id === id).status = status;
+      writeFileSync(join(dir, 'projects.json'), JSON.stringify(projects));
+      return loadDb(dir);
+    };
+    assert.doesNotThrow(() => load('circle', 'live'));
+    assert.throws(() => load('circle', 'production'), /projects\.json \(circle\): unknown status "production"/);
+    assert.throws(() => load('smart-scanner', 'live'), /projects\.json \(smart-scanner\): its status is the one of its workflow "smart-scanner-pipeline"/);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

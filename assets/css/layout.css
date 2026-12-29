@@ -12,17 +12,14 @@
   position: sticky;
   inset-block-start: 0;
   z-index: 50;
-  /* Fallback first, then the nicer blend where supported. */
+  /* Solid, and glass only where the browser can blur what lies under it. */
   background: var(--panel);
   border-block-end: 1px solid var(--line);
 }
 
-@supports (background: color-mix(in srgb, red 50%, transparent)) {
-  .site-header { background: color-mix(in srgb, var(--bg) 86%, transparent); }
-}
-
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .site-header {
+    background: color-mix(in srgb, var(--bg) 86%, transparent);
     -webkit-backdrop-filter: blur(14px) saturate(1.4);
     backdrop-filter: blur(14px) saturate(1.4);
   }
@@ -431,9 +428,8 @@
 /* ---------- what folds on a phone ---------- */
 
 /* An open <details> in the HTML (`fold` in blocks.mjs), closed on a phone. A
-   wide window shows its text and no trace of the fold. One that is closed
-   there was a phone a moment ago, a tablet turned on its side: its label
-   stays, for it is the only way to open it. */
+   wide window shows its text and no trace of the fold, closed or open (the
+   last block of this sheet). */
 .fold > summary {
   display: flex;
   align-items: center;
@@ -448,25 +444,19 @@
 
 .fold > summary::-webkit-details-marker { display: none; }
 
-/* An angle that points down, and up once the text is open. */
+/* An angle that points down, and up once the text is open. It is the same
+   drawing in both languages: its sides are those of the screen. */
 .fold > summary::after {
   content: '';
   inline-size: 7px;
   block-size: 7px;
   margin-block-start: -4px;
-  border-block-end: 2px solid currentColor;
-  border-inline-end: 2px solid currentColor;
-  transform: rotate(45deg);
-  transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1);
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  rotate: 45deg;
 }
 
-[dir='rtl'] .fold > summary::after { transform: rotate(-45deg); }
-.fold[open] > summary::after { margin-block-start: 4px; transform: rotate(225deg); }
-[dir='rtl'] .fold[open] > summary::after { transform: rotate(135deg); }
-
-@media (min-width: 768px), print {
-  .fold[open] > summary { display: none; }
-}
+.fold[open] > summary::after { margin-block-start: 4px; rotate: 225deg; }
 
 /* The way to the whole list, under the few related cards a phone shows
    (phone.css). A wide screen shows them all. */
@@ -488,7 +478,7 @@
   inset-block-end: 0;
   z-index: 49;
   max-inline-size: 24.5rem;
-  padding-inline: var(--space-5);
+  padding-inline: max(var(--space-5), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
   padding-block-end: calc(var(--space-5) + env(safe-area-inset-bottom, 0px));
   /* Only the card takes clicks; the strip around it lets them through. */
   pointer-events: none;
@@ -673,12 +663,17 @@ body { padding-block-end: var(--consent-space, 0px); }
   .only-phone { display: none !important; }
 
   /* A fold is not there: neither its box nor its label is in the layout, and
-     what it holds stands in the card as it would without it. */
+     what it holds stands in the card as it would without it, closed or not: a
+     phone on its side is a wide window with its folds still closed. */
+  .fold > summary { display: none; }
   .fold,
-  .fold::details-content { display: contents; }
+  .fold::details-content { display: contents; content-visibility: visible; }
 
+  /* A browser that cannot show what is closed: main.js opens it, and until
+     then its label is the only way in. */
   @supports not selector(::details-content) {
     .fold { display: grid; gap: var(--space-3); }
     .fold--case { gap: var(--space-7); }
+    .fold:not([open]) > summary { display: flex; }
   }
 }

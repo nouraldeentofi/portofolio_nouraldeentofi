@@ -201,7 +201,8 @@ test('every page heading says what the page is, not what the nav calls it', () =
   for (const lang of LANGS) {
     for (const [name, heading] of Object.entries(h1[lang])) {
       const html = page(name, lang);
-      assert.equal(h1Of(html), heading, `${lang}/${name}`);
+      // "I" is held to its verb by a space that does not break.
+      assert.equal(h1Of(html).replace(/\u00a0/g, ' '), heading, `${lang}/${name}`);
       assert.notEqual(heading, db.copy[lang].nav[name], `${lang}/${name}: the heading is the nav label again`);
       // The nav keeps its short label: the two are separate keys on purpose.
       assert.ok(html.includes(`aria-current="page">${db.copy[lang].nav[name]}</a>`), `${lang}/${name}: the nav label changed`);
@@ -479,8 +480,8 @@ test('the websites card leads to the prices, the automation page says how it is 
     const card = unescape(page('', lang).split('id="offer-websites"')[1].split('</article>')[0]);
     assert.ok(card.includes(`<p class="card__body offer__prices"><a href="${pagePath('showcase', lang)}#${PRICES_ANCHOR}">${websites.prices}</a></p>`), `${lang}: the card does not lead to the prices`);
     assert.ok(page('showcase', lang).includes(`id="${PRICES_ANCHOR}"`), `${lang}: the link leads nowhere`);
-    // The page is called by its one name.
-    assert.ok(websites.prices.toLowerCase().includes(c.nav.showcase.toLowerCase()), `${lang}: ${websites.prices}`);
+    // It says what stands there, and of what, in the words of a link.
+    assert.equal(websites.prices, { en: 'Website prices', ar: 'أسعار المواقع' }[lang]);
     assert.deepEqual(c.home.offers.filter((o) => o.prices).map((o) => o.id), ['websites'], `${lang}: another card speaks of prices`);
 
     const next = unescape(page('automation', lang)).split('<div class="process__next"')[1].split('</div>')[0];
@@ -763,11 +764,16 @@ test('the line under his name says what he does and for whom, and names no tool'
    employer reads first. It never shares a sentence with the offer to clients:
    "roles and projects" in three fields read as someone who takes anything. */
 test('the role he is open to is one sentence that names one role and no project', () => {
+  /* The experience page adds to it what a company in Riyadh asks first: he is
+     open to relocating. The contact page prints that among the places. */
+  const moves = { en: ['in Saudi Arabia', 'anywhere in Saudi Arabia (I am open to relocating)'], ar: ['في السعودية', 'في أي مدينة بالسعودية (مستعد للانتقال)'] };
   for (const lang of LANGS) {
     const c = db.copy[lang];
-    assert.equal(c.work.availability, c.home.availability, `${lang}: the two pages word it differently`);
-    assert.equal(c.home.availability.split(/(?<=\.)\s+/).length, 1, `${lang}: more than one sentence`);
+    assert.equal(c.work.availability, c.home.availability.replace(...moves[lang]), `${lang}: the two pages word it differently`);
+    assert.notEqual(c.work.availability, c.home.availability, lang);
+    for (const s of [c.home.availability, c.work.availability]) assert.equal(s.split(/(?<=\.)\s+/).length, 1, `${lang}: more than one sentence`);
   }
+  assert.ok(JSON.stringify(db.profile.availability).includes('open to relocation'), 'the data no longer says he would move');
   const en = db.copy.en;
   const ar = db.copy.ar;
   assert.match(en.home.availability, /^Open to a full-time role as a frontend and AI engineer, in Saudi Arabia or remote\.$/);
@@ -1021,8 +1027,9 @@ test('the figures on the home page are results, each read from the data', () => 
   assert.deepEqual(figures.map((f) => f.value), [String(db.showcase.sites.length), '70+', '~10', '~75%', '494', '5,000']);
   const scanner = db.projects.find((p) => p.id === 'smart-scanner').metrics;
   const screener = db.projects.find((p) => p.id === 'cv-screener').metrics;
-  for (const value of ['70+', '~10', '494']) assert.ok(figures.includes(scanner.find((m) => m.value === value)), `${value} is not the project's own metric`);
-  assert.ok(figures.includes(screener.find((m) => m.value === '5,000')));
+  const isOf = (value, metrics, name) => assert.deepEqual(figures.find((f) => f.value === value), { ...metrics.find((m) => m.value === value), of: name }, `${value} is not the project's own metric`);
+  for (const value of ['70+', '~10', '494']) isOf(value, scanner, 'Smart Scanner');
+  isOf('5,000', screener, 'CV Screener');
   assert.equal(db.caseStudy.figures.find((f) => f.id === 'saving').value, '75%');
 
   for (const lang of LANGS) {
@@ -1376,9 +1383,9 @@ test('the Arabic of the new copy agrees with itself', () => {
     assert.ok(row.includes(`${db.copy[lang].ui.downloadCv} · PDF`), `${lang}: the CV row`);
   }
 
-  // The chat card says "on WhatsApp or through email", as the contact page does.
-  const chatAr = readFileSync('assets/js/chat/script.ar.js', 'utf8').replace(/<\/?a\b[^>]*>/g, '');
-  assert.ok(chatAr.includes('راسلني على <b>واتساب</b> أو عبر <b>البريد الإلكتروني</b>، وكلاهما في صفحة التواصل.'));
+  // The chat card names each way to reach him by the word the contact page has for it.
+  const chatAr = readFileSync('assets/js/chat/script.ar.js', 'utf8').replace(/<span class="visually-hidden">[^<]*<\/span>/g, '').replace(/<\/?a\b[^>]*>/g, '');
+  assert.ok(chatAr.includes(`<b>${ar.contact.whatsappLabel}</b> · <b>${ar.contact.emailLabel}</b> · <b>LinkedIn</b>`));
 });
 
 /* The labels under the figures: a counted noun takes the form its number

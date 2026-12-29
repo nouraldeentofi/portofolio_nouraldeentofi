@@ -46,17 +46,18 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
 <link rel="icon" type="image/png" sizes="180x180" href="/assets/img/icon-180.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/icon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/icon-180.png">
+<link rel="preload" href="/assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/fonts.css?v=ad8a5f4c">
-<link rel="stylesheet" href="/assets/css/tokens.css?v=918b7916">
+<link rel="stylesheet" href="/assets/css/tokens.css?v=82fc5320">
 <link rel="stylesheet" href="/assets/css/base.css?v=4eff423b">
-<link rel="stylesheet" href="/assets/css/layout.css?v=afc2f0a3">
-<link rel="stylesheet" href="/assets/css/components.css?v=b58dcfd5">
+<link rel="stylesheet" href="/assets/css/layout.css?v=d325bf4f">
+<link rel="stylesheet" href="/assets/css/components.css?v=807aa0b5">
 <link rel="stylesheet" href="/assets/css/logos.css?v=5a9f9976">
 <link rel="stylesheet" href="/assets/css/motion.css?v=3756081a">
-<link rel="stylesheet" href="/assets/css/gallery.css?v=6b7949dc">
+<link rel="stylesheet" href="/assets/css/gallery.css?v=2c861bb7">
 <link rel="stylesheet" href="/assets/css/detail.css?v=42f6e94d">
-<link rel="stylesheet" href="/assets/css/responsive.css?v=17f43e06">
-<link rel="stylesheet" href="/assets/css/phone.css?v=b80e06be" media="screen and (max-width: 767px)">
+<link rel="stylesheet" href="/assets/css/responsive.css?v=6c0a6f43">
+<link rel="stylesheet" href="/assets/css/phone.css?v=64fdeffd" media="screen and (max-width: 767px)">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -213,7 +214,8 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
       </nav>
       <h1>MCP Search Server</h1>
       <p class="hero__headline">Gives an AI model real data to query</p>
-      <p class="card__meta detail__meta"><span>AI tooling</span><span>2026</span></p>
+      <p class="card__meta detail__meta"><span class="status status--built">Built and tested</span><span>AI tooling</span><span>2026</span></p>
+      <p class="hero__role only-phone"><b>My role:</b> Full build</p>
       <p class="hero__intro">A Model Context Protocol server that lets an AI model query real data instead of only generating text.</p>
     </div>
   </section>
@@ -227,8 +229,8 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
       <p class="detail__text">Language models are fluent but disconnected. MCP is the bridge, but most of the discussion about it stays theoretical.</p>
       <h2 class="detail__title">What I built</h2>
       <p class="detail__text">I built an MCP server with custom tools including a search tool, wired it to real data, and connected it to Claude, so a plain-language question like &quot;what are the details of user 2&quot; returns the correct record directly. The same pattern powers the MCP server that ships with this portfolio.</p>
-      <h2 class="detail__title">My role</h2>
-      <p class="detail__text">Full build</p>
+      <h2 class="detail__title detail__role">My role</h2>
+      <p class="detail__text detail__role">Full build</p>
     </div>
     <aside class="card__aside">
       <ul class="proof proof--inline"><li class="proof__item"><span class="proof__value" data-count>MCP</span><span class="proof__label">tools exposed to Claude</span></li></ul>
@@ -333,8 +335,8 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
 </div>
     <div class="container site-footer__inner">
       <div>
-        <p>Built as a static site with no framework, so every word is readable by people and machines alike.</p>
-        <p>© 2026 Nour Aldeen Tofi · <span lang="ar" dir="rtl">نور الدين طفي</span> · Hand-written HTML, CSS, and ES modules</p>
+        <p class="footer__built">Built as a static site with no framework, so every word is readable by people and machines alike.</p>
+        <p>© 2026 Nour Aldeen Tofi · <span lang="ar" dir="rtl">نور الدين طفي</span><span class="footer__built"> · Hand-written HTML, CSS, and ES modules</span></p>
       </div>
       <ul class="footer__links">
         <li><a href="/llms.txt" target="_blank" rel="noopener">llms.txt<span class="visually-hidden"> (opens in a new tab)</span></a></li>
@@ -353,7 +355,7 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
     <button class="tab" type="button" popovertarget="all-pages"><svg class="icon icon--more" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12h.01M12 12h.01M18.5 12h.01"/></svg><span>More</span></button>
     <div class="sheet" id="all-pages" popover>
       <div class="sheet__head">
-        <p class="sheet__title" id="all-pages-title">All pages</p>
+        <p class="sheet__title" id="all-pages-title">Main pages</p>
         <button class="sheet__close" type="button" popovertarget="all-pages" popovertargetaction="hide" aria-label="Close the menu"><svg class="icon icon--close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
       </div>
       <ul class="sheet__pages" aria-labelledby="all-pages-title">
@@ -372,6 +374,7 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
         <li><a href="tel:+966547972944"><svg class="icon icon--phone" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.5h2.8l1.4 3.6-1.9 1.3a11 11 0 0 0 5.3 5.3l1.3-1.9 3.6 1.4V17a1.9 1.9 0 0 1-2 1.9A14.6 14.6 0 0 1 4.6 6.5a1.9 1.9 0 0 1 1.9-2z"/></svg><span>Phone</span></a></li>
       </ul>
       <div class="sheet__rows">
+        <a class="sheet__row" href="/assets/cv/Nour_Aldeen_Tofi.pdf?v=263630d6" download><svg class="icon icon--cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.4 3.5H7.2a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h9.6a2 2 0 0 0 2-2V8.9z"/><path d="M13.4 3.5v5.4h5.4M12 11.6v5M9.7 14.4l2.3 2.3 2.3-2.3"/></svg><span>Download CV</span></a>
         <a class="sheet__row lang-switch" href="/projects/mcp-search-server" lang="ar" hreflang="ar"><svg class="icon icon--language" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.3 2.4 3.5 5.3 3.5 8.5s-1.2 6.1-3.5 8.5c-2.3-2.4-3.5-5.3-3.5-8.5s1.2-6.1 3.5-8.5z"/></svg><span>العربية</span></a>
         <button class="sheet__row theme-toggle" type="button" role="switch" aria-checked="false" hidden><svg class="icon icon--dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.3A8.2 8.2 0 0 1 9.7 4 8.3 8.3 0 1 0 20 14.3z"/></svg><span>Dark mode</span><i class="switch" aria-hidden="true"></i></button>
       </div>
@@ -383,6 +386,6 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
     </form>
     <img src="/assets/img/nour.jpg" alt="Nour Aldeen Tofi" width="720" height="720" loading="lazy" decoding="async">
   </dialog>
-<script src="/assets/js/main.js?v=f78df932" type="module" onerror="document.documentElement.classList.remove('js')"></script>
+<script src="/assets/js/main.js?v=d870a4f1" type="module" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>

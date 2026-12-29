@@ -14,6 +14,10 @@ const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const locale = document.documentElement.lang || undefined;
 const now = () => new Date().toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit', numberingSystem: 'latn' });
 
+/* The sign before the words of a question is decoration: hidden from a
+   screen reader, and left out on a phone (phone.css). */
+const signed = (label) => label.replace(/^(?:\p{Extended_Pictographic}\uFE0F?|[⌂♞])\s+/u, (sign) => `<span class="chat__sign" aria-hidden="true">${sign}</span>`);
+
 /* `box` is what holds the three, brought whole onto the screen when a question
    is asked: on a phone it has just grown to the height of it. */
 export function createChat({ script, thread, typing, replies, box, fallbackNode = 'menu' }) {
@@ -45,14 +49,13 @@ export function createChat({ script, thread, typing, replies, box, fallbackNode 
 
   /* Follow the conversation down, but never past the question it is
      answering: an answer with a card is taller than the box, and at the very
-     end only its last line was in view. Before the first question, never past
-     the top of the last message: on a phone the box is lower than his
-     greeting. */
+     end only its last line was in view. Before the first question the thread
+     stays at its first line, where he says who he is: on a phone the box is
+     lower than his greeting. */
   const scrollDown = () => {
-    const end = thread.scrollHeight - thread.clientHeight;
-    const first = asked ?? thread.children[thread.children.length - 1];
-    const top = first ? thread.scrollTop + first.getBoundingClientRect().top - thread.getBoundingClientRect().top - 12 : end;
-    thread.scrollTop = Math.min(end, top);
+    if (!asked) return;
+    const top = thread.scrollTop + asked.getBoundingClientRect().top - thread.getBoundingClientRect().top - 12;
+    thread.scrollTop = Math.min(thread.scrollHeight - thread.clientHeight, top);
   };
 
   function addMsg(html, who) {
@@ -96,10 +99,10 @@ export function createChat({ script, thread, typing, replies, box, fallbackNode 
       const btn = document.createElement('button');
       btn.className = 'chat__reply';
       btn.type = 'button';
-      btn.innerHTML = label;
+      btn.innerHTML = signed(label);
       btn.style.animationDelay = `${i * 0.05}s`;
       btn.addEventListener('click', () => {
-        addMsg(label, 'user');
+        addMsg(signed(label), 'user');
         box?.scrollIntoView({ block: 'nearest' });
         run(next);
       });
@@ -118,6 +121,8 @@ export function createChat({ script, thread, typing, replies, box, fallbackNode 
     turn += 1;
     const mine = turn;
     const opts = node.opts ?? script[fallbackNode].opts;
+    // The question that was chosen goes, and must not take the keyboard with it.
+    if (replies.contains(document.activeElement)) thread.focus({ preventScroll: true });
     replies.innerHTML = '';
     if (greeting) showOpts(opts);
 

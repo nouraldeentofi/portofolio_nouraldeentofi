@@ -176,8 +176,8 @@ function footer(db, lang, here = {}) {
 ${B.logoStrip(db, lang, { names: false })}
     <div class="container site-footer__inner">
       <div>
-        <p>${e(c.footer.tagline)}</p>
-        <p>© ${year ? `${year} ` : ''}${e(db.profile.name[lang])} · <span lang="${alt.lang}" dir="${alt.dir}">${e(alt.text)}</span> · ${e(c.footer.builtWith)}</p>
+        <p class="footer__built">${e(c.footer.tagline)}</p>
+        <p>© ${year ? `${year} ` : ''}${e(db.profile.name[lang])} · <span lang="${alt.lang}" dir="${alt.dir}">${e(alt.text)}</span><span class="footer__built"> · ${e(c.footer.builtWith)}</span></p>
       </div>
       <ul class="footer__links">
         <li><a href="${asset('llms.txt')}" target="_blank" rel="noopener">llms.txt${newTabHint(c.ui.opensInNewTab)}</a></li>
@@ -202,11 +202,14 @@ const TABS = ['', 'showcase', 'automation', 'projects'];
  * to the site is in it with no other change: a bar with a list of its own is
  * how About, Work and Chat once came to be unreachable on a phone. Under the
  * pages stand the three ways to reach him, in the order the page's language
- * gives them everywhere else.
+ * gives them everywhere else, and his CV, which an employer who came from
+ * LinkedIn looks for. The title says "main pages": the service pages are
+ * reached from the pages that sell the work.
  *
  * The sheet is a native `popover`: the browser opens it, closes it on a tap
- * outside or on Escape, and hands the focus back, with no script. Where a
- * browser has no popover the sheet is simply the last block of the page.
+ * outside or on Escape, and hands the focus back, with no script. A browser
+ * without popovers shows the sheet over the tab bar, where every page of it
+ * can still be reached.
  * On a page that has no tab of its own, More is the tab that is marked.
  *
  * The language stands in the header too. The dark mode switch needs a script,
@@ -233,7 +236,7 @@ ${TABS.map((t) => `    <a class="tab" href="${rel(t, lang)}"${currentMark(t, her
     <button class="tab${inSheet ? ' is-here' : ''}" type="button" popovertarget="all-pages">${icon('more')}<span>${e(c.ui.more)}</span></button>
     <div class="sheet" id="all-pages" popover>
       <div class="sheet__head">
-        <p class="sheet__title" id="all-pages-title">${e(c.ui.allPages)}</p>
+        <p class="sheet__title" id="all-pages-title">${e(c.ui.mainPages)}</p>
         <button class="sheet__close" type="button" popovertarget="all-pages" popovertargetaction="hide" aria-label="${e(c.ui.closeMenu)}">${icon('close')}</button>
       </div>
       <ul class="sheet__pages" aria-labelledby="all-pages-title">
@@ -243,6 +246,7 @@ ${PAGES.map((p) => `        <li><a href="${rel(p, lang)}"${currentMark(p, here.p
 ${(whatsappFirst(lang) ? ['whatsapp', 'email', 'phone'] : ['email', 'whatsapp', 'phone']).map((way) => `        <li>${reach[way]}</li>`).join('\n')}
       </ul>
       <div class="sheet__rows">
+        <a class="sheet__row" href="${e(assetV(db, db.profile.cv[0].file))}" download>${icon('cv')}<span>${e(c.ui.downloadCv)}</span></a>
         <a class="sheet__row lang-switch" href="${pagePath(here.page ?? '', other)}" lang="${other}" hreflang="${other}">${icon('language')}<span>${e(c.meta.langLabel)}</span></a>
         <button class="sheet__row theme-toggle" type="button" role="switch" aria-checked="false" hidden>${icon('dark')}<span>${e(c.ui.darkMode)}</span><i class="switch" aria-hidden="true"></i></button>
       </div>
@@ -269,20 +273,34 @@ function portraitDialog(db, lang) {
 }
 
 /**
+ * The typeface of the first screen, asked for with the stylesheets and not
+ * after them: the words stood in the phone's own font first, and when the
+ * site's font came a line was gone and the page jumped under the thumb.
+ * Figtree is one file; of the Arabic the running text and the headings are
+ * asked for, the two that decide how many lines a page has. The addresses are
+ * those of fonts.css, letter for letter: another one is a second download.
+ */
+const FIRST_FONTS = { ar: ['ibm-plex-sans-arabic-400-arabic', 'ibm-plex-sans-arabic-700-arabic'], en: ['figtree-latin'] };
+const earlyFonts = (lang) => FIRST_FONTS[lang].map((name) => `<link rel="preload" href="${asset(`assets/fonts/${name}.woff2`)}" as="font" type="font/woff2" crossorigin>`).join('\n');
+
+/**
  * What closes the folds of a page on a phone (`fold` in blocks.mjs), or
  * nothing on a page without one.
  *
  * Inline and right after the content, so it runs before the first paint: the
  * page never moves under a reader, and the address of a part of it still
- * lands on that part. A fold in the part the address asks for stays open. It
- * writes no word, and without it every fold is open.
+ * lands on that part. What the address asks for stays open: the fold it is in,
+ * or those of the one thing it names, a job or a system. The address of a
+ * whole section, or of the page, opens none. It writes no word, and without it
+ * every fold is open.
  */
 const closeFolds = (main) =>
   main.includes('<details class="fold')
     ? `<script>
 (function(){if(typeof matchMedia!=='function'||!matchMedia('(max-width: 767px)').matches)return;
 var t=null;try{t=document.getElementById(decodeURIComponent(location.hash.slice(1)));}catch(e){}
-document.querySelectorAll('.fold').forEach(function(d){if(!(t&&(t.contains(d)||d.contains(t))))d.open=false;});})();
+var one=t&&!t.matches('main, section');
+document.querySelectorAll('.fold').forEach(function(d){if(!(t&&(d.contains(t)||one&&t.contains(d))))d.open=false;});})();
 </script>
 `
     : '';
@@ -336,6 +354,7 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
 <link rel="icon" type="image/png" sizes="180x180" href="${asset('assets/img/icon-180.png')}">
 <link rel="icon" type="image/png" sizes="32x32" href="${asset('assets/img/icon-32.png')}">
 <link rel="apple-touch-icon" sizes="180x180" href="${asset('assets/img/icon-180.png')}">
+${earlyFonts(lang)}
 <link rel="stylesheet" href="${assetV(db, 'assets/css/fonts.css')}">
 <link rel="stylesheet" href="${assetV(db, 'assets/css/tokens.css')}">
 <link rel="stylesheet" href="${assetV(db, 'assets/css/base.css')}">
@@ -433,17 +452,21 @@ ${wide ? `    </div>\n${body}` : `${body}\n    </div>`}
  * a page whose hero has none on a wide screen, where the header and the end of
  * the page are near: on a phone both are far.
  *
- * A detail page adds two things, both already markup: `crumbs`, the trail
- * back to its list page, above the heading, and `facts`, the quiet line of
- * status, kind and year under the headline.
+ * A detail page adds three things, all already markup: `crumbs`, the trail
+ * back to its list page, above the heading, `facts`, the quiet line of
+ * status, kind and year under the headline, and `role`, on a phone, what his
+ * part in a project was. A picture in the link of the note (`media`) is
+ * markup as well.
  */
-function heroBlock({ crumbs = null, eyebrow = null, heading, headingClass = '', altName = null, headline = null, facts = null, lead = null, intro = null, note = null, noteAfter = false, noteLink = null, actions = null, phoneActions = null, shelf = null, stack = null }) {
-  const noteTo = noteLink ? ` <a href="${e(noteLink.href)}"${noteLink.attrs ?? ''}>${e(noteLink.label)}${noteLink.hint ?? ''}</a>` : '';
+function heroBlock({ crumbs = null, eyebrow = null, heading, headingClass = '', altName = null, headline = null, facts = null, role = null, lead = null, intro = null, note = null, noteAfter = false, noteLink = null, actions = null, phoneActions = null, shelf = null, stack = null }) {
+  const noteTo = noteLink ? ` <a href="${e(noteLink.href)}"${noteLink.attrs ?? ''}>${noteLink.media ?? ''}${e(noteLink.label)}${noteLink.hint ?? ''}</a>` : '';
   const noteLine = note ? `      <p class="hero__note${noteAfter ? ' hero__note--after' : ''}">${e(note)}${noteTo}</p>\n` : '';
+  // "Websites I" was a line of its own on a phone: the word stays with its verb.
+  const title = heading.replace(/\bI /g, 'I\u00a0');
   return `  <section class="hero">
     <div class="container">
-${crumbs ? `      ${crumbs}\n` : ''}${eyebrow ? `      <p class="hero__eyebrow">${e(eyebrow)}</p>\n` : ''}      <h1${headingClass ? ` class="${headingClass}"` : ''}>${e(heading)}</h1>
-${altName ? `      <p class="hero__altname" lang="${altName.lang}" dir="${altName.dir}">${e(altName.text)}</p>\n` : ''}${headline ? `      <p class="hero__headline">${e(headline)}</p>\n` : ''}${facts ? `      ${facts}\n` : ''}${lead ? `      <p class="hero__headline hero__headline--lead">${e(lead)}</p>\n` : ''}${intro ? `      <p class="hero__intro">${e(intro)}</p>\n` : ''}${noteAfter ? '' : noteLine}${actions ? `      <div class="hero__actions">\n${actions}\n      </div>\n` : ''}${phoneActions ? `      <div class="hero__actions only-phone">\n${phoneActions}\n      </div>\n` : ''}${shelf ? `${shelf}\n` : ''}${noteAfter ? noteLine : ''}${stack ? `      <p class="hero__stack"><span dir="ltr">${e(stack)}</span></p>\n` : ''}    </div>
+${crumbs ? `      ${crumbs}\n` : ''}${eyebrow ? `      <p class="hero__eyebrow">${e(eyebrow)}</p>\n` : ''}      <h1${headingClass ? ` class="${headingClass}"` : ''}>${e(title)}</h1>
+${altName ? `      <p class="hero__altname" lang="${altName.lang}" dir="${altName.dir}">${e(altName.text)}</p>\n` : ''}${headline ? `      <p class="hero__headline">${e(headline)}</p>\n` : ''}${facts ? `      ${facts}\n` : ''}${role ? `      ${role}\n` : ''}${lead ? `      <p class="hero__headline hero__headline--lead">${e(lead)}</p>\n` : ''}${intro ? `      <p class="hero__intro">${e(intro)}</p>\n` : ''}${noteAfter ? '' : noteLine}${actions ? `      <div class="hero__actions">\n${actions}\n      </div>\n` : ''}${phoneActions ? `      <div class="hero__actions only-phone">\n${phoneActions}\n      </div>\n` : ''}${shelf ? `${shelf}\n` : ''}${noteAfter ? noteLine : ''}${stack ? `      <p class="hero__stack"><span dir="ltr">${e(stack)}</span></p>\n` : ''}    </div>
   </section>`;
 }
 
@@ -566,7 +589,7 @@ ${section('projects', c.home.projectsLabel, c.home.projectsLabel, c.home.project
 
 ${section('showcase', c.home.showcaseLabel, c.home.showcaseLabel, c.home.showcaseLead, `      <div class="grid grid--3">\n${B.homeShowcase(db, lang)}\n      </div>`, { href: rel('showcase', lang), label: c.ui.allSites })}
 
-${section('quotes', c.home.quoteLabel, c.home.quoteLabel, null, `      <div class="grid grid--2">\n${B.homeQuote(db, lang)}\n      </div>${recommendationsSource(db, lang)}`, { href: rel('work', lang), label: c.nav.work })}
+${section('quotes', c.home.quoteLabel, c.home.quoteLabel, null, `      <div class="grid grid--2">\n${B.homeQuote(db, lang)}\n      </div>${recommendationsSource(db, lang)}`, { href: `${rel('work', lang)}#testimonials`, label: c.ui.allQuotes })}
 
 ${ctaBlock(db, lang)}`;
 
@@ -615,6 +638,13 @@ const workActions = (db, lang) =>
   `        ${cvButton(db, lang)}
         <a class="btn btn--ghost" href="${rel('contact', lang)}">${e(db.copy[lang].home.ctaButton)}</a>`;
 
+/* The parts of the experience page, by the names over them: a phone lists
+   them under the buttons, because the last of them is six screens down. */
+const WORK_PARTS = ['timeline', 'testimonials', 'credentials', 'education'];
+const workJumps = (c) => `      <nav class="only-phone jumps" aria-label="${e(c.ui.onThisPage)}">
+${WORK_PARTS.map((id) => `        <a href="#${id}">${e(c.work[`${id}Title`])}</a>`).join('\n')}
+      </nav>`;
+
 function work(db, lang) {
   const c = db.copy[lang];
 
@@ -625,13 +655,14 @@ function work(db, lang) {
     note: availableNow(db) ? c.work.availability : null,
     // The page an employer lands on from LinkedIn: the CV is one tap away.
     actions: workActions(db, lang),
+    shelf: workJumps(c),
   })}
 
 ${section('timeline', null, c.work.timelineTitle, null, B.workTimeline(db, lang))}
 
 ${section('testimonials', null, c.work.testimonialsTitle, null, `      <div class="masonry">\n${B.workTestimonials(db, lang)}\n      </div>${recommendationsSource(db, lang)}`)}
 
-${section('credentials', null, c.work.credentialsTitle, null, B.workCredentials(db, lang))}
+${section('credentials', null, c.work.credentialsTitle, c.work.credentialsLead, B.workCredentials(db, lang))}
 
 ${section('education', null, c.work.educationTitle, null, B.workEducation(db, lang))}
 
@@ -797,7 +828,7 @@ function chat(db, lang) {
           ${portraitTrigger(db, lang, 'brand__mark')}
           <span class="chat__who"><b>${e(db.profile.name[lang])}</b><span>${e(c.chat.status)}</span></span>
         </div>
-        <div class="chat__thread" id="chat-thread" role="log" aria-live="polite"></div>
+        <div class="chat__thread" id="chat-thread" role="log" aria-live="polite" aria-label="${e(c.nav.chat)}" tabindex="0"></div>
         <div class="chat__typing" id="chat-typing" aria-hidden="true"><i></i><i></i><i></i></div>
         <div class="chat__replies" id="chat-replies"></div>
       </div>
@@ -857,6 +888,9 @@ function detailPage(db, lang, d) {
   const x = d.entry;
   const project = d.kind === 'project';
   const site = d.kind === 'site';
+  // The address of a product in private beta opens a sign-in form: said under its button, with the way to see it.
+  const beta = project && x.url && productStatus(db, x) === 'beta';
+  const chat = B.whatsappHref(db, lang);
 
   const actions = project
     ? x.url
@@ -871,9 +905,13 @@ function detailPage(db, lang, d) {
     heading: detailName(d, lang),
     headline: B.detailHeroLine(d, lang),
     facts: B.detailFacts(db, lang, d),
+    role: project ? B.projectRole(db, lang, x) : null,
     intro: B.detailIntro(d, lang),
     actions,
     phoneActions: project || site ? null : contactActions(db, lang),
+    note: beta ? c.ui.betaNote : null,
+    noteAfter: true,
+    noteLink: beta ? { href: chat, label: c.ui.betaAsk, attrs: extAttrs(chat), hint: newTabHint(c.ui.opensInNewTab) } : null,
   });
 
   const wantOne = B.detailServices(db, lang, d);
@@ -945,7 +983,8 @@ export function buildDetailPages(db, lang) {
  * Both WhatsApp buttons open the chat with a first line that names the
  * service (`whatsappText`), so he knows what a message is about before the
  * reader has typed a word. Under the first pair, a service that sells
- * websites links to one that is working (`serviceDemo` in details.mjs).
+ * websites links to one that is working (`serviceDemo` in details.mjs), on a
+ * phone with its picture.
  *
  * Its markup is the trail, the service as the home page describes each
  * offer, and the questions as they are printed. Nothing states a price.
@@ -965,7 +1004,7 @@ function servicePage(db, lang, d) {
     actions,
     note: demo ? s.demoLabel : null,
     noteAfter: true,
-    noteLink: demo ? { href: demo.url, label: demo.name[lang], attrs: extAttrs(demo.url), hint: newTabHint(c.ui.opensInNewTab) } : null,
+    noteLink: demo ? { href: demo.url, media: B.phoneShot(db, demo, lang, { named: true }), label: demo.name[lang], attrs: extAttrs(demo.url), hint: newTabHint(c.ui.opensInNewTab) } : null,
   })}
 
 ${section('what-you-get', null, s.getsTitle, null, B.serviceGets(db, lang, d))}
@@ -976,7 +1015,7 @@ ${section('work', null, s.workTitle, t.workLead, `      <div class="grid grid--3
 
 ${section('questions', null, s.faqTitle, null, `      <div class="stack">\n${B.serviceFaq(db, lang, d)}\n      </div>`)}
 
-${section('pricing', null, s.pricingTitle, null, B.servicePricing(db, lang, d))}
+${section('pricing', null, B.pricingTitle(db, lang, d), null, B.servicePricing(db, lang, d))}
 
 ${ctaBlock(db, lang, { title: t.ctaTitle ?? c[d.parent].ctaTitle, body: t.ctaBody ?? c[d.parent].ctaBody, actions })}`;
 

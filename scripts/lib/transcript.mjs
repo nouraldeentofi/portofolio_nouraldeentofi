@@ -26,6 +26,8 @@ const ENTITIES = { '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;
  */
 export function textOf(html) {
   return String(html)
+    // What only a screen reader hears of a link ("opens in a new tab") belongs to the link, and the transcript has none.
+    .replace(/<span class="visually-hidden">[^<]*<\/span>/g, '')
     .replace(/<br\s*\/?>/gi, ' ')
     .replace(/<[^>]+>/g, '')
     .replace(/&(?:amp|lt|gt|quot|#39);/g, (entity) => ENTITIES[entity])
@@ -33,15 +35,19 @@ export function textOf(html) {
     .trim();
 }
 
+/* The sign a button of the chat opens with. */
+const SIGN = /^(?:\p{Extended_Pictographic}\uFE0F?|⌂)\s+/u;
+
 /**
- * A readable name for each node, taken from the button that leads to it.
- * The opening node has no button pointing at it, so it takes a fallback.
+ * A readable name for each node, taken from the button that leads to it,
+ * without the sign before its words. The opening node has no button pointing
+ * at it, so it takes a fallback.
  */
 function labelMap(script) {
   const labels = new Map();
   for (const node of Object.values(script)) {
     for (const [label, target] of node.opts ?? []) {
-      if (!labels.has(target)) labels.set(target, textOf(label));
+      if (!labels.has(target)) labels.set(target, textOf(label).replace(SIGN, ''));
     }
   }
   return labels;

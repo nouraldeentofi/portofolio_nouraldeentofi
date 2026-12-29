@@ -316,6 +316,10 @@ Yes. An order or a booking made on the site arrives ready on your WhatsApp.
 
 Yes. You see it working first, and then you decide.
 
+**How long does it take?**
+
+It depends on the size of the site and on how ready your information is. We agree on it before I start.
+
 **Who owns the domain and the hosting?**
 
 You do. The domain and the hosting are in your own name and your own accounts, and the code is yours after handover.
@@ -1147,8 +1151,9 @@ Live coals: the hero opens at night, then the charcoal catches. Embers and spark
 2026-11 to present · Al Khobar, Saudi Arabia · Freelance · On-site and remote
 
 - Built Gambit Tournaments, the tournament platform of a chess club in Dammam, in Next.js, React, Prisma and MySQL: upcoming tournaments with live seats, guest registration in Arabic, English and Urdu, an archive of past tournaments, and an admin dashboard for tournaments, gallery and registrations.
-- Built its payment check in n8n: a vision model reads each uploaded bank-transfer receipt and first says whether it is a transfer at all, so registrations are confirmed without anyone opening a receipt by hand. The secret, contract version and image size are checked before any model call, and successful runs are not stored, because receipts carry personal data.
+- Built its payment check in n8n: a vision model reads each uploaded bank-transfer receipt and first says whether it is a transfer at all, so registrations are confirmed without anyone opening a receipt by hand.
 - Designed and built nineteen websites for professionals, companies and shops, Gambit Tournaments among them, most of them in Arabic and English, each from its own visual idea, with bookings, orders and quote requests on WhatsApp where a business needs them and structured data that search engines and AI assistants can read.
+- In that payment check, the secret, the contract version and the image size are checked before any model call, and successful runs are not stored, because receipts carry personal data.
 
 ### Frontend Developer & Project Coordinator, Distinctive Frontier Co. for Safety Equipment L.L.C
 
@@ -1192,19 +1197,19 @@ Live coals: the hero opens at night, then the charcoal catches. Embers and spark
 
 ## Certifications
 
-- **Building Apps and AI Agents with Claude Code**, Coursera (2026-10) · ID NR6XYML8054R
-- **How to use roadmaps in Jira**, Coursera Project Network (2025-05) · ID LK38V6C4Z8JI
+- **Building Apps and AI Agents with Claude Code**, Coursera (2026-10) · ID NR6XYML8054R, https://www.coursera.org/account/accomplishments/verify/NR6XYML8054R
+- **How to use roadmaps in Jira**, Coursera Project Network (2025-05) · ID LK38V6C4Z8JI, https://www.coursera.org/account/accomplishments/verify/LK38V6C4Z8JI
 - **Create User Stories in Jira**, Coursera Project Network (2025-05) · ID TBR0Y7OAFNAY
-- **Get started with Jira**, Coursera Project Network (2025-05) · ID UJB8ZR6XQQIQ
-- **TypeScript in React: Get started**, Coursera Project Network (2025-05) · ID O5Q2441FNT75
-- **Learn Markdown**, Scrimba (2025-04) · ID 2ZF1TPIS79DV
-- **Project Initiation: Starting a Successful Project**, Google (2025-04) · ID E2FQ4VK5Y8E1
-- **Foundations of Project Management**, Google (2025-03) · ID 4Y8FUR9QHWM4
-- **Advanced React**, Meta (2025-01) · ID 1OMX1QZY5G5Q
-- **Clean Code Basics: How to Write Maintainable Code**, Scrimba (2024-11) · ID F72A6F85NYPT
-- **Python for Data Science, AI & Development**, IBM (2024-11) · ID UCC3I1P3TIIU
-- **Tailwind CSS From Scratch: Learn by Building Projects**, Packt (2024-10) · ID VWW2LONJ33FO
-- **Generative AI: Prompt Engineering Basics**, IBM (2024-10) · ID 7RRDE0FY184F
+- **Get started with Jira**, Coursera Project Network (2025-05) · ID UJB8ZR6XQQIQ, https://www.coursera.org/account/accomplishments/verify/UJB8ZR6XQQIQ
+- **TypeScript in React: Get started**, Coursera Project Network (2025-05) · ID O5Q2441FNT75, https://www.coursera.org/account/accomplishments/verify/O5Q2441FNT75
+- **Learn Markdown**, Scrimba (2025-04) · ID 2ZF1TPIS79DV, https://www.coursera.org/account/accomplishments/verify/2ZF1TPIS79DV
+- **Project Initiation: Starting a Successful Project**, Google (2025-04) · ID E2FQ4VK5Y8E1, https://www.coursera.org/account/accomplishments/verify/E2FQ4VK5Y8E1
+- **Foundations of Project Management**, Google (2025-03) · ID 4Y8FUR9QHWM4, https://www.coursera.org/account/accomplishments/verify/4Y8FUR9QHWM4
+- **Advanced React**, Meta (2025-01) · ID 1OMX1QZY5G5Q, https://www.coursera.org/account/accomplishments/verify/1OMX1QZY5G5Q
+- **Clean Code Basics: How to Write Maintainable Code**, Scrimba (2024-11) · ID F72A6F85NYPT, https://www.coursera.org/account/accomplishments/verify/F72A6F85NYPT
+- **Python for Data Science, AI & Development**, IBM (2024-11) · ID UCC3I1P3TIIU, https://www.coursera.org/account/accomplishments/verify/UCC3I1P3TIIU
+- **Tailwind CSS From Scratch: Learn by Building Projects**, Packt (2024-10) · ID VWW2LONJ33FO, https://www.coursera.org/account/accomplishments/verify/VWW2LONJ33FO
+- **Generative AI: Prompt Engineering Basics**, IBM (2024-10) · ID 7RRDE0FY184F, https://www.coursera.org/account/accomplishments/verify/7RRDE0FY184F
 
 ## Skills
 

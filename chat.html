@@ -46,17 +46,19 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
 <link rel="icon" type="image/png" sizes="180x180" href="/assets/img/icon-180.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/icon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/icon-180.png">
+<link rel="preload" href="/assets/fonts/ibm-plex-sans-arabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/ibm-plex-sans-arabic-700-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/fonts.css?v=ad8a5f4c">
-<link rel="stylesheet" href="/assets/css/tokens.css?v=918b7916">
+<link rel="stylesheet" href="/assets/css/tokens.css?v=82fc5320">
 <link rel="stylesheet" href="/assets/css/base.css?v=4eff423b">
-<link rel="stylesheet" href="/assets/css/layout.css?v=afc2f0a3">
-<link rel="stylesheet" href="/assets/css/components.css?v=b58dcfd5">
+<link rel="stylesheet" href="/assets/css/layout.css?v=d325bf4f">
+<link rel="stylesheet" href="/assets/css/components.css?v=807aa0b5">
 <link rel="stylesheet" href="/assets/css/logos.css?v=5a9f9976">
 <link rel="stylesheet" href="/assets/css/motion.css?v=3756081a">
 <link rel="stylesheet" href="/assets/css/chat.css?v=d1f856c2">
-<link rel="stylesheet" href="/assets/css/responsive.css?v=17f43e06">
-<link rel="stylesheet" href="/assets/css/rtl.css?v=1ca75958">
-<link rel="stylesheet" href="/assets/css/phone.css?v=b80e06be" media="screen and (max-width: 767px)">
+<link rel="stylesheet" href="/assets/css/responsive.css?v=6c0a6f43">
+<link rel="stylesheet" href="/assets/css/rtl.css?v=1071a8f8">
+<link rel="stylesheet" href="/assets/css/phone.css?v=64fdeffd" media="screen and (max-width: 767px)">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -200,7 +202,7 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
         </a>
           <span class="chat__who"><b>نور الدين طفي</b><span>إجابات جاهزة من محتوى الموقع، لا محادثة مباشرة</span></span>
         </div>
-        <div class="chat__thread" id="chat-thread" role="log" aria-live="polite"></div>
+        <div class="chat__thread" id="chat-thread" role="log" aria-live="polite" aria-label="محادثة" tabindex="0"></div>
         <div class="chat__typing" id="chat-typing" aria-hidden="true"><i></i><i></i><i></i></div>
         <div class="chat__replies" id="chat-replies"></div>
       </div>
@@ -231,44 +233,48 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
       <td id="answer-start"><p>السلام عليكم 👋 أنا نور، أو بالأحرى نسختي التي تجيبك هنا.</p><p>مطوّر واجهات أمامية وتطبيقات ذكاء اصطناعي في الخبر بالسعودية. أبني الواجهة التي يستخدمها الناس، والذكاء الاصطناعي الذي يعمل خلفها: واجهات React وTypeScript، ومسارات عمل في n8n تقرأ المستندات بالنماذج اللغوية.</p><p>كل ما هنا مكتوب أيضاً في بقية الموقع. اسأل ما شئت 👇</p></td>
     </tr>
     <tr class="transcript__row" id="say-automation">
-      <th scope="row"><button type="button" class="transcript__toggle" aria-controls="answer-automation">🤖 ماذا تبني فعلياً؟</button></th>
+      <th scope="row"><button type="button" class="transcript__toggle" aria-controls="answer-automation">ماذا تبني؟</button></th>
       <td id="answer-automation"><p>باختصار: آخذ عملية يؤدّيها شخص بيده، وأجعلها تُدير نفسها.</p><p>بعضها يعمل لدى عميل، وبعضها يعمل الآن، ومنتج Smart Scanner في نسخة تجريبية خاصة، وبعضها مبني ومُختبر. هذه بعضها 👇</p><p>🤖 الأتمتة خط Smart Scanner: صورة فاتورة ← تحقّق ← تحليل بـ GPT Vision ← تدقيق ← حفظ. بوت المساعد التعليمي: وكيل عربي على تيليجرام يدير عمل مدرّس كاملاً من المحادثة. مطابقة الوظائف: يقيّم الوظائف يومياً من 1 إلى 10، ولا يسلّم إلا الجيّد. الباحث عن العملاء: يستخرج ويقيّم العملاء المحتملين في السعودية والأردن. مُقيّم جودة الدروس: فيديو يدخل، وJSON تقييم منظّم يخرج. منقّي بيانات العملاء: يزيل التكرار ويتحقّق، مع سبب لكل رفض.</p><p>وكلٌّ منها موسوم بحالته الفعلية في صفحة الأتمتة.</p></td>
     </tr>
+    <tr class="transcript__row" id="say-hire">
+      <th scope="row"><button type="button" class="transcript__toggle" aria-controls="answer-hire">لأي شيء أوظّفك؟</button></th>
+      <td id="answer-hire"><p>منفتح على فرص العمل بدوام كامل في تطوير الواجهات الأمامية وتطبيقات الذكاء الاصطناعي، في السعودية أو عن بُعد. حمّل سيرتي الذاتية، أو اطّلع على خبرتي.</p><p>وإن كان لديك مشروع، فهذا ما أستطيع أن أقدّمه لك 👇</p><p>🤝 ما أقدّمه المواقع: للأفراد والشركات والمحلات والمطاعم، بالعربية والإنجليزية، مع الطلب والحجز عبر واتساب مساعد واتساب: ذكاء اصطناعي على رقمك يردّ على العملاء ويحجز المواعيد ويستقبل الطلبات ذكاء اصطناعي للمستندات العربية: فواتير وإيصالات وبطاقات ونماذج ← بيانات منظّمة أتمتة سير العمل: خطوط n8n ووكلاء ذكاء اصطناعي تتولّى العمل المتكرّر الأدوات الداخلية: إدارة علاقات ولوحات تحكّم يستمتع الناس باستخدامها فعلاً واجهات SaaS: بـ React وTypeScript، ثنائية اللغة وبدعم RTL من اليوم الأول تنسيق المشاريع: المتطلبات وعقود الـ API والجداول الزمنية بين فرق الواجهة الأمامية والخلفية والتصميم</p><p>نطاق صغير أو منتج كامل، كلاهما مرحّب به.</p></td>
+    </tr>
     <tr class="transcript__row" id="say-smartscanner">
-      <th scope="row"><button type="button" class="transcript__toggle" aria-controls="answer-smartscanner">🧾 حدّثني عن Smart Scanner</button></th>
+      <th scope="row"><button type="button" class="transcript__toggle" aria-controls="answer-smartscanner">ما هو Smart Scanner؟</button></th>
       <td id="answer-smartscanner"><p>مشروعي المفضّل 🧾</p><p>🧾 Smart Scanner: ذكاء اصطناعي للفواتير، عربي أولاً يصوّر الموظف الفاتورة. فيتحقّق الذكاء الاصطناعي من كونها فاتورة حقيقية، ويجري فحوص الاحتيال، ويستخرج أكثر من 70 حقلاً إضافة إلى بنود الفاتورة بالعربية والإنجليزية، ويصنّف كل مصروف. ثم يراجع المحاسبون ويعتمدون ويعلّقون ويصدّرون، كل ذلك عبر لوحات تحكّم حسب الدور. بنيت طبقتين من أصل ثلاث: محرّك الذكاء الاصطناعي في n8n كاملاً، والواجهة الأمامية بالكامل بـ React 19 وTypeScript، وفيها 204 ملفات مصدرية و494 اختباراً آلياً.</p><p>والتوقيت ليس صدفة، فالفوترة الإلكترونية تتوسّع في السعودية، وJoFotara صارت إلزامية في الأردن. كل فاتورة ورقية في المنطقة عليها أن تتحوّل إلى بيانات نظيفة.</p><p>الواجهة الخلفية بـ Laravel من إعداد زميل في الفريق. المنتجات الجيّدة تأتي من فرق جيّدة.</p></td>
     </tr>
     <tr class="transcript__row" id="say-who">
-      <th scope="row"><button type="button" class="transcript__toggle" aria-controls="answer-who">👤 من أنت؟</button></th>
+      <th scope="row"><button type="button" class="transcript__toggle" aria-controls="answer-who">من أنت؟</button></th>
       <td id="answer-who"><p>أنا نور الدين طفي، مطوّر واجهات أمامية وتطبيقات ذكاء اصطناعي، مقيم في الخبر.</p><p>والجزء غير المعتاد أنني أعمل على الطرفين: أصمّم الخط وأبني الواجهة. وأنسّق التسليم أيضاً: المتطلبات والنطاق والمهام والمواعيد.</p><p>بكالوريوس هندسة تقنية المعلومات من جامعة القلمون، 2019–2024. العربية لغتي الأم، والإنجليزية بمستوى مهني.</p></td>
     </tr>
     <tr class="transcript__row" id="say-history">
-      <th scope="row"><button type="button" class="transcript__toggle" aria-controls="answer-history">📜 المسيرة المهنية</button></th>
+      <th scope="row"><button type="button" class="transcript__toggle" aria-controls="answer-history">المسيرة المهنية</button></th>
       <td id="answer-history"><p>عودة سريعة ⏪</p><p>📜 الخط الزمني 2026 مطوّر واجهات أمامية وتطبيقات ذكاء اصطناعي · عمل حر مستمر 2025–26 مطوّر واجهات أمامية ومنسّق مشاريع · Distinctive Frontier 2025–26 منسّق مشاريع (عمل حر) · NexLead 2024–25 مطوّر واجهات · Khwarizm Technologies 2023–24 مطوّر واجهات · Minicodeleader 2021 البرمجة التنافسية · ICPC / ACPC 2019–24 بكالوريوس هندسة تقنية المعلومات · جامعة القلمون</p><p>الكود أولاً، ثم التنسيق، ثم هندسة الذكاء الاصطناعي: كل دور أضاف قطعة جديدة إلى الرقعة. ♟♞♝</p></td>
     </tr>
     <tr class="transcript__row" id="say-skills">
-      <th scope="row"><button type="button" class="transcript__toggle" aria-controls="answer-skills">🛠 التقنيات والشهادات</button></th>
+      <th scope="row"><button type="button" class="transcript__toggle" aria-controls="answer-skills">التقنيات والشهادات</button></th>
       <td id="answer-skills"><p>الأتمتة: n8n، وOpenAI (‏GPT-4o وGPT-4.1 Vision)، ووكلاء ذكاء اصطناعي باستدعاء أدوات مخصّص، وMCP، وWebhooks، وREST.</p><p>الواجهات: React وTypeScript وTailwind، وi18n ودعم RTL، وVitest. والتشغيل: Git، وGitHub Actions، وJira، وMySQL، وPython.</p><p>🛠 شهادات Coursera بناء التطبيقات ووكلاء الذكاء الاصطناعي بـ Claude Code Meta ‏React المتقدّم · IBM ‏Python لعلوم البيانات · أساسيات هندسة التوجيهات Google أساسيات إدارة المشاريع · بدء المشروع Packt ‏Tailwind CSS · Scrimba الكود النظيف · Markdown Coursera ‏TypeScript في React · خرائط طريق Jira وقصص المستخدم</p><p>كل شهادة موجودة في صفحة الخبرة مع رقم التحقّق منها. أما الصبر على أخطاء الاتجاه من اليمين إلى اليسار فليس في القائمة. تلك سمة شخصية 😌</p></td>
     </tr>
-    <tr class="transcript__row" id="say-hire">
-      <th scope="row"><button type="button" class="transcript__toggle" aria-controls="answer-hire">🤝 لأي شيء أوظّفك؟</button></th>
-      <td id="answer-hire"><p>هذا ما أستطيع أن أقدّمه لك 👇</p><p>🤝 ما أقدّمه المواقع: للأفراد والشركات والمحلات والمطاعم، بالعربية والإنجليزية، مع الطلب والحجز عبر واتساب مساعد واتساب: ذكاء اصطناعي على رقمك يردّ على العملاء ويحجز المواعيد ويستقبل الطلبات ذكاء اصطناعي للمستندات العربية: فواتير وإيصالات وبطاقات ونماذج ← بيانات منظّمة أتمتة سير العمل: خطوط n8n ووكلاء ذكاء اصطناعي تتولّى العمل المتكرّر الأدوات الداخلية: إدارة علاقات ولوحات تحكّم يستمتع الناس باستخدامها فعلاً واجهات SaaS: بـ React وTypeScript، ثنائية اللغة وبدعم RTL من اليوم الأول تنسيق المشاريع: المتطلبات وعقود الـ API والجداول الزمنية بين فرق الواجهة الأمامية والخلفية والتصميم</p><p>نطاق صغير أو منتج كامل، كلاهما مرحّب به.</p></td>
+    <tr class="transcript__row" id="say-contact">
+      <th scope="row"><button type="button" class="transcript__toggle" aria-controls="answer-contact">لنتحدّث</button></th>
+      <td id="answer-contact"><p>أفضل نقلة في المباراة 🤝</p><p>📬 تواصل مع نور واتساب · البريد الإلكتروني · LinkedIn رقم الهاتف وكل ما عداه في صفحة التواصل. ولمساعد ذكاء اصطناعي: يأتي مع هذا الموقع خادم MCP وملف تعريفي قابل للقراءة آلياً، فيستطيع ببساطة أن يستعلم عني.</p><p>مقيم في الخبر 🇸🇦 · اكتب بالعربية أو بالإنجليزية · ولك نقاط إضافية إذا ذكرت الأنمي.</p></td>
     </tr>
     <tr class="transcript__row" id="say-chess">
-      <th scope="row"><button type="button" class="transcript__toggle" aria-controls="answer-chess">♞ العب شطرنج</button></th>
+      <th scope="row"><button type="button" class="transcript__toggle" aria-controls="answer-chess">العب شطرنج</button></th>
       <td id="answer-chess"><p>تجرؤ؟ جريء. أفتتح بـ ‎1. d4، ونظام لندن قادم ☕</p></td>
     </tr>
-    <tr class="transcript__row" id="say-contact">
-      <th scope="row"><button type="button" class="transcript__toggle" aria-controls="answer-contact">📬 لنتحدّث</button></th>
-      <td id="answer-contact"><p>أفضل نقلة في المباراة 🤝</p><p>📬 تواصل مع نور راسلني على واتساب أو عبر البريد الإلكتروني، وكلاهما في صفحة التواصل. الرسمي: LinkedIn. ولمساعد ذكاء اصطناعي: يأتي مع هذا الموقع خادم MCP وملف تعريفي قابل للقراءة آلياً، فيستطيع ببساطة أن يستعلم عني.</p><p>مقيم في الخبر 🇸🇦 · اكتب بالعربية أو بالإنجليزية · ولك نقاط إضافية إذا ذكرت الأنمي.</p></td>
-    </tr>
     <tr class="transcript__row" id="say-cost">
-      <th scope="row"><button type="button" class="transcript__toggle" aria-controls="answer-cost">💸 حيلة خفض التكلفة</button></th>
+      <th scope="row"><button type="button" class="transcript__toggle" aria-controls="answer-cost">حيلة خفض التكلفة</button></th>
       <td id="answer-cost"><p>كان أول مسار عمل عندي يرسل كل ملف وارد مباشرة إلى نموذج رؤية. كان يعمل، لكنه كان يكلّف أكثر مما يلزم بنحو 3 أضعاف.</p><p>ملف PDF يحتوي عادةً نصاً قابلاً للقراءة أصلاً. ولا يحتاج نموذج الرؤية أن ينظر إلى صفحة يستطيع نموذج نصّي ببساطة أن يقرأها.</p><p>عقدة IF واحدة بعد الـ webhook: ملف PDF بنصّ قابل للاستخراج ← نموذج نصّي، وإلا ← نموذج رؤية. أرخص بنحو 75% لكل مستند.</p><p>💡 والجزء الذي ينساه الناس: احتفظ بمسار احتياطي. فإن عاد الاستخراج فارغاً لأن ملف PDF في حقيقته صورة ممسوحة، أعده إلى فرع الرؤية، وإلا فالمسار الرخيص لا ينتج شيئاً، بصمت.</p></td>
     </tr>
     <tr class="transcript__row" id="say-menu">
-      <th scope="row"><button type="button" class="transcript__toggle" aria-controls="answer-menu">⌂ القائمة</button></th>
+      <th scope="row"><button type="button" class="transcript__toggle" aria-controls="answer-menu">القائمة</button></th>
       <td id="answer-menu"><p>ما الذي تودّ معرفته أيضاً؟</p></td>
+    </tr>
+    <tr class="transcript__row" id="say-bye">
+      <th scope="row"><button type="button" class="transcript__toggle" aria-controls="answer-bye">هذا كل شيء، شكراً</button></th>
+      <td id="answer-bye"><p>شكراً لأنك حدّثت موقعي بدل أن تتصفّحه فقط 😄</p><p>يلّا، نحكي قريباً 👋</p></td>
     </tr>
     <tr class="transcript__row" id="say-chess2">
       <th scope="row"><button type="button" class="transcript__toggle" aria-controls="answer-chess2">‎1… d5</button></th>
@@ -277,10 +283,6 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
     <tr class="transcript__row" id="say-chessrun">
       <th scope="row"><button type="button" class="transcript__toggle" aria-controls="answer-chessrun">اقلب الرقعة واهرب</button></th>
       <td id="answer-chessrun"><p>حكمة. نظام لندن لا يرحم 😌</p></td>
-    </tr>
-    <tr class="transcript__row" id="say-bye">
-      <th scope="row"><button type="button" class="transcript__toggle" aria-controls="answer-bye">👋 هذا كل شيء، شكراً</button></th>
-      <td id="answer-bye"><p>شكراً لأنك حدّثت موقعي بدل أن تتصفّحه فقط 😄</p><p>يلّا، نحكي قريباً 👋</p></td>
     </tr>
     </tbody>
   </table>
@@ -335,8 +337,8 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
 </div>
     <div class="container site-footer__inner">
       <div>
-        <p>بُني موقعاً ثابتاً بلا أي إطار عمل، حتى تكون كل كلمة فيه مقروءة للبشر والآلات على حدّ سواء.</p>
-        <p>© 2026 نور الدين طفي · <span lang="en" dir="ltr">Nour Aldeen Tofi</span> · ‏HTML وCSS ووحدات ES مكتوبة يدوياً</p>
+        <p class="footer__built">بُني موقعاً ثابتاً بلا أي إطار عمل، حتى تكون كل كلمة فيه مقروءة للبشر والآلات على حدّ سواء.</p>
+        <p>© 2026 نور الدين طفي · <span lang="en" dir="ltr">Nour Aldeen Tofi</span><span class="footer__built"> · ‏HTML وCSS ووحدات ES مكتوبة يدوياً</span></p>
       </div>
       <ul class="footer__links">
         <li><a href="/llms.txt" target="_blank" rel="noopener">llms.txt<span class="visually-hidden"> (يفتح في تبويب جديد)</span></a></li>
@@ -355,7 +357,7 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
     <button class="tab is-here" type="button" popovertarget="all-pages"><svg class="icon icon--more" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12h.01M12 12h.01M18.5 12h.01"/></svg><span>المزيد</span></button>
     <div class="sheet" id="all-pages" popover>
       <div class="sheet__head">
-        <p class="sheet__title" id="all-pages-title">كل الصفحات</p>
+        <p class="sheet__title" id="all-pages-title">الصفحات الرئيسية</p>
         <button class="sheet__close" type="button" popovertarget="all-pages" popovertargetaction="hide" aria-label="إغلاق القائمة"><svg class="icon icon--close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
       </div>
       <ul class="sheet__pages" aria-labelledby="all-pages-title">
@@ -374,6 +376,7 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
         <li><a href="tel:+966547972944"><svg class="icon icon--phone" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.5h2.8l1.4 3.6-1.9 1.3a11 11 0 0 0 5.3 5.3l1.3-1.9 3.6 1.4V17a1.9 1.9 0 0 1-2 1.9A14.6 14.6 0 0 1 4.6 6.5a1.9 1.9 0 0 1 1.9-2z"/></svg><span>الهاتف</span></a></li>
       </ul>
       <div class="sheet__rows">
+        <a class="sheet__row" href="/assets/cv/Nour_Aldeen_Tofi.pdf?v=263630d6" download><svg class="icon icon--cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.4 3.5H7.2a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h9.6a2 2 0 0 0 2-2V8.9z"/><path d="M13.4 3.5v5.4h5.4M12 11.6v5M9.7 14.4l2.3 2.3 2.3-2.3"/></svg><span>حمّل السيرة الذاتية</span></a>
         <a class="sheet__row lang-switch" href="/en/chat" lang="en" hreflang="en"><svg class="icon icon--language" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.3 2.4 3.5 5.3 3.5 8.5s-1.2 6.1-3.5 8.5c-2.3-2.4-3.5-5.3-3.5-8.5s1.2-6.1 3.5-8.5z"/></svg><span>English</span></a>
         <button class="sheet__row theme-toggle" type="button" role="switch" aria-checked="false" hidden><svg class="icon icon--dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.3A8.2 8.2 0 0 1 9.7 4 8.3 8.3 0 1 0 20 14.3z"/></svg><span>الوضع الليلي</span><i class="switch" aria-hidden="true"></i></button>
       </div>
@@ -385,7 +388,7 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
     </form>
     <img src="/assets/img/nour.jpg" alt="نور الدين طفي" width="720" height="720" loading="lazy" decoding="async">
   </dialog>
-<script src="/assets/js/main.js?v=f78df932" type="module" onerror="document.documentElement.classList.remove('js')"></script>
+<script src="/assets/js/main.js?v=d870a4f1" type="module" onerror="document.documentElement.classList.remove('js')"></script>
 <script src="/assets/js/chat/boot.ar.js?v=c1caea17" type="module"></script>
 </body>
 </html>

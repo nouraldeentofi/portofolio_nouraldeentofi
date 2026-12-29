@@ -186,6 +186,12 @@ test('noindex can only ever reach the pages.dev copy', () => {
   assert.ok(checkHeaders(removed, db.profile).some((p) => p.includes('X-Robots-Tag')));
 });
 
+/* One word more, a line that wraps, and the CV he sends is two pages. */
+test('the CV is one page', () => {
+  const [, pages] = readFileSync(db.profile.cv[0].file, 'latin1').match(/\/Type \/Pages\s+\/Count (\d+)/);
+  assert.equal(pages, '1');
+});
+
 /* The CV is linked with a ?v= fingerprint so nobody downloads a stale copy.
    To a search engine that is a new address with every version, unless the
    file and the /cv doorway both name the one that does not change. */
@@ -254,7 +260,7 @@ test('each home page shows his name in both scripts', () => {
 
     const footer = html.match(/<footer[\s\S]*?<\/footer>/)[0];
     assert.ok(
-      footer.includes(`${db.profile.name[lang]} · <span lang="${other}" dir="${dir}">${db.profile.name[other]}</span> · `),
+      footer.includes(`${db.profile.name[lang]} · <span lang="${other}" dir="${dir}">${db.profile.name[other]}</span><`),
       `${lang}: the footer does not carry both names`,
     );
   }

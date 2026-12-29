@@ -6,6 +6,7 @@
     "group": "apps",
     "showcase": "companies",
     "year": "2026",
+    "status": "live",
     "category": { "en": "Client website · Search and AI visibility", "ar": "موقع عميل · الظهور في البحث والذكاء الاصطناعي" },
     "headline": { "en": "Club website made readable to Google and AI assistants", "ar": "موقع نادٍ صار مقروءاً لغوغل ولمساعدات الذكاء الاصطناعي" },
     "tagline": {
@@ -152,6 +153,7 @@
     "featured": false,
     "group": "tools",
     "year": "2026",
+    "status": "live",
     "category": { "en": "Motion-graphics studio", "ar": "استوديو موشن جرافيك" },
     "headline": { "en": "Free motion-graphics video maker in the browser", "ar": "صانع فيديو موشن جرافيك مجاني في المتصفح" },
     "tagline": {
@@ -190,6 +192,7 @@
     "featured": false,
     "group": "tools",
     "year": "2026",
+    "status": "live",
     "category": { "en": "Accessibility tool", "ar": "أداة إتاحة للمكفوفين" },
     "headline": { "en": "Training certificates with Arabic Braille", "ar": "شهادات تدريب مع نسخة برايل عربية" },
     "tagline": {
@@ -256,6 +259,7 @@
     "featured": false,
     "group": "apps",
     "year": "2026",
+    "status": "live",
     "category": { "en": "E-invoicing platform · open source", "ar": "منصّة فوترة إلكترونية · مفتوحة المصدر" },
     "headline": { "en": "Open-source e-invoicing for businesses in Saudi Arabia", "ar": "برنامج فوترة إلكترونية مفتوح المصدر للمنشآت في السعودية" },
     "tagline": {
@@ -301,6 +305,7 @@
     "featured": false,
     "group": "tools",
     "year": "2026",
+    "status": "live",
     "category": { "en": "Offline guide · PWA", "ar": "دليل يعمل دون إنترنت · PWA" },
     "headline": { "en": "Step-by-step Umrah guide that works offline", "ar": "دليل مناسك العمرة خطوة بخطوة، دون إنترنت" },
     "tagline": {
@@ -368,6 +373,7 @@
     "featured": false,
     "group": "ai",
     "year": "2026",
+    "status": "concept",
     "category": { "en": "AI web app", "ar": "تطبيق ويب بالذكاء الاصطناعي" },
     "headline": { "en": "Card scanner that saves to contacts", "ar": "قارئ بطاقات العمل يحفظها في جهات الاتصال" },
     "tagline": {
@@ -397,6 +403,7 @@
     "featured": false,
     "group": "ai",
     "year": "2026",
+    "status": "built",
     "category": { "en": "AI tooling", "ar": "أدوات ذكاء اصطناعي" },
     "headline": { "en": "Gives an AI model real data to query", "ar": "يتيح للذكاء الاصطناعي الاستعلام من بيانات حقيقية" },
     "tagline": {

@@ -70,8 +70,7 @@ const ldNodes = (doc) =>
 
 /** Every `<img>` on a page, as `{ src, alt, tag }`. */
 const images = (doc) =>
-  // Without the row of small pictures over the way down to the list of sites: it repeats pictures of that list and is hidden from a screen reader.
-  [...doc.replace(/<span class="jump__shots" aria-hidden="true">[\s\S]*?<\/span>/g, '').matchAll(/<img\s[^>]*>/g)].map(([tag]) => ({ tag, src: tag.match(/src="([^"]*)"/)?.[1], alt: unescape(tag.match(/alt="([^"]*)"/)?.[1] ?? '') }));
+  [...doc.matchAll(/<img\s[^>]*>/g)].map(([tag]) => ({ tag, src: tag.match(/src="([^"]*)"/)?.[1], alt: unescape(tag.match(/alt="([^"]*)"/)?.[1] ?? '') }));
 
 /* ------------------------------------------------- one address per image */
 
@@ -177,7 +176,10 @@ test('on every page, only a picture of him is described by his name', () => {
   for (const lang of LANGS) {
     const shots = images(html('showcase', lang)).filter((i) => i.src.startsWith('/assets/img/showcase/'));
     assert.ok(shots.length >= db.showcase.sites.length * 2);
-    assert.equal(new Set(shots.map((i) => i.alt)).size, shots.length, `${lang}: two screenshots share an alt`);
+    // The four at the top of the phone page are pictures of the list again.
+    const pictures = new Set(shots.map((i) => i.src)).size;
+    assert.equal(new Set(shots.map((i) => i.alt)).size, pictures, `${lang}: two screenshots share an alt`);
+    assert.equal(new Set(shots.map((i) => `${i.src} ${i.alt}`)).size, pictures, `${lang}: one screenshot has two alts`);
     for (const { alt } of shots) assert.ok(!/designed and built|تصميم وتطوير/.test(alt), alt);
   }
 });

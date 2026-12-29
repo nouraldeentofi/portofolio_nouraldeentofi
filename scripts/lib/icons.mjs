@@ -1,6 +1,6 @@
 /**
- * The icons of the phone: the tab bar, the sheet with every page and the
- * three ways to reach him, the way to WhatsApp in the header, the offers.
+ * The icons of the phone: the tab bar, the sheet with every page, the three
+ * ways to reach him and his CV, the way to WhatsApp in the header, the offers.
  *
  * Drawn here, on one grid of 24 with one round stroke, so they read as one
  * set and nothing is downloaded. Each is decoration beside a word or a label:
@@ -23,6 +23,7 @@ const SHAPES = {
   whatsapp: '<path d="M12 3.7a8.3 8.3 0 0 0-7.2 12.4L3.7 20.3l4.3-1.1A8.3 8.3 0 1 0 12 3.7z"/><path d="M9.1 8.5c-.7.5-.9 1.3-.7 2.1.6 2.3 2.7 4.4 5 5 .8.2 1.6 0 2.1-.7l.2-.7-1.9-1.2-1 .8c-1-.4-2.1-1.5-2.5-2.5l.8-1-1.2-1.9z"/>',
   email: '<rect x="3.5" y="5.5" width="17" height="13" rx="2.6"/><path d="m4.3 7.5 6.4 5a2.1 2.1 0 0 0 2.6 0l6.4-5"/>',
   phone: '<path d="M6.5 4.5h2.8l1.4 3.6-1.9 1.3a11 11 0 0 0 5.3 5.3l1.3-1.9 3.6 1.4V17a1.9 1.9 0 0 1-2 1.9A14.6 14.6 0 0 1 4.6 6.5a1.9 1.9 0 0 1 1.9-2z"/>',
+  cv: '<path d="M13.4 3.5H7.2a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h9.6a2 2 0 0 0 2-2V8.9z"/><path d="M13.4 3.5v5.4h5.4M12 11.6v5M9.7 14.4l2.3 2.3 2.3-2.3"/>',
   dark: '<path d="M20 14.3A8.2 8.2 0 0 1 9.7 4 8.3 8.3 0 1 0 20 14.3z"/>',
   language: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.3 2.4 3.5 5.3 3.5 8.5s-1.2 6.1-3.5 8.5c-2.3-2.4-3.5-5.3-3.5-8.5s1.2-6.1 3.5-8.5z"/>',
   close: '<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',

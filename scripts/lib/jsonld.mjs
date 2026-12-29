@@ -56,6 +56,7 @@ export function credentialsLd(db, lang) {
       },
       dateCreated: c.issued,
       ...(c.credentialId ? { identifier: c.credentialId } : {}),
+      ...(c.url ? { url: c.url } : {}),
     }));
 }
 

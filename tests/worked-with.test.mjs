@@ -63,7 +63,8 @@ test('every logo is drawn on the same canvas, three pixels to each it is shown a
       const tags = pictures(html);
       assert.deepEqual(tags.map((t) => t.match(/ src="\/([^"]+)"/)[1]), [w.images.light, w.images.dark].filter(Boolean), `${lang}/${id}`);
       const alt = db.copy[lang].ui.logoOf.replace('{name}', nameIn(w, lang));
-      for (const tag of tags) assert.ok(tag.includes(` alt="${alt}" width="96" height="64" `), `${lang}/${id}: ${tag}`);
+      // The name stands under it, so the drawing is not read out as well.
+      for (const tag of tags) assert.ok(tag.includes(` alt="${alt}" aria-hidden="true" width="96" height="64" `), `${lang}/${id}: ${tag}`);
     }
   }
 });
@@ -150,7 +151,7 @@ test('the footer of every page opens with the same logos, said and linked as on 
     const there = logosIn(footer, at);
     const home = items(lang);
     for (const [id, logo] of there) {
-      assert.deepEqual(pictures(logo), pictures(home.get(id)), `${at}/${id}: the same drawings, with the same words for them`);
+      assert.deepEqual(pictures(logo), pictures(home.get(id)).map((tag) => tag.replace(' aria-hidden="true"', '')), `${at}/${id}: the same drawings, with the same words for them`);
       assert.equal(logo.match(/ href="([^"]+)"/)?.[1], home.get(id).match(/ href="([^"]+)"/)?.[1], `${at}/${id}`);
       // Smaller here: the drawing speaks, and its alt text names it.
       assert.equal(text(logo).trim(), '', `${at}/${id}`);

@@ -1,7 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { loadDb, STATUSES } from '../scripts/lib/load.mjs';
+import { loadDb, PROJECT_STATUSES, STATUSES } from '../scripts/lib/load.mjs';
+import { productStatus } from '../scripts/lib/details.mjs';
 import {
   getProfile,
   searchProjects,
@@ -72,8 +73,19 @@ test('get_workflows explains every status a workflow may carry', () => {
   assert.ok(!/production/i.test(readFileSync('mcp/README.md', 'utf8')), 'mcp/README.md');
 });
 
+/* Where a project stands is the one claim its page makes, from its engine or
+   from its own entry, and the tool that lists the projects makes the same. */
+test('search_projects says where each project stands, and what the word means', () => {
+  for (const row of searchProjects(db, {})) assert.equal(row.status, productStatus(db, db.projects.find((p) => p.id === row.id)) ?? null, row.id);
+  const tool = TOOLS.find((t) => t.name === 'search_projects');
+  for (const s of PROJECT_STATUSES) assert.ok(tool.description.includes(`"${s}"`), `the description does not explain "${s}"`);
+});
+
 test('getCredentials can filter to certifications', () => {
-  assert.equal(getCredentials(db, { kind: 'certification' }).length, 13);
+  const rows = getCredentials(db, { kind: 'certification' });
+  assert.equal(rows.length, 13);
+  // The page that confirms one goes with its number, or nothing does.
+  assert.deepEqual(rows.map((r) => r.url), db.credentials.filter((c) => c.kind === 'certification').map((c) => c.url));
 });
 
 test('getTestimonials returns every recommendation with both languages resolved', () => {

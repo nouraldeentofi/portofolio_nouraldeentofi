@@ -55,13 +55,13 @@ Every fact appears in `data/` exactly once:
 |---|---|
 | `data/profile.json` | Identity, contact, the `sameAs` link graph (every account of his; the contact page prints them all, those with `"group": "freelance"` under a heading of their own, and `label` is an `{ en, ar }` name where `platform` alone would put Latin letters on the Arabic page), availability, the Google tag (`analytics.tag`) and the day the privacy page last changed (`privacyUpdated`, set by hand) |
 | `data/experience.json` | Employment, newest first; roles at one employer stay adjacent. Freelance work under his own name carries `selfEmployed: true` and a `{ en, ar }` label as its `company`: it names no employer in the structured data (`companyName` in `scripts/lib/experience.mjs`) |
-| `data/projects.json` | Products and applications; `headline` is the search line of its page, `workflow` names the n8n workflow that is its engine, `showcase` names a segment of the websites page (`people`, `companies` or `shops`) to show the project there as well, as the first card of the page and under that segment in the filter, as a card that leads to its project page (Circle today). The filter of that page counts it with the other cards, but it adds no site: `db.showcase.sites` holds the sites he built and nothing else (nineteen today), and so does every figure and every list of them. That number is written in words in `data/experience.json`: a new site is added there too, and a test holds it |
+| `data/projects.json` | Products and applications; `headline` is the search line of its page, `workflow` names the n8n workflow that is its engine, `status` says where a project without an engine stands (`PROJECT_STATUSES` in `scripts/lib/load.mjs`: the words of a system, and `concept`), while one with an engine stands where the engine does and carries none, and one built for the inside of a company, or gone from its store, claims nothing; `showcase` names a segment of the websites page (`people`, `companies` or `shops`) to show the project there as well, as the first card of the page and under that segment in the filter, as a card that leads to its project page (Circle today). The filter of that page counts it with the other cards, but it adds no site: `db.showcase.sites` holds the sites he built and nothing else (nineteen today), and so does every figure and every list of them. That number is written in words in `data/experience.json`: a new site is added there too, and a test holds it |
 | `data/workflows.json` | n8n automation systems: status, audience, curated flow, canvas screenshot, `headline` |
 | `data/showcase.json` | Client websites (with the owner's permission), the design lab, and the prices of a website: each plan's label, amount and what it `includes` (both languages, line for line), printed together as one plan on the websites page, so a price is never read without what it buys. Each site has a page, `/showcase/<id>`, titled `<name>: <role>`; a `headline` is a shorter form of the role for that title only, given only where it would run past seventy characters (the page prints the role in full), and `"index": false` keeps the page of a site out of search while the site itself, on its owner's domain, still is |
 | `data/services.json` | One page per service, `/services/<id>`, in the order they are printed, newest first: the page it belongs to (`parent`: `automation`, `showcase` or `projects`, which links to it, and whose call to action closes it when it has no closing words of its own), the work behind it (`proofs`, each a `{ kind, id }` of a project, system or site page), how it is priced (`pricing`: `automation` prints the automation page's sentence, `plans` the website plans, `link` its own sentences and the way to the prices, `words` its own sentences alone), and, for a service that sells a kind of client site, its `segment` (`people` or `shops` today). Its words are copy, `services.pages.<id>`: `whatsappText` is the first line of the message its two WhatsApp buttons open, and ends in a space where the reader goes on typing; `title` (where the heading is not the title), `ctaTitle` and `ctaBody` are optional, in both languages or in neither, and so are the lines of `pricing` of an automation service, printed under the one sentence every automation service has (what a client pays to others: Meta, the AI model). A question of its `faq` may carry `to`, the part of the page that answers in full (`pricing`): loading fails when it names no part of the page |
 | `data/worked-with.json` | The logos of the companies and clients he has worked with: the strip right under the hero of the home page, the quieter one at the head of the footer of every page, and a line of the llms file. Newest first, who he works with now and the clients of his own work before his employers. Each has a `name` (one string, or an `{ en, ar }` pair), `images.light`, `images.dark` when the logo needs another drawing on the dark theme, and `proof`, a `{ kind, id }` of what the logo leads to: a `project`, a `site` (its page here) or a `job` (the role on the experience page). An entry without `proof` is a logo and a name with nothing to open |
 | `data/hosting.json` | Which repository and branch each site on the domain is copied from, whether search engines may list it (`index`), and the hosts the portfolio used to live on |
-| `data/credentials.json` | Certifications, education, awards |
+| `data/credentials.json` | Certifications, education, awards. `url` is the page of the issuer that confirms a certificate, and its number links there; where it is not known it is `null` with a `todo`, and the number is plain text |
 | `data/testimonials.json` | Recommendations |
 | `data/skills.json` | Skills by category |
 | `data/copy/{en,ar}.json` | All prose, both languages, identical key sets |
@@ -125,10 +125,14 @@ These are not style preferences — `npm test` and `npm run validate` fail on th
   every other product name stay Latin, and the English copy writes Google as it always has.
 - **The card of a project on `/projects` is a summary**: what it is, his role, the figures,
   the stack and the way to its page. The problem, what he built and the context are told
-  on `/projects/<id>` only, and a test fails when they are back on the list. The cards of
+  on `/projects/<id>` only, and a test fails when they are back on the list. On a phone the
+  card opens with where the project stands and with its pictures, or without pictures with
+  the two figures that prove the most (`BEST_FIGURES` in `blocks.mjs`, by their value in
+  the data: the build stops when one of them is not there any more). The cards of
   the automation page and the featured card on the home page keep their full text in the
   HTML, and a wide screen prints it: a phone shows a row for each system (its status, its
-  name, one line) and the way to its page.
+  name, one line) and the way to its page. The one system without a page has the rest in
+  the row, folded.
 - **The card of a site on `/showcase` is a summary** too: the screenshots, the name, what
   its owner does, the tags, and the ways to its page and to the live site. The idea and
   the highlights are told on `/showcase/<id>` only, and a test fails when they are back on
@@ -218,7 +222,11 @@ These are not style preferences — `npm test` and `npm run validate` fail on th
   The typefaces are served from the site too (`assets/fonts/`, named by
   `assets/css/fonts.css`, with root addresses and a year's cache in `_headers`), so no page
   asks Google Fonts for one: add a weight or a family by adding its WOFF2 file and its
-  `@font-face` rule there, never a link to another host.
+  `@font-face` rule there, never a link to another host. The files that decide how many
+  lines the first screen has are asked for early (`FIRST_FONTS` in `pages.mjs`), by the
+  very addresses of `fonts.css`: without that the page of a slow phone jumped by a line
+  when they came. They cost it about half a second before the first word, so no third one
+  is added.
   `validate` fails on a page with a script, frame or link from Google Tag Manager,
   Google Analytics or Google Fonts, or an inline `dataLayer` or `gtag` start
   (`googleBeforeConsent` in `scripts/lib/gates.mjs`).
@@ -254,10 +262,10 @@ These are not style preferences — `npm test` and `npm run validate` fail on th
 - **A picture has one address.** Nothing under `assets/img/` is ever linked with a `?v=`
   fingerprint, in an `<img>`, in `og:image` or in JSON-LD; `validate` fails on one.
   Stylesheets, scripts and the CV keep their fingerprints.
-- Alt text describes the picture. A screenshot of someone else's site does not carry
-  Nour's name (`shotAlt` in `scripts/lib/blocks.mjs`). The one picture without words is
-  decoration: the four small ones inside the way down to the list of the websites page
-  (`jump__shots`), which is `aria-hidden` and shown on a phone only.
+- Alt text describes the picture, and every picture has one. A screenshot of someone else's
+  site does not carry Nour's name (`shotAlt` in `scripts/lib/blocks.mjs`). Where the name
+  of what it shows stands beside it in the same link, the picture is `aria-hidden`
+  (`heard`), so the link is read out once.
 - Every page meant for search carries exactly one robots meta, which allows a large image
   preview. The 404 pages carry `noindex, follow` instead, and no canonical, no hreflang
   and no `og:url`: they have no address of their own.
@@ -327,37 +335,58 @@ These are not style preferences — `npm test` and `npm run validate` fail on th
   the gap and the padding of every page. Use them, never a number of your own. `data-page` on
   the body names the page for a rule that is for one page. What is written into the HTML for
   the phone alone is `only-phone` or one of the parts listed with it at the end of
-  `layout.css`, which keep it out of every wider window.
+  `layout.css`, which keep it out of every wider window, so `phone.css` has to give each of
+  them a `display`: a test fails on one it forgot. What a phone draws the same way in both
+  languages stands in one rule: a rule of `rtl.css` it replaces begins with
+  `:where([dir='rtl'])`, or it outweighs the phone's.
+- **On a phone there are two looks for what can be tapped**, and nothing else looks like
+  them. A row: its words, and an angle at the far end, onward to a page, or down over what it
+  opens. A link in the text: green words with the same angle right behind them. A name that
+  leads nowhere is never drawn as a pill. Both bars are solid, their ground is
+  `var(--panel)`, and no word goes under the camera of a phone held sideways (`--gutter`).
 - **On a phone a page shows less, and its HTML never holds less.** Most of his visitors come
   on a phone (his decision, 29 Dec 2026: the site was too long there), so a list shows the
   name, one line and the way to the page, and the rest is a tap away. What folds is
   `fold(label, body)` in `scripts/lib/blocks.mjs`: a `<details>` that is **open in the HTML**,
-  closed by a line of script after `</main>` on a phone only, and opened again when the
-  address points inside it. A wide screen shows no trace of it. What is never folded: a
+  closed by a line of script after `</main>` on a phone only. An address opens the fold it
+  points into, or those of the one thing it names (a job, a system), never those of a whole
+  section; `closeFolds` in `pages.mjs` and `initFolds` in `main.js` keep the same rule. A
+  wide screen and paper show no trace of a fold, closed or not (`::details-content` in
+  `layout.css`): a phone turned on its side is a wide window with its folds still closed.
+  What is never folded: a
   status, a price, a name, a date, and any way to write to him. The label of every fold on a
   page is its own (`name` is read out where the label alone would repeat), and `fold--title`
   is a fold whose label is the title above it: the whole row opens. A long list shows its first
-  rows and a `moreRows(label)` under it, which opens the rest in place, or `more-all`, which
-  leads to the page of the whole list.
+  rows and a `moreRows(label, count)` under it, which says how many there are, opens the rest
+  in place and hands the keyboard the first of them, or `more-all`, which leads to the page of
+  the whole list. A row that goes sideways is moved with `slideTo` in `main.js`, never with
+  `scrollIntoView`, which moves the page too.
 - **The phone has five places and one sheet.** The tab bar is home, websites, automation,
   projects and More (`TABS` in `scripts/lib/pages.mjs`); More opens a native `popover` with
-  every page of `PAGES`, the three ways to write to him, the language and the dark mode. A new
-  page is in the sheet by being in `PAGES`; the bar takes no sixth place. The icons are drawn
-  in `scripts/lib/icons.mjs`, each beside its word.
+  every page of `PAGES`, the three ways to write to him, his CV, the language and the dark
+  mode, under the words "main pages": a service page is reached from the page that sells the
+  work. A new page is in the sheet by being in `PAGES`; the bar takes no sixth place. While
+  the sheet is open nothing behind it can be pressed: a tap beside it closes it and does
+  nothing more. The icons are drawn in `scripts/lib/icons.mjs`, each beside its word.
 - **On a phone the first screen has what a visitor came for**: the name or the heading, one
   line, and the buttons before the paragraph. A page whose hero has no buttons on a laptop
   gives them with `phoneActions` (about: the CV and the contact page; a system: write to him). A
   system page tells what the system changed before how it is built, and its diagram and canvas
-  are one tap away.
-- A job on the experience page shows its first two points and folds the rest (`told` in
-  `blocks.mjs`), and the line under its title never says one fact twice (`jobLine`). A trigger
+  are one tap away. A project page says there what his role was (`projectRole`), and one in
+  private beta says that its address asks for an account and how to see it (`ui.betaNote`).
+  In a heading "I" keeps its verb: the word was a line of its own.
+- A job on the experience page shows its first point on a phone, the newest two jobs their
+  first two, and folds the rest (`told` in `blocks.mjs`); a job with nothing more has no fold.
+  The line under its title never says one fact twice (`jobLine`). The buttons of that page
+  have its parts under them (`WORK_PARTS`), because the last one is far down. A trigger
   of a system is written in plain words, "وصول رسالة على واتساب" and not "webhook" alone.
 - Links that look alike say which one they are: `visitSite` and `liveLink` carry the name of
   the site or the product in words only a screen reader reads.
 - **A page can be printed.** Paper is always day: the dark theme and the motion live in
   `@media screen`. The `@media print` block at the end of `responsive.css` drops what works
-  only on a screen, the fold rules of `layout.css` apply to print as to a wide screen, and
-  `initPrint` in `main.js` opens what is closed and closes it again after.
+  only on a screen, lets no drawing run past the sheet and prints an address whole, the fold
+  rules of `layout.css` apply to print as to a wide screen, and `initPrint` in `main.js` opens
+  what is closed and closes it again after.
 - `scripts/lib/*.mjs` are pure transforms — data in, string or object out. Keep them
   side-effect free so they stay unit-testable.
 - `scripts/lib/offers.mjs` ties what he offers to where it leads: each offer on the home
@@ -375,7 +404,8 @@ These are not style preferences — `npm test` and `npm run validate` fail on th
   That test fails on anything tracked at the root that is neither.
 - `mcp/tools.js` is pure; `mcp/server.js` is protocol wiring only. Do not mix them.
 - `assets/js/chat/engine.js` knows nothing about Nour; `script.*.js` knows nothing about
-  rendering.
+  rendering. Every address in the scripts and the line about the work he is looking for are
+  held to the data by a test. A phone takes the sign off the front of a reply (`chat__sign`).
 - Pages are named by their **clean address** (`/en/about`, `/en/`), never `about.html`:
   the host redirects the `.html` form. Build every link, canonical and structured-data
   URL with `pagePath()` from `scripts/lib/sitemap.mjs`; `validate` fails on an `.html` one.

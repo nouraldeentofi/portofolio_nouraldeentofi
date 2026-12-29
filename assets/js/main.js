@@ -97,10 +97,31 @@ function initLang() {
 
 /* ----------------------------------------------------------------- phone */
 
+/* What the address of a part of a page names, or null. */
+function named(hash) {
+  try {
+    return document.getElementById(decodeURIComponent(hash.slice(1)));
+  } catch {
+    return null;
+  }
+}
+
+/* Brings one item of a row that scrolls sideways whole into view. Only the
+   row moves: scrollIntoView moves the page as well, and under a bar that has
+   stuck to the top it scrolled back until the header lay over the list. */
+function slideTo(item) {
+  const row = item.parentElement;
+  const edge = getComputedStyle(row);
+  const [around, own] = [row.getBoundingClientRect(), item.getBoundingClientRect()];
+  const before = own.left - around.left - (parseFloat(edge.scrollPaddingLeft) || 0);
+  const after = own.right - around.right + (parseFloat(edge.scrollPaddingRight) || 0);
+  if (before < 0 || after > 0) row.scrollBy({ left: before < 0 ? before : after, behavior: 'instant' });
+}
+
 /* The sheet with every page opens, and closes on a tap outside, without a
    script (`mobileTabs` in pages.mjs). It is closed here when the page is left,
    or the back button would come back to an open one, and when the keyboard
-   moves on from it, or it would cover what has the focus. */
+   goes on to anything but the sheet and its button, which it would cover. */
 function initSheet() {
   const sheet = document.getElementById('all-pages');
   if (!sheet?.hidePopover) return;
@@ -108,8 +129,8 @@ function initSheet() {
     if (sheet.matches(':popover-open')) sheet.hidePopover();
   };
   window.addEventListener('pagehide', close);
-  sheet.addEventListener('focusout', (event) => {
-    if (event.relatedTarget && !sheet.contains(event.relatedTarget)) close();
+  document.addEventListener('focusin', ({ target }) => {
+    if (!target.closest('.sheet, [popovertarget]')) close();
   });
 }
 
@@ -119,9 +140,28 @@ function initSheet() {
 function initTouch() {
   document.addEventListener('focusin', ({ target }) => {
     if (!PHONE.matches || !target.matches(':focus-visible')) return;
-    target.closest('.shelf > *, .filter')?.scrollIntoView({ inline: 'start', block: 'nearest', behavior: 'instant' });
+    const item = target.closest(".shelf > *, #quotes .grid > *, [data-page='home'] #projects .grid > *, .filter");
+    if (item) slideTo(item);
   });
   document.addEventListener('touchstart', () => {}, { passive: true });
+}
+
+/* The line under a long list shows the rest of its rows, which stand before
+   the line. The focus goes to the first of them, so the keyboard and a screen
+   reader go on with what was asked for, not with what follows the list. */
+function initRows() {
+  document.querySelectorAll('.more-rows > summary').forEach((summary) => {
+    const more = summary.parentElement;
+    let first = null;
+    summary.addEventListener('click', () => {
+      first = more.open ? null : [...more.previousElementSibling.children].find((row) => !row.getClientRects().length);
+    });
+    more.addEventListener('toggle', () => {
+      if (!more.open || !first) return;
+      first.tabIndex = -1;
+      first.focus({ preventScroll: true });
+    });
+  });
 }
 
 /* -------------------------------------------------------------- portrait */
@@ -180,24 +220,18 @@ function initFilters() {
     // On a phone the bar stays at the top of the screen while the list goes
     // by. A choice made further down shortens the list, so the page goes back
     // to where it starts instead of leaving the reader past its end.
-    const stuck = getComputedStyle(bar).position === 'sticky' && bar.nextElementSibling.getBoundingClientRect().top < bar.getBoundingClientRect().bottom;
+    const sticky = getComputedStyle(bar).position === 'sticky';
+    const stuck = sticky && bar.getBoundingClientRect().top <= 1;
     apply(button.dataset.filter);
     if (stuck) bar.parentElement.scrollIntoView({ block: 'start' });
-    button.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    if (sticky) slideTo(button);
   });
 
   /* A link to a card the filter is hiding would land on nothing: the card is
      in the HTML but not laid out. Asking for a hidden card clears the filter.
      Returns whether it had to. */
   const reveal = (hash) => {
-    let id = '';
-    try {
-      id = decodeURIComponent(hash.slice(1));
-    } catch {
-      return false;
-    }
-    const target = id ? document.getElementById(id) : null;
-    if (!target || !target.classList.contains('is-filtered-out')) return false;
+    if (!named(hash)?.classList.contains('is-filtered-out')) return false;
     apply('all');
     return true;
   };
@@ -212,29 +246,53 @@ function initFilters() {
 
   // Back and forward: the jump has already happened, and went nowhere.
   window.addEventListener('hashchange', () => {
-    if (reveal(location.hash)) document.getElementById(decodeURIComponent(location.hash.slice(1))).scrollIntoView();
+    if (reveal(location.hash)) named(location.hash).scrollIntoView();
   });
 
+  /* On a phone the filters are one row that goes on past the edge. Where the
+     edge fell between two of them, nothing said that there were more. The room
+     beside the words (`--room` in phone.css) is set to the pixel that leaves
+     about three fifths of the last one in view: its word is cut, not its end. */
+  let room = 14;
+  const cut = () => {
+    if (getComputedStyle(bar).position !== 'sticky') return;
+    const around = bar.getBoundingClientRect();
+    const boxes = buttons.map((b) => b.getBoundingClientRect());
+    const rtl = boxes.at(-1).left < boxes[0].left;
+    const starts = boxes.map((b) => (rtl ? around.right - b.right : b.left - around.left) + Math.abs(bar.scrollLeft || 0));
+    /** How far the edge falls from there, were the room this wide. */
+    const miss = (next) => {
+      const more = 2 * (next - room);
+      const seen = boxes.map((b, i) => (around.width - starts[i] - i * more) / (b.width + more)).find((share) => share < 1);
+      return seen === undefined ? 0 : Math.abs(Math.max(seen, 0) - 0.6);
+    };
+    const best = [14, 15, 13, 16, 12, 17, 11, 18, 10, 19, 20].reduce((a, b) => (miss(b) < miss(a) ? b : a));
+    room = miss(14) < 0.2 ? 14 : best;
+    bar.style.setProperty('--room', `${room}px`);
+  };
+
   bar.hidden = false;
+  cut();
+  document.fonts?.ready.then(cut);
+  window.addEventListener('resize', cut);
 }
 
 /* ----------------------------------------------------------------- folds */
 
 /* A link to a part of the page the reader is already on opens what is folded
-   in it: the logo of an employer, at the foot of the experience page, leads to
-   what he did there. The folds themselves need no script. */
+   there: the logo of an employer, at the foot of the experience page, leads to
+   what he did for them. A link to a whole section, or to the page itself as
+   the one for the keyboard is, asks for no fold in it (`closeFolds` in
+   pages.mjs keeps the same rule). The folds themselves need no script. */
 function initFolds() {
   const folds = [...document.querySelectorAll('.fold')];
   if (!folds.length) return;
 
   const openIn = (hash) => {
-    let target = null;
-    try {
-      target = document.getElementById(decodeURIComponent(hash.slice(1)));
-    } catch {
-      return;
-    }
-    if (target) folds.filter((fold) => target.contains(fold)).forEach((fold) => { fold.open = true; });
+    const target = named(hash);
+    if (!target) return;
+    const one = !target.matches('main, section');
+    folds.filter((fold) => fold.contains(target) || (one && target.contains(fold))).forEach((fold) => { fold.open = true; });
   };
   window.addEventListener('hashchange', () => openIn(location.hash));
   // Heard on the click as well: the same link followed twice changes no hash.
@@ -243,9 +301,15 @@ function initFolds() {
     if (link && link.pathname === location.pathname) openIn(link.hash);
   });
 
-  // A phone turned on its side may be a wide window: nothing folds there.
+  // A phone turned on its side may be a wide window, where nothing folds. The
+  // stylesheet shows there what is closed (layout.css). For a browser that
+  // cannot, it is opened here, and closed again once the phone stands.
+  if (window.CSS?.supports?.('selector(::details-content)')) return;
+  let opened = [];
   PHONE.addEventListener?.('change', () => {
-    if (!PHONE.matches) folds.forEach((fold) => { fold.open = true; });
+    const turned = PHONE.matches ? opened : folds.filter((fold) => !fold.open);
+    turned.forEach((fold) => { fold.open = !PHONE.matches; });
+    opened = turned;
   });
 }
 
@@ -312,7 +376,7 @@ const run = (part) => {
 // The cookie choice first, so an accepted tag starts as early as it can; the
 // count of clicks on WhatsApp, a call or an email follows it, and sends
 // nothing unless that choice was to accept.
-[initConsent, initLeads, initTheme, initLang, initSheet, initTouch, initPortrait, initFilters, initFolds, initPrint, initDialogs, initDiagrams, initLogos, initHeader, initReveal, initCounters, initSpine, initTranscript].forEach(run);
+[initConsent, initLeads, initTheme, initLang, initSheet, initTouch, initRows, initPortrait, initFilters, initFolds, initPrint, initDialogs, initDiagrams, initLogos, initHeader, initReveal, initCounters, initSpine, initTranscript].forEach(run);
 
 // Every hero carries a variant of the workflow animation, the page's own
 // metaphor in the shared visual language. One instance per canvas.

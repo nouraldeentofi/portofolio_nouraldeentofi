@@ -293,4 +293,9 @@
 
   .table-wrap { max-block-size: none; overflow: visible; }
   .js .transcript__table tbody td { --lines: 99; }
+
+  /* Paper has nothing to drag: a drawing is as wide as the sheet at most, and
+     an address stands there whole. */
+  :is(.wf, .canvas-shot__scroll img) { inline-size: auto; min-inline-size: 0; max-inline-size: 100%; block-size: auto; }
+  .linklist .value { overflow: visible; overflow-wrap: anywhere; white-space: normal; }
 }

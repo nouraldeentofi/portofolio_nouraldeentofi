@@ -63,19 +63,23 @@
     "navMain": "Main menu",
     "navTabs": "Page tabs",
     "more": "More",
-    "allPages": "All pages",
+    "mainPages": "Main pages",
+    "onThisPage": "On this page",
     "closeMenu": "Close the menu",
     "darkMode": "Dark mode",
-    "offerFold": "How we start",
+    "offerFold": "An example, and how we start",
     "toggleTheme": "Toggle colour theme",
     "viewProject": "View project",
     "allProjects": "All projects",
     "allSystems": "All systems",
     "allSites": "All websites",
+    "allQuotes": "All recommendations",
     "details": "Details",
     "breadcrumb": "Breadcrumb",
     "visitLive": "Visit live site",
     "visitBeta": "Visit the private beta",
+    "betaNote": "The beta opens with an account.",
+    "betaAsk": "Write to me to see it",
     "visitPlay": "View on Google Play",
     "downloadCv": "Download CV",
     "to": "to",
@@ -122,7 +126,8 @@
       "client": "Running for a client",
       "live": "Live",
       "beta": "Private beta",
-      "built": "Built and tested"
+      "built": "Built and tested",
+      "concept": "Proof of concept"
     }
   },
   "home": {
@@ -150,7 +155,7 @@
         "body": "A site designed around you or your business, in Arabic, English or both, and fast on phones. For a shop or a restaurant: what you offer in photos, your place on the map, and ordering or booking through WhatsApp.",
         "example": "One example: on the site of Al-Reem Grilled Lamb in Al Khobar, an order arrives ready on the shop's WhatsApp.",
         "next": "Send me your LinkedIn profile, your company's current site or your shop's Google Maps listing, and I will tell you what I would build.",
-        "prices": "Prices are listed on the websites page.",
+        "prices": "Website prices",
         "cta": "See the websites"
       },
       {
@@ -187,6 +192,7 @@
       "The other half is the screen itself. At DFS I built the React and TypeScript frontend of the company's CRM and quotation platform, in Arabic and English, and it replaced spreadsheets and hand-made quotes in every department. In my own products I design the whole path, from the moment a document arrives to the moment someone approves it on screen. Most of that engineering sits around the model, not inside it. CV Screener counts a score only after the server finds its quote in the CV, and Smart Scanner rejects a file that is not a genuine invoice before anything is saved.",
       "Part of the job is coordination. I gather requirements directly from clients, define scope and acceptance criteria, break work into tasks, and keep delivery on schedule across frontend, backend, and design. It is less glamorous than the AI part and it is often what decides whether a project ships."
     ],
+    "storyMore": "The rest of the story",
     "principlesTitle": "How I work",
     "principles": [
       {
@@ -267,14 +273,14 @@
   "work": {
     "title": "Experience and recommendations",
     "lead": "Frontend developer and AI engineer (React, TypeScript, Next.js), based in Al Khobar, Saudi Arabia, who also coordinates delivery from requirements to production.",
-    "availability": "Open to a full-time role as a frontend and AI engineer, in Saudi Arabia or remote.",
+    "availability": "Open to a full-time role as a frontend and AI engineer, anywhere in Saudi Arabia (I am open to relocating) or remote.",
     "timelineTitle": "Experience",
     "testimonialsTitle": "Recommendations",
     "credentialsTitle": "Certifications",
+    "credentialsLead": "Courses by Google, Meta, IBM and others, taken on Coursera. Each link opens the page that confirms the certificate.",
     "educationTitle": "Education & awards",
     "quoteTranslated": "Translated from Arabic",
     "testimonialsSource": "All recommendations on LinkedIn",
-    "jobMore": "What I did there",
     "jobRest": "The rest of what I did",
     "allCertificates": "All certificates",
     "quoteMore": "Read the recommendation",
@@ -351,7 +357,7 @@
     ],
     "pricing": "Automation is priced per project, after I have seen the work.",
     "processNext": "Describe the work as it runs today, and I will tell you what can be automated.",
-    "caseTitle": "A case study in cost: one branch, three quarters saved",
+    "caseTitle": "How the cost of reading one document fell by three quarters",
     "caseBody": [
       "The mistake in my first workflow was sending every file that arrived at the webhook straight to a vision model. It worked. It also cost roughly three times more than it needed to.",
       "The reason is simple: a PDF usually already contains readable text. A vision model does not need to look at the page when a text model can read it, and reading costs a fraction of seeing.",
@@ -398,6 +404,7 @@
     "workTitle": "Work behind it",
     "faqTitle": "Questions",
     "pricingTitle": "How it is priced",
+    "plansTitle": "Prices, and what they include",
     "pages": {
       "personal-website": {
         "name": "A personal website that shows up on Google and ChatGPT",
@@ -574,6 +581,10 @@
             "a": "Yes. You see it working first, and then you decide."
           },
           {
+            "q": "How long does it take?",
+            "a": "It depends on the size of the site and on how ready your information is. We agree on it before I start."
+          },
+          {
             "q": "Who owns the domain and the hosting?",
             "a": "You do. The domain and the hosting are in your own name and your own accounts, and the code is yours after handover."
           },
@@ -584,7 +595,7 @@
         ],
         "ctaTitle": "Want orders to reach you from a site of your own?",
         "ctaBody": "Send me your restaurant's or shop's Google Maps listing. I build the site from it, and you see it working before you decide.",
-        "whatsappText": "Hello Nour, I am writing from your website about a site for my restaurant or shop. Our Google Maps link: "
+        "whatsappText": "Hello Nour, I am writing from your website about a site for my business. Our Google Maps link: "
       },
       "search-and-ai-visibility": {
         "name": "Search and AI Visibility: a Website Google and ChatGPT Can Read",

@@ -46,17 +46,19 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
 <link rel="icon" type="image/png" sizes="180x180" href="/assets/img/icon-180.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/icon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/icon-180.png">
+<link rel="preload" href="/assets/fonts/ibm-plex-sans-arabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/ibm-plex-sans-arabic-700-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/fonts.css?v=ad8a5f4c">
-<link rel="stylesheet" href="/assets/css/tokens.css?v=918b7916">
+<link rel="stylesheet" href="/assets/css/tokens.css?v=82fc5320">
 <link rel="stylesheet" href="/assets/css/base.css?v=4eff423b">
-<link rel="stylesheet" href="/assets/css/layout.css?v=afc2f0a3">
-<link rel="stylesheet" href="/assets/css/components.css?v=b58dcfd5">
+<link rel="stylesheet" href="/assets/css/layout.css?v=d325bf4f">
+<link rel="stylesheet" href="/assets/css/components.css?v=807aa0b5">
 <link rel="stylesheet" href="/assets/css/logos.css?v=5a9f9976">
 <link rel="stylesheet" href="/assets/css/motion.css?v=3756081a">
-<link rel="stylesheet" href="/assets/css/gallery.css?v=6b7949dc">
-<link rel="stylesheet" href="/assets/css/responsive.css?v=17f43e06">
-<link rel="stylesheet" href="/assets/css/rtl.css?v=1ca75958">
-<link rel="stylesheet" href="/assets/css/phone.css?v=b80e06be" media="screen and (max-width: 767px)">
+<link rel="stylesheet" href="/assets/css/gallery.css?v=2c861bb7">
+<link rel="stylesheet" href="/assets/css/responsive.css?v=6c0a6f43">
+<link rel="stylesheet" href="/assets/css/rtl.css?v=1071a8f8">
+<link rel="stylesheet" href="/assets/css/phone.css?v=64fdeffd" media="screen and (max-width: 767px)">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -288,7 +290,7 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
     <span class="phone"><img src="/assets/img/projects/circle-phone.webp" alt="لقطة شاشة من Circle، نسخة الجوال" width="390" height="844" loading="lazy" decoding="async"></span>
   </figure></div>
   <div class="card__main">
-    <p class="card__meta"><span>موقع عميل · الظهور في البحث والذكاء الاصطناعي</span><span>2026</span></p>
+    <p class="card__meta"><span class="status status--live only-phone">يعمل الآن</span><span>موقع عميل · الظهور في البحث والذكاء الاصطناعي</span><span>2026</span></p>
     <h2 class="card__title"><a href="/projects/circle">Circle</a></h2>
     <p class="card__body">موقع Circle، نادٍ رياضي في الخبر، بعد تهيئته ليقرأ غوغل ومساعدات الذكاء الاصطناعي كل صفحة فيه: صفحات HTML جاهزة، وبيانات منظّمة، وملف llms.txt.</p>
     <dl class="card__body">
@@ -301,9 +303,9 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
     <div class="card__foot"><a class="btn" href="https://www.movewithcircle.com/" target="_blank" rel="noopener noreferrer">زيارة الموقع<span class="visually-hidden">: Circle</span><span class="visually-hidden"> (يفتح في تبويب جديد)</span></a><a class="btn btn--ghost" href="/projects/circle">التفاصيل<span class="visually-hidden">: Circle</span></a></div>
   </aside>
 </article>
-<article data-reveal data-filter-item data-group="ai" class="card card--row card--summary card--featured" id="smart-scanner"><div class="cover" aria-hidden="true"><svg class="glyph" viewBox="0 0 115 21" width="115" height="21" aria-hidden="true"><path class="glyph__edge" d="M5 10.5H20M20 10.5H35M35 10.5C42.5 10.5 42.5 5 50 5M35 10.5C42.5 10.5 42.5 16 50 16M50 5C57.5 5 57.5 10.5 65 10.5M50 16C57.5 16 57.5 10.5 65 10.5M65 10.5H80M80 10.5C87.5 10.5 87.5 5 95 5M80 10.5C87.5 10.5 87.5 16 95 16M95 5C102.5 5 102.5 10.5 110 10.5"/><circle class="glyph__node glyph__node--trigger" cx="5" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--logic" cx="20" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--logic" cx="35" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--ai" cx="50" cy="5" r="3.2"/><circle class="glyph__node glyph__node--ai" cx="50" cy="16" r="3.2"/><circle class="glyph__node glyph__node--logic" cx="65" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--logic" cx="80" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--output" cx="95" cy="5" r="3.2"/><circle class="glyph__node glyph__node--output" cx="95" cy="16" r="3.2"/><circle class="glyph__node glyph__node--io" cx="110" cy="10.5" r="3.2"/></svg></div>
+<article data-reveal data-filter-item data-group="ai" class="card card--row card--summary card--featured" id="smart-scanner">
   <div class="card__main">
-    <p class="card__meta"><span>منتج SaaS بالذكاء الاصطناعي</span><span>2026</span></p>
+    <p class="card__meta"><span class="status status--beta only-phone">نسخة تجريبية خاصة</span><span>منتج SaaS بالذكاء الاصطناعي</span><span>2026</span></p>
     <h2 class="card__title"><a href="/projects/smart-scanner">Smart Scanner</a></h2>
     <p class="card__body">إدارة فواتير بالذكاء الاصطناعي، عربية أولاً: من الصورة حتى الاعتماد، دون أي إدخال يدوي.</p>
     <dl class="card__body">
@@ -311,14 +313,14 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
     </dl>
   </div>
   <aside class="card__aside">
-    <ul class="proof proof--inline"><li class="proof__item"><span class="proof__value" data-count>204</span><span class="proof__label">ملفات مصدرية</span></li><li class="proof__item"><span class="proof__value" data-count>494</span><span class="proof__label">اختباراً آلياً</span></li><li class="proof__item"><span class="proof__value" data-count>70+</span><span class="proof__label">حقلاً مُستخرَجاً</span></li><li class="proof__item"><span class="proof__value" data-count>13+</span><span class="proof__label">فلتراً على الخادم</span></li><li class="proof__item"><span class="proof__value" data-count>4</span><span class="proof__label">باقات اشتراك</span></li><li class="proof__item"><span class="proof__value" data-count>~10</span><span class="proof__label">ثوانٍ من الصورة إلى بيانات منظّمة</span></li></ul>
+    <ul class="proof proof--inline"><li class="proof__item"><span class="proof__value" data-count>204</span><span class="proof__label">ملفات مصدرية</span></li><li class="proof__item is-best"><span class="proof__value" data-count>494</span><span class="proof__label">اختباراً آلياً</span></li><li class="proof__item"><span class="proof__value" data-count>70+</span><span class="proof__label">حقلاً مُستخرَجاً</span></li><li class="proof__item"><span class="proof__value" data-count>13+</span><span class="proof__label">فلتراً على الخادم</span></li><li class="proof__item"><span class="proof__value" data-count>4</span><span class="proof__label">باقات اشتراك</span></li><li class="proof__item is-best"><span class="proof__value" data-count>~10</span><span class="proof__label">ثوانٍ من الصورة إلى بيانات منظّمة</span></li></ul>
     <dl class="card__body"><dt>التقنيات</dt><dd><ul class="badges"><li class="badge">React 19</li><li class="badge">TypeScript</li><li class="badge">Tailwind CSS</li><li class="badge">Vitest</li><li class="badge">React Testing Library</li><li class="badge">n8n</li><li class="badge">OpenAI GPT-4.1 Vision</li><li class="badge">GitHub Actions</li><li class="badge">i18n</li><li class="badge">RTL</li></ul></dd></dl>
     <div class="card__foot"><a class="btn" href="https://receipt.nexleadtech.com" target="_blank" rel="noopener noreferrer">زيارة النسخة التجريبية الخاصة<span class="visually-hidden">: Smart Scanner</span><span class="visually-hidden"> (يفتح في تبويب جديد)</span></a><a class="btn btn--ghost" href="/projects/smart-scanner">التفاصيل<span class="visually-hidden">: Smart Scanner</span></a></div>
   </aside>
 </article>
-<article data-reveal data-filter-item data-group="ai" class="card card--row card--summary" id="cv-screener"><div class="cover" aria-hidden="true"><svg class="glyph" viewBox="0 0 100 21" width="100" height="21" aria-hidden="true"><path class="glyph__edge" d="M5 10.5H20M20 10.5H35M20 10.5C42.5 10.5 42.5 16 65 16M35 10.5H50M50 10.5C57.5 10.5 57.5 5 65 5M50 10.5C57.5 10.5 57.5 16 65 16M65 5C72.5 5 72.5 10.5 80 10.5M80 10.5H95"/><circle class="glyph__node glyph__node--trigger" cx="5" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--logic" cx="20" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--logic" cx="35" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--logic" cx="50" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--ai" cx="65" cy="5" r="3.2"/><circle class="glyph__node glyph__node--output" cx="65" cy="16" r="3.2"/><circle class="glyph__node glyph__node--logic" cx="80" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--output" cx="95" cy="10.5" r="3.2"/></svg></div>
+<article data-reveal data-filter-item data-group="ai" class="card card--row card--summary" id="cv-screener">
   <div class="card__main">
-    <p class="card__meta"><span>منتج SaaS بالذكاء الاصطناعي</span><span>2026</span></p>
+    <p class="card__meta"><span class="status status--live only-phone">يعمل الآن</span><span>منتج SaaS بالذكاء الاصطناعي</span><span>2026</span></p>
     <h2 class="card__title"><a href="/projects/cv-screener">CV Screener</a></h2>
     <p class="card__body">ارفع مجلداً من السير الذاتية، فتُقرأ كلها وتُصنّف وتُقيّم بالذكاء الاصطناعي، وكل نقطة مربوطة باقتباس من السيرة نفسها.</p>
     <dl class="card__body">
@@ -326,14 +328,14 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
     </dl>
   </div>
   <aside class="card__aside">
-    <ul class="proof proof--inline"><li class="proof__item"><span class="proof__value" data-count>1,189</span><span class="proof__label">اختباراً آلياً</span></li><li class="proof__item"><span class="proof__value" data-count>8</span><span class="proof__label">أبعاد تقييم</span></li><li class="proof__item"><span class="proof__value" data-count>4</span><span class="proof__label">مسارات ذكاء اصطناعي في n8n</span></li><li class="proof__item"><span class="proof__value" data-count>5,000</span><span class="proof__label">سيرة ذاتية في اختبار الأداء</span></li></ul>
+    <ul class="proof proof--inline"><li class="proof__item is-best"><span class="proof__value" data-count>1,189</span><span class="proof__label">اختباراً آلياً</span></li><li class="proof__item"><span class="proof__value" data-count>8</span><span class="proof__label">أبعاد تقييم</span></li><li class="proof__item"><span class="proof__value" data-count>4</span><span class="proof__label">مسارات ذكاء اصطناعي في n8n</span></li><li class="proof__item is-best"><span class="proof__value" data-count>5,000</span><span class="proof__label">سيرة ذاتية في اختبار الأداء</span></li></ul>
     <dl class="card__body"><dt>التقنيات</dt><dd><ul class="badges"><li class="badge">Next.js 16</li><li class="badge">React 19</li><li class="badge">TypeScript</li><li class="badge">Tailwind CSS 4</li><li class="badge">Prisma</li><li class="badge">MySQL 8</li><li class="badge">n8n</li><li class="badge">OpenAI</li><li class="badge">Docker</li><li class="badge">Vitest</li><li class="badge">i18n</li><li class="badge">RTL</li></ul></dd></dl>
     <div class="card__foot"><a class="btn" href="https://cv-screener.nouraldeentofi.com" target="_blank" rel="noopener noreferrer">زيارة الموقع<span class="visually-hidden">: CV Screener</span><span class="visually-hidden"> (يفتح في تبويب جديد)</span></a><a class="btn btn--ghost" href="/projects/cv-screener">التفاصيل<span class="visually-hidden">: CV Screener</span></a></div>
   </aside>
 </article>
-<article data-reveal data-filter-item data-group="ai" class="card card--row card--summary" id="universal-web-scraper"><div class="cover" aria-hidden="true"><svg class="glyph" viewBox="0 0 130 21" width="130" height="21" aria-hidden="true"><path class="glyph__edge" d="M5 5C12.5 5 12.5 10.5 20 10.5M20 10.5H35M35 10.5H50M5 16C27.5 16 27.5 10.5 50 10.5M50 10.5H65M65 10.5H80M65 10.5C80 10.5 80 10.5 95 10.5M80 10.5H95M95 10.5H110M110 10.5H125"/><circle class="glyph__node glyph__node--trigger" cx="5" cy="5" r="3.2"/><circle class="glyph__node glyph__node--trigger" cx="5" cy="16" r="3.2"/><circle class="glyph__node glyph__node--logic" cx="20" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--logic" cx="35" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--io" cx="50" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--logic" cx="65" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--ai" cx="80" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--data" cx="95" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--logic" cx="110" cy="10.5" r="3.2"/><circle class="glyph__node glyph__node--output" cx="125" cy="10.5" r="3.2"/></svg></div>
+<article data-reveal data-filter-item data-group="ai" class="card card--row card--summary" id="universal-web-scraper">
   <div class="card__main">
-    <p class="card__meta"><span>منتج أتمتة بالذكاء الاصطناعي</span><span>2026</span></p>
+    <p class="card__meta"><span class="status status--live only-phone">يعمل الآن</span><span>منتج أتمتة بالذكاء الاصطناعي</span><span>2026</span></p>
     <h2 class="card__title"><a href="/projects/universal-web-scraper">Universal Web Scraper</a></h2>
     <p class="card__body">رابط واحد يدخل، والموقع كله يخرج: تُكتشف كل صفحاته، وتُصنّف بياناته، ويُملأ ملف Excel بتبويب لكل نوع منها.</p>
     <dl class="card__body">
@@ -341,7 +343,7 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
     </dl>
   </div>
   <aside class="card__aside">
-    <ul class="proof proof--inline"><li class="proof__item"><span class="proof__value" data-count>1</span><span class="proof__label">رابط يكفي لسحب موقع كامل</span></li><li class="proof__item"><span class="proof__value" data-count>7</span><span class="proof__label">تصنيفات بيانات، لكل منها تبويب Excel</span></li><li class="proof__item"><span class="proof__value" data-count>4</span><span class="proof__label">مستويات جلب تتصاعد عند الحاجة</span></li></ul>
+    <ul class="proof proof--inline"><li class="proof__item is-best"><span class="proof__value" data-count>1</span><span class="proof__label">رابط يكفي لسحب موقع كامل</span></li><li class="proof__item is-best"><span class="proof__value" data-count>7</span><span class="proof__label">تصنيفات بيانات، لكل منها تبويب Excel</span></li><li class="proof__item"><span class="proof__value" data-count>4</span><span class="proof__label">مستويات جلب تتصاعد عند الحاجة</span></li></ul>
     <dl class="card__body"><dt>التقنيات</dt><dd><ul class="badges"><li class="badge">n8n</li><li class="badge">OpenAI</li><li class="badge">Excel</li><li class="badge">Google Sheets</li><li class="badge">JSON-LD</li><li class="badge">Sitemap crawling</li><li class="badge">Proxy pool</li><li class="badge">Webhooks</li><li class="badge">JavaScript</li></ul></dd></dl>
     <div class="card__foot"><a class="btn btn--ghost" href="/projects/universal-web-scraper">التفاصيل<span class="visually-hidden">: Universal Web Scraper</span></a></div>
   </aside>
@@ -355,7 +357,7 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
     <span class="phone"><img src="/assets/img/projects/motion-studio-phone.webp" alt="لقطة شاشة من Nour Motion Studio، نسخة الجوال" width="390" height="844" loading="lazy" decoding="async"></span>
   </figure></div>
   <div class="card__main">
-    <p class="card__meta"><span>استوديو موشن جرافيك</span><span>2026</span></p>
+    <p class="card__meta"><span class="status status--live only-phone">يعمل الآن</span><span>استوديو موشن جرافيك</span><span>2026</span></p>
     <h2 class="card__title"><a href="/projects/motion-studio">Nour Motion Studio</a></h2>
     <p class="card__body">اختر المقاس والنمط، وأضف مشاهد جاهزة، ثم صدّر فيديو موشن مجاناً وداخل المتصفح، دون حساب ولا خادم.</p>
     <dl class="card__body">
@@ -377,7 +379,7 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
     <span class="phone"><img src="/assets/img/projects/braille-certificate-phone.webp" alt="لقطة شاشة من Braille Certificate Maker، نسخة الجوال" width="390" height="844" loading="lazy" decoding="async"></span>
   </figure></div>
   <div class="card__main">
-    <p class="card__meta"><span>أداة إتاحة للمكفوفين</span><span>2026</span></p>
+    <p class="card__meta"><span class="status status--live only-phone">يعمل الآن</span><span>أداة إتاحة للمكفوفين</span><span>2026</span></p>
     <h2 class="card__title"><a href="/projects/braille-certificate">Braille Certificate Maker</a></h2>
     <p class="card__body">املأ بيانات شهادة التدريب، فتحصل على ملف PDF جاهز للطباعة، ومعه نسخة برايل عربية كاملة يقرؤها المتدرب الكفيف باللمس، وملف لطابعات برايل.</p>
     <dl class="card__body">
@@ -400,7 +402,7 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
     </dl>
   </div>
   <aside class="card__aside">
-    <ul class="proof proof--inline"><li class="proof__item"><span class="proof__value" data-count>&lt;2</span><span class="proof__label">مدة إعداد عرض السعر بالدقائق عبر المنصّة، بعد إدخال البيانات</span></li><li class="proof__item"><span class="proof__value" data-count>15</span><span class="proof__label">موظفاً اعتمدوا المنصّة جميعاً</span></li></ul>
+    <ul class="proof proof--inline"><li class="proof__item is-best"><span class="proof__value" data-count>&lt;2</span><span class="proof__label">مدة إعداد عرض السعر بالدقائق عبر المنصّة، بعد إدخال البيانات</span></li><li class="proof__item is-best"><span class="proof__value" data-count>15</span><span class="proof__label">موظفاً اعتمدوا المنصّة جميعاً</span></li></ul>
     <dl class="card__body"><dt>التقنيات</dt><dd><ul class="badges"><li class="badge">React 19</li><li class="badge">Vite</li><li class="badge">TypeScript</li><li class="badge">Tailwind CSS v4</li><li class="badge">Axios</li><li class="badge">TanStack React Query</li><li class="badge">React Hook Form</li><li class="badge">React Router</li><li class="badge">Laravel Echo</li><li class="badge">@hello-pangea/dnd</li></ul></dd></dl>
     <div class="card__foot"><a class="btn btn--ghost" href="/projects/dfs-dashboard">التفاصيل<span class="visually-hidden">: DFS Dashboard</span></a></div>
   </aside>
@@ -414,7 +416,7 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
     <span class="phone"><img src="/assets/img/projects/khatm-phone.webp" alt="لقطة شاشة من Khatm · ختم، نسخة الجوال" width="390" height="844" loading="lazy" decoding="async"></span>
   </figure></div>
   <div class="card__main">
-    <p class="card__meta"><span>منصّة فوترة إلكترونية · مفتوحة المصدر</span><span>2026</span></p>
+    <p class="card__meta"><span class="status status--live only-phone">يعمل الآن</span><span>منصّة فوترة إلكترونية · مفتوحة المصدر</span><span>2026</span></p>
     <h2 class="card__title"><a href="/projects/khatm">Khatm · ختم</a></h2>
     <p class="card__body">برنامج فوترة إلكترونية مفتوح المصدر للمنشآت في المملكة، مع نسخة عرض عامة تُصدر الفواتير وتوقّعها كاملاً داخل المتصفح.</p>
     <dl class="card__body">
@@ -436,7 +438,7 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
     <span class="phone"><img src="/assets/img/projects/umrah-guide-phone.webp" alt="لقطة شاشة من The Complete Umrah Guide، نسخة الجوال" width="390" height="844" loading="lazy" decoding="async"></span>
   </figure></div>
   <div class="card__main">
-    <p class="card__meta"><span>دليل يعمل دون إنترنت · PWA</span><span>2026</span></p>
+    <p class="card__meta"><span class="status status--live only-phone">يعمل الآن</span><span>دليل يعمل دون إنترنت · PWA</span><span>2026</span></p>
     <h2 class="card__title"><a href="/projects/umrah-guide">The Complete Umrah Guide</a></h2>
     <p class="card__body">قائمة تفاعلية لمناسك العمرة بترتيب أدائها، بعشر لغات، ومصمّمة لتُستخدم بيد واحدة ودون إنترنت داخل الحرم.</p>
     <dl class="card__body">
@@ -459,14 +461,14 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
     </dl>
   </div>
   <aside class="card__aside">
-    <ul class="proof proof--inline"><li class="proof__item"><span class="proof__value" data-count>4</span><span class="proof__label">مزايا أساسية</span></li><li class="proof__item"><span class="proof__value" data-count>3</span><span class="proof__label">محلات ذهب اعتمدته</span></li></ul>
+    <ul class="proof proof--inline"><li class="proof__item is-best"><span class="proof__value" data-count>4</span><span class="proof__label">مزايا أساسية</span></li><li class="proof__item is-best"><span class="proof__value" data-count>3</span><span class="proof__label">محلات ذهب اعتمدته</span></li></ul>
     <dl class="card__body"><dt>التقنيات</dt><dd><ul class="badges"><li class="badge">Flutter</li><li class="badge">Trello</li><li class="badge">Requirements Gathering</li><li class="badge">Release Management</li></ul></dd></dl>
     <div class="card__foot"><a class="btn btn--ghost" href="/projects/goldentag">التفاصيل<span class="visually-hidden">: GoldenTag</span></a></div>
   </aside>
 </article>
 <article data-reveal data-filter-item data-group="ai" class="card card--row card--summary" id="business-card-extractor">
   <div class="card__main">
-    <p class="card__meta"><span>تطبيق ويب بالذكاء الاصطناعي</span><span>2026</span></p>
+    <p class="card__meta"><span class="status status--concept only-phone">نموذج أوّلي</span><span>تطبيق ويب بالذكاء الاصطناعي</span><span>2026</span></p>
     <h2 class="card__title"><a href="/projects/business-card-extractor">Business Card Extractor</a></h2>
     <p class="card__body">صوّر بطاقة العمل، فتصل إلى جهات الاتصال في هاتفك بضغطة واحدة.</p>
     <dl class="card__body">
@@ -481,7 +483,7 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
 </article>
 <article data-reveal data-filter-item data-group="ai" class="card card--row card--summary" id="mcp-search-server">
   <div class="card__main">
-    <p class="card__meta"><span>أدوات ذكاء اصطناعي</span><span>2026</span></p>
+    <p class="card__meta"><span class="status status--built only-phone">مبني ومُختبر</span><span>أدوات ذكاء اصطناعي</span><span>2026</span></p>
     <h2 class="card__title"><a href="/projects/mcp-search-server">MCP Search Server</a></h2>
     <p class="card__body">خادم Model Context Protocol يتيح لنموذج ذكاء اصطناعي أن يستعلم بيانات حقيقية بدل توليد النصوص فقط.</p>
     <dl class="card__body">
@@ -557,8 +559,8 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
 </div>
     <div class="container site-footer__inner">
       <div>
-        <p>بُني موقعاً ثابتاً بلا أي إطار عمل، حتى تكون كل كلمة فيه مقروءة للبشر والآلات على حدّ سواء.</p>
-        <p>© 2026 نور الدين طفي · <span lang="en" dir="ltr">Nour Aldeen Tofi</span> · ‏HTML وCSS ووحدات ES مكتوبة يدوياً</p>
+        <p class="footer__built">بُني موقعاً ثابتاً بلا أي إطار عمل، حتى تكون كل كلمة فيه مقروءة للبشر والآلات على حدّ سواء.</p>
+        <p>© 2026 نور الدين طفي · <span lang="en" dir="ltr">Nour Aldeen Tofi</span><span class="footer__built"> · ‏HTML وCSS ووحدات ES مكتوبة يدوياً</span></p>
       </div>
       <ul class="footer__links">
         <li><a href="/llms.txt" target="_blank" rel="noopener">llms.txt<span class="visually-hidden"> (يفتح في تبويب جديد)</span></a></li>
@@ -577,7 +579,7 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
     <button class="tab" type="button" popovertarget="all-pages"><svg class="icon icon--more" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12h.01M12 12h.01M18.5 12h.01"/></svg><span>المزيد</span></button>
     <div class="sheet" id="all-pages" popover>
       <div class="sheet__head">
-        <p class="sheet__title" id="all-pages-title">كل الصفحات</p>
+        <p class="sheet__title" id="all-pages-title">الصفحات الرئيسية</p>
         <button class="sheet__close" type="button" popovertarget="all-pages" popovertargetaction="hide" aria-label="إغلاق القائمة"><svg class="icon icon--close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
       </div>
       <ul class="sheet__pages" aria-labelledby="all-pages-title">
@@ -596,6 +598,7 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
         <li><a href="tel:+966547972944"><svg class="icon icon--phone" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.5h2.8l1.4 3.6-1.9 1.3a11 11 0 0 0 5.3 5.3l1.3-1.9 3.6 1.4V17a1.9 1.9 0 0 1-2 1.9A14.6 14.6 0 0 1 4.6 6.5a1.9 1.9 0 0 1 1.9-2z"/></svg><span>الهاتف</span></a></li>
       </ul>
       <div class="sheet__rows">
+        <a class="sheet__row" href="/assets/cv/Nour_Aldeen_Tofi.pdf?v=263630d6" download><svg class="icon icon--cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.4 3.5H7.2a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h9.6a2 2 0 0 0 2-2V8.9z"/><path d="M13.4 3.5v5.4h5.4M12 11.6v5M9.7 14.4l2.3 2.3 2.3-2.3"/></svg><span>حمّل السيرة الذاتية</span></a>
         <a class="sheet__row lang-switch" href="/en/projects" lang="en" hreflang="en"><svg class="icon icon--language" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.3 2.4 3.5 5.3 3.5 8.5s-1.2 6.1-3.5 8.5c-2.3-2.4-3.5-5.3-3.5-8.5s1.2-6.1 3.5-8.5z"/></svg><span>English</span></a>
         <button class="sheet__row theme-toggle" type="button" role="switch" aria-checked="false" hidden><svg class="icon icon--dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.3A8.2 8.2 0 0 1 9.7 4 8.3 8.3 0 1 0 20 14.3z"/></svg><span>الوضع الليلي</span><i class="switch" aria-hidden="true"></i></button>
       </div>
@@ -607,6 +610,6 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
     </form>
     <img src="/assets/img/nour.jpg" alt="نور الدين طفي" width="720" height="720" loading="lazy" decoding="async">
   </dialog>
-<script src="/assets/js/main.js?v=f78df932" type="module" onerror="document.documentElement.classList.remove('js')"></script>
+<script src="/assets/js/main.js?v=d870a4f1" type="module" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>

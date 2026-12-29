@@ -46,18 +46,20 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
 <link rel="icon" type="image/png" sizes="180x180" href="/assets/img/icon-180.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/icon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/icon-180.png">
+<link rel="preload" href="/assets/fonts/ibm-plex-sans-arabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/ibm-plex-sans-arabic-700-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/fonts.css?v=ad8a5f4c">
-<link rel="stylesheet" href="/assets/css/tokens.css?v=918b7916">
+<link rel="stylesheet" href="/assets/css/tokens.css?v=82fc5320">
 <link rel="stylesheet" href="/assets/css/base.css?v=4eff423b">
-<link rel="stylesheet" href="/assets/css/layout.css?v=afc2f0a3">
-<link rel="stylesheet" href="/assets/css/components.css?v=b58dcfd5">
+<link rel="stylesheet" href="/assets/css/layout.css?v=d325bf4f">
+<link rel="stylesheet" href="/assets/css/components.css?v=807aa0b5">
 <link rel="stylesheet" href="/assets/css/logos.css?v=5a9f9976">
 <link rel="stylesheet" href="/assets/css/motion.css?v=3756081a">
-<link rel="stylesheet" href="/assets/css/gallery.css?v=6b7949dc">
+<link rel="stylesheet" href="/assets/css/gallery.css?v=2c861bb7">
 <link rel="stylesheet" href="/assets/css/detail.css?v=42f6e94d">
-<link rel="stylesheet" href="/assets/css/responsive.css?v=17f43e06">
-<link rel="stylesheet" href="/assets/css/rtl.css?v=1ca75958">
-<link rel="stylesheet" href="/assets/css/phone.css?v=b80e06be" media="screen and (max-width: 767px)">
+<link rel="stylesheet" href="/assets/css/responsive.css?v=6c0a6f43">
+<link rel="stylesheet" href="/assets/css/rtl.css?v=1071a8f8">
+<link rel="stylesheet" href="/assets/css/phone.css?v=64fdeffd" media="screen and (max-width: 767px)">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -292,7 +294,8 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
     </ol>
     <details class="fold" open>
 <summary><span>شاهد الرسمة</span></summary>
-<p class="detail__note" data-reveal>الرسمة مأخوذة من شبكة العُقد الحقيقية، بأسماء مبسّطة ودون أي بيانات حساسة.</p>
+<p class="detail__note only-phone">الخطوات مرتّبة بحسب ترتيبها في شبكة العُقد، فحيث تتفرّع الرسمة تأتي فروعها في القائمة تباعاً. والخطوة التي تنتهي بعلامة استفهام مفترق طرق: يسلك التشغيل بعدها أحد الفروع فقط، كما توضّح الرسمة.</p>
+    <p class="detail__note" data-reveal>الرسمة مأخوذة من شبكة العُقد الحقيقية، بأسماء مبسّطة ودون أي بيانات حساسة.</p>
     <figure class="system__diagram">
     <div class="wf-frame">
       <svg class="wf" viewBox="0 0 928 194" width="928" height="194" role="img" aria-labelledby="wf-unified-inbox-ar-t wf-unified-inbox-ar-d" style="--wf-w:928px">
@@ -448,7 +451,7 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
   <section class="section">
     <div class="container">
       <div class="cta">
-        <h2>لديك عمل يجب أن يُدير نفسه؟</h2>
+        <h2>لديك عمل متكرّر تريد أن يتمّ وحده؟</h2>
         <p>أرسل لي عيّنات حقيقية من العمل الذي يكرّره فريقك يدوياً، وأخبرك بما أقترح أتمتته أولاً.</p>
         <div class="cta__actions">
         <a class="btn" href="https://wa.me/966547972944?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%86%D9%88%D8%B1%D8%8C%20%D8%A3%D9%83%D8%AA%D8%A8%20%D9%84%D9%83%20%D9%85%D9%86%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20" target="_blank" rel="noopener noreferrer">راسلني على واتساب<span class="visually-hidden"> (يفتح في تبويب جديد)</span></a>
@@ -461,7 +464,8 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
 <script>
 (function(){if(typeof matchMedia!=='function'||!matchMedia('(max-width: 767px)').matches)return;
 var t=null;try{t=document.getElementById(decodeURIComponent(location.hash.slice(1)));}catch(e){}
-document.querySelectorAll('.fold').forEach(function(d){if(!(t&&(t.contains(d)||d.contains(t))))d.open=false;});})();
+var one=t&&!t.matches('main, section');
+document.querySelectorAll('.fold').forEach(function(d){if(!(t&&(d.contains(t)||one&&t.contains(d))))d.open=false;});})();
 </script>
   <footer class="site-footer">
     <div class="container site-footer__label"><p>شركات وعملاء عملت معهم</p><button class="logos__pause" type="button" data-logos-pause aria-pressed="false" aria-label="إيقاف حركة الشعارات" hidden></button></div>
@@ -508,8 +512,8 @@ document.querySelectorAll('.fold').forEach(function(d){if(!(t&&(t.contains(d)||d
 </div>
     <div class="container site-footer__inner">
       <div>
-        <p>بُني موقعاً ثابتاً بلا أي إطار عمل، حتى تكون كل كلمة فيه مقروءة للبشر والآلات على حدّ سواء.</p>
-        <p>© 2026 نور الدين طفي · <span lang="en" dir="ltr">Nour Aldeen Tofi</span> · ‏HTML وCSS ووحدات ES مكتوبة يدوياً</p>
+        <p class="footer__built">بُني موقعاً ثابتاً بلا أي إطار عمل، حتى تكون كل كلمة فيه مقروءة للبشر والآلات على حدّ سواء.</p>
+        <p>© 2026 نور الدين طفي · <span lang="en" dir="ltr">Nour Aldeen Tofi</span><span class="footer__built"> · ‏HTML وCSS ووحدات ES مكتوبة يدوياً</span></p>
       </div>
       <ul class="footer__links">
         <li><a href="/llms.txt" target="_blank" rel="noopener">llms.txt<span class="visually-hidden"> (يفتح في تبويب جديد)</span></a></li>
@@ -528,7 +532,7 @@ document.querySelectorAll('.fold').forEach(function(d){if(!(t&&(t.contains(d)||d
     <button class="tab" type="button" popovertarget="all-pages"><svg class="icon icon--more" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12h.01M12 12h.01M18.5 12h.01"/></svg><span>المزيد</span></button>
     <div class="sheet" id="all-pages" popover>
       <div class="sheet__head">
-        <p class="sheet__title" id="all-pages-title">كل الصفحات</p>
+        <p class="sheet__title" id="all-pages-title">الصفحات الرئيسية</p>
         <button class="sheet__close" type="button" popovertarget="all-pages" popovertargetaction="hide" aria-label="إغلاق القائمة"><svg class="icon icon--close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
       </div>
       <ul class="sheet__pages" aria-labelledby="all-pages-title">
@@ -547,6 +551,7 @@ document.querySelectorAll('.fold').forEach(function(d){if(!(t&&(t.contains(d)||d
         <li><a href="tel:+966547972944"><svg class="icon icon--phone" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.5h2.8l1.4 3.6-1.9 1.3a11 11 0 0 0 5.3 5.3l1.3-1.9 3.6 1.4V17a1.9 1.9 0 0 1-2 1.9A14.6 14.6 0 0 1 4.6 6.5a1.9 1.9 0 0 1 1.9-2z"/></svg><span>الهاتف</span></a></li>
       </ul>
       <div class="sheet__rows">
+        <a class="sheet__row" href="/assets/cv/Nour_Aldeen_Tofi.pdf?v=263630d6" download><svg class="icon icon--cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.4 3.5H7.2a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h9.6a2 2 0 0 0 2-2V8.9z"/><path d="M13.4 3.5v5.4h5.4M12 11.6v5M9.7 14.4l2.3 2.3 2.3-2.3"/></svg><span>حمّل السيرة الذاتية</span></a>
         <a class="sheet__row lang-switch" href="/en/automation/unified-inbox" lang="en" hreflang="en"><svg class="icon icon--language" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.3 2.4 3.5 5.3 3.5 8.5s-1.2 6.1-3.5 8.5c-2.3-2.4-3.5-5.3-3.5-8.5s1.2-6.1 3.5-8.5z"/></svg><span>English</span></a>
         <button class="sheet__row theme-toggle" type="button" role="switch" aria-checked="false" hidden><svg class="icon icon--dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.3A8.2 8.2 0 0 1 9.7 4 8.3 8.3 0 1 0 20 14.3z"/></svg><span>الوضع الليلي</span><i class="switch" aria-hidden="true"></i></button>
       </div>
@@ -558,6 +563,6 @@ document.querySelectorAll('.fold').forEach(function(d){if(!(t&&(t.contains(d)||d
     </form>
     <img src="/assets/img/nour.jpg" alt="نور الدين طفي" width="720" height="720" loading="lazy" decoding="async">
   </dialog>
-<script src="/assets/js/main.js?v=f78df932" type="module" onerror="document.documentElement.classList.remove('js')"></script>
+<script src="/assets/js/main.js?v=d870a4f1" type="module" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>

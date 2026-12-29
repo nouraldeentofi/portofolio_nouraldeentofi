@@ -926,7 +926,7 @@ test('a project page shows the problem, what he built, his role, the figures and
 
       // "What I built" stands over what he built; over the work he did on a product of others it says what he did.
       const told = p.credit === 'contributor' ? c.ui.did : c.ui.built;
-      const order = [c.ui.problem, told, c.ui.role].map((label) => main.indexOf(`<h2 class="detail__title">${label}</h2>`));
+      const order = [`"detail__title">${c.ui.problem}`, `"detail__title">${told}`, `"detail__title detail__role">${c.ui.role}`].map((title) => main.indexOf(`<h2 class=${title}</h2>`));
       assert.ok(!main.includes(`<h2 class="detail__title">${told === c.ui.did ? c.ui.built : c.ui.did}</h2>`), `${at}: the other heading`);
       assert.ok(order.every((i) => i > 0) && order[0] < order[1] && order[1] < order[2], `${at}: the three headings`);
       for (const part of [p.problem, p.built, p.role]) assert.ok(text.includes(squash(part[lang])), `${at}: a part of the text is missing`);
@@ -1904,7 +1904,7 @@ test('the home page says "in production" only above systems that are running', (
     assert.ok(!/not demos|replaced work|لا عروضاً|حلّ محلّ/.test(c.home.automationLead), `${lang}: the lead speaks of the whole collection again`);
   }
   assert.match(db.copy.en.home.automationLead, /run in production today/);
-  assert.match(db.copy.ar.home.automationLead, /تعمل في الإنتاج اليوم/);
+  assert.match(db.copy.ar.home.automationLead, /تعمل فعلاً اليوم/);
   // Why the old sentence could not stay: not everything "All systems" leads to is running.
   assert.ok(db.workflows.some((w) => !running.includes(w.status)));
 });

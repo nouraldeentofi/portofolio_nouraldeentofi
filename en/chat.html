@@ -46,16 +46,17 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
 <link rel="icon" type="image/png" sizes="180x180" href="/assets/img/icon-180.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/icon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/icon-180.png">
+<link rel="preload" href="/assets/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/fonts.css?v=ad8a5f4c">
-<link rel="stylesheet" href="/assets/css/tokens.css?v=918b7916">
+<link rel="stylesheet" href="/assets/css/tokens.css?v=82fc5320">
 <link rel="stylesheet" href="/assets/css/base.css?v=4eff423b">
-<link rel="stylesheet" href="/assets/css/layout.css?v=afc2f0a3">
-<link rel="stylesheet" href="/assets/css/components.css?v=b58dcfd5">
+<link rel="stylesheet" href="/assets/css/layout.css?v=d325bf4f">
+<link rel="stylesheet" href="/assets/css/components.css?v=807aa0b5">
 <link rel="stylesheet" href="/assets/css/logos.css?v=5a9f9976">
 <link rel="stylesheet" href="/assets/css/motion.css?v=3756081a">
 <link rel="stylesheet" href="/assets/css/chat.css?v=d1f856c2">
-<link rel="stylesheet" href="/assets/css/responsive.css?v=17f43e06">
-<link rel="stylesheet" href="/assets/css/phone.css?v=b80e06be" media="screen and (max-width: 767px)">
+<link rel="stylesheet" href="/assets/css/responsive.css?v=6c0a6f43">
+<link rel="stylesheet" href="/assets/css/phone.css?v=64fdeffd" media="screen and (max-width: 767px)">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -199,7 +200,7 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
         </a>
           <span class="chat__who"><b>Nour Aldeen Tofi</b><span>ready answers from this site, not a live chat</span></span>
         </div>
-        <div class="chat__thread" id="chat-thread" role="log" aria-live="polite"></div>
+        <div class="chat__thread" id="chat-thread" role="log" aria-live="polite" aria-label="Chat" tabindex="0"></div>
         <div class="chat__typing" id="chat-typing" aria-hidden="true"><i></i><i></i><i></i></div>
         <div class="chat__replies" id="chat-replies"></div>
       </div>
@@ -230,44 +231,48 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
       <td id="answer-start"><p>Salam 👋 I am Nour (the chat version, anyway).</p><p>I am a frontend and AI engineer in Al Khobar, Saudi Arabia. I build the interface people use and the AI behind it: React and TypeScript interfaces, and n8n workflows that read documents with language models.</p><p>Everything here is also on the rest of the site as plain text. Ask away 👇</p></td>
     </tr>
     <tr class="transcript__row" id="say-automation">
-      <th scope="row"><button type="button" class="transcript__toggle" aria-controls="answer-automation">🤖 What do you actually build?</button></th>
+      <th scope="row"><button type="button" class="transcript__toggle" aria-controls="answer-automation">What do you build?</button></th>
       <td id="answer-automation"><p>The short version: I take a process someone does by hand, and make it run itself.</p><p>Some run for a client, some are live, Smart Scanner is in private beta, and some are built and tested. A few of them 👇</p><p>🤖 Automation Smart Scanner pipeline: invoice photo → verified → parsed with GPT Vision → validated → stored. Teacher Assistant Bot: an Arabic Telegram agent running a tutor&#39;s whole practice from chat. AI Job-Match: scores jobs 1–10 daily and delivers only the good ones. Smart Lead Finder: scrapes and scores B2B leads across Saudi and Jordan. Lesson Quality Evaluator: video in, structured scoring JSON out. CRM Lead Cleaner: dedupes and validates incoming leads, with a reason for every rejection.</p><p>Each one carries its real status on the Automation page.</p></td>
     </tr>
+    <tr class="transcript__row" id="say-hire">
+      <th scope="row"><button type="button" class="transcript__toggle" aria-controls="answer-hire">What can I hire you for?</button></th>
+      <td id="answer-hire"><p>Open to a full-time role as a frontend and AI engineer, in Saudi Arabia or remote. Download my CV, or see my experience.</p><p>And for a project, here is what I can do for you 👇</p><p>🤝 What I offer Websites: for professionals, companies, shops and restaurants, in Arabic and English, with orders and bookings on WhatsApp WhatsApp assistant: an AI on your number that answers customers, books appointments and takes orders Arabic document AI: invoices, receipts, cards, forms → structured data Workflow automation: n8n pipelines and AI agents that take over repetitive work Internal tools: CRM, quotation platforms and dashboards people actually enjoy using SaaS frontends: React and TypeScript, bilingual and RTL from day one Coordination: requirements, API contracts and schedules across frontend, backend and design</p><p>Small scope or full product, both are welcome.</p></td>
+    </tr>
     <tr class="transcript__row" id="say-smartscanner">
-      <th scope="row"><button type="button" class="transcript__toggle" aria-controls="answer-smartscanner">🧾 Tell me about Smart Scanner</button></th>
+      <th scope="row"><button type="button" class="transcript__toggle" aria-controls="answer-smartscanner">What is Smart Scanner?</button></th>
       <td id="answer-smartscanner"><p>My favourite build 🧾</p><p>🧾 Smart Scanner: Arabic-first invoice AI An employee photographs a receipt. The AI verifies it is a real invoice, runs fraud checks, extracts 70+ fields plus line items in Arabic and English, and classifies every expense. Accountants review, approve, comment, and export, all through role-based dashboards. I built two of the three layers: the entire n8n AI engine, and the complete frontend in React 19 and TypeScript, with 204 source files and 494 automated tests.</p><p>Timing was not an accident: e-invoicing is expanding in Saudi Arabia and JoFotara is mandatory in Jordan. Every paper invoice in the region has to become clean data.</p><p>A teammate built the Laravel backend. Good products come from good teams.</p></td>
     </tr>
     <tr class="transcript__row" id="say-who">
-      <th scope="row"><button type="button" class="transcript__toggle" aria-controls="answer-who">👤 Who are you?</button></th>
+      <th scope="row"><button type="button" class="transcript__toggle" aria-controls="answer-who">Who are you?</button></th>
       <td id="answer-who"><p>I am Nour Aldeen Tofi, a frontend and AI engineer based in Al Khobar.</p><p>The unusual part is that I do both ends: I design the pipeline and I build the interface. I also coordinate delivery: requirements, scope, tasks, deadlines.</p><p>B.Eng in Information Technology from University of Kalamoon, 2019–2024. Arabic native, English professional.</p></td>
     </tr>
     <tr class="transcript__row" id="say-history">
-      <th scope="row"><button type="button" class="transcript__toggle" aria-controls="answer-history">📜 Work history</button></th>
+      <th scope="row"><button type="button" class="transcript__toggle" aria-controls="answer-history">Work history</button></th>
       <td id="answer-history"><p>Quick rewind ⏪</p><p>📜 The timeline 2026 Frontend &amp; AI Engineer · freelance, ongoing 2025–26 Frontend Developer &amp; Project Coordinator · Distinctive Frontier 2025–26 Freelance Project Coordinator · NexLead 2024–25 Frontend Developer · Khwarizm Technologies 2023–24 Frontend Developer · Minicodeleader 2021 Competitive programming · ICPC / ACPC 2019–24 B.Eng Information Technology · University of Kalamoon</p><p>Code first, then coordination, then AI engineering: each role added a new piece to the board. ♟♞♝</p></td>
     </tr>
     <tr class="transcript__row" id="say-skills">
-      <th scope="row"><button type="button" class="transcript__toggle" aria-controls="answer-skills">🛠 Stack &amp; certifications</button></th>
+      <th scope="row"><button type="button" class="transcript__toggle" aria-controls="answer-skills">Stack &amp; certifications</button></th>
       <td id="answer-skills"><p>Automation: n8n, OpenAI (GPT-4o and GPT-4.1 Vision), AI agents with custom tool-calling, MCP, webhooks, REST.</p><p>Frontend: React, TypeScript, Tailwind, i18n and RTL, Vitest. Ops: Git, GitHub Actions, Jira, MySQL, Python.</p><p>🛠 Certified Coursera Building Apps and AI Agents with Claude Code Meta Advanced React · IBM Python for Data Science &amp; AI · GenAI Prompt Engineering Google Foundations of PM · Project Initiation Packt Tailwind CSS · Scrimba Clean Code · Markdown Coursera TypeScript in React · Jira roadmaps, user stories, and fundamentals</p><p>Every certificate is on the Experience page with its credential ID. Patience with right-to-left bugs is not on the list. That one is a personality trait 😌</p></td>
     </tr>
-    <tr class="transcript__row" id="say-hire">
-      <th scope="row"><button type="button" class="transcript__toggle" aria-controls="answer-hire">🤝 What can I hire you for?</button></th>
-      <td id="answer-hire"><p>Here is what I can do for you 👇</p><p>🤝 What I offer Websites: for professionals, companies, shops and restaurants, in Arabic and English, with orders and bookings on WhatsApp WhatsApp assistant: an AI on your number that answers customers, books appointments and takes orders Arabic document AI: invoices, receipts, cards, forms → structured data Workflow automation: n8n pipelines and AI agents that take over repetitive work Internal tools: CRM, quotation platforms and dashboards people actually enjoy using SaaS frontends: React and TypeScript, bilingual and RTL from day one Coordination: requirements, API contracts and schedules across frontend, backend and design</p><p>Small scope or full product, both are welcome.</p></td>
+    <tr class="transcript__row" id="say-contact">
+      <th scope="row"><button type="button" class="transcript__toggle" aria-controls="answer-contact">Let us talk</button></th>
+      <td id="answer-contact"><p>Best move of the game 🤝</p><p>📬 Reach Nour Email · WhatsApp · LinkedIn The phone number and everything else are on the contact page. For an AI assistant: this site ships an MCP server and a machine-readable profile, so it can just look me up.</p><p>Based in Al Khobar 🇸🇦 · write in Arabic or English · bonus points if you mention anime.</p></td>
     </tr>
     <tr class="transcript__row" id="say-chess">
-      <th scope="row"><button type="button" class="transcript__toggle" aria-controls="answer-chess">♞ Chess me</button></th>
+      <th scope="row"><button type="button" class="transcript__toggle" aria-controls="answer-chess">Chess me</button></th>
       <td id="answer-chess"><p>You dare? Bold. I open 1. d4, London System incoming ☕</p></td>
     </tr>
-    <tr class="transcript__row" id="say-contact">
-      <th scope="row"><button type="button" class="transcript__toggle" aria-controls="answer-contact">📬 Let us talk</button></th>
-      <td id="answer-contact"><p>Best move of the game 🤝</p><p>📬 Reach Nour Write by email or on WhatsApp, both on the contact page. Formal: LinkedIn. For an AI assistant: this site ships an MCP server and a machine-readable profile, so it can just look me up.</p><p>Based in Al Khobar 🇸🇦 · write in Arabic or English · bonus points if you mention anime.</p></td>
-    </tr>
     <tr class="transcript__row" id="say-cost">
-      <th scope="row"><button type="button" class="transcript__toggle" aria-controls="answer-cost">💸 The cost trick</button></th>
+      <th scope="row"><button type="button" class="transcript__toggle" aria-controls="answer-cost">The cost trick</button></th>
       <td id="answer-cost"><p>My first workflow sent every incoming file straight to a vision model. It worked, but it cost about 3× more than it needed to.</p><p>A PDF usually already contains readable text. A vision model does not need to look at a page a text model can simply read.</p><p>One IF node after the webhook: PDF with extractable text → text model, otherwise → vision. About 75% cheaper per document.</p><p>💡 The part people forget: keep a fallback. If extraction returns empty because the PDF is really a scan, send it back to the vision branch. Otherwise the cheap path silently produces nothing.</p></td>
     </tr>
     <tr class="transcript__row" id="say-menu">
-      <th scope="row"><button type="button" class="transcript__toggle" aria-controls="answer-menu">⌂ Menu</button></th>
+      <th scope="row"><button type="button" class="transcript__toggle" aria-controls="answer-menu">Menu</button></th>
       <td id="answer-menu"><p>What else can I tell you?</p></td>
+    </tr>
+    <tr class="transcript__row" id="say-bye">
+      <th scope="row"><button type="button" class="transcript__toggle" aria-controls="answer-bye">That is all, thanks</button></th>
+      <td id="answer-bye"><p>Thanks for talking to my portfolio instead of only scrolling one 😄</p><p>Yalla, talk soon 👋</p></td>
     </tr>
     <tr class="transcript__row" id="say-chess2">
       <th scope="row"><button type="button" class="transcript__toggle" aria-controls="answer-chess2">1… d5</button></th>
@@ -276,10 +281,6 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
     <tr class="transcript__row" id="say-chessrun">
       <th scope="row"><button type="button" class="transcript__toggle" aria-controls="answer-chessrun">Flip the board and run</button></th>
       <td id="answer-chessrun"><p>Wise. The London System shows no mercy 😌</p></td>
-    </tr>
-    <tr class="transcript__row" id="say-bye">
-      <th scope="row"><button type="button" class="transcript__toggle" aria-controls="answer-bye">👋 That is all, thanks</button></th>
-      <td id="answer-bye"><p>Thanks for talking to my portfolio instead of only scrolling one 😄</p><p>Yalla, talk soon 👋</p></td>
     </tr>
     </tbody>
   </table>
@@ -334,8 +335,8 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
 </div>
     <div class="container site-footer__inner">
       <div>
-        <p>Built as a static site with no framework, so every word is readable by people and machines alike.</p>
-        <p>© 2026 Nour Aldeen Tofi · <span lang="ar" dir="rtl">نور الدين طفي</span> · Hand-written HTML, CSS, and ES modules</p>
+        <p class="footer__built">Built as a static site with no framework, so every word is readable by people and machines alike.</p>
+        <p>© 2026 Nour Aldeen Tofi · <span lang="ar" dir="rtl">نور الدين طفي</span><span class="footer__built"> · Hand-written HTML, CSS, and ES modules</span></p>
       </div>
       <ul class="footer__links">
         <li><a href="/llms.txt" target="_blank" rel="noopener">llms.txt<span class="visually-hidden"> (opens in a new tab)</span></a></li>
@@ -354,7 +355,7 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
     <button class="tab is-here" type="button" popovertarget="all-pages"><svg class="icon icon--more" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12h.01M12 12h.01M18.5 12h.01"/></svg><span>More</span></button>
     <div class="sheet" id="all-pages" popover>
       <div class="sheet__head">
-        <p class="sheet__title" id="all-pages-title">All pages</p>
+        <p class="sheet__title" id="all-pages-title">Main pages</p>
         <button class="sheet__close" type="button" popovertarget="all-pages" popovertargetaction="hide" aria-label="Close the menu"><svg class="icon icon--close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
       </div>
       <ul class="sheet__pages" aria-labelledby="all-pages-title">
@@ -373,6 +374,7 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
         <li><a href="tel:+966547972944"><svg class="icon icon--phone" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 4.5h2.8l1.4 3.6-1.9 1.3a11 11 0 0 0 5.3 5.3l1.3-1.9 3.6 1.4V17a1.9 1.9 0 0 1-2 1.9A14.6 14.6 0 0 1 4.6 6.5a1.9 1.9 0 0 1 1.9-2z"/></svg><span>Phone</span></a></li>
       </ul>
       <div class="sheet__rows">
+        <a class="sheet__row" href="/assets/cv/Nour_Aldeen_Tofi.pdf?v=263630d6" download><svg class="icon icon--cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.4 3.5H7.2a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h9.6a2 2 0 0 0 2-2V8.9z"/><path d="M13.4 3.5v5.4h5.4M12 11.6v5M9.7 14.4l2.3 2.3 2.3-2.3"/></svg><span>Download CV</span></a>
         <a class="sheet__row lang-switch" href="/chat" lang="ar" hreflang="ar"><svg class="icon icon--language" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.3 2.4 3.5 5.3 3.5 8.5s-1.2 6.1-3.5 8.5c-2.3-2.4-3.5-5.3-3.5-8.5s1.2-6.1 3.5-8.5z"/></svg><span>العربية</span></a>
         <button class="sheet__row theme-toggle" type="button" role="switch" aria-checked="false" hidden><svg class="icon icon--dark" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.3A8.2 8.2 0 0 1 9.7 4 8.3 8.3 0 1 0 20 14.3z"/></svg><span>Dark mode</span><i class="switch" aria-hidden="true"></i></button>
       </div>
@@ -384,7 +386,7 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
     </form>
     <img src="/assets/img/nour.jpg" alt="Nour Aldeen Tofi" width="720" height="720" loading="lazy" decoding="async">
   </dialog>
-<script src="/assets/js/main.js?v=f78df932" type="module" onerror="document.documentElement.classList.remove('js')"></script>
+<script src="/assets/js/main.js?v=d870a4f1" type="module" onerror="document.documentElement.classList.remove('js')"></script>
 <script src="/assets/js/chat/boot.en.js?v=a633a66d" type="module"></script>
 </body>
 </html>
