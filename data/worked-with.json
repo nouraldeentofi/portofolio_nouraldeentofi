@@ -1,5 +1,10 @@
 [
   {
+    "id": "alessa",
+    "name": { "en": "Alessa", "ar": "العيسى" },
+    "images": { "light": "assets/img/logos/alessa.webp", "dark": "assets/img/logos/alessa-dark.webp" }
+  },
+  {
     "id": "khiot",
     "name": { "en": "Khiot", "ar": "خيوط" },
     "images": { "light": "assets/img/logos/khiot.webp", "dark": "assets/img/logos/khiot-dark.webp" }
@@ -42,7 +47,7 @@
   },
   {
     "id": "khwarizm",
-    "name": "Khwarizm Technologies",
+    "name": "Khwarizm",
     "images": { "light": "assets/img/logos/khwarizm.webp", "dark": "assets/img/logos/khwarizm-dark.webp" },
     "proof": { "kind": "job", "id": "khwarizm-frontend" }
   },

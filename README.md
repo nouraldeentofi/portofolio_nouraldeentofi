@@ -89,7 +89,7 @@ overwritten on the next build. Edit these instead:
 | n8n automation systems (status, diagram, canvas) | `data/workflows.json` |
 | Client websites, the design lab and the prices of a website | `data/showcase.json` |
 | A page per service (`/services/<id>`): its parent page, the work behind it, how it is priced | `data/services.json`, with its words under `services` in the copy |
-| The logos of the companies and clients he has worked with, on the home page | `data/worked-with.json`, with the files in `assets/img/logos/` |
+| The logos of the companies and clients he has worked with, on the home page and in every footer | `data/worked-with.json`, with the files in `assets/img/logos/` |
 | Certificates, education, awards | `data/credentials.json` |
 | Recommendations | `data/testimonials.json` |
 | Skill groups | `data/skills.json` |

@@ -14,6 +14,7 @@ import { PAGES, FOOTER_PAGES, LANGS, pagePath } from './lib/sitemap.mjs';
 import { GENERATED_FOLDERS, detailPages, detailIndexable, staleDetailFiles, servicePages } from './lib/details.mjs';
 import { pageFile } from './lib/site.mjs';
 import {
+  alessaProblems,
   checkRedirects,
   checkHeaders,
   parseRedirects,
@@ -198,7 +199,7 @@ export function checkAll({ pages } = {}) {
 
     // 5 — content rules.
     if (/Receipt Scanner/.test(html)) fail(`${file}: uses "Receipt Scanner" — the product is "Smart Scanner"`);
-    if (/Alessa/i.test(html)) fail(`${file}: mentions Alessa Group, which must stay off the site`);
+    for (const problem of alessaProblems(html)) fail(`${file}: ${problem}`);
     if (/ZATCA/i.test(html)) fail(`${file}: mentions ZATCA, which was taken off the site on request`);
     if (/github\.io/i.test(html)) fail(`${file}: links to github.io — every site lives on nouraldeentofi.com now (data/hosting.json)`);
     if (/manhom/i.test(html)) fail(`${file}: names a crawled site — the scraper's crawl mode is described, never its target`);

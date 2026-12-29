@@ -1,0 +1,227 @@
+/* The logos of who he has worked with: under the hero of the home page, and
+   at the head of the footer of every page.
+
+   As it stands the list is a plain set of tiles that wraps. Where the
+   visitor has not asked for less motion, and scripts run, the same list
+   passes by in one row: every logo starts at its own place and travels the
+   same way round, so the row never ends and nothing in it is a copy. */
+
+.logos {
+  --tile: 9.25rem;   /* the width of a tile */
+  --step: 10.75rem;  /* from one tile to the next */
+  --beat: 5s;        /* the time a tile takes to come one step */
+  --row: 8.5rem;     /* the height of the moving row */
+  --logo: 96px;
+  --dir: 1;
+  container-type: inline-size;
+}
+
+[dir='rtl'] .logos { --dir: -1; }
+
+.logos__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-4);
+  max-inline-size: calc(var(--container) + 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  list-style: none;
+}
+
+.logos__item { inline-size: var(--tile); }
+
+.logos__logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-2) var(--space-3);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--dim);
+  text-align: center;
+  text-decoration: none;
+}
+
+.logos__img {
+  inline-size: var(--logo);
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+/* A logo drawn for each theme shows the one that is on. */
+.logos__img--dark,
+:root[data-theme='dark'] .logos__img--light { display: none; }
+:root[data-theme='dark'] .logos__img--dark { display: block; }
+
+.logos__name {
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+@media (hover: hover) {
+  a.logos__logo { transition: color 0.16s ease, border-color 0.16s ease; }
+  a.logos__logo:hover { color: var(--lime); border-color: color-mix(in srgb, var(--mint) 60%, var(--line)); }
+}
+
+@media (max-width: 767px) {
+  .logos {
+    --tile: 7rem;
+    --step: 8rem;
+    --beat: 4.4s;
+    --row: 7rem;
+    --logo: 78px;
+  }
+  .logos__row { gap: var(--space-2); }
+  .logos__item { flex: 0 0 calc((100% - 2 * var(--space-2)) / 3); }
+  .logos__logo { gap: var(--space-1); padding: var(--space-3) var(--space-1) var(--space-2); }
+  .logos__name { font-size: 0.74rem; }
+}
+
+/* ---------- the footer: smaller, and without the tiles ---------- */
+
+.logos.logos--quiet {
+  --tile: 5rem;
+  --step: 7.5rem;
+  --beat: 4.4s;
+  --row: 3.75rem;
+  --logo: 76px;
+}
+
+.logos--quiet .logos__logo { padding: 0; background: none; border: 0; border-radius: var(--radius-sm); }
+
+.site-footer__label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-block-end: var(--space-3);
+  font-weight: 600;
+  color: var(--dim);
+}
+
+.site-footer .logos { margin-block-end: var(--space-6); }
+
+/* ---------- the button that stops it ---------- */
+
+/* Beside the words above the row, where it covers no logo. Two bars while
+   the row moves, a triangle once it is stopped. */
+.logos__pause {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: none;
+  align-self: center;
+  inline-size: 30px;
+  block-size: 30px;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--glass);
+  color: var(--dim);
+  cursor: pointer;
+}
+
+.logos__pause[hidden] { display: none; }
+
+/* It stays on the row of the heading, however many lines the heading takes. */
+.section__titlebar:has(.logos__pause) { flex-wrap: nowrap; }
+
+/* The target is a finger wide, whatever the circle is. */
+.logos__pause::before { content: ''; position: absolute; inset: -8px; border-radius: 50%; }
+
+.logos__pause::after {
+  content: '';
+  inline-size: 8px;
+  block-size: 10px;
+  border: solid currentColor;
+  border-width: 0 3px;
+}
+
+.logos__pause[aria-pressed='true']::after {
+  inline-size: 9px;
+  border: 0;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  margin-inline-start: 2px;
+}
+
+[dir='rtl'] .logos__pause[aria-pressed='true']::after { scale: -1 1; }
+
+@media (hover: hover) {
+  .logos__pause:hover { color: var(--lime); border-color: var(--lime); }
+}
+
+/* ---------- the motion ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (inline-size: 1cqi) {
+    .js .logos:not(.is-still) .logos__row {
+      --fade: clamp(1.25rem, 6cqi, 5rem);
+      position: relative;
+      display: block;
+      max-inline-size: none;
+      block-size: var(--row);
+      padding: 0;
+      overflow: hidden;
+      overflow: clip;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 var(--fade), #000 calc(100% - var(--fade)), transparent);
+    }
+
+    /* The way round is as long as the row of tiles, or as the screen and one
+       tile where the screen is wider than all of them. */
+    .js .logos:not(.is-still) .logos__item {
+      --travel: max(var(--n) * var(--step), 100cqi + var(--step));
+      position: absolute;
+      inline-size: var(--tile);
+      inset-block-start: 50%;
+      inset-inline-start: calc(var(--travel) - var(--step));
+      margin-inline-start: calc((var(--step) - var(--tile)) / 2);
+      animation: logos-pass calc(var(--n) * var(--beat)) linear infinite paused;
+      animation-delay: calc((var(--i) + 1 - var(--n)) * var(--beat));
+    }
+
+    .js .logos.is-live:not(.is-still, .is-paused) .logos__item { animation-play-state: running; }
+
+    /* A pointer over the row, or a finger on it, holds it. */
+    .js .logos.is-live:not(.is-still, .is-paused) .logos__row:active .logos__item { animation-play-state: paused; }
+    @media (hover: hover) {
+      .js .logos.is-live:not(.is-still, .is-paused) .logos__row:hover .logos__item { animation-play-state: paused; }
+    }
+
+    /* The line the tiles travel along: the site's own mark, a node on its way. */
+    .js .logos:not(.is-still, .logos--quiet) .logos__row::before {
+      content: '';
+      position: absolute;
+      inset-block-start: 50%;
+      inset-inline: 0;
+      block-size: 2px;
+      margin-block-start: -1px;
+      background: linear-gradient(90deg, var(--mint), var(--lime));
+      opacity: 0.4;
+    }
+
+    /* With the keyboard on it, a plain row that scrolls to the logo in focus. */
+    .js .logos.is-still .logos__row {
+      flex-wrap: nowrap;
+      justify-content: flex-start;
+      align-items: center;
+      max-inline-size: none;
+      block-size: var(--row);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .js .logos.is-still .logos__item { flex: 0 0 var(--tile); }
+
+    @keyframes logos-pass {
+      from { translate: 0 -50%; }
+      to { translate: calc(var(--dir) * -1 * var(--travel)) -50%; }
+    }
+  }
+}

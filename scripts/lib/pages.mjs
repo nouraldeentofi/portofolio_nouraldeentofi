@@ -146,6 +146,10 @@ ${nav}
  * scripts/build.mjs), not from the clock, so the same data always gives the
  * same page. Rendered without a build date, the line simply has no year.
  *
+ * It opens with the logos of who he has worked with (`logoStrip` in
+ * blocks.mjs), on every page, under the words the home page says it in: a
+ * line of the footer here, not a heading of the page.
+ *
  * The last two links are the privacy page, which is in no navigation and is
  * reached from here on every page, and the control that reopens the cookie
  * bar (`consentSettings` in blocks.mjs). `here` marks the privacy link on
@@ -158,6 +162,8 @@ function footer(db, lang, here = {}) {
   const settings = B.consentSettings(db, lang);
 
   return `  <footer class="site-footer">
+    <div class="container site-footer__label"><p>${e(c.home.workedWithTitle)}</p>${B.logosPause(db, lang)}</div>
+${B.logoStrip(db, lang, { names: false })}
     <div class="container site-footer__inner">
       <div>
         <p>${e(c.footer.tagline)}</p>
@@ -268,6 +274,7 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
 <link rel="stylesheet" href="${assetV(db, 'assets/css/base.css')}">
 <link rel="stylesheet" href="${assetV(db, 'assets/css/layout.css')}">
 <link rel="stylesheet" href="${assetV(db, 'assets/css/components.css')}">
+<link rel="stylesheet" href="${assetV(db, 'assets/css/logos.css')}">
 <link rel="stylesheet" href="${assetV(db, 'assets/css/motion.css')}">${
     GALLERY_PAGES.has(section) ? `\n<link rel="stylesheet" href="${assetV(db, 'assets/css/gallery.css')}">` : ''
   }${
@@ -307,19 +314,23 @@ ${portraitDialog(db, lang)}
  * a summary block on the home page leads to the page that covers it in full.
  * The label says where it goes ("All projects", "All systems"): a link that
  * only says "see all" tells nobody what is behind it.
+ *
+ * `wide` is for a body that runs from edge to edge of the screen, the strip
+ * of logos: it stands under the container and not inside it. `control` is a
+ * button at the end of the heading's row, which is where that strip is
+ * stopped.
  */
-const section = (id, eyebrow, title, lead, body, more = null) => `  <section class="section" id="${id}">
+const section = (id, eyebrow, title, lead, body, more = null, { wide = false, control = '' } = {}) => `  <section class="section" id="${id}">
     <div class="container">
       <div class="section__head" data-reveal>
         ${eyebrow ? `<p class="section__eyebrow">${e(eyebrow)}</p>` : ''}
         <div class="section__titlebar">
           <h2>${more ? `<a class="section__titlelink" href="${e(more.href)}">${e(title)}</a>` : e(title)}</h2>
-          ${more ? `<a class="section__more" href="${e(more.href)}">${e(more.label)}<span class="section__more-arrow" aria-hidden="true">→</span></a>` : ''}
+          ${more ? `<a class="section__more" href="${e(more.href)}">${e(more.label)}<span class="section__more-arrow" aria-hidden="true">→</span></a>` : control}
         </div>
         ${lead ? `<p class="section__lead">${e(lead)}</p>` : ''}
       </div>
-${body}
-    </div>
+${wide ? `    </div>\n${body}` : `${body}\n    </div>`}
   </section>`;
 
 /**
@@ -466,7 +477,7 @@ function home(db, lang) {
     stack: c.home.stack,
   })}
 
-${section('worked-with', null, c.home.workedWithTitle, null, B.homeWorkedWith(db, lang))}
+${section('worked-with', null, c.home.workedWithTitle, null, B.logoStrip(db, lang), null, { wide: true, control: B.logosPause(db, lang) })}
 
 ${section('offers', null, c.home.offersTitle, null, `      <div class="grid grid--3">\n${B.homeOffers(db, lang)}\n      </div>`)}
 

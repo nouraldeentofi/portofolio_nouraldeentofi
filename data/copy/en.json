@@ -91,6 +91,7 @@
     "shotOf": "Screenshot of {name}, {view}",
     "shotOfSite": "Screenshot of the website of {name}, {role}, {view}",
     "logoOf": "Logo of {name}",
+    "pauseLogos": "Pause the moving logos",
     "current": "Current",
     "stack": "Stack",
     "trigger": "Trigger",

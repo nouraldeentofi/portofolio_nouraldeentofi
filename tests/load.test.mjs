@@ -30,7 +30,7 @@ test('throws a named error when a required key is missing', () => {
   assert.throws(() => loadDb('tests/fixtures/broken'), /profile\.json.*email/);
 });
 
-test('experience is newest-first and never mentions Alessa', () => {
+test('experience is newest-first', () => {
   const db = loadDb('data');
   // Newest first, by employer: a company's roles stay together (a promotion is
   // one tenure), employers are ordered by when they ended (still running first),
@@ -42,8 +42,6 @@ test('experience is newest-first and never mentions Alessa', () => {
     const starts = g.roles.map((r) => r.start);
     assert.deepEqual([...starts].sort().reverse(), starts, `${g.company}: roles must be newest first`);
   }
-  const blob = JSON.stringify(db).toLowerCase();
-  assert.ok(!blob.includes('alessa'), 'Alessa Group must not appear in any data file');
 });
 
 test('the flagship product is named Smart Scanner everywhere', () => {

@@ -25,6 +25,9 @@ import {
 import {
   initLeads,
 } from './leads.js';
+import {
+  initLogos,
+} from './logos.js';
 import { createWorkflowBackground } from './workflow-bg.js';
 
 /* ----------------------------------------------------------------- theme */
@@ -218,7 +221,7 @@ const run = (part) => {
 // The cookie choice first, so an accepted tag starts as early as it can; the
 // count of clicks on WhatsApp, a call or an email follows it, and sends
 // nothing unless that choice was to accept.
-[initConsent, initLeads, initTheme, initLang, initPortrait, initFilters, initDialogs, initDiagrams, initHeader, initReveal, initCounters, initSpine, initTranscript].forEach(run);
+[initConsent, initLeads, initTheme, initLang, initPortrait, initFilters, initDialogs, initDiagrams, initLogos, initHeader, initReveal, initCounters, initSpine, initTranscript].forEach(run);
 
 // Every hero carries a variant of the workflow animation, the page's own
 // metaphor in the shared visual language. One instance per canvas.

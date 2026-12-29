@@ -515,3 +515,17 @@ export function robotsProblems(text, { aiClosed = [] } = {}) {
   if (aiClosed.length && groups.every(open)) problems.push('robots.txt: names no crawler of an AI company, so nothing keeps them out of the copies that asked for it');
   return problems;
 }
+
+/**
+ * Alessa, the company he works with now, is a logo and a name among the
+ * logos (data/worked-with.json) and nothing more: he asked for the logo, and
+ * Smart Scanner names no employer. So the name may stand in a row of logos
+ * and nowhere else, and never with "Group" after it, which he calls wrong.
+ * The word inside the drawing of the logo is the drawing.
+ */
+export function alessaProblems(html) {
+  const problems = [];
+  if (/alessa group|العيسى غروب|مجموعة العيسى/i.test(html)) problems.push('says "Alessa Group": the name is Alessa');
+  if (/alessa|العيسى/i.test(html.replace(/<ul class="logos__row"[\s\S]*?<\/ul>/g, ''))) problems.push('names Alessa outside the logos');
+  return problems;
+}

@@ -58,7 +58,7 @@ import { imageSize } from '../scripts/lib/image-size.mjs';
 import { TEMPLATES } from '../scripts/lib/pages.mjs';
 import { hostedEntries } from '../scripts/lib/hosting.mjs';
 import { flowOrder } from '../scripts/lib/diagram.mjs';
-import { checkRedirects } from '../scripts/lib/gates.mjs';
+import { alessaProblems, checkRedirects } from '../scripts/lib/gates.mjs';
 import { buildLlmsTxt, buildLlmsFullTxt } from '../scripts/lib/llms.mjs';
 import { buildApiProjects } from '../scripts/lib/api.mjs';
 import { whatsappUrl } from '../scripts/lib/contact.mjs';
@@ -1758,7 +1758,8 @@ test('a detail page keeps the content rules of the whole site', () => {
       const at = `${lang}/${d.page}`;
       const readable = doc.replace(/<script(?![^>]*application\/ld\+json)[^>]*>[\s\S]*?<\/script>/g, '').replace(/<!--[\s\S]*?-->/g, '');
       assert.ok(!readable.includes('—'), `${at}: an em dash`);
-      assert.ok(!/Alessa|ZATCA|Receipt Scanner|github\.io/i.test(doc), `${at}: something that is kept off the site`);
+      assert.ok(!/ZATCA|Receipt Scanner|github\.io/i.test(doc), `${at}: something that is kept off the site`);
+      assert.deepEqual(alessaProblems(doc), [], at);
       assert.ok(!/\bTODO\b|>undefined<|href="(null|undefined|)"/.test(doc), `${at}: a placeholder`);
       assert.ok(!/\bagency\b|وكالة|شركة تصميم/i.test(`${titleOf(doc)} ${descriptionOf(doc)}`), `${at}: he is one person`);
       // External links open in a new tab, safely.

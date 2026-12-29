@@ -91,6 +91,7 @@
     "shotOf": "لقطة شاشة من {name}، {view}",
     "shotOfSite": "لقطة شاشة من موقع {name}، {role}، {view}",
     "logoOf": "شعار {name}",
+    "pauseLogos": "إيقاف حركة الشعارات",
     "current": "حالي",
     "stack": "التقنيات",
     "trigger": "المُشغّل",

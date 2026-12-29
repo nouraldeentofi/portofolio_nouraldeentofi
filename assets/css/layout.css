@@ -592,8 +592,10 @@ body { padding-block-end: var(--consent-space, 0px); }
   /* The header nav would only repeat the tab bar. */
   .site-nav { display: none; }
 
-  /* leave room for the tab bar, and for the cookie bar above it while it is shown */
-  body { padding-block-end: calc(56px + env(safe-area-inset-bottom, 0px) + var(--consent-space, 0px)); }
+  /* Room for the tab bar, and for the cookie bar above it while it is shown:
+     at the foot of the page, and for whatever the keyboard scrolls to. */
+  html { scroll-padding-block-end: calc(61px + env(safe-area-inset-bottom, 0px) + var(--consent-space, 0px)); }
+  body { padding-block-end: calc(61px + env(safe-area-inset-bottom, 0px) + var(--consent-space, 0px)); }
   .site-footer { margin-block-end: 0; }
 }
 

@@ -390,34 +390,49 @@ export function homeProofFigures(db) {
 const LOGO_BOX = 'width="96" height="64"';
 
 /**
- * The logos of the companies and clients he has worked with, each over its
- * name in words, in the order of data/worked-with.json: the newest first.
+ * The logos of the companies and clients he has worked with, in the order of
+ * data/worked-with.json: the newest first. One strip under the hero of the
+ * home page, each logo over its name in words, and a quieter one at the head
+ * of the footer of every page (`names: false`), where the alt text names it.
+ *
+ * The page holds one plain list, which is all a crawler, a reader without
+ * scripts or a visitor who asked for less motion ever gets. The stylesheet
+ * lets the same list pass by (assets/css/logos.css): each logo starts from
+ * its own place in the row (`--i` of `--n`), so nothing is copied to close
+ * the loop. assets/js/logos.js starts it on screen, and the button beside
+ * the words above it (`logosPause`) stops it.
  *
  * A logo whose colours would be lost on the dark theme has a second drawing.
  * Both are in the page, described alike, and the stylesheet shows the one of
  * the theme: the other is out of sight and is not read out.
  */
-export function homeWorkedWith(db, lang) {
+export function logoStrip(db, lang, { names = true } = {}) {
+  const c = db.copy[lang];
   const picture = (file, name, theme = '') =>
-    `<img class="logos__img${theme && ` logos__img--${theme}`}" src="${img(db, file)}" alt="${e(db.copy[lang].ui.logoOf.replace('{name}', name))}" ${LOGO_BOX} loading="lazy" decoding="async">`;
+    `<img class="logos__img${theme && ` logos__img--${theme}`}" src="${img(db, file)}" alt="${e(c.ui.logoOf.replace('{name}', name))}" ${LOGO_BOX} loading="lazy" decoding="async">`;
 
-  return `<ul class="logos" data-reveal>
+  return `<div class="logos${names ? '' : ' logos--quiet'}" data-logos>
+<ul class="logos__row" style="--n:${db.workedWith.length}">
 ${db.workedWith
-  .map((w) => {
+  .map((w, i) => {
     const name = companyName(w.name, lang);
     const drawings = w.images.dark
       ? [picture(w.images.light, name, 'light'), picture(w.images.dark, name, 'dark')]
       : [picture(w.images.light, name)];
     const to = logoHref(w, lang);
     const tag = to ? 'a' : 'span';
-    return `  <li class="logos__item"><${tag} class="logos__logo"${to ? ` href="${e(to)}"` : ''}>
-    ${drawings.join('\n    ')}
-    <span class="logos__name">${e(name)}</span>
+    return `  <li class="logos__item" style="--i:${i}"><${tag} class="logos__logo"${to ? ` href="${e(to)}"` : ''}>
+    ${drawings.join('\n    ')}${names ? `\n    <span class="logos__name">${e(name)}</span>` : ''}
   </${tag}></li>`;
   })
   .join('\n')}
-</ul>`;
+</ul>
+</div>`;
 }
+
+/** The button that stops the logos. It ships hidden: without the script nothing moves, and it would do nothing. */
+export const logosPause = (db, lang) =>
+  `<button class="logos__pause" type="button" data-logos-pause aria-pressed="false" aria-label="${e(db.copy[lang].ui.pauseLogos)}" hidden></button>`;
 
 export function homeProof(db, lang) {
   const picks = homeProofFigures(db);

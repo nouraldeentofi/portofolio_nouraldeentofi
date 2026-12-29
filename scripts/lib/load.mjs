@@ -36,6 +36,7 @@ const VERSIONED_ASSETS = [
   'assets/css/base.css',
   'assets/css/layout.css',
   'assets/css/components.css',
+  'assets/css/logos.css',
   'assets/css/motion.css',
   'assets/css/gallery.css',
   'assets/css/chat.css',
