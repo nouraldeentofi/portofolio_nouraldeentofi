@@ -44,8 +44,6 @@
         }
       ],
       "url": "https://alaatofi.com/",
-      "index": false,
-      "todo": "alaatofi.com itself still says noindex. When it is opened to Google, take out \"index\" and this line, and put the site first in the proofs of personal-website in data/services.json.",
       "images": {
         "desktop": "assets/img/showcase/alaa-tofi-desktop.webp",
         "phone": "assets/img/showcase/alaa-tofi-phone.webp"

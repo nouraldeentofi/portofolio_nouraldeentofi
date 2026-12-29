@@ -4,6 +4,7 @@
     "parent": "showcase",
     "segment": "people",
     "proofs": [
+      { "kind": "site", "id": "alaa-tofi" },
       { "kind": "site", "id": "aya-rady" },
       { "kind": "site", "id": "mohammed-alhabbarah" },
       { "kind": "site", "id": "layal-joumaa" },

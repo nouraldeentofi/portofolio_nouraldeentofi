@@ -242,7 +242,7 @@ test('a service page closes on its own service, and its WhatsApp message names i
    the cards of the work are most of a page further down. */
 test('a page that sells websites shows one working, under its first buttons', () => {
   assert.deepEqual(services.filter((d) => serviceDemo(db, d)).map((d) => [d.id, serviceDemo(db, d).id]), [
-    ['personal-website', 'aya-rady'],
+    ['personal-website', 'alaa-tofi'],
     ['restaurant-website', 'alreem-mashwi'],
   ]);
   for (const d of services) {

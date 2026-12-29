@@ -119,6 +119,7 @@ A website of your own for professionals and experts in Saudi Arabia, built from 
 
 Personal sites I built, each from its owner's own experience.
 
+- [Alaa Tofi](https://nouraldeentofi.com/en/showcase/alaa-tofi): IELTS and STEP teacher, Al Khobar
 - [Aya Rady](https://nouraldeentofi.com/en/showcase/aya-rady): Personal branding strategist for experts and consultants
 - [Mohammed Alhabbarah](https://nouraldeentofi.com/en/showcase/mohammed-alhabbarah): Head of Learning & Capability Development, Riyadh Metro
 - [Layal Joumaa](https://nouraldeentofi.com/en/showcase/layal-joumaa): CV writer, LinkedIn optimisation and personal branding

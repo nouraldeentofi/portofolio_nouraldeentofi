@@ -269,9 +269,10 @@ These are not style preferences — `npm test` and `npm run validate` fail on th
   copy that is `true` or `"root-only"`, and a site with no copy here, leave the page open.
   One exception: a site on its owner's domain that itself still says noindex carries
   `"index": false` on its entry in `data/showcase.json`, and its page waits for it in the
-  same way (Alaa Tofi today). Take the line out the day the site is opened to Google, and
-  put it first in the proofs of `personal-website`, which names the personal sites open to
-  search. Loading the data fails on the line beside a copy, whose decision is in `hosting.json`.
+  same way (none today). Take the line out the day the site is opened to Google, and add a
+  personal site to the proofs of `personal-website`, which names the personal sites open to
+  search in the order of the data. Loading the data fails on the line beside a copy, whose
+  decision is in `hosting.json`.
   `detailIndexable` in `scripts/lib/details.mjs` decides, and the head, the sitemap,
   `validate` and the tests all ask it; a test holds every site page to its copy both ways.
 - **A copy that asked AI crawlers to stay out is closed to them at the root.** A

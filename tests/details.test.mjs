@@ -1714,7 +1714,6 @@ test('a site page follows the indexing decision of its site, in both directions'
     }
   }
   assert.deepEqual([...unlisted].sort(), [
-    'showcase/alaa-tofi',
     'showcase/alhemaya-alkamela',
     'showcase/arabian-access',
     'showcase/ayman-alawwad',
@@ -1727,15 +1726,14 @@ test('a site page follows the indexing decision of its site, in both directions'
     'showcase/saudi-brothers-hajj',
     'showcase/tawheed-malkat',
   ]);
-  // A site with no copy here (its own subdomain) is open, and so is a copy whose decision is still to be confirmed.
-  const gambit = details.find((d) => d.id === 'gambit-tournaments');
-  assert.equal(copyOfSite(db, gambit.entry), undefined);
-  assert.ok(detailIndexable(db, gambit));
-  // One that is itself still closed to search keeps its page closed, until the line in its entry is taken out.
-  const alaa = details.find((d) => d.id === 'alaa-tofi');
-  assert.equal(copyOfSite(db, alaa.entry), undefined);
-  assert.equal(detailIndexable(db, alaa), false);
-  assert.ok(detailIndexable(db, { ...alaa, entry: { ...alaa.entry, index: undefined } }));
+  // A site with no copy here (its own domain or subdomain) is open, and so is a copy whose decision is still to be confirmed.
+  for (const id of ['alaa-tofi', 'gambit-tournaments']) {
+    const own = details.find((d) => d.id === id);
+    assert.equal(copyOfSite(db, own.entry), undefined, id);
+    assert.ok(detailIndexable(db, own), id);
+    // While such a site is itself closed to search, the line in its entry keeps its page closed too.
+    assert.equal(detailIndexable(db, { ...own, entry: { ...own.entry, index: false } }), false, id);
+  }
   assert.ok(details.some((d) => d.kind === 'site' && copyOfSite(db, d.entry)?.todo && detailIndexable(db, d)), 'a pending copy that is meant to be found');
 
   // The rule on every value of the decision, and on a project or a system, which no copy decides.
