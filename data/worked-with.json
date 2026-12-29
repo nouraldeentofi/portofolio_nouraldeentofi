@@ -1,0 +1,55 @@
+[
+  {
+    "id": "khiot",
+    "name": { "en": "Khiot", "ar": "خيوط" },
+    "images": { "light": "assets/img/logos/khiot.webp", "dark": "assets/img/logos/khiot-dark.webp" }
+  },
+  {
+    "id": "alaa-tofi",
+    "name": { "en": "Alaa Tofi", "ar": "آلاء طفي" },
+    "images": { "light": "assets/img/logos/alaa-tofi.webp", "dark": "assets/img/logos/alaa-tofi-dark.webp" },
+    "proof": { "kind": "site", "id": "alaa-tofi" }
+  },
+  {
+    "id": "circle",
+    "name": "Circle",
+    "images": { "light": "assets/img/logos/circle.webp" },
+    "proof": { "kind": "project", "id": "circle" }
+  },
+  {
+    "id": "gambit",
+    "name": { "en": "Gambit", "ar": "چامبت" },
+    "images": { "light": "assets/img/logos/gambit.webp", "dark": "assets/img/logos/gambit-dark.webp" },
+    "proof": { "kind": "site", "id": "gambit-tournaments" }
+  },
+  {
+    "id": "dfs",
+    "name": "DFS",
+    "images": { "light": "assets/img/logos/dfs.webp" },
+    "proof": { "kind": "project", "id": "dfs-dashboard" }
+  },
+  {
+    "id": "wais",
+    "name": "WAIS",
+    "images": { "light": "assets/img/logos/wais.webp", "dark": "assets/img/logos/wais-dark.webp" },
+    "proof": { "kind": "job", "id": "dfs-frontend" }
+  },
+  {
+    "id": "nexlead",
+    "name": "NexLead",
+    "images": { "light": "assets/img/logos/nexlead.webp", "dark": "assets/img/logos/nexlead-dark.webp" },
+    "proof": { "kind": "job", "id": "nexlead-coordinator" }
+  },
+  {
+    "id": "khwarizm",
+    "name": "Khwarizm Technologies",
+    "images": { "light": "assets/img/logos/khwarizm.webp", "dark": "assets/img/logos/khwarizm-dark.webp" },
+    "proof": { "kind": "job", "id": "khwarizm-frontend" }
+  },
+  {
+    "id": "minicodeleader",
+    "name": "Minicodeleader",
+    "images": { "light": "assets/img/logos/minicodeleader.webp" },
+    "proof": { "kind": "job", "id": "minicodeleader-frontend" }
+  }
+]

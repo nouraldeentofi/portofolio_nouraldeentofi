@@ -466,6 +466,8 @@ function home(db, lang) {
     stack: c.home.stack,
   })}
 
+${section('worked-with', null, c.home.workedWithTitle, null, B.homeWorkedWith(db, lang))}
+
 ${section('offers', null, c.home.offersTitle, null, `      <div class="grid grid--3">\n${B.homeOffers(db, lang)}\n      </div>`)}
 
 ${section('proof', c.home.proofLabel, c.home.proofLabel, null, B.homeProof(db, lang), { href: rel('about', lang), label: c.nav.about })}

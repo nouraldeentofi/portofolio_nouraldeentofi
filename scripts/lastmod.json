@@ -1,5 +1,5 @@
 {
-  "/": {"hash":"b4482839c98512a9","date":"2026-12-28"},
+  "/": {"hash":"ed6b14c4ff818540","date":"2026-12-29"},
   "/about": {"hash":"0c22a10673dd530f","date":"2026-12-22"},
   "/automation": {"hash":"4d907a6177257120","date":"2026-12-22"},
   "/automation/ai-email-campaign": {"hash":"c5942b21a9ba0852","date":"2026-12-22"},
@@ -16,7 +16,7 @@
   "/automation/whatsapp-group": {"hash":"14e3748cd4578fc3","date":"2026-12-22"},
   "/chat": {"hash":"4bb83b4497273362","date":"2026-12-22"},
   "/contact": {"hash":"f4955a822dbb4634","date":"2026-12-22"},
-  "/en/": {"hash":"642c4a0ad9c6e475","date":"2026-12-28"},
+  "/en/": {"hash":"624c1c3c9fc42035","date":"2026-12-29"},
   "/en/about": {"hash":"d3c043a21afb2d3e","date":"2026-12-22"},
   "/en/automation": {"hash":"744193a36200ff95","date":"2026-12-22"},
   "/en/automation/ai-email-campaign": {"hash":"1330446c0111b723","date":"2026-12-22"},
@@ -60,7 +60,7 @@
   "/en/showcase/layal-joumaa": {"hash":"ecb37973882718d7","date":"2026-12-28"},
   "/en/showcase/mohammed-alhabbarah": {"hash":"09ae2431f13e5deb","date":"2026-12-28"},
   "/en/showcase/monther-al-ashqar": {"hash":"6d8018328e70453d","date":"2026-12-28"},
-  "/en/work": {"hash":"76cf7faaf2dbc921","date":"2026-12-28"},
+  "/en/work": {"hash":"4f513000e045b1df","date":"2026-12-29"},
   "/privacy": {"hash":"71c574d88fdb508f","date":"2026-12-22"},
   "/projects": {"hash":"4d72d4717465ded6","date":"2026-12-22"},
   "/projects/braille-certificate": {"hash":"d3fa6851441ab0ce","date":"2026-12-22"},
@@ -88,5 +88,5 @@
   "/showcase/layal-joumaa": {"hash":"158ab4c8d63cb2bc","date":"2026-12-28"},
   "/showcase/mohammed-alhabbarah": {"hash":"cec369c1df700481","date":"2026-12-28"},
   "/showcase/monther-al-ashqar": {"hash":"3c58519bf2b9592e","date":"2026-12-28"},
-  "/work": {"hash":"7ed38777c74f87e3","date":"2026-12-28"}
+  "/work": {"hash":"a71942cc6dcf4e46","date":"2026-12-29"}
 }

@@ -24,6 +24,7 @@ import {
   projectHref,
   systemHref,
   siteHref,
+  logoHref,
   showcaseItems,
   tagsOf,
   relatedProjects,
@@ -385,6 +386,39 @@ export function homeProofFigures(db) {
   ];
 }
 
+/** The size a logo is shown at. Every file is drawn on one canvas, three pixels to each of these. */
+const LOGO_BOX = 'width="96" height="64"';
+
+/**
+ * The logos of the companies and clients he has worked with, each over its
+ * name in words, in the order of data/worked-with.json: the newest first.
+ *
+ * A logo whose colours would be lost on the dark theme has a second drawing.
+ * Both are in the page, described alike, and the stylesheet shows the one of
+ * the theme: the other is out of sight and is not read out.
+ */
+export function homeWorkedWith(db, lang) {
+  const picture = (file, name, theme = '') =>
+    `<img class="logos__img${theme && ` logos__img--${theme}`}" src="${img(db, file)}" alt="${e(db.copy[lang].ui.logoOf.replace('{name}', name))}" ${LOGO_BOX} loading="lazy" decoding="async">`;
+
+  return `<ul class="logos" data-reveal>
+${db.workedWith
+  .map((w) => {
+    const name = companyName(w.name, lang);
+    const drawings = w.images.dark
+      ? [picture(w.images.light, name, 'light'), picture(w.images.dark, name, 'dark')]
+      : [picture(w.images.light, name)];
+    const to = logoHref(w, lang);
+    const tag = to ? 'a' : 'span';
+    return `  <li class="logos__item"><${tag} class="logos__logo"${to ? ` href="${e(to)}"` : ''}>
+    ${drawings.join('\n    ')}
+    <span class="logos__name">${e(name)}</span>
+  </${tag}></li>`;
+  })
+  .join('\n')}
+</ul>`;
+}
+
 export function homeProof(db, lang) {
   const picks = homeProofFigures(db);
 
@@ -618,7 +652,8 @@ export function workTimeline(db, lang) {
   const c = db.copy[lang];
   const current = (end) => (end === null ? ' timeline__item--current' : '');
 
-  const single = (x) => `  <li data-reveal class="timeline__item${current(x.end)}">
+  // Each role has an id: the logo of an employer on the home page leads to it.
+  const single = (x) => `  <li id="${x.id}" data-reveal class="timeline__item${current(x.end)}">
     <p class="timeline__period">${periodHtml(x.start, x.end, lang, c)}</p>
     <h3 class="timeline__role">${e(x.role[lang])}</h3>
     <p class="timeline__org">${org(db, companyName(x.company, lang), lang)} · ${e(x.location[lang])} · ${e(x.type[lang])}</p>
@@ -637,7 +672,7 @@ export function workTimeline(db, lang) {
     <ol class="timeline__steps">
 ${g.roles
   .map(
-    (x) => `      <li class="timeline__step">
+    (x) => `      <li id="${x.id}" class="timeline__step">
         <h4 class="timeline__step-role">${e(x.role[lang])}</h4>
         <p class="timeline__period">${periodHtml(x.start, x.end, lang, c)}</p>
         ${list(x.bullets[lang].map((b) => prose(db, b, lang)), 'timeline__bullets')}

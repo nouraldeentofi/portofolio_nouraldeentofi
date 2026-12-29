@@ -90,6 +90,7 @@
     "shotPhone": "نسخة الجوال",
     "shotOf": "لقطة شاشة من {name}، {view}",
     "shotOfSite": "لقطة شاشة من موقع {name}، {role}، {view}",
+    "logoOf": "شعار {name}",
     "current": "حالي",
     "stack": "التقنيات",
     "trigger": "المُشغّل",
@@ -135,6 +136,7 @@
     "stack": "React · TypeScript · Next.js · n8n · LLM · MCP",
     "availability": "منفتح على فرص العمل بدوام كامل في تطوير الواجهات الأمامية وتطبيقات الذكاء الاصطناعي، في السعودية أو عن بُعد.",
     "availabilityLink": "الخبرة والسيرة الذاتية",
+    "workedWithTitle": "شركات وعملاء عملت معهم",
     "offersTitle": "ماذا أقدّم",
     "offers": [
       {

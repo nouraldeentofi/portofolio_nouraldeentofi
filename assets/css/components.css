@@ -94,6 +94,72 @@
   margin-block-start: var(--space-2);
 }
 
+/* ---------- the logos of who he has worked with (home page) ---------- */
+
+/* One quiet panel, not a box around each: they are read as a set. The rows
+   are centred, so a row that is not full looks meant, whatever their number. */
+.logos {
+  --per-row: 3;
+  --gap: var(--space-3);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-5) var(--gap);
+  margin: 0;
+  padding: var(--space-5) var(--space-4);
+  list-style: none;
+  background: var(--glass);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+}
+
+/* The longest name is wider than its share of the smallest phones; it may
+   reach into the gap, but it does not push the row apart. */
+.logos__item {
+  flex: 0 0 calc((100% - (var(--per-row) - 1) * var(--gap)) / var(--per-row));
+  min-inline-size: 0;
+}
+
+@media (min-width: 620px) { .logos { --per-row: 5; } }
+
+/* A laptop has room for all of them on one line. */
+@media (min-width: 1000px) {
+  .logos__item { flex: 1 1 0; }
+}
+
+.logos__logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--dim);
+  text-align: center;
+  text-decoration: none;
+}
+
+.logos__img {
+  inline-size: 96px;
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+/* A logo drawn for each theme shows the one that is on. */
+.logos__img--dark,
+:root[data-theme='dark'] .logos__img--light { display: none; }
+:root[data-theme='dark'] .logos__img--dark { display: block; }
+
+.logos__name {
+  font-size: 0.8rem;
+  line-height: 1.45;
+}
+
+@media (hover: hover) {
+  a.logos__logo { transition: color 0.2s ease; }
+  a.logos__logo .logos__img { transition: transform 0.2s ease; }
+  a.logos__logo:hover { color: var(--lime); }
+  a.logos__logo:hover .logos__img { transform: translateY(-3px); }
+}
+
 /* ---------- cards ---------- */
 
 .card {
@@ -316,6 +382,9 @@
   border-inline-start: 2px solid color-mix(in srgb, var(--mint) 50%, var(--line));
   border-radius: var(--radius);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  /* A link to a role arrives before the card has risen into place (motion.css),
+     so it stops a little higher, clear of the header. */
+  scroll-margin-block-start: var(--space-5);
 }
 
 .timeline__item:hover { box-shadow: var(--shadow); }

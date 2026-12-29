@@ -596,7 +596,8 @@ test('the home page offers three things right under the hero, each leading to it
 
   for (const lang of LANGS) {
     const html = page('', lang);
-    assert.deepEqual(sectionIds(html).slice(0, 2), [null, 'offers'], `${lang}: the offers are not right after the hero`);
+    // Only the strip of logos stands between them: who he has worked with, then what he does.
+    assert.deepEqual(sectionIds(html).slice(0, 3), [null, 'worked-with', 'offers'], `${lang}: the offers are not right after the hero`);
     const block = unescape(html.split('id="offers"')[1].split('</section>')[0]);
     assert.ok(block.includes(`<h2>${db.copy[lang].home.offersTitle}</h2>`));
 

@@ -59,6 +59,7 @@ Every fact appears in `data/` exactly once:
 | `data/workflows.json` | n8n automation systems: status, audience, curated flow, canvas screenshot, `headline` |
 | `data/showcase.json` | Client websites (with the owner's permission), the design lab, and the prices of a website: each plan's label, amount and what it `includes` (both languages, line for line), printed together as one plan on the websites page, so a price is never read without what it buys. Each site has a page, `/showcase/<id>`, titled `<name>: <role>`; a `headline` is a shorter form of the role for that title only, given only where it would run past seventy characters (the page prints the role in full), and `"index": false` keeps the page of a site out of search while the site itself, on its owner's domain, still is |
 | `data/services.json` | One page per service, `/services/<id>`, in the order they are printed, newest first: the page it belongs to (`parent`: `automation`, `showcase` or `projects`, which links to it, and whose call to action closes it when it has no closing words of its own), the work behind it (`proofs`, each a `{ kind, id }` of a project, system or site page), how it is priced (`pricing`: `automation` prints the automation page's sentence, `plans` the website plans, `link` its own sentences and the way to the prices, `words` its own sentences alone), and, for a service that sells a kind of client site, its `segment` (`people` or `shops` today). Its words are copy, `services.pages.<id>`: `whatsappText` is the first line of the message its two WhatsApp buttons open, and ends in a space where the reader goes on typing; `title` (where the heading is not the title), `ctaTitle` and `ctaBody` are optional, in both languages or in neither |
+| `data/worked-with.json` | The logos of the companies and clients he has worked with: the strip right under the hero of the home page, and a line of the llms file. Newest first, the clients he works for himself before his employers. Each has a `name` (one string, or an `{ en, ar }` pair), `images.light`, `images.dark` when the logo needs another drawing on the dark theme, and `proof`, a `{ kind, id }` of what the logo leads to: a `project`, a `site` (its page here) or a `job` (the role on the experience page). An entry without `proof` is a logo and a name with nothing to open |
 | `data/hosting.json` | Which repository and branch each site on the domain is copied from, whether search engines may list it (`index`), and the hosts the portfolio used to live on |
 | `data/credentials.json` | Certifications, education, awards |
 | `data/testimonials.json` | Recommendations |
@@ -67,8 +68,8 @@ Every fact appears in `data/` exactly once:
 
 **The newest work goes first, always.** Anything new is added at the very start of its
 list: the first object in `data/projects.json` and in `data/workflows.json`, the first
-site in `sites` of `data/showcase.json`, whatever its segment, and the first service in
-`data/services.json`. A project placed on the
+site in `sites` of `data/showcase.json`, whatever its segment, the first service in
+`data/services.json`, and the first logo in `data/worked-with.json`. A project placed on the
 websites page (`"showcase"`) is shown before every site. The pages, the llms files and the
 API print the lists in the order of the data, so the latest thing he did is the first thing
 a visitor sees. The same holds outside the site: a new item on his LinkedIn services page,
@@ -128,6 +129,15 @@ These are not style preferences — `npm test` and `npm run validate` fail on th
   its owner does, the tags, and the ways to its page and to the live site. The idea and
   the highlights are told on `/showcase/<id>` only, and a test fails when they are back on
   the websites page or on the home page.
+- **He chooses whose logo is on the home page.** A company or a person among the client
+  sites is not added because its site is here, and a client whose work has no page yet is a
+  logo and a name (Khiot today). The heading says "worked with" and no more, because
+  clients, employers and one person stand side by side. A logo leads to the page of this
+  site that says what he did there, never to the client's own address, and that page names
+  it. The files are WebP in `assets/img/logos/`, `<id>.webp` and `<id>-dark.webp`, each 288
+  by 192 on a transparent ground, with the logo centred and sized by eye so that none looks
+  louder than the rest. A test holds the order, the canvas and the links, and fails on a
+  file no entry names.
 - **A service page sells a service and proves it with pages that already exist.**
   `/services/<id>` (Arabic at the root, English under `/en/`) is titled by its heading, the
   phrase a buyer types, signed with his name only while it fits (`serviceTitle` in

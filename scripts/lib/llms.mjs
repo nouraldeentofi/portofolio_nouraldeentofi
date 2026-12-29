@@ -295,6 +295,8 @@ export function buildLlmsTxt(db, lang = 'en') {
     );
   }
   L.push('');
+  L.push(`${c.home.workedWithTitle}: ${db.workedWith.map((w) => companyName(w.name, lang)).join(', ')}.`);
+  L.push('');
 
   L.push('## Machine-readable');
   L.push('');

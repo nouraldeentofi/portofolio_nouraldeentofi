@@ -147,6 +147,8 @@ I build the interface people use and the AI behind it, in Arabic and English. Sm
 - Frontend Developer (Part-Time), Khwarizm Technologies (2024-09 to 2025-04)
 - Frontend Developer (Freelance), Minicodeleader (2023-06 to 2024-02)
 
+Companies and clients I have worked with: Khiot, Alaa Tofi, Circle, Gambit, DFS, WAIS, NexLead, Khwarizm Technologies, Minicodeleader.
+
 ## Machine-readable
 
 - [Full profile as markdown](https://nouraldeentofi.com/llms-full.txt): everything on this site in one document

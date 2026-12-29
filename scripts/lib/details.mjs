@@ -91,6 +91,20 @@ export const projectHref = (p, lang) => pagePath(`projects/${p.id}`, lang);
 /** Where a client site is read in full. Every site has a page. */
 export const siteHref = (s, lang) => pagePath(`showcase/${s.id}`, lang);
 
+/** Where a role is read: its own place on the experience page (`workTimeline` in blocks.mjs). */
+export const jobHref = (x, lang) => `${pagePath('work', lang)}#${x.id}`;
+
+/* What a logo on the home page may lead to, and where each kind is read. */
+const LOGO_HREF = { project: projectHref, site: siteHref, job: jobHref };
+export const LOGO_PROOFS = Object.keys(LOGO_HREF);
+
+/**
+ * Where the logo of a company or a client leads: the page of this site that
+ * says what he did there. One with no `proof` in data/worked-with.json leads
+ * nowhere, because there is nothing about that work to show yet.
+ */
+export const logoHref = (w, lang) => (w.proof ? LOGO_HREF[w.proof.kind](w.proof, lang) : null);
+
 /**
  * The copy of a client site on this domain: the entry of data/hosting.json
  * whose address (`siteUrl`) is the site's `url`. A site hosted elsewhere, on

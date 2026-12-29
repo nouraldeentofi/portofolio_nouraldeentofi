@@ -90,6 +90,7 @@
     "shotPhone": "phone view",
     "shotOf": "Screenshot of {name}, {view}",
     "shotOfSite": "Screenshot of the website of {name}, {role}, {view}",
+    "logoOf": "Logo of {name}",
     "current": "Current",
     "stack": "Stack",
     "trigger": "Trigger",
@@ -135,6 +136,7 @@
     "stack": "React · TypeScript · Next.js · n8n · LLM agents · MCP",
     "availability": "Open to a full-time role as a frontend and AI engineer, in Saudi Arabia or remote.",
     "availabilityLink": "Experience and CV",
+    "workedWithTitle": "Companies and clients I have worked with",
     "offersTitle": "What I can do for you",
     "offers": [
       {

@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { imageSize } from './image-size.mjs';
 import { hostingProblems } from './hosting.mjs';
-import { SERVICE_PARENTS, SERVICE_PRICING, PROOF_KINDS, copyOfSite } from './details.mjs';
+import { SERVICE_PARENTS, SERVICE_PRICING, PROOF_KINDS, LOGO_PROOFS, copyOfSite } from './details.mjs';
 
 /**
  * Every asset the pages link to by URL.
@@ -208,6 +208,42 @@ export function servicesProblems(services, copy) {
   return problems;
 }
 
+/**
+ * What is wrong with data/worked-with.json, as a list; empty when every logo
+ * on the home page can be printed.
+ *
+ * An entry is a company or a client he has worked with: its name, one string
+ * or a pair, and its logo, `images.light`, with `images.dark` beside it when
+ * the logo needs another drawing on the dark theme. `proof` names what the
+ * logo leads to (`logoHref` in details.mjs): a project, a client site or a
+ * role in data/experience.json. An entry without one leads nowhere.
+ */
+export function workedWithProblems(rows, { projects, showcase, experience }) {
+  if (!Array.isArray(rows)) return ['worked-with.json: expected an array'];
+  const known = { project: projects, site: showcase.sites, job: experience };
+  const problems = [];
+  const seen = new Set();
+  for (const w of rows) {
+    const at = `worked-with.json (${w?.id ?? 'no id'})`;
+    if (typeof w?.id !== 'string' || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(w.id)) {
+      problems.push(`${at}: an id is lowercase letters, digits and hyphens`);
+      continue;
+    }
+    if (seen.has(w.id)) problems.push(`worked-with.json: the id "${w.id}" is used twice`);
+    seen.add(w.id);
+    if (!sentence(w.name) && !(sentence(w.name?.en) && sentence(w.name?.ar))) problems.push(`${at}: "name" is one string for both languages, or needs both "en" and "ar"`);
+    for (const theme of ['light', 'dark']) {
+      const file = w.images?.[theme];
+      if (theme === 'dark' && file === undefined) continue;
+      if (!/^assets\/img\/logos\/[a-z0-9-]+\.webp$/.test(file ?? '')) problems.push(`${at}: "images.${theme}" must name a WebP file in assets/img/logos`);
+    }
+    if (w.proof !== undefined && !(LOGO_PROOFS.includes(w.proof?.kind) && known[w.proof.kind].some((x) => x.id === w.proof.id))) {
+      problems.push(`${at}: the proof ${w.proof?.kind} "${w.proof?.id}" is not a ${LOGO_PROOFS.join(', a ')} in the data`);
+    }
+  }
+  return problems;
+}
+
 function requireKeys(obj, keys, file) {
   for (const key of keys) {
     const value = key.split('.').reduce((acc, part) => acc?.[part], obj);
@@ -375,6 +411,12 @@ export function loadDb(dir = 'data') {
     }
   }
 
+  // The logos on the home page. Each names what it leads to, so this is read
+  // once the projects, the sites and the roles are known.
+  const workedWith = readJson(dir, 'worked-with.json');
+  const [unprintable] = workedWithProblems(workedWith, { projects, showcase, experience });
+  if (unprintable) throw new Error(unprintable);
+
   const caseStudy = readJson(dir, 'case-study.json');
   requireKeys(caseStudy, ['figures', 'flow.trigger', 'flow.decision', 'flow.branches', 'scale'], 'case-study.json');
 
@@ -448,6 +490,7 @@ export function loadDb(dir = 'data') {
     testimonials,
     skills,
     showcase,
+    workedWith,
     caseStudy,
     links,
     hosting,
