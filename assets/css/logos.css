@@ -53,9 +53,12 @@
 }
 
 /* A logo drawn for each theme shows the one that is on. */
-.logos__img--dark,
-:root[data-theme='dark'] .logos__img--light { display: none; }
-:root[data-theme='dark'] .logos__img--dark { display: block; }
+.logos__img--dark { display: none; }
+
+@media screen {
+  :root[data-theme='dark'] .logos__img--light { display: none; }
+  :root[data-theme='dark'] .logos__img--dark { display: block; }
+}
 
 .logos__name {
   font-size: 0.8rem;
@@ -159,7 +162,7 @@
 
 /* ---------- the motion ---------- */
 
-@media (prefers-reduced-motion: no-preference) {
+@media screen and (prefers-reduced-motion: no-preference) {
   @supports (inline-size: 1cqi) {
     .js .logos:not(.is-still) .logos__row {
       --fade: clamp(1.25rem, 6cqi, 5rem);

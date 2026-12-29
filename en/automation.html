@@ -47,15 +47,15 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/icon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/icon-180.png">
 <link rel="stylesheet" href="/assets/css/fonts.css?v=ad8a5f4c">
-<link rel="stylesheet" href="/assets/css/tokens.css?v=9e291487">
-<link rel="stylesheet" href="/assets/css/base.css?v=52040e91">
-<link rel="stylesheet" href="/assets/css/layout.css?v=3ab42212">
-<link rel="stylesheet" href="/assets/css/components.css?v=24bc8a41">
-<link rel="stylesheet" href="/assets/css/logos.css?v=1509141f">
+<link rel="stylesheet" href="/assets/css/tokens.css?v=918b7916">
+<link rel="stylesheet" href="/assets/css/base.css?v=4eff423b">
+<link rel="stylesheet" href="/assets/css/layout.css?v=afc2f0a3">
+<link rel="stylesheet" href="/assets/css/components.css?v=b58dcfd5">
+<link rel="stylesheet" href="/assets/css/logos.css?v=5a9f9976">
 <link rel="stylesheet" href="/assets/css/motion.css?v=3756081a">
 <link rel="stylesheet" href="/assets/css/gallery.css?v=6b7949dc">
-<link rel="stylesheet" href="/assets/css/responsive.css?v=8c2e93de">
-<link rel="stylesheet" href="/assets/css/phone.css?v=7e56f329" media="(max-width: 767px)">
+<link rel="stylesheet" href="/assets/css/responsive.css?v=17f43e06">
+<link rel="stylesheet" href="/assets/css/phone.css?v=b80e06be" media="screen and (max-width: 767px)">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -810,7 +810,7 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
   <div class="system__detail">
     <ul class="card__list"><li>Rejects any file that is not a genuine invoice, before anything is saved</li><li>Extracts 70+ fields plus line items: vendor, buyer, totals, VAT, dates</li><li>Classifies every line item into per-company expense categories at extraction time</li><li>Refuses politely and explains why when required data is missing: accuracy before speed</li></ul>
     <dl class="card__body">
-      <dt>Trigger</dt><dd>Webhook (image or PDF upload)</dd>
+      <dt>Trigger</dt><dd>Image or PDF upload (webhook)</dd>
       <dt>Services</dt><dd><ul class="badges"><li class="badge">n8n</li><li class="badge">OpenAI GPT-4.1 Vision</li><li class="badge">PDF Extract</li><li class="badge">Validation</li><li class="badge">Deduplication</li><li class="badge">Webhooks</li></ul></dd>
       <dt>Outcome</dt><dd>Manual invoice entry disappears entirely; a photo becomes structured accounting data in about ten seconds.</dd>
     </dl>
@@ -1021,7 +1021,7 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
   <div class="system__detail">
     <ul class="card__list"><li>Greetings and emoji-only messages never reach the model: they are classified locally to save cost</li><li>Every channel is normalised to one contract and written with a single atomic call</li><li>Enrichment continues on error, so no message is ever lost</li><li>The outbox sends one message at a time and records a readable failure reason</li></ul>
     <dl class="card__body">
-      <dt>Trigger</dt><dd>Incoming message, webhook and schedule</dd>
+      <dt>Trigger</dt><dd>Incoming message and a schedule</dd>
       <dt>Services</dt><dd><ul class="badges"><li class="badge">n8n</li><li class="badge">OpenAI</li><li class="badge">Supabase</li><li class="badge">Telegram</li><li class="badge">Structured outputs</li></ul></dd>
       <dt>Outcome</dt><dd>A team answers every customer from one place, starting from a draft that already sounds like them.</dd>
     </dl>
@@ -1327,7 +1327,7 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
   <div class="system__detail">
     <ul class="card__list"><li>Secret, contract version and image size are checked before any model call</li><li>Model failures take their own branch, so the site always gets a JSON answer</li><li>Successful runs are not stored, because receipts carry personal data</li></ul>
     <dl class="card__body">
-      <dt>Trigger</dt><dd>Webhook (receipt upload)</dd>
+      <dt>Trigger</dt><dd>Receipt upload</dd>
       <dt>Services</dt><dd><ul class="badges"><li class="badge">n8n</li><li class="badge">OpenAI GPT-4.1 Vision</li><li class="badge">Webhooks</li></ul></dd>
       
     </dl>
@@ -1821,7 +1821,7 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
   <div class="system__detail">
     <ul class="card__list"><li>Speaker diarization separates teacher from student</li><li>Structured outputs guarantee a parseable result every time</li><li>Returns a score rather than a transcript, so the caller gets data, not homework</li></ul>
     <dl class="card__body">
-      <dt>Trigger</dt><dd>Webhook (lesson video URL)</dd>
+      <dt>Trigger</dt><dd>Lesson video URL (webhook)</dd>
       <dt>Services</dt><dd><ul class="badges"><li class="badge">n8n</li><li class="badge">AssemblyAI Speaker Diarization</li><li class="badge">OpenAI GPT-4.1 Structured Outputs</li></ul></dd>
       
     </dl>
@@ -2148,6 +2148,6 @@ document.querySelectorAll('.fold').forEach(function(d){if(!(t&&(t.contains(d)||d
     </form>
     <img src="/assets/img/nour.jpg" alt="Nour Aldeen Tofi" width="720" height="720" loading="lazy" decoding="async">
   </dialog>
-<script src="/assets/js/main.js?v=db65187d" type="module" onerror="document.documentElement.classList.remove('js')"></script>
+<script src="/assets/js/main.js?v=f78df932" type="module" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>

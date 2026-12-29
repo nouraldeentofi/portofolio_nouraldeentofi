@@ -249,6 +249,17 @@ function initFolds() {
   });
 }
 
+/* What is closed is not printed: the folds of a phone and the answers to the
+   questions open for the paper, and close again after. */
+function initPrint() {
+  let closed = [];
+  window.addEventListener('beforeprint', () => {
+    closed = [...document.querySelectorAll('main details:not([open])')];
+    closed.forEach((part) => { part.open = true; });
+  });
+  window.addEventListener('afterprint', () => closed.forEach((part) => { part.open = false; }));
+}
+
 /* --------------------------------------------------------------- dialogs */
 
 /* A link to a full-size image that, with scripts on, opens the dialog that is
@@ -301,7 +312,7 @@ const run = (part) => {
 // The cookie choice first, so an accepted tag starts as early as it can; the
 // count of clicks on WhatsApp, a call or an email follows it, and sends
 // nothing unless that choice was to accept.
-[initConsent, initLeads, initTheme, initLang, initSheet, initTouch, initPortrait, initFilters, initFolds, initDialogs, initDiagrams, initLogos, initHeader, initReveal, initCounters, initSpine, initTranscript].forEach(run);
+[initConsent, initLeads, initTheme, initLang, initSheet, initTouch, initPortrait, initFilters, initFolds, initPrint, initDialogs, initDiagrams, initLogos, initHeader, initReveal, initCounters, initSpine, initTranscript].forEach(run);
 
 // Every hero carries a variant of the workflow animation, the page's own
 // metaphor in the shared visual language. One instance per canvas.

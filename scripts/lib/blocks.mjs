@@ -140,6 +140,15 @@ ${body}
 const badges = (items) =>
   `<ul class="badges">${items.map((s) => `<li class="badge">${e(s)}</li>`).join('')}</ul>`;
 
+/**
+ * The control right after a long list. A phone shows the first rows of the
+ * list, and the rest once this is open (`.more-rows` in phone.css). The whole
+ * list is in the HTML, in one piece, and there is nothing in here: a wide
+ * screen, and a browser that does not know the rule, show every row and no
+ * control.
+ */
+const moreRows = (label) => `<details class="more-rows only-phone"><summary><span>${e(label)}</span></summary></details>`;
+
 /* A showcase tag in the language of the page: see `tagsOf` in details.mjs,
    where the page of a site and its structured data read it too. */
 export { tagsOf };
@@ -317,9 +326,9 @@ const detailsLink = (c, to, name) => namedLink(c.ui.details, to, name);
 export const liveLabel = (c, url, status) =>
   /^https?:\/\/play\.google\.com\//.test(url) ? c.ui.visitPlay : status === 'beta' ? c.ui.visitBeta : c.ui.visitLive;
 
-/** That button, in the weight the card asks for. */
-export const liveLink = (c, url, cls = 'btn', status) =>
-  `<a class="${cls}" href="${e(url)}"${extAttrs(url)}>${e(liveLabel(c, url, status))}${newTabHint(c.ui.opensInNewTab)}</a>`;
+/** That button, in the weight the card asks for. `name` is whose it is, for a reader who hears it on its own. */
+export const liveLink = (c, url, name, cls = 'btn', status) =>
+  `<a class="${cls}" href="${e(url)}"${extAttrs(url)}>${e(liveLabel(c, url, status))}<span class="visually-hidden">: ${e(name)}</span>${newTabHint(c.ui.opensInNewTab)}</a>`;
 
 
 /**
@@ -500,7 +509,7 @@ export function homeFeatured(db, lang) {
   </dl>
   ${badges(p.stack)}
   <div class="card__foot">
-    ${p.url ? liveLink(c, p.url, 'btn', productStatus(db, p)) : ''}
+    ${p.url ? liveLink(c, p.url, p.name, 'btn', productStatus(db, p)) : ''}
     ${namedLink(c.ui.viewProject, projectHref(p, lang), p.name)}
   </div>
 </article>`;
@@ -566,7 +575,7 @@ export function homeProjects(db, lang) {
   <h3 class="card__title"><a href="${projectHref(p, lang)}">${e(p.name)}</a></h3>
   <p class="card__body">${e(p.tagline[lang])}</p>${p.images ? '' : inlineMetrics(p.metrics, lang, ' only-phone')}
   ${badges(p.stack.slice(0, 4))}
-  <div class="card__foot">${p.url ? liveLink(c, p.url, 'btn btn--ghost', productStatus(db, p)) : ''}</div>
+  <div class="card__foot">${p.url ? liveLink(c, p.url, p.name, 'btn btn--ghost', productStatus(db, p)) : ''}</div>
 </article>`,
     )
     .join('\n');
@@ -661,13 +670,15 @@ ${db.copy[lang].about.body
 </div>`;
 }
 
+/** What he works by. On a phone each is its title, and its words open under it. */
 export function aboutPrinciples(db, lang) {
-  return db.copy[lang].about.principles
+  const c = db.copy[lang];
+  return c.about.principles
     .map(
       (p, i) => `<article data-reveal class="card card--row">
   <div class="card__main">
     <h3 class="card__title">${e(p.title)}</h3>
-    <p class="card__body">${prose(db, p.body, lang)}</p>
+    ${fold(c.ui.details, `<p class="card__body">${prose(db, p.body, lang)}</p>`, { name: p.title, cls: 'fold--title' })}
   </div>
   <aside class="card__aside card__aside--index">
     <span class="card__index" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
@@ -704,13 +715,18 @@ export function aboutSkills(db, lang) {
  * about page's, and a service page's. The answer is in the HTML whether or
  * not the row is opened, and the FAQPage node of the page repeats the same
  * words (`faqPageLd` in jsonld.mjs).
+ *
+ * An answer that sends the reader to a part of a service page (`to`, the id
+ * of that part) is followed by a link there, named by its heading.
  */
 export function faqCards(db, items, lang) {
+  const { services } = db.copy[lang];
   return items
     .map(
       (f) => `<details data-reveal class="card card--faq">
   <summary><strong>${e(f.q)}</strong></summary>
-  <p class="card__body">${prose(db, f.a, lang)}</p>
+  <p class="card__body">${prose(db, f.a, lang)}</p>${f.to ? `
+  <p class="card__go"><a href="#${e(f.to)}">${e(services[`${f.to}Title`])}</a></p>` : ''}
 </details>`,
     )
     .join('\n');
@@ -720,24 +736,41 @@ export const aboutFaq = (db, lang) => faqCards(db, db.copy[lang].about.faq, lang
 
 /* ------------------------------------------------------------------ work */
 
-/** How many of the newest jobs and recommendations a phone shows in full. */
+/** How many of the newest jobs a phone opens with a few lines, and how many of
+    the newest recommendations it shows in full. */
 const TOLD_IN_FULL = 2;
+/** How many lines of such a job. */
+const FIRST_LINES = 2;
+
+/* The line under the title of a job: the employer, where and how. A word the
+   title or the place has already said is left out ("freelance", "remote").
+   The dot belongs to the part it stands in front of, so that a phone can hide
+   it where that part starts a row. */
+function jobLine(role, facts, html) {
+  const said = [role, ...facts].map((f) => f.toLowerCase());
+  // Said before it, or as a part of something longer that comes after it.
+  const repeats = (fact, at) => said.some((other, n) => n !== at && other.includes(fact) && (n < at || other !== fact));
+  const shown = facts.flatMap((fact, i) => (repeats(said[i + 1], i + 1) ? [] : [html[i] ?? e(fact)]));
+  return `<p class="timeline__org">${shown.map((fact, i) => `<span class="timeline__fact">${i ? '<span class="timeline__dot"> · </span>' : ''}${fact}</span>`).join('')}</p>`;
+}
 
 export function workTimeline(db, lang) {
   const c = db.copy[lang];
   const current = (end) => (end === null ? ' timeline__item--current' : '');
-  // What he did in a job. The older ones fold on a phone, under what the job was.
+  // What he did in a job. On a phone it folds under what the job was, and the
+  // newest ones keep their first lines above the fold.
   const told = (x, i) => {
-    const text = `${list(x.bullets[lang].map((b) => prose(db, b, lang)), 'timeline__bullets')}
-    ${badges(x.stack)}`;
-    return i < TOLD_IN_FULL ? text : fold(c.work.jobMore, text, { name: companyName(x.company, lang) });
+    const lines = x.bullets[lang].map((b) => prose(db, b, lang));
+    const first = i < TOLD_IN_FULL ? lines.splice(0, FIRST_LINES) : [];
+    const bullets = (items) => (items.length ? `${list(items, 'timeline__bullets')}\n    ` : '');
+    return `${bullets(first)}${fold(first.length ? c.work.jobRest : c.work.jobMore, `    ${bullets(lines)}${badges(x.stack)}`, { name: companyName(x.company, lang) })}`;
   };
 
   // Each role has an id: the logo of an employer on the home page leads to it.
   const single = (x, i) => `  <li id="${x.id}" data-reveal class="timeline__item${current(x.end)}">
     <p class="timeline__period">${periodHtml(x.start, x.end, lang, c)}</p>
     <h3 class="timeline__role">${e(x.role[lang])}</h3>
-    <p class="timeline__org">${org(db, companyName(x.company, lang), lang)} · ${e(x.location[lang])} · ${e(x.type[lang])}</p>
+    ${jobLine(x.role[lang], [companyName(x.company, lang), x.location[lang], ...x.type[lang].split(' · ')], [org(db, companyName(x.company, lang), lang)])}
     ${told(x, i)}
   </li>`;
 
@@ -748,7 +781,7 @@ export function workTimeline(db, lang) {
     return `  <li data-reveal class="timeline__item timeline__item--group${current(g.end)}">
     <p class="timeline__period">${periodHtml(g.start, g.end, lang, c)}</p>
     <h3 class="timeline__role">${org(db, companyName(g.company, lang), lang)}</h3>
-    <p class="timeline__org">${e(latest.location[lang])} · ${e(latest.type[lang])}</p>
+    ${jobLine('', [latest.location[lang], ...latest.type[lang].split(' · ')], [])}
     <ol class="timeline__steps">
 ${g.roles
   .map(
@@ -806,12 +839,13 @@ ${db.credentials
     <span class="cred__name">${e(x.name[lang])}</span>
     <span class="cred__foot">
       ${dateHtml(x.issued, lang, 'cred__date')}
-      ${x.credentialId ? `<span class="cred__id" title="${e(c.ui.credentialId)}">${e(x.credentialId)}</span>` : ''}
+      ${x.credentialId ? `<span class="cred__id"><span class="visually-hidden">${e(c.ui.credentialId)}: </span>${e(x.credentialId)}</span>` : ''}
     </span>
   </li>`,
   )
   .join('\n')}
-</ul>`;
+</ul>
+${moreRows(c.work.allCertificates)}`;
 }
 
 export function workEducation(db, lang) {
@@ -871,7 +905,7 @@ export function projectsList(db, lang) {
         : ''
     }
     <dl class="card__body"><dt>${e(c.ui.stack)}</dt><dd>${badges(p.stack)}</dd></dl>
-    <div class="card__foot">${p.url ? liveLink(c, p.url, 'btn', productStatus(db, p)) : ''}${detailsLink(c, projectHref(p, lang), p.name)}</div>
+    <div class="card__foot">${p.url ? liveLink(c, p.url, p.name, 'btn', productStatus(db, p)) : ''}${detailsLink(c, projectHref(p, lang), p.name)}</div>
   </aside>
 </article>`,
     )
@@ -985,10 +1019,11 @@ const siteTitle = (c, name, url) =>
 /**
  * The button to a client site's public address, or, for a site that has
  * none, the line that says it is a private build shown with permission.
+ * `name` is whose site it is, for a reader who hears a page of such buttons.
  */
-export const visitSite = (c, url, cls = 'btn') =>
+export const visitSite = (c, url, name, cls = 'btn') =>
   url
-    ? `<a class="${cls}" href="${e(url)}"${extAttrs(url)}>${e(c.ui.visitSite)}${newTabHint(c.ui.opensInNewTab)}</a>`
+    ? `<a class="${cls}" href="${e(url)}"${extAttrs(url)}>${e(c.ui.visitSite)}<span class="visually-hidden">: ${e(name)}</span>${newTabHint(c.ui.opensInNewTab)}</a>`
     : `<span class="note-private">${e(c.ui.privateSite)}</span>`;
 
 /**
@@ -1008,7 +1043,7 @@ function siteCard(db, s, lang) {
     <h3 class="card__title"><a href="${to}">${e(s.name[lang])}</a></h3>
     <p class="show__role">${e(s.role[lang])}</p>
     ${badges(tagsOf(s.tags, lang))}
-    <div class="card__foot">${visitSite(c, s.url)}${detailsLink(c, to, s.name[lang])}</div>
+    <div class="card__foot">${visitSite(c, s.url, s.name[lang])}${detailsLink(c, to, s.name[lang])}</div>
   </div>
 </li>`;
 }
@@ -1030,7 +1065,7 @@ function placedProjectCard(db, p, segment, lang) {
     <h3 class="card__title"><a href="${to}">${e(p.name)}</a></h3>
     <p class="show__role">${e(p.role[lang])}</p>
     <p class="card__body">${e(p.tagline[lang])}</p>
-    <div class="card__foot">${p.url ? visitSite(c, p.url) : ''}${detailsLink(c, to, p.name)}</div>
+    <div class="card__foot">${p.url ? visitSite(c, p.url, p.name) : ''}${detailsLink(c, to, p.name)}</div>
   </div>
 </li>`;
 }
@@ -1564,6 +1599,9 @@ function canvasFigure(db, w, lang) {
  * a fork read as one step after another. The note above the list says so
  * (`detail.howNote`), and the note about where the diagram comes from sits
  * with the diagram, in the singular: this page has one.
+ *
+ * On a phone the outcome follows what the system handles (phone.css), before
+ * how it is built, and the two drawings, each wider than the screen, fold.
  */
 export function systemBody(db, lang, w, { level = 2 } = {}) {
   const c = db.copy[lang];
@@ -1597,8 +1635,8 @@ ${flowOrder(w.flow)
   )
   .join('\n')}
     </ol>
-    <p class="detail__note" data-reveal>${e(c.detail.diagramNote)}</p>
-    ${systemDiagram(db, w, lang)}
+    ${fold(c.detail.seeDiagram, `<p class="detail__note" data-reveal>${e(c.detail.diagramNote)}</p>
+    ${systemDiagram(db, w, lang)}`)}
   </div>`
     : '';
 
@@ -1606,7 +1644,7 @@ ${flowOrder(w.flow)
     ? `
   <div class="detail__part">
     ${partHead(level, c.ui.canvasCaption)}
-    ${canvasFigure(db, w, lang)}
+    ${fold(c.ui.details, canvasFigure(db, w, lang), { name: c.ui.canvasCaption, cls: 'fold--title' })}
   </div>`
     : '';
 
@@ -1836,14 +1874,14 @@ export function proofCard(db, lang, d) {
   <p class="card__meta"><span>${e(c.showcase.segments[x.segment])}</span><span>${e(yearOf(x.year, lang))}</span></p>
   ${title}
   <p class="card__body">${e(x.role[lang])}</p>
-  <div class="card__foot">${visitSite(c, x.url, 'btn btn--ghost')}</div>
+  <div class="card__foot">${visitSite(c, x.url, name, 'btn btn--ghost')}</div>
 </article>`;
   }
   return `<article data-reveal class="card">
   <p class="card__meta"><span>${e(x.category[lang])}</span><span>${e(yearOf(x.year, lang))}</span></p>
   ${title}
   <p class="card__body">${e(x.role[lang])}</p>${inlineMetrics(x.metrics, lang)}${x.url ? `
-  <div class="card__foot">${liveLink(c, x.url, 'btn btn--ghost', productStatus(db, x))}</div>` : ''}
+  <div class="card__foot">${liveLink(c, x.url, name, 'btn btn--ghost', productStatus(db, x))}</div>` : ''}
 </article>`;
 }
 
@@ -1870,7 +1908,8 @@ export const serviceFaq = (db, lang, d) => faqCards(db, d.text[lang].faq, lang);
 
 /**
  * How a service is priced (`pricing` in data/services.json). An automation
- * is priced as the automation page says it is. A website is priced by the
+ * is priced as the automation page says it is, and a service may add what a
+ * client pays to others beside it. A website is priced by the
  * plans, printed here as the websites page prints them, each with what it
  * buys. A service priced by its own sentences prints them, then the way to
  * the prices on the websites page, in the words the home page uses for it.
@@ -1883,7 +1922,7 @@ export function servicePricing(db, lang, d) {
 ${planCards(db, lang)}
       </div>`;
   }
-  const lines = d.entry.pricing === 'automation' ? [c.automation.pricing] : d.text[lang].pricing;
+  const lines = [...(d.entry.pricing === 'automation' ? [c.automation.pricing] : []), ...(d.text[lang].pricing ?? [])];
   let link = [];
   if (d.entry.pricing === 'link') {
     // The words of the websites card on the home page, which leads to the same place.
@@ -1950,8 +1989,9 @@ export function contactLinks(db, lang) {
   const { profile } = db;
   const c = db.copy[lang];
   const phone = phoneDisplay(profile.phone);
-  const email = { platform: c.contact.emailLabel, url: `mailto:${profile.email}`, value: profile.email };
-  const whatsapp = { platform: c.contact.whatsappLabel, url: whatsappHref(db, lang), value: phone };
+  // `direct` reaches him himself: a phone never puts one behind a tap.
+  const email = { platform: c.contact.emailLabel, url: `mailto:${profile.email}`, value: profile.email, direct: true };
+  const whatsapp = { platform: c.contact.whatsappLabel, url: whatsappHref(db, lang), value: phone, direct: true };
   // Unresolved links are skipped entirely — never rendered as dead anchors.
   // `contactChannel: false` marks a link that belongs in the identity graph
   // but is not a way to reach him (a product page, say).
@@ -1963,22 +2003,22 @@ export function contactLinks(db, lang) {
     // and beside email everywhere. The rest are the names of the places his
     // profiles are on, the same in both languages.
     ...(whatsappFirst(lang) ? [whatsapp, email] : [email, whatsapp]),
-    { platform: c.contact.phoneLabel, url: `tel:${profile.phone}`, value: phone },
+    { platform: c.contact.phoneLabel, url: `tel:${profile.phone}`, value: phone, direct: true },
     ...rowsOf(profiles.filter((s) => !s.group)),
   ];
 
   // The marketplaces come last, under a heading of their own: a buyer who
   // already has an account on one of them can order there.
-  return `${linkGrid(rows, c)}
+  return `${linkGrid(rows, c, c.contact.allProfiles)}
 <h3 class="card__title linklist__title">${e(c.contact.freelanceTitle)}</h3>
-${linkGrid(rowsOf(profiles.filter((s) => s.group === 'freelance')), c)}`;
+${linkGrid(rowsOf(profiles.filter((s) => s.group === 'freelance')), c, c.contact.allPlatforms)}`;
 }
 
-function linkGrid(rows, c) {
+function linkGrid(rows, c, more) {
   return `<ul class="linklist linklist--grid">
 ${rows
   .map(
-    (r) => `  <li><a href="${e(r.url)}"${extAttrs(r.url)}>
+    (r) => `  <li${r.direct ? ' class="linklist__direct"' : ''}><a href="${e(r.url)}"${extAttrs(r.url)}>
     <span class="linklist__mark" aria-hidden="true"></span>
     <span class="linklist__text">
       <span class="platform">${e(r.platform)}</span>
@@ -1987,7 +2027,8 @@ ${rows
   </a></li>`,
   )
   .join('\n')}
-</ul>`;
+</ul>
+${moreRows(more)}`;
 }
 
 export function contactCv(db, lang) {

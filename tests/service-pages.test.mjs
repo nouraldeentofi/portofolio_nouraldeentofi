@@ -540,11 +540,12 @@ test('the questions are in the markup word for word, and the service is describe
       // The questions as the page prints them, in order, and in the markup the same.
       const block = sectionOf(doc, 'questions');
       const shown = [...block.matchAll(/<summary><strong>([^<]*)<\/strong><\/summary>\s*<p class="card__body">([^<]*)<\/p>/g)].map((m) => ({ q: m[1], a: m[2] }));
-      assert.deepEqual(shown, t.faq, `${at}: the questions on the page`);
+      const asked = t.faq.map(({ q, a }) => ({ q, a }));
+      assert.deepEqual(shown, asked, `${at}: the questions on the page`);
       const faq = nodes.filter((n) => n['@type'] === 'FAQPage');
       assert.equal(faq.length, 1, at);
       assert.equal(faq[0].inLanguage, lang);
-      assert.deepEqual(faq[0].mainEntity.map((q) => ({ q: q.name, a: q.acceptedAnswer.text })), t.faq, `${at}: the questions in the markup`);
+      assert.deepEqual(faq[0].mainEntity.map((q) => ({ q: q.name, a: q.acceptedAnswer.text })), asked, `${at}: the questions in the markup`);
       assert.ok(faq[0].mainEntity.every((q) => q['@type'] === 'Question' && q.acceptedAnswer['@type'] === 'Answer'));
 
       // One Service, the content of the page, in the shape of the home page's offers.
@@ -601,8 +602,13 @@ test('a service is priced in the words or the plans of the page that sells its k
     const c = db.copy[lang];
     const pricing = (id) => sectionOf(html(`services/${id}`, lang), 'pricing');
 
-    // An automation is priced as the automation page says it is.
+    // An automation is priced as the automation page says it is, and what a client pays
+    // to others is said there too, not only in the answer to a question that is closed.
     assert.ok(pricing('whatsapp-ai-assistant').includes(`<p>${c.automation.pricing}</p>`), `${lang}: the automation sentence`);
+    const fees = c.services.pages['whatsapp-ai-assistant'];
+    assert.equal(fees.pricing.length, 1, lang);
+    assert.ok(fees.pricing[0].includes('Meta') && fees.faq[0].a.endsWith(fees.pricing[0]), `${lang}: the fees are told in two ways`);
+    assert.ok(pricing('whatsapp-ai-assistant').includes(`<p>${fees.pricing[0]}</p>`), `${lang}: the fees`);
 
     // A website, by the plans the websites page prints, each with what it buys:
     // a restaurant's site and a personal site alike.
@@ -811,7 +817,7 @@ test('the llms files and the API name every service page, and llms-full.txt says
       for (const f of t.faq) assert.ok(part.includes(`\n**${f.q}**\n\n${f.a}\n`), `${lang}: ${d.id}: ${f.q}`);
       for (const p of serviceProofs(db, d)) assert.ok(part.includes(`[${detailName(p, lang)}](${site}${pagePath(p.page, lang)})`), `${lang}: ${d.id}: ${p.page}`);
       for (const p of serviceProofs(db, d).filter((x) => x.kind === 'system')) assert.ok(part.includes(`(${c.ui.status[p.entry.status]}, ${p.entry.kind[lang]})`), `${lang}: ${d.id}: the status of ${p.id}`);
-      if (d.entry.pricing === 'automation') assert.ok(part.includes(`\n${c.automation.pricing}\n`), `${lang}: ${d.id}: priced`);
+      if (d.entry.pricing === 'automation') for (const line of [c.automation.pricing, ...(t.pricing ?? [])]) assert.ok(part.split('\n').includes(line), `${lang}: ${d.id}: priced`);
       if (d.entry.pricing === 'plans') for (const p of websitePrices(db, lang)) assert.ok(part.includes(`- **${p.label}: ${p.price}.** `) && p.includes.every((line) => part.includes(line)), `${lang}: ${d.id}: ${p.label}`);
       if (d.entry.pricing === 'link') assert.ok(part.includes(`${site}${pagePath('showcase', lang)}#${PRICES_ANCHOR}`), `${lang}: ${d.id}: the prices`);
     }
@@ -824,6 +830,29 @@ test('the llms files and the API name every service page, and llms-full.txt says
     assert.deepEqual(api.services[lang].slice(0, services.length), services.map((d) => ({ title: d.text[lang].name, page: `${site}${pagePath(d.page, lang)}` })), lang);
     assert.deepEqual(api.services[lang].slice(services.length).map((s) => s.title), homeOffers(db, lang).map((o) => o.title), lang);
   }
+});
+
+/* "Both options are further down this page", said an answer two screens above
+   them, with nothing to tap. */
+test('an answer that sends the reader to a part of the page takes them there', () => {
+  let found = 0;
+  for (const lang of LANGS) {
+    for (const d of services) {
+      const doc = html(d.page, lang);
+      d.text[lang].faq.forEach((f, i) => {
+        const row = sectionOf(doc, 'questions').split('<details').slice(1)[i];
+        const link = row.match(/<p class="card__go"><a href="#([\w-]+)">([^<]+)<\/a><\/p>/);
+        assert.equal(link?.[1], f.to, `${lang}/${d.page}: ${f.q}`);
+        if (!f.to) return;
+        found += 1;
+        assert.ok(doc.includes(`<section class="section" id="${f.to}">`), `${lang}/${d.page}: no part "${f.to}"`);
+        assert.equal(link[2], db.copy[lang].services[`${f.to}Title`], `${lang}/${d.page}`);
+      });
+      // Where the plans are printed, the question about the price leads to them.
+      if (d.entry.pricing === 'plans') assert.equal(d.text[lang].faq[0].to, 'pricing', `${lang}/${d.page}`);
+    }
+  }
+  assert.ok(found > 0);
 });
 
 /* ----------------------------------------------------- the loader */
@@ -856,6 +885,7 @@ test('the loader refuses a service it cannot write whole', () => {
   assert.match(one((r, w) => { delete w.ar.services.pages['restaurant-website']; }), /copy\/ar\.json services\.pages\.restaurant-website: missing/);
   assert.match(one((r, w) => { w.en.services.pages['restaurant-website'].steps.push('One more step.'); }), /restaurant-website\.steps has 4 lines in English and 3 in Arabic/);
   assert.match(one((r, w) => { w.en.services.pages['restaurant-website'].faq[0].a = ''; }), /"faq" must list questions/);
+  assert.match(one((r, w) => { w.en.services.pages['restaurant-website'].faq[0].to = 'prices'; }), /"to" must name a part of the page/);
   assert.match(one((r, w) => { delete w.en.services.pages['search-and-ai-visibility'].pricing; delete w.ar.services.pages['search-and-ai-visibility'].pricing; }), /priced by its own words carries them/);
   assert.match(one((r) => { r.pop(); }), /services\.pages has "search-and-ai-visibility", which is not in services\.json/);
   assert.deepEqual(servicesProblems({}, copy), ['services.json: expected an array']);

@@ -464,7 +464,7 @@
 .fold[open] > summary::after { margin-block-start: 4px; transform: rotate(225deg); }
 [dir='rtl'] .fold[open] > summary::after { transform: rotate(135deg); }
 
-@media (min-width: 768px) {
+@media (min-width: 768px), print {
   .fold[open] > summary { display: none; }
 }
 
@@ -668,7 +668,7 @@ body { padding-block-end: var(--consent-space, 0px); }
 .cover,
 .sheet { display: none; }
 
-@media (min-width: 768px) {
+@media (min-width: 768px), print {
   /* Whatever else the element is (a row of figures, a picture), and whichever sheet comes after this one. */
   .only-phone { display: none !important; }
 

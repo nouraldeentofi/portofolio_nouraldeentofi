@@ -50,6 +50,9 @@ body {
   line-height: 1.85;
 }
 
+/* Arabic letters have no italic: a browser slants them. */
+:lang(ar) :is(em, i, cite) { font-style: normal; }
+
 h1, h2, h3, h4 {
   line-height: 1.18;
   font-weight: 800;

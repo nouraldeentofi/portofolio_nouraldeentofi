@@ -47,16 +47,16 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/icon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/icon-180.png">
 <link rel="stylesheet" href="/assets/css/fonts.css?v=ad8a5f4c">
-<link rel="stylesheet" href="/assets/css/tokens.css?v=9e291487">
-<link rel="stylesheet" href="/assets/css/base.css?v=52040e91">
-<link rel="stylesheet" href="/assets/css/layout.css?v=3ab42212">
-<link rel="stylesheet" href="/assets/css/components.css?v=24bc8a41">
-<link rel="stylesheet" href="/assets/css/logos.css?v=1509141f">
+<link rel="stylesheet" href="/assets/css/tokens.css?v=918b7916">
+<link rel="stylesheet" href="/assets/css/base.css?v=4eff423b">
+<link rel="stylesheet" href="/assets/css/layout.css?v=afc2f0a3">
+<link rel="stylesheet" href="/assets/css/components.css?v=b58dcfd5">
+<link rel="stylesheet" href="/assets/css/logos.css?v=5a9f9976">
 <link rel="stylesheet" href="/assets/css/motion.css?v=3756081a">
 <link rel="stylesheet" href="/assets/css/gallery.css?v=6b7949dc">
-<link rel="stylesheet" href="/assets/css/responsive.css?v=8c2e93de">
+<link rel="stylesheet" href="/assets/css/responsive.css?v=17f43e06">
 <link rel="stylesheet" href="/assets/css/rtl.css?v=1ca75958">
-<link rel="stylesheet" href="/assets/css/phone.css?v=7e56f329" media="(max-width: 767px)">
+<link rel="stylesheet" href="/assets/css/phone.css?v=b80e06be" media="screen and (max-width: 767px)">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -512,7 +512,7 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
   <div class="system__detail">
     <ul class="card__list"><li>محرّك واحد يستدعيه كلٌّ من المشغّل السريع وعامل الزحف كمسار فرعي</li><li>يُتجاوز استدعاء الذكاء الاصطناعي كلياً حين تكفي البيانات المنظّمة في الصفحة</li><li>عامل الزحف يقفل كل مهمة، ويفتح جدولاً جديداً حين يمتلئ الجزء، ويكتب تبويباً لكل تصنيف</li><li>الإيقاف والاستئناف والإلغاء وإعادة البدء والحذف، كلها عبر نقطة تحكّم واحدة</li></ul>
     <dl class="card__body">
-      <dt>المُشغّل</dt><dd>واجهة ويب (Webhook) وجدول زحف</dd>
+      <dt>يبدأ عند</dt><dd>طلب من واجهة الويب (Webhook)، أو موعد الزحف المجدول</dd>
       <dt>الخدمات</dt><dd><ul class="badges"><li class="badge">n8n</li><li class="badge">OpenAI</li><li class="badge">Google Sheets</li><li class="badge">Excel</li><li class="badge">n8n Data Tables</li><li class="badge">Webhooks</li></ul></dd>
       <dt>النتيجة</dt><dd>لم يعد جمع موقع في ملف Excel نسخاً ولصقاً ولا أداة جديدة لكل موقع.</dd>
     </dl>
@@ -604,7 +604,7 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
   <div class="system__detail">
     <ul class="card__list"><li>يُفحص المفتاح السري قبل أي شيء؛ والطلب غير الصالح لا يصل إلى النموذج أبداً</li><li>يُغلَّف نص السيرة بأسوار عشوائية، فتُقرأ أي تعليمات مخبّأة داخلها كبيانات</li><li>النموذج يقيّم مع اقتباسات داعمة؛ أما المجاميع الموزونة وسقف الشروط الإلزامية فتُحسب بالكود</li><li>لا يحفظ سجلّات التنفيذ، لأن السير الذاتية بيانات شخصية</li></ul>
     <dl class="card__body">
-      <dt>المُشغّل</dt><dd>Webhook من الخادم إلى الخادم</dd>
+      <dt>يبدأ عند</dt><dd>طلب من خادم المنتج (Webhook)</dd>
       <dt>الخدمات</dt><dd><ul class="badges"><li class="badge">n8n</li><li class="badge">OpenAI</li><li class="badge">Webhooks</li><li class="badge">Structured outputs</li></ul></dd>
       <dt>النتيجة</dt><dd>تتحوّل مئات السير الذاتية إلى مجموعة مرتّبة وقابلة للتفسير يستطيع المسؤول عن التوظيف الدفاع عنها.</dd>
     </dl>
@@ -705,7 +705,7 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
   <div class="system__detail">
     <ul class="card__list"><li>تصميم استدعاء أدوات مخصّص بقواعد عمل صارمة</li><li>قياس الاستخدام وتقييد الفترة التجريبية</li><li>ذاكرة جلسة عبر المحادثات</li><li>تذكيرات دروس مجدولة تلقائياً بتوقيت السعودية</li><li>تطوّر على مراحل: أوامر ثابتة بلا ذكاء اصطناعي، ثم وكيل ذكي، ثم نسخة MySQL تستدعي إجراءات مخزّنة كأدوات</li></ul>
     <dl class="card__body">
-      <dt>المُشغّل</dt><dd>رسالة على تيليجرام</dd>
+      <dt>يبدأ عند</dt><dd>وصول رسالة على تيليجرام</dd>
       <dt>الخدمات</dt><dd><ul class="badges"><li class="badge">n8n AI Agent</li><li class="badge">OpenAI</li><li class="badge">Google Sheets</li><li class="badge">MySQL</li><li class="badge">Telegram Bot API</li><li class="badge">Webhooks</li></ul></dd>
       <dt>النتيجة</dt><dd>يدير المدرّس عمله كاملاً من نافذة محادثة، دون تطبيق يتعلّمه ولا جدول بيانات يصونه.</dd>
     </dl>
@@ -811,7 +811,7 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
   <div class="system__detail">
     <ul class="card__list"><li>يرفض أي ملف ليس فاتورة حقيقية قبل حفظ أي شيء</li><li>يستخرج أكثر من 70 حقلاً إضافة إلى بنود الفاتورة: البائع، والمشتري، والإجماليات، والضريبة، والتواريخ</li><li>يصنّف كل بند إلى فئة مصروف خاصة بالشركة لحظة الاستخراج</li><li>يرفض بأدب ويشرح السبب عند نقص البيانات الأساسية، فالدقة قبل السرعة</li></ul>
     <dl class="card__body">
-      <dt>المُشغّل</dt><dd>Webhook (رفع صورة أو PDF)</dd>
+      <dt>يبدأ عند</dt><dd>رفع صورة أو PDF (Webhook)</dd>
       <dt>الخدمات</dt><dd><ul class="badges"><li class="badge">n8n</li><li class="badge">OpenAI GPT-4.1 Vision</li><li class="badge">PDF Extract</li><li class="badge">Validation</li><li class="badge">Deduplication</li><li class="badge">Webhooks</li></ul></dd>
       <dt>النتيجة</dt><dd>يختفي الإدخال اليدوي للفواتير تماماً؛ وتتحوّل الصورة إلى بيانات محاسبية منظّمة خلال نحو عشر ثوانٍ.</dd>
     </dl>
@@ -917,7 +917,7 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
   <div class="system__detail">
     <ul class="card__list"><li>ضغطات الأزرار تتجاوز الذكاء الاصطناعي وتذهب مباشرة إلى آلة الحالة</li><li>لا تُعالج إلا المحادثات المسموح بها</li><li>يقفل المجدول المنشور المعتمد قبل نشره، فلا يُنشر شيء مرتين</li><li>المهام العالقة طويلاً تُوسم بالفشل مع زر لإعادة المحاولة</li></ul>
     <dl class="card__body">
-      <dt>المُشغّل</dt><dd>رسالة تيليجرام ومجدول</dd>
+      <dt>يبدأ عند</dt><dd>وصول رسالة على تيليجرام، أو موعد مجدول</dd>
       <dt>الخدمات</dt><dd><ul class="badges"><li class="badge">n8n</li><li class="badge">OpenAI</li><li class="badge">Telegram</li><li class="badge">LinkedIn</li><li class="badge">Instagram</li><li class="badge">Reddit</li><li class="badge">n8n Data Tables</li></ul></dd>
       <dt>النتيجة</dt><dd>تقويم محتوى يعيش في محادثة، وإنسان يعتمد كل منشور.</dd>
     </dl>
@@ -1022,7 +1022,7 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
   <div class="system__detail">
     <ul class="card__list"><li>التحيّات والرسائل المكوّنة من رموز تعبيرية فقط لا تصل إلى النموذج، بل تُصنّف محلياً توفيراً للتكلفة</li><li>كل قناة تُوحَّد إلى عقد واحد وتُكتب باستدعاء ذرّي واحد</li><li>الإثراء يكمل عند الخطأ، فلا تضيع أي رسالة</li><li>صندوق الصادر يرسل رسالة واحدة في كل مرة ويسجّل سبب الفشل بوضوح</li></ul>
     <dl class="card__body">
-      <dt>المُشغّل</dt><dd>رسالة واردة وWebhook وجدول زمني</dd>
+      <dt>يبدأ عند</dt><dd>وصول رسالة، أو موعد مجدول</dd>
       <dt>الخدمات</dt><dd><ul class="badges"><li class="badge">n8n</li><li class="badge">OpenAI</li><li class="badge">Supabase</li><li class="badge">Telegram</li><li class="badge">Structured outputs</li></ul></dd>
       <dt>النتيجة</dt><dd>يردّ الفريق على كل عميل من مكان واحد، بدءاً من مسودة تشبه لهجته أصلاً.</dd>
     </dl>
@@ -1126,7 +1126,7 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
   <div class="system__detail">
     <ul class="card__list"><li>تُتجاوز التقييمات التي رُدّ عليها أو المسجّلة مسبقاً</li><li>التقييمات العالية تُنشر تلقائياً؛ والمنخفضة تنتظر المالك</li><li>ضغطة المالك تنشر المسودة المحفوظة وتعدّل الرسالة للتأكيد</li><li>مساعد يُشغَّل مرة واحدة يجلب الحساب والفرع لكل عميل جديد</li></ul>
     <dl class="card__body">
-      <dt>المُشغّل</dt><dd>جدول زمني وزر في تيليجرام</dd>
+      <dt>يبدأ عند</dt><dd>موعد مجدول، أو ضغطة زر في تيليجرام</dd>
       <dt>الخدمات</dt><dd><ul class="badges"><li class="badge">n8n</li><li class="badge">OpenAI</li><li class="badge">Google Business Profile</li><li class="badge">Telegram</li><li class="badge">n8n Data Tables</li></ul></dd>
       <dt>النتيجة</dt><dd>كل تقييم يحصل على رد، والمالك لا يصرف وقته إلا على ما يحتاجه.</dd>
     </dl>
@@ -1231,7 +1231,7 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
   <div class="system__detail">
     <ul class="card__list"><li>مُقيّم يُخرج JSON منظّماً ويمنح درجة ملاءمة من 1 إلى 10</li><li>إزالة التكرار مقابل جداول بيانات n8n فلا يتكرّر أي إعلان</li><li>إرسال المطابقات عالية التقييم فقط عبر تيليجرام</li><li>لا يُرسَل شيء دون موافقة شخص عبر تيليجرام</li><li>مصنع ينسخ البحث إلى بوت يومي مستقل لكل مستخدم عبر واجهة n8n، أي أتمتة تبني أتمتة</li></ul>
     <dl class="card__body">
-      <dt>المُشغّل</dt><dd>جدول يومي</dd>
+      <dt>يبدأ عند</dt><dd>موعد ثابت كل يوم</dd>
       <dt>الخدمات</dt><dd><ul class="badges"><li class="badge">n8n</li><li class="badge">JSearch API</li><li class="badge">OpenAI GPT-4.1</li><li class="badge">n8n Data Tables</li><li class="badge">Telegram</li><li class="badge">Gmail</li></ul></dd>
       <dt>النتيجة</dt><dd>تتحوّل إعلانات الوظائف اليومية إلى قائمة قصيرة مقيّمة مسبقاً.</dd>
     </dl>
@@ -1328,7 +1328,7 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
   <div class="system__detail">
     <ul class="card__list"><li>يُفحص المفتاح السري ونسخة العقد وحجم الصورة قبل أي استدعاء للنموذج</li><li>أخطاء النموذج تذهب إلى فرع خاص، فيحصل الموقع دائماً على رد JSON</li><li>لا تُحفظ التشغيلات الناجحة، لأن الإيصالات تحمل بيانات شخصية</li></ul>
     <dl class="card__body">
-      <dt>المُشغّل</dt><dd>Webhook (رفع الإيصال)</dd>
+      <dt>يبدأ عند</dt><dd>رفع الإيصال</dd>
       <dt>الخدمات</dt><dd><ul class="badges"><li class="badge">n8n</li><li class="badge">OpenAI GPT-4.1 Vision</li><li class="badge">Webhooks</li></ul></dd>
       
     </dl>
@@ -1410,9 +1410,9 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
     <figcaption class="system__caption"><span class="system__count">مسارات العمل: <b>1</b> · العُقد: <b>7</b></span><a class="canvas-open" href="/assets/img/workflows/whatsapp-booking.webp" data-dialog-open="canvas-whatsapp-booking" target="_blank" rel="noopener">لوحة n8n: بوت الحجز على واتساب<span class="visually-hidden"> (يفتح في تبويب جديد)</span></a></figcaption>
   </figure>
   <div class="system__detail">
-    <ul class="card__list"><li>الخدمة والموعد يُختاران بالأزرار لا بالكتابة</li><li>كل حجز يصل إلى تقويم غوغل</li><li>يصل للزبون تأكيد على واتساب</li></ul>
+    <ul class="card__list"><li>الخدمة والموعد يُختاران بالأزرار لا بالكتابة</li><li>كل حجز يصل إلى Google Calendar</li><li>يصل إلى العميل تأكيد على واتساب</li></ul>
     <dl class="card__body">
-      <dt>المُشغّل</dt><dd>رسالة واتساب</dd>
+      <dt>يبدأ عند</dt><dd>وصول رسالة على واتساب</dd>
       <dt>الخدمات</dt><dd><ul class="badges"><li class="badge">n8n</li><li class="badge">WhatsApp</li><li class="badge">Google Calendar</li></ul></dd>
       
     </dl>
@@ -1502,7 +1502,7 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
   <div class="system__detail">
     <ul class="card__list"><li>تُكتشف أعمدة الهواتف تلقائياً وتُوحَّد صيغتها ويُزال تكرارها</li><li>يُضاف الأعضاء على دفعات بينها مهلة، للبقاء تحت حدود مكافحة الإزعاج</li><li>من تعذّرت إضافته يصله رابط الدعوة، رسالةً تلو الأخرى</li></ul>
     <dl class="card__body">
-      <dt>المُشغّل</dt><dd>نموذج (رفع ملف)</dd>
+      <dt>يبدأ عند</dt><dd>رفع ملف في نموذج</dd>
       <dt>الخدمات</dt><dd><ul class="badges"><li class="badge">n8n</li><li class="badge">Whapi.Cloud</li><li class="badge">Excel</li><li class="badge">CSV</li></ul></dd>
       
     </dl>
@@ -1609,7 +1609,7 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
   <div class="system__detail">
     <ul class="card__list"><li>تُحفظ الهوية مرة واحدة وتُعدَّل بأوامر في المحادثة</li><li>تحليل بالرؤية يختار مكان النص وزاوية الشعار وقوة الطبقة لكل خلفية</li><li>تُركَّب الصورة النهائية بـ HTML ثم تُحوَّل إلى PNG</li></ul>
     <dl class="card__body">
-      <dt>المُشغّل</dt><dd>رسالة تيليجرام</dd>
+      <dt>يبدأ عند</dt><dd>وصول رسالة على تيليجرام</dd>
       <dt>الخدمات</dt><dd><ul class="badges"><li class="badge">n8n</li><li class="badge">OpenAI</li><li class="badge">Browserless</li><li class="badge">Postiz</li><li class="badge">Telegram</li><li class="badge">n8n Data Tables</li></ul></dd>
       
     </dl>
@@ -1716,7 +1716,7 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
   <div class="system__detail">
     <ul class="card__list"><li>بحث متعدّد الاستعلامات عن الأماكن في سوقين</li><li>استخراج البريد الإلكتروني وأرقام واتساب من مواقع الشركات</li><li>ترتيب حسب الأولوية لتظهر أفضل الفرص أولاً</li></ul>
     <dl class="card__body">
-      <dt>المُشغّل</dt><dd>تشغيل يدوي</dd>
+      <dt>يبدأ عند</dt><dd>تشغيله يدوياً</dd>
       <dt>الخدمات</dt><dd><ul class="badges"><li class="badge">n8n</li><li class="badge">Serper.dev Google SERP API</li><li class="badge">HTTP scraping</li><li class="badge">Google Sheets</li></ul></dd>
       
     </dl>
@@ -1822,7 +1822,7 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
   <div class="system__detail">
     <ul class="card__list"><li>فصل المتحدّثين يميّز المعلّم عن الطالب</li><li>المخرجات المنظّمة تضمن نتيجة قابلة للتحليل في كل مرة</li><li>يُعيد تقييماً لا تفريغاً نصياً، فيحصل المستدعي على بيانات لا على عمل إضافي</li></ul>
     <dl class="card__body">
-      <dt>المُشغّل</dt><dd>Webhook (رابط فيديو الدرس)</dd>
+      <dt>يبدأ عند</dt><dd>إرسال رابط فيديو الدرس (Webhook)</dd>
       <dt>الخدمات</dt><dd><ul class="badges"><li class="badge">n8n</li><li class="badge">AssemblyAI Speaker Diarization</li><li class="badge">OpenAI GPT-4.1 Structured Outputs</li></ul></dd>
       
     </dl>
@@ -1921,7 +1921,7 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
   <div class="system__detail">
     <ul class="card__list"><li>تُطابق عناوين الأعمدة العربية أو الإنجليزية تلقائياً</li><li>يُعطى نص سيرتك للنموذج كسياق في رسائل البحث عن عمل</li><li>كل إرسال يُسجَّل ناجحاً أو فاشلاً</li></ul>
     <dl class="card__body">
-      <dt>المُشغّل</dt><dd>نموذج</dd>
+      <dt>يبدأ عند</dt><dd>تعبئة نموذج</dd>
       <dt>الخدمات</dt><dd><ul class="badges"><li class="badge">n8n</li><li class="badge">OpenAI</li><li class="badge">Gmail</li><li class="badge">Google Sheets</li><li class="badge">Excel</li></ul></dd>
       
     </dl>
@@ -1943,7 +1943,7 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
   <div class="system__detail">
     <ul class="card__list"><li>يزيل التكرار ويتحقّق من صحة عناوين البريد</li><li>يضع علامة على الحقول الناقصة بدل حذف السجلات بصمت</li><li>يقسّم النتائج إلى «نظيف» و«مرفوض» مع سبب لكل رفض</li></ul>
     <dl class="card__body">
-      <dt>المُشغّل</dt><dd>Webhook أو جدول زمني</dd>
+      <dt>يبدأ عند</dt><dd>وصول بيانات عملاء جدد (Webhook)، أو موعد مجدول</dd>
       <dt>الخدمات</dt><dd><ul class="badges"><li class="badge">n8n</li><li class="badge">Email validation</li><li class="badge">Google Sheets</li></ul></dd>
       
     </dl>
@@ -2149,6 +2149,6 @@ document.querySelectorAll('.fold').forEach(function(d){if(!(t&&(t.contains(d)||d
     </form>
     <img src="/assets/img/nour.jpg" alt="نور الدين طفي" width="720" height="720" loading="lazy" decoding="async">
   </dialog>
-<script src="/assets/js/main.js?v=db65187d" type="module" onerror="document.documentElement.classList.remove('js')"></script>
+<script src="/assets/js/main.js?v=f78df932" type="module" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>

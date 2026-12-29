@@ -47,17 +47,17 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/icon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/icon-180.png">
 <link rel="stylesheet" href="/assets/css/fonts.css?v=ad8a5f4c">
-<link rel="stylesheet" href="/assets/css/tokens.css?v=9e291487">
-<link rel="stylesheet" href="/assets/css/base.css?v=52040e91">
-<link rel="stylesheet" href="/assets/css/layout.css?v=3ab42212">
-<link rel="stylesheet" href="/assets/css/components.css?v=24bc8a41">
-<link rel="stylesheet" href="/assets/css/logos.css?v=1509141f">
+<link rel="stylesheet" href="/assets/css/tokens.css?v=918b7916">
+<link rel="stylesheet" href="/assets/css/base.css?v=4eff423b">
+<link rel="stylesheet" href="/assets/css/layout.css?v=afc2f0a3">
+<link rel="stylesheet" href="/assets/css/components.css?v=b58dcfd5">
+<link rel="stylesheet" href="/assets/css/logos.css?v=5a9f9976">
 <link rel="stylesheet" href="/assets/css/motion.css?v=3756081a">
 <link rel="stylesheet" href="/assets/css/gallery.css?v=6b7949dc">
 <link rel="stylesheet" href="/assets/css/detail.css?v=42f6e94d">
-<link rel="stylesheet" href="/assets/css/responsive.css?v=8c2e93de">
+<link rel="stylesheet" href="/assets/css/responsive.css?v=17f43e06">
 <link rel="stylesheet" href="/assets/css/rtl.css?v=1ca75958">
-<link rel="stylesheet" href="/assets/css/phone.css?v=7e56f329" media="(max-width: 767px)">
+<link rel="stylesheet" href="/assets/css/phone.css?v=b80e06be" media="screen and (max-width: 767px)">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -217,6 +217,10 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
       <p class="hero__headline">إضافة جهات الاتصال تلقائياً من ملف Excel أو CSV</p>
       <p class="card__meta detail__meta"><span class="status status--built">مبني ومُختبر</span><span>المحتوى والتواصل</span><span>أداة مراسلة تعمل من نموذج</span><span>2026</span></p>
       <p class="hero__intro">ارفع ملف Excel أو CSV بجهات الاتصال واسم المجموعة: تُنشأ المجموعة، ويُضاف الجميع على دفعات متمهّلة، ومن يرفض واتساب إضافته يصله رابط الدعوة بدلاً من ذلك.</p>
+      <div class="hero__actions only-phone">
+        <a class="btn" href="https://wa.me/966547972944?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%86%D9%88%D8%B1%D8%8C%20%D8%A3%D9%83%D8%AA%D8%A8%20%D9%84%D9%83%20%D9%85%D9%86%20%D9%85%D9%88%D9%82%D8%B9%D9%83%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20" target="_blank" rel="noopener noreferrer">راسلني على واتساب<span class="visually-hidden"> (يفتح في تبويب جديد)</span></a>
+        <a class="btn btn--ghost" href="/contact">تواصل معي</a>
+      </div>
     </div>
   </section>
 
@@ -233,7 +237,7 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
       </div>
       <aside class="card__aside">
         <dl class="card__body">
-          <dt>المُشغّل</dt><dd>نموذج (رفع ملف)</dd>
+          <dt>يبدأ عند</dt><dd>رفع ملف في نموذج</dd>
           <dt>الخدمات</dt><dd><ul class="badges"><li class="badge">n8n</li><li class="badge">Whapi.Cloud</li><li class="badge">Excel</li><li class="badge">CSV</li></ul></dd>
         </dl>
       </aside>
@@ -278,7 +282,9 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
         <p>إرسال رابط الدعوة <span class="steps__service">Whapi</span></p>
       </li>
     </ol>
-    <p class="detail__note" data-reveal>الرسمة مأخوذة من شبكة العُقد الحقيقية، بأسماء مبسّطة ودون أي بيانات حساسة.</p>
+    <details class="fold" open>
+<summary><span>شاهد الرسمة</span></summary>
+<p class="detail__note" data-reveal>الرسمة مأخوذة من شبكة العُقد الحقيقية، بأسماء مبسّطة ودون أي بيانات حساسة.</p>
     <figure class="system__diagram">
     <div class="wf-frame">
       <svg class="wf" viewBox="0 0 852 240" width="852" height="240" role="img" aria-labelledby="wf-whatsapp-group-ar-t wf-whatsapp-group-ar-d" style="--wf-w:852px">
@@ -347,17 +353,21 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
     </div>
     <figcaption class="system__caption"><span class="system__count">مسارات العمل: <b>1</b> · العُقد: <b>13</b></span><a class="canvas-open" href="/assets/img/workflows/whatsapp-group.webp" data-dialog-open="canvas-whatsapp-group" target="_blank" rel="noopener">لوحة n8n: مجموعة واتساب من جدول<span class="visually-hidden"> (يفتح في تبويب جديد)</span></a></figcaption>
   </figure>
+</details>
   </div>
   <div class="detail__part">
     <div class="section__head" data-reveal>
       <div class="section__titlebar"><h2>اللوحة الحقيقية في n8n</h2></div>
     </div>
-    <figure class="canvas-shot canvas-shot--wide" data-reveal>
+    <details class="fold fold--title" open>
+<summary><span>التفاصيل</span><span class="visually-hidden">: اللوحة الحقيقية في n8n</span></summary>
+<figure class="canvas-shot canvas-shot--wide" data-reveal>
       <div class="canvas-shot__scroll" role="group" aria-labelledby="canvas-caption-whatsapp-group" tabindex="0" style="--canvas-h:472px">
         <img src="/assets/img/workflows/whatsapp-group.webp" alt="لقطة شاشة من لوحة n8n تُظهر عُقد مجموعة واتساب من جدول والروابط بينها" width="1978" height="472" loading="lazy" decoding="async">
       </div>
       <figcaption class="canvas-shot__caption"><span id="canvas-caption-whatsapp-group">مجموعة واتساب من جدول: اللوحة الحقيقية في n8n</span><span class="canvas-shot__hint">مرّر أفقياً لتتبّع المسار كاملاً</span></figcaption>
     </figure>
+</details>
   </div>
   <div class="detail__part">
     <div class="section__head" data-reveal>
@@ -424,6 +434,11 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
     </div>
   </section>
 </main>
+<script>
+(function(){if(typeof matchMedia!=='function'||!matchMedia('(max-width: 767px)').matches)return;
+var t=null;try{t=document.getElementById(decodeURIComponent(location.hash.slice(1)));}catch(e){}
+document.querySelectorAll('.fold').forEach(function(d){if(!(t&&(t.contains(d)||d.contains(t))))d.open=false;});})();
+</script>
   <footer class="site-footer">
     <div class="container site-footer__label"><p>شركات وعملاء عملت معهم</p><button class="logos__pause" type="button" data-logos-pause aria-pressed="false" aria-label="إيقاف حركة الشعارات" hidden></button></div>
 <div class="logos logos--quiet" data-logos>
@@ -519,6 +534,6 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
     </form>
     <img src="/assets/img/nour.jpg" alt="نور الدين طفي" width="720" height="720" loading="lazy" decoding="async">
   </dialog>
-<script src="/assets/js/main.js?v=db65187d" type="module" onerror="document.documentElement.classList.remove('js')"></script>
+<script src="/assets/js/main.js?v=f78df932" type="module" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>

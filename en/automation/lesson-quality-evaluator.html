@@ -47,16 +47,16 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/icon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/icon-180.png">
 <link rel="stylesheet" href="/assets/css/fonts.css?v=ad8a5f4c">
-<link rel="stylesheet" href="/assets/css/tokens.css?v=9e291487">
-<link rel="stylesheet" href="/assets/css/base.css?v=52040e91">
-<link rel="stylesheet" href="/assets/css/layout.css?v=3ab42212">
-<link rel="stylesheet" href="/assets/css/components.css?v=24bc8a41">
-<link rel="stylesheet" href="/assets/css/logos.css?v=1509141f">
+<link rel="stylesheet" href="/assets/css/tokens.css?v=918b7916">
+<link rel="stylesheet" href="/assets/css/base.css?v=4eff423b">
+<link rel="stylesheet" href="/assets/css/layout.css?v=afc2f0a3">
+<link rel="stylesheet" href="/assets/css/components.css?v=b58dcfd5">
+<link rel="stylesheet" href="/assets/css/logos.css?v=5a9f9976">
 <link rel="stylesheet" href="/assets/css/motion.css?v=3756081a">
 <link rel="stylesheet" href="/assets/css/gallery.css?v=6b7949dc">
 <link rel="stylesheet" href="/assets/css/detail.css?v=42f6e94d">
-<link rel="stylesheet" href="/assets/css/responsive.css?v=8c2e93de">
-<link rel="stylesheet" href="/assets/css/phone.css?v=7e56f329" media="(max-width: 767px)">
+<link rel="stylesheet" href="/assets/css/responsive.css?v=17f43e06">
+<link rel="stylesheet" href="/assets/css/phone.css?v=b80e06be" media="screen and (max-width: 767px)">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -216,6 +216,10 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
       <p class="hero__headline">Lesson videos scored for teaching quality</p>
       <p class="card__meta detail__meta"><span class="status status--built">Built and tested</span><span>Education</span><span>Video-to-data webhook service</span><span>2026</span></p>
       <p class="hero__intro">A webhook service that transcribes lesson videos with speaker separation and returns structured JSON scoring teacher quality and student engagement.</p>
+      <div class="hero__actions only-phone">
+        <a class="btn" href="/en/contact">Contact me</a>
+        <a class="btn btn--ghost" href="https://wa.me/966547972944?text=Hello%20Nour%2C%20I%20am%20writing%20from%20your%20website%20about%20" target="_blank" rel="noopener noreferrer">Message me on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a>
+      </div>
     </div>
   </section>
 
@@ -232,7 +236,7 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
       </div>
       <aside class="card__aside">
         <dl class="card__body">
-          <dt>Trigger</dt><dd>Webhook (lesson video URL)</dd>
+          <dt>Trigger</dt><dd>Lesson video URL (webhook)</dd>
           <dt>Services</dt><dd><ul class="badges"><li class="badge">n8n</li><li class="badge">AssemblyAI Speaker Diarization</li><li class="badge">OpenAI GPT-4.1 Structured Outputs</li></ul></dd>
         </dl>
       </aside>
@@ -285,7 +289,9 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
         <p>Return the scorecard <span class="steps__service">Webhook</span></p>
       </li>
     </ol>
-    <p class="detail__note" data-reveal>The diagram is drawn from the real node graph, with names simplified and nothing sensitive in it.</p>
+    <details class="fold" open>
+<summary><span>See the diagram</span></summary>
+<p class="detail__note" data-reveal>The diagram is drawn from the real node graph, with names simplified and nothing sensitive in it.</p>
     <figure class="system__diagram">
     <div class="wf-frame">
       <svg class="wf" viewBox="0 0 1190 240" width="1190" height="240" role="img" aria-labelledby="wf-lesson-quality-evaluator-en-t wf-lesson-quality-evaluator-en-d" style="--wf-w:1190px">
@@ -370,17 +376,21 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
     </div>
     <figcaption class="system__caption"><span class="system__count"><b>1</b> workflow · <b>12</b> nodes</span><a class="canvas-open" href="/assets/img/workflows/lesson-quality-evaluator.webp" data-dialog-open="canvas-lesson-quality-evaluator" target="_blank" rel="noopener">n8n canvas: Lesson Quality Evaluator<span class="visually-hidden"> (opens in a new tab)</span></a></figcaption>
   </figure>
+</details>
   </div>
   <div class="detail__part">
     <div class="section__head" data-reveal>
       <div class="section__titlebar"><h2>The real canvas in n8n</h2></div>
     </div>
-    <figure class="canvas-shot canvas-shot--wide" data-reveal>
+    <details class="fold fold--title" open>
+<summary><span>Details</span><span class="visually-hidden">: The real canvas in n8n</span></summary>
+<figure class="canvas-shot canvas-shot--wide" data-reveal>
       <div class="canvas-shot__scroll" role="group" aria-labelledby="canvas-caption-lesson-quality-evaluator" tabindex="0" style="--canvas-h:389px">
         <img src="/assets/img/workflows/lesson-quality-evaluator.webp" alt="Screenshot of the n8n canvas showing the nodes of Lesson Quality Evaluator and how they connect" width="2158" height="389" loading="lazy" decoding="async">
       </div>
       <figcaption class="canvas-shot__caption"><span id="canvas-caption-lesson-quality-evaluator">Lesson Quality Evaluator: The real canvas in n8n</span><span class="canvas-shot__hint">Scroll sideways to follow the whole flow</span></figcaption>
     </figure>
+</details>
   </div>
   <div class="detail__part">
     <div class="section__head" data-reveal>
@@ -432,6 +442,11 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
     </div>
   </section>
 </main>
+<script>
+(function(){if(typeof matchMedia!=='function'||!matchMedia('(max-width: 767px)').matches)return;
+var t=null;try{t=document.getElementById(decodeURIComponent(location.hash.slice(1)));}catch(e){}
+document.querySelectorAll('.fold').forEach(function(d){if(!(t&&(t.contains(d)||d.contains(t))))d.open=false;});})();
+</script>
   <footer class="site-footer">
     <div class="container site-footer__label"><p>Companies and clients I have worked with</p><button class="logos__pause" type="button" data-logos-pause aria-pressed="false" aria-label="Pause the moving logos" hidden></button></div>
 <div class="logos logos--quiet" data-logos>
@@ -527,6 +542,6 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
     </form>
     <img src="/assets/img/nour.jpg" alt="Nour Aldeen Tofi" width="720" height="720" loading="lazy" decoding="async">
   </dialog>
-<script src="/assets/js/main.js?v=db65187d" type="module" onerror="document.documentElement.classList.remove('js')"></script>
+<script src="/assets/js/main.js?v=f78df932" type="module" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>

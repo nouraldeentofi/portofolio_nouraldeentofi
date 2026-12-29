@@ -14,8 +14,13 @@ const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const locale = document.documentElement.lang || undefined;
 const now = () => new Date().toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit', numberingSystem: 'latn' });
 
-export function createChat({ script, thread, typing, replies, fallbackNode = 'menu' }) {
-  let busy = false;
+/* `box` is what holds the three, brought whole onto the screen when a question
+   is asked: on a phone it has just grown to the height of it. */
+export function createChat({ script, thread, typing, replies, box, fallbackNode = 'menu' }) {
+  /* Each question opens a turn, and what an earlier turn was still typing is
+     dropped: whoever taps a question during the greeting gets the answer, not
+     the rest of the greeting in the middle of it. */
+  let turn = 0;
   let audio = null;
   let asked = null;
 
@@ -69,14 +74,17 @@ export function createChat({ script, thread, typing, replies, fallbackNode = 'me
     blip(620);
   }
 
-  function typeThen(fn, len) {
+  function typeThen(mine, fn, len) {
+    if (mine !== turn) return Promise.resolve();
     if (reduced) { fn(); return Promise.resolve(); }
     return new Promise((resolve) => {
       typing.classList.add('is-on');
       scrollDown();
       setTimeout(() => {
-        typing.classList.remove('is-on');
-        fn();
+        if (mine === turn) {
+          typing.classList.remove('is-on');
+          fn();
+        }
         resolve();
       }, Math.min(1400, 380 + len * 8));
     });
@@ -91,8 +99,8 @@ export function createChat({ script, thread, typing, replies, fallbackNode = 'me
       btn.innerHTML = label;
       btn.style.animationDelay = `${i * 0.05}s`;
       btn.addEventListener('click', () => {
-        if (busy) return;
         addMsg(label, 'user');
+        box?.scrollIntoView({ block: 'nearest' });
         run(next);
       });
       replies.appendChild(btn);
@@ -101,20 +109,24 @@ export function createChat({ script, thread, typing, replies, fallbackNode = 'me
     scrollDown();
   }
 
-  async function run(id) {
+  /* An answer is read first, and then comes what to ask next. The greeting
+     asks for nothing, so its questions stand under it from the start. */
+  async function run(id, { greeting = false } = {}) {
     const node = script[id] ?? script[fallbackNode];
     if (!node) return;
 
-    busy = true;
+    turn += 1;
+    const mine = turn;
+    const opts = node.opts ?? script[fallbackNode].opts;
     replies.innerHTML = '';
+    if (greeting) showOpts(opts);
 
-    for (const m of node.msgs ?? []) await typeThen(() => addMsg(m, 'bot'), m.length);
-    if (node.card) await typeThen(() => addCard(node.card), 80);
-    for (const m of node.msgs2 ?? []) await typeThen(() => addMsg(m, 'bot'), m.length);
+    for (const m of node.msgs ?? []) await typeThen(mine, () => addMsg(m, 'bot'), m.length);
+    if (node.card) await typeThen(mine, () => addCard(node.card), 80);
+    for (const m of node.msgs2 ?? []) await typeThen(mine, () => addMsg(m, 'bot'), m.length);
 
-    showOpts(node.opts ?? script[fallbackNode].opts);
-    busy = false;
+    if (!greeting && mine === turn) showOpts(opts);
   }
 
-  return { start: (id = 'start') => run(id) };
+  return { start: (id = 'start') => run(id, { greeting: true }) };
 }

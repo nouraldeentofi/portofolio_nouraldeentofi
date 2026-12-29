@@ -53,6 +53,7 @@ import {
   engineNeighbours,
   staleDetailFiles,
   servicePages,
+  serviceProofs,
 } from '../scripts/lib/details.mjs';
 import { imageSize } from '../scripts/lib/image-size.mjs';
 import { TEMPLATES } from '../scripts/lib/pages.mjs';
@@ -1535,6 +1536,40 @@ test('on a detail page the navigation marks the list page it belongs to, not a p
   for (const f of ['layout.css', 'responsive.css', 'rtl.css']) assert.ok(!/\.mobile-tabs a\b/.test(readFileSync(`assets/css/${f}`, 'utf8')), `${f} still lays out the old tab bar`);
 });
 
+/* "المُشغّل" is the company that runs a phone network to a Saudi reader, and
+   "Webhook" says nothing to the owner of a shop. The label and what follows
+   it read as one sentence, and a word of the trade never comes first. */
+test('what starts a system is said in words its reader has', () => {
+  assert.equal(db.copy.ar.ui.trigger, 'يبدأ عند');
+  for (const w of db.workflows) {
+    assert.ok(!/^Webhook/.test(w.trigger.ar), `${w.id}: "${w.trigger.ar}"`);
+    if (w.audience.includes('shops')) for (const lang of LANGS) assert.ok(!/webhook/i.test(w.trigger[lang]), `${w.id}: "${w.trigger[lang]}"`);
+  }
+  const shown = servicePages(db).filter((d) => d.parent === 'automation').flatMap((d) => serviceProofs(db, d)).filter((p) => p.kind === 'system');
+  assert.ok(shown.length > 0);
+  for (const p of shown) for (const lang of LANGS) assert.ok(!/webhook/i.test(p.entry.trigger[lang]), `${p.id}, on a page for shop owners: "${p.entry.trigger[lang]}"`);
+});
+
+/* Arabic letters have no italic: a browser slants them, and they read as a
+   fault of the page. */
+test('no Arabic is slanted', () => {
+  assert.match(readFileSync('assets/css/base.css', 'utf8').replace(/\r\n/g, '\n'), /\n:lang\(ar\) :is\(em, i, cite\) \{ font-style: normal; \}/);
+});
+
+/* Five links called "Visit the site" on one page, and a code that a screen
+   reader spells with no word of what it is. */
+test('a link and a code say what they belong to when they are heard on their own', () => {
+  for (const lang of LANGS) {
+    const c = db.copy[lang];
+    const work = unescape(html('work', lang));
+    for (const x of db.credentials.filter((k) => k.credentialId)) assert.ok(work.includes(`<span class="cred__id"><span class="visually-hidden">${c.ui.credentialId}: </span>${x.credentialId}</span>`), `${lang}: ${x.credentialId}`);
+    for (const d of [...detailPages(db), ...servicePages(db)]) {
+      const names = [...unescape(html(d.page, lang)).matchAll(new RegExp(`<a class="btn[^>]*>${c.ui.visitSite}([^<]*(?:<span[^>]*>[^<]*</span>)*)</a>`, 'g'))].map((m) => m[1]);
+      assert.equal(new Set(names).size, names.length, `${lang}/${d.page}: ${names.length} links with one name`);
+    }
+  }
+});
+
 /* A part of a page is an item of a grid, and a grid column grows to the
    longest thing in it that does not wrap. The address in the bar of a
    screenshot is such a line, and three sites have an address long enough to
@@ -1794,7 +1829,7 @@ test('link text names the thing it leads to', () => {
       const card = showcase.split(` id="${s.id}" data-reveal>`)[1].split('\n</li>')[0];
       const title = card.match(/<h3 class="card__title">([\s\S]*?)<\/h3>/)[1];
       assert.equal(title, `<a href="${siteHref(s, lang)}">${s.name[lang]}</a>`, `${lang}: ${s.id}`);
-      const visit = `<a class="btn" href="${s.url}" target="_blank" rel="noopener noreferrer">${c.ui.visitSite}<span class="visually-hidden"> (${c.ui.opensInNewTab})</span></a>`;
+      const visit = `<a class="btn" href="${s.url}" target="_blank" rel="noopener noreferrer">${c.ui.visitSite}<span class="visually-hidden">: ${s.name[lang]}</span><span class="visually-hidden"> (${c.ui.opensInNewTab})</span></a>`;
       if (s.url) {
         assert.ok(card.includes(visit), `${lang}: ${s.id}: the button to the site on its card`);
         const hero = unescape(html(`showcase/${s.id}`, lang).match(/<section class="hero">[\s\S]*?<\/section>/)[0]);

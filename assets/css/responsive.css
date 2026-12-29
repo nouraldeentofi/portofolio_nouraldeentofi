@@ -154,13 +154,6 @@
   .flow__node { font-size: 0.88rem; padding: var(--space-3) var(--space-4); }
   .case__scale { flex-direction: column; align-items: flex-start; gap: var(--space-2); }
 
-  /* ---------- transcript ---------- */
-
-  .table-wrap { max-block-size: 52svh; }
-  .transcript__table { min-inline-size: 0; }
-  .transcript__table tbody th { inline-size: 42%; white-space: normal; }
-  .transcript__toggle { align-items: center; }
-
   /* ---------- footer ---------- */
 
   .site-footer { text-align: center; }
@@ -275,4 +268,29 @@
   :root[data-theme='dark'] { --canvas-alpha: 0.34; }
 
   .timeline__item--current::before { animation-duration: 4.2s; }
+}
+
+/* =====================================================================
+   Paper
+
+   The sheet of the phone and the colours of the night are for a screen (the
+   `media` on its link, tokens.css), so a page is printed by day, as a narrow
+   window lays it out. What appears on scroll is there, a heading painted with
+   a gradient gets a colour of its own, what works only on a screen stays off
+   the paper, and main.js opens what is closed.
+   ===================================================================== */
+
+@media print {
+  .site-header, .mobile-tabs, .consent, .site-bg, .hero__actions, .filters, .logos__pause, .chat, .cta__actions { display: none !important; }
+  [data-reveal] { opacity: 1 !important; transform: none !important; }
+  :is(h1, .proof__value, .figure__value, .card__index) { background: none !important; color: inherit !important; }
+
+  body { padding: 0; }
+  .section, .site-footer { padding-block: var(--space-4); }
+  .hero { padding-block: 0 var(--space-4); min-block-size: 0; }
+  .card, .quote, .cred, .timeline__item, li, figure { break-inside: avoid; }
+  h1, h2, h3 { break-after: avoid; }
+
+  .table-wrap { max-block-size: none; overflow: visible; }
+  .js .transcript__table tbody td { --lines: 99; }
 }

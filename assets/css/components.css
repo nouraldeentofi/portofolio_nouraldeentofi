@@ -360,6 +360,8 @@
 .timeline__role { font-size: 1.15rem; margin-block: var(--space-1); }
 .timeline__org { color: var(--dim); font-size: 0.95rem; margin-block-end: var(--space-3); }
 .timeline__bullets { color: var(--dim); font-size: 0.95rem; display: grid; gap: var(--space-2); }
+/* The rest of the same list, which folds on a phone. */
+.timeline__bullets + .fold > .timeline__bullets { margin-block-start: var(--space-2); }
 
 /* Roles at one employer: a short line of steps inside the company's card. */
 .timeline__steps { list-style: none; padding: 0; display: grid; gap: var(--space-5); }
@@ -384,7 +386,7 @@
 
 .timeline__step-role { font-size: 1.05rem; margin-block-end: var(--space-1); }
 .timeline__step .timeline__period { margin-block-end: var(--space-3); }
-.timeline__step .badges { margin-block-start: var(--space-3); }
+.timeline__item .badges { margin-block-start: var(--space-3); }
 
 /* ---------- quotes ---------- */
 
@@ -908,6 +910,8 @@
 
 /* FAQ rows sit full width and keep the corner node clear of the question. */
 .card--faq > summary { padding-inline-end: var(--space-6); }
+/* The way from an answer to the part of the page it speaks of. */
+.card__go a { color: var(--mint); font-weight: 700; }
 
 @media (max-width: 860px) {
   .card__aside--index {

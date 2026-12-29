@@ -47,17 +47,17 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/icon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/icon-180.png">
 <link rel="stylesheet" href="/assets/css/fonts.css?v=ad8a5f4c">
-<link rel="stylesheet" href="/assets/css/tokens.css?v=9e291487">
-<link rel="stylesheet" href="/assets/css/base.css?v=52040e91">
-<link rel="stylesheet" href="/assets/css/layout.css?v=3ab42212">
-<link rel="stylesheet" href="/assets/css/components.css?v=24bc8a41">
-<link rel="stylesheet" href="/assets/css/logos.css?v=1509141f">
+<link rel="stylesheet" href="/assets/css/tokens.css?v=918b7916">
+<link rel="stylesheet" href="/assets/css/base.css?v=4eff423b">
+<link rel="stylesheet" href="/assets/css/layout.css?v=afc2f0a3">
+<link rel="stylesheet" href="/assets/css/components.css?v=b58dcfd5">
+<link rel="stylesheet" href="/assets/css/logos.css?v=5a9f9976">
 <link rel="stylesheet" href="/assets/css/motion.css?v=3756081a">
 <link rel="stylesheet" href="/assets/css/gallery.css?v=6b7949dc">
 <link rel="stylesheet" href="/assets/css/detail.css?v=42f6e94d">
-<link rel="stylesheet" href="/assets/css/responsive.css?v=8c2e93de">
+<link rel="stylesheet" href="/assets/css/responsive.css?v=17f43e06">
 <link rel="stylesheet" href="/assets/css/rtl.css?v=1ca75958">
-<link rel="stylesheet" href="/assets/css/phone.css?v=7e56f329" media="(max-width: 767px)">
+<link rel="stylesheet" href="/assets/css/phone.css?v=b80e06be" media="screen and (max-width: 767px)">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -258,7 +258,7 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
       </div>
       <aside class="card__aside">
         <dl class="card__body">
-          <dt>المُشغّل</dt><dd>واجهة ويب (Webhook) وجدول زحف</dd>
+          <dt>يبدأ عند</dt><dd>طلب من واجهة الويب (Webhook)، أو موعد الزحف المجدول</dd>
           <dt>الخدمات</dt><dd><ul class="badges"><li class="badge">n8n</li><li class="badge">OpenAI</li><li class="badge">Google Sheets</li><li class="badge">Excel</li><li class="badge">n8n Data Tables</li><li class="badge">Webhooks</li></ul></dd>
         </dl>
       </aside>
@@ -309,7 +309,9 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
         <p>Excel وGoogle Sheets <span class="steps__service">Google Sheets</span></p>
       </li>
     </ol>
-    <p class="detail__note" data-reveal>الرسمة مأخوذة من شبكة العُقد الحقيقية، بأسماء مبسّطة ودون أي بيانات حساسة.</p>
+    <details class="fold" open>
+<summary><span>شاهد الرسمة</span></summary>
+<p class="detail__note" data-reveal>الرسمة مأخوذة من شبكة العُقد الحقيقية، بأسماء مبسّطة ودون أي بيانات حساسة.</p>
     <figure class="system__diagram">
     <div class="wf-frame">
       <svg class="wf" viewBox="0 0 1165 226" width="1165" height="226" role="img" aria-labelledby="wf-universal-web-scraper-ar-t wf-universal-web-scraper-ar-d" style="--wf-w:1165px">
@@ -394,15 +396,19 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
     </div>
     <figcaption class="system__caption"><span class="system__count">مسارات العمل: <b>7</b> · العُقد: <b>136</b></span><a class="canvas-open" href="/assets/img/workflows/universal-web-scraper.webp" data-dialog-open="canvas-universal-web-scraper" target="_blank" rel="noopener">لوحة n8n: محرّك Universal Web Scraper<span class="visually-hidden"> (يفتح في تبويب جديد)</span></a></figcaption>
   </figure>
+</details>
   </div>
   <div class="detail__part">
     <h3 class="detail__title detail__title--part" data-reveal>اللوحة الحقيقية في n8n</h3>
-    <figure class="canvas-shot canvas-shot--wide" data-reveal>
+    <details class="fold fold--title" open>
+<summary><span>التفاصيل</span><span class="visually-hidden">: اللوحة الحقيقية في n8n</span></summary>
+<figure class="canvas-shot canvas-shot--wide" data-reveal>
       <div class="canvas-shot__scroll" role="group" aria-labelledby="canvas-caption-universal-web-scraper" tabindex="0" style="--canvas-h:257px">
         <img src="/assets/img/workflows/universal-web-scraper.webp" alt="لقطة شاشة من لوحة n8n تُظهر عُقد محرّك Universal Web Scraper والروابط بينها" width="1211" height="257" loading="lazy" decoding="async">
       </div>
       <figcaption class="canvas-shot__caption"><span id="canvas-caption-universal-web-scraper">محرّك Universal Web Scraper: اللوحة الحقيقية في n8n</span><span class="canvas-shot__hint">مرّر أفقياً لتتبّع المسار كاملاً</span></figcaption>
     </figure>
+</details>
   </div>
   <div class="detail__part">
     <h3 class="detail__title detail__title--part" data-reveal>النتيجة</h3>
@@ -487,6 +493,11 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
     </div>
   </section>
 </main>
+<script>
+(function(){if(typeof matchMedia!=='function'||!matchMedia('(max-width: 767px)').matches)return;
+var t=null;try{t=document.getElementById(decodeURIComponent(location.hash.slice(1)));}catch(e){}
+document.querySelectorAll('.fold').forEach(function(d){if(!(t&&(t.contains(d)||d.contains(t))))d.open=false;});})();
+</script>
   <footer class="site-footer">
     <div class="container site-footer__label"><p>شركات وعملاء عملت معهم</p><button class="logos__pause" type="button" data-logos-pause aria-pressed="false" aria-label="إيقاف حركة الشعارات" hidden></button></div>
 <div class="logos logos--quiet" data-logos>
@@ -582,6 +593,6 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
     </form>
     <img src="/assets/img/nour.jpg" alt="نور الدين طفي" width="720" height="720" loading="lazy" decoding="async">
   </dialog>
-<script src="/assets/js/main.js?v=db65187d" type="module" onerror="document.documentElement.classList.remove('js')"></script>
+<script src="/assets/js/main.js?v=f78df932" type="module" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>

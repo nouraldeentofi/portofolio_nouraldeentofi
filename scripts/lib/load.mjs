@@ -184,6 +184,7 @@ export function servicesProblems(services, copy) {
       for (const key of ['name', 'lead', 'workLead', 'whatsappText']) if (!sentence(t[key])) problems.push(`${where}: "${key}" is missing or empty`);
       for (const key of ['gets', 'steps']) if (!sentences(t[key])) problems.push(`${where}: "${key}" must list at least one line`);
       if (!Array.isArray(t.faq) || t.faq.length === 0 || !t.faq.every((f) => sentence(f?.q) && sentence(f?.a))) problems.push(`${where}: "faq" must list questions, each with "q" and "a"`);
+      for (const f of Array.isArray(t.faq) ? t.faq : []) if (f?.to !== undefined && !sentence(copy[lang].services[`${f.to}Title`])) problems.push(`${where}: "to" must name a part of the page, where the answer leads ("${f.to}" is none)`);
       if (['link', 'words'].includes(s.pricing) && !sentences(t.pricing)) problems.push(`${where}: a service priced by its own words carries them in "pricing"`);
       if (t.title !== undefined && !sentence(t.title)) problems.push(`${where}: "title" is empty: leave it out to title the page by its heading`);
       for (const key of ['ctaTitle', 'ctaBody']) if (t[key] !== undefined && !sentence(t[key])) problems.push(`${where}: "${key}" is empty: leave it out to close the page as its parent page does`);

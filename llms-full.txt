@@ -230,7 +230,7 @@ Systems of the same kind that I have built, each with its real status and what s
 
 - [WhatsApp Booking Bot](https://nouraldeentofi.com/en/automation/whatsapp-booking) (Built and tested, Booking bot for shops): Shop bookings through buttons, built with n8n. Trigger: WhatsApp message.
 - [Teacher Assistant AI Bot](https://nouraldeentofi.com/en/automation/teacher-assistant-bot) (Running for a client, Telegram AI agent · client project): Telegram AI assistant for a private tutor. Trigger: Telegram message.
-- [Unified Inbox](https://nouraldeentofi.com/en/automation/unified-inbox) (Built and tested, Inbox with AI triage): Customer messages, with AI-drafted replies. Trigger: Incoming message, webhook and schedule.
+- [Unified Inbox](https://nouraldeentofi.com/en/automation/unified-inbox) (Built and tested, Inbox with AI triage): Customer messages, with AI-drafted replies. Trigger: Incoming message and a schedule.
 
 **Questions**
 
@@ -269,6 +269,7 @@ No. I meet business owners in person in Al Khobar, Dammam and Dhahran; with busi
 **How it is priced**
 
 Automation is priced per project, after I have seen the work.
+Meta's fees for messages and the cost of using the AI model are paid by your business directly.
 
 ### Restaurant and Shop Websites with WhatsApp Ordering in Al Khobar
 
@@ -673,7 +674,7 @@ A natural-language Arabic assistant delivered to a private tutor in Saudi Arabia
 
 ### Smart Scanner Extraction Pipeline (2026)
 
-*Document AI pipeline* · Private beta · 1 n8n workflow · trigger: Webhook (image or PDF upload)
+*Document AI pipeline* · Private beta · 1 n8n workflow · trigger: Image or PDF upload (webhook)
 
 **Flow.** Invoice upload → Secret header check → PDF or image? → Read the PDF → Read the image → Parse and validate → Valid invoice? → Reply to app → Reject and clean up → Post to backend
 
@@ -711,7 +712,7 @@ Plan, review, approve and publish posts to LinkedIn, Instagram and Reddit from a
 
 ### Unified Inbox (2026)
 
-*Inbox with AI triage* · Built and tested · 3 n8n workflows · trigger: Incoming message, webhook and schedule
+*Inbox with AI triage* · Built and tested · 3 n8n workflows · trigger: Incoming message and a schedule
 
 **Flow.** Telegram inbound → New message hook → Outbox poll → Atomic ingest → Worth a model call? → Send via Telegram → Dialect-aware enrichment → Classify locally → Record send result → Save enrichment
 
@@ -769,7 +770,7 @@ A scheduled pipeline that runs five daily search queries across LinkedIn, Indeed
 
 ### Transfer Receipt Check (2026)
 
-*Payment check for registrations* · Running for a client · 1 n8n workflow · trigger: Webhook (receipt upload)
+*Payment check for registrations* · Running for a client · 1 n8n workflow · trigger: Receipt upload
 
 **Flow.** Receipt upload → Check the request → Request allowed? → Read receipt with vision → Shape the reply → Model failed → Send the reply
 
@@ -860,7 +861,7 @@ Automated B2B lead generation across the Saudi and Jordanian markets: multi-quer
 
 ### Lesson Quality Evaluator (2026)
 
-*Video-to-data webhook service* · Built and tested · 1 n8n workflow · trigger: Webhook (lesson video URL)
+*Video-to-data webhook service* · Built and tested · 1 n8n workflow · trigger: Lesson video URL (webhook)
 
 **Flow.** Lesson video URL → Normalise the input → Request transcript → Wait and poll → Transcript finished? → Build evaluation prompt → Transcript OK? → Analyse the lesson → Return an error → Return the scorecard
 

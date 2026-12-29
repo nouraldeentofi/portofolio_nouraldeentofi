@@ -70,8 +70,9 @@ test('every logo is drawn on the same canvas, three pixels to each it is shown a
 
 test('a logo with a drawing for each theme shows one of them at a time', () => {
   const css = readFileSync('assets/css/logos.css', 'utf8');
-  assert.match(css, /\n\.logos__img--dark,\n:root\[data-theme='dark'\] \.logos__img--light \{ display: none; \}/);
-  assert.match(css, /\n:root\[data-theme='dark'\] \.logos__img--dark \{ display: block; \}/);
+  assert.match(css, /\n\.logos__img--dark \{ display: none; \}/);
+  assert.match(css, /\n {2}:root\[data-theme='dark'\] \.logos__img--light \{ display: none; \}/);
+  assert.match(css, /\n {2}:root\[data-theme='dark'\] \.logos__img--dark \{ display: block; \}/);
 
   for (const lang of LANGS) {
     for (const [id, html] of items(lang)) {
@@ -163,7 +164,7 @@ test('the strip is one list in the page, and moves only where a script can stop 
   const css = readFileSync('assets/css/logos.css', 'utf8');
   const rules = css.replace(/\/\*[\s\S]*?\*\//g, '');
   // Everything that moves is inside the one block for visitors who have not asked for less motion, and needs scripts.
-  const [still, moving] = rules.split('@media (prefers-reduced-motion: no-preference) {');
+  const [still, moving] = rules.split('@media screen and (prefers-reduced-motion: no-preference) {');
   assert.ok(moving, 'the motion has a block of its own');
   assert.ok(!/animation|@keyframes/.test(still), 'nothing moves outside it');
   assert.match(moving, /\.js \.logos:not\(\.is-still\) \.logos__item \{[^}]*animation: logos-pass [^;]*linear infinite paused;/);

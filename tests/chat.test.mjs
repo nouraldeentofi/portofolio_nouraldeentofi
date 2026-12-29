@@ -193,6 +193,71 @@ test('the greeting is read from its first line, in a box lower than the greeting
   });
 });
 
+/* The questions to tap came up only when his whole greeting had been typed:
+   four seconds of an empty box on the page that says "pick a question". */
+test('the questions of the greeting can be tapped while it is still being typed', async () => {
+  const pending = [];
+  const wait = globalThis.setTimeout;
+  const said = (thread) => thread.children.map((el) => el.html.split('<span')[0]);
+  const node = () => {
+    const el = { children: [], listeners: {}, style: {}, classList: { on: false, add() { this.on = true; }, remove() { this.on = false; } }, scrollTop: 0, scrollHeight: 0, clientHeight: 0,
+      set innerHTML(html) { this.html = html; if (html === '') this.children = []; }, appendChild(child) { this.children.push(child); }, addEventListener(name, fn) { this.listeners[name] = fn; }, getBoundingClientRect: () => ({ top: 0 }) };
+    return el;
+  };
+  const saved = { window: globalThis.window, document: globalThis.document };
+  globalThis.window = { matchMedia: () => ({ matches: false }) };
+  globalThis.document = { documentElement: { lang: 'en' }, createElement: node };
+  globalThis.setTimeout = (fn) => pending.push(fn);
+  const settle = () => new Promise((resolve) => wait(resolve, 2));
+  const next = async () => { pending.shift()?.(); await settle(); };
+  try {
+    // A module of its own: whether motion is reduced is read once, when it loads.
+    const { createChat } = await import('../assets/js/chat/engine.js?typed');
+    const [thread, typing, replies] = [node(), node(), node()];
+    const script = { start: { msgs: ['hello', 'who I am'], opts: [['Work', 'work']] }, work: { msgs: ['this', 'and that'], opts: [['Back', 'start']] } };
+    const seen = [];
+    const box = { scrollIntoView: (how) => seen.push([said(thread).at(-1), how.block]) };
+    createChat({ script, thread, typing, replies, box }).start();
+    assert.deepEqual(replies.children.map((b) => b.html), ['Work'], 'nothing to tap while he is still typing');
+    await next();
+    assert.deepEqual(said(thread), ['hello']);
+    assert.deepEqual(seen, [], 'the page moved under a reader who asked nothing');
+    // Whoever knows what they want does not wait for the rest of the greeting, and it does not come in the middle of the answer.
+    replies.children[0].listeners.click();
+    await settle();
+    for (let i = 0; i < 6; i += 1) await next();
+    assert.deepEqual(said(thread), ['hello', 'Work', 'this', 'and that']);
+    assert.equal(typing.classList.on, false, 'the dots of the greeting are still there');
+    // An answer is read before the next question is offered.
+    assert.deepEqual(replies.children.map((b) => b.html), ['Back']);
+    // The box grows on a phone once there is a question in it (phone.css), and is brought whole onto the screen.
+    assert.deepEqual(seen, [['Work', 'nearest']]);
+  } finally {
+    Object.assign(globalThis, saved);
+    globalThis.setTimeout = wait;
+  }
+});
+
+/* The box shares the first screen with the heading of the page and leaves the
+   answers a window three lines high. Once a question is asked it is what the
+   reader is there for, and takes the room between the header and the tabs. */
+test('on a phone the conversation takes the screen once it has begun', () => {
+  const css = readFileSync('assets/css/phone.css', 'utf8').replace(/\r\n/g, '\n');
+  const rule = css.match(/\n\.chat:has\(\.chat__msg--user\) \{ block-size: ([^;]+); \}/)?.[1] ?? '';
+  for (const part of ['100svh', 'var(--filter)', 'var(--tabs)', 'env(safe-area-inset-bottom, 0px)', 'var(--consent-space, 0px)']) assert.ok(rule.includes(part), `${part} is not counted: "${rule}"`);
+  for (const lang of ['ar', 'en']) assert.match(readFileSync(`assets/js/chat/boot.${lang}.js`, 'utf8'), /box: document\.querySelector\('\.chat'\)/, lang);
+});
+
+test('the time beside a message can be read', () => {
+  const css = readFileSync('assets/css/chat.css', 'utf8').replace(/\r\n/g, '\n');
+  const rule = css.split('\n.chat__time {')[1].split('}')[0];
+  assert.ok(!/opacity/.test(rule), 'faded once more, over a colour that is already faint');
+  assert.ok(Number(rule.match(/font-size: ([\d.]+)rem/)[1]) >= 0.72, rule);
+  assert.match(css, /\n\.chat__msg--user \.chat__time \{ color: var\(--accent-ink\); \}/);
+  // With no script nobody answers: the box is not there, and the transcript under it is.
+  assert.match(css, /\nhtml:not\(\.js\) \.chat \{ display: none; \}/);
+});
+
 /* A chat message is HTML, so "&" is written "&amp;" in it. The transcript
    escapes its text itself, and printed the entity as it stood: "&amp;amp;"
    in the source, "&amp;" on the page. */

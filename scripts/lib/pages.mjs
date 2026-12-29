@@ -352,7 +352,7 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
 <link rel="stylesheet" href="${assetV(db, 'assets/css/responsive.css')}">${
     lang === 'ar' ? `\n<link rel="stylesheet" href="${assetV(db, 'assets/css/rtl.css')}">` : ''
   }
-<link rel="stylesheet" href="${assetV(db, 'assets/css/phone.css')}" media="(max-width: 767px)">
+<link rel="stylesheet" href="${assetV(db, 'assets/css/phone.css')}" media="screen and (max-width: 767px)">
 ${B.headLd(db, page, lang, opts)}
 </head>
 <body data-page="${nameOf(page, opts.noindex)}">
@@ -429,19 +429,21 @@ ${wide ? `    </div>\n${body}` : `${body}\n    </div>`}
  *
  * `shelf` is what only a phone shows under the buttons: pictures of the work,
  * on the first screen instead of at the foot of the page. Already markup, and
- * hidden on every wider screen (layout.css).
+ * hidden on every wider screen (layout.css). `phoneActions` are the buttons of
+ * a page whose hero has none on a wide screen, where the header and the end of
+ * the page are near: on a phone both are far.
  *
  * A detail page adds two things, both already markup: `crumbs`, the trail
  * back to its list page, above the heading, and `facts`, the quiet line of
  * status, kind and year under the headline.
  */
-function heroBlock({ crumbs = null, eyebrow = null, heading, headingClass = '', altName = null, headline = null, facts = null, lead = null, intro = null, note = null, noteAfter = false, noteLink = null, actions = null, shelf = null, stack = null }) {
+function heroBlock({ crumbs = null, eyebrow = null, heading, headingClass = '', altName = null, headline = null, facts = null, lead = null, intro = null, note = null, noteAfter = false, noteLink = null, actions = null, phoneActions = null, shelf = null, stack = null }) {
   const noteTo = noteLink ? ` <a href="${e(noteLink.href)}"${noteLink.attrs ?? ''}>${e(noteLink.label)}${noteLink.hint ?? ''}</a>` : '';
   const noteLine = note ? `      <p class="hero__note${noteAfter ? ' hero__note--after' : ''}">${e(note)}${noteTo}</p>\n` : '';
   return `  <section class="hero">
     <div class="container">
 ${crumbs ? `      ${crumbs}\n` : ''}${eyebrow ? `      <p class="hero__eyebrow">${e(eyebrow)}</p>\n` : ''}      <h1${headingClass ? ` class="${headingClass}"` : ''}>${e(heading)}</h1>
-${altName ? `      <p class="hero__altname" lang="${altName.lang}" dir="${altName.dir}">${e(altName.text)}</p>\n` : ''}${headline ? `      <p class="hero__headline">${e(headline)}</p>\n` : ''}${facts ? `      ${facts}\n` : ''}${lead ? `      <p class="hero__headline hero__headline--lead">${e(lead)}</p>\n` : ''}${intro ? `      <p class="hero__intro">${e(intro)}</p>\n` : ''}${noteAfter ? '' : noteLine}${actions ? `      <div class="hero__actions">\n${actions}\n      </div>\n` : ''}${shelf ? `${shelf}\n` : ''}${noteAfter ? noteLine : ''}${stack ? `      <p class="hero__stack"><span dir="ltr">${e(stack)}</span></p>\n` : ''}    </div>
+${altName ? `      <p class="hero__altname" lang="${altName.lang}" dir="${altName.dir}">${e(altName.text)}</p>\n` : ''}${headline ? `      <p class="hero__headline">${e(headline)}</p>\n` : ''}${facts ? `      ${facts}\n` : ''}${lead ? `      <p class="hero__headline hero__headline--lead">${e(lead)}</p>\n` : ''}${intro ? `      <p class="hero__intro">${e(intro)}</p>\n` : ''}${noteAfter ? '' : noteLine}${actions ? `      <div class="hero__actions">\n${actions}\n      </div>\n` : ''}${phoneActions ? `      <div class="hero__actions only-phone">\n${phoneActions}\n      </div>\n` : ''}${shelf ? `${shelf}\n` : ''}${noteAfter ? noteLine : ''}${stack ? `      <p class="hero__stack"><span dir="ltr">${e(stack)}</span></p>\n` : ''}    </div>
   </section>`;
 }
 
@@ -578,7 +580,7 @@ function about(db, lang) {
   const story = portrait ? `<div class="about-intro">\n${portrait}\n${B.aboutBody(db, lang)}\n</div>` : B.aboutBody(db, lang);
 
   // No eyebrow: the heading opens with the very word the nav label is.
-  const main = `${heroBlock({ heading: c.about.title, headline: c.about.lead })}
+  const main = `${heroBlock({ heading: c.about.title, headline: c.about.lead, phoneActions: workActions(db, lang) })}
 
   <section class="section">
     <div class="container">
@@ -756,7 +758,8 @@ function contact(db, lang) {
   const main = `${heroBlock({
     heading: c.contact.title,
     headline: c.contact.lead,
-    actions: `${direct.map((a) => `        ${a}`).join('\n')}${
+    actions: `${direct.map((a) => `        ${a}`).join('\n')}
+        <a class="btn btn--ghost only-phone" href="tel:${e(p.phone)}">${e(c.ui.callMe)}</a>${
       linkedin ? `
         <a class="btn btn--ghost" href="${e(linkedin)}"${extAttrs(linkedin)}>LinkedIn${newTabHint(c.ui.opensInNewTab)}</a>` : ''
     }`,
@@ -857,10 +860,10 @@ function detailPage(db, lang, d) {
 
   const actions = project
     ? x.url
-      ? `        ${B.liveLink(c, x.url, 'btn', productStatus(db, x))}`
+      ? `        ${B.liveLink(c, x.url, x.name, 'btn', productStatus(db, x))}`
       : null
     : site
-      ? `        ${B.visitSite(c, x.url)}`
+      ? `        ${B.visitSite(c, x.url, x.name[lang])}`
       : null;
 
   const hero = heroBlock({
@@ -870,6 +873,7 @@ function detailPage(db, lang, d) {
     facts: B.detailFacts(db, lang, d),
     intro: B.detailIntro(d, lang),
     actions,
+    phoneActions: project || site ? null : contactActions(db, lang),
   });
 
   const wantOne = B.detailServices(db, lang, d);

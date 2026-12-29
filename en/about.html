@@ -47,14 +47,14 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/icon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/icon-180.png">
 <link rel="stylesheet" href="/assets/css/fonts.css?v=ad8a5f4c">
-<link rel="stylesheet" href="/assets/css/tokens.css?v=9e291487">
-<link rel="stylesheet" href="/assets/css/base.css?v=52040e91">
-<link rel="stylesheet" href="/assets/css/layout.css?v=3ab42212">
-<link rel="stylesheet" href="/assets/css/components.css?v=24bc8a41">
-<link rel="stylesheet" href="/assets/css/logos.css?v=1509141f">
+<link rel="stylesheet" href="/assets/css/tokens.css?v=918b7916">
+<link rel="stylesheet" href="/assets/css/base.css?v=4eff423b">
+<link rel="stylesheet" href="/assets/css/layout.css?v=afc2f0a3">
+<link rel="stylesheet" href="/assets/css/components.css?v=b58dcfd5">
+<link rel="stylesheet" href="/assets/css/logos.css?v=5a9f9976">
 <link rel="stylesheet" href="/assets/css/motion.css?v=3756081a">
-<link rel="stylesheet" href="/assets/css/responsive.css?v=8c2e93de">
-<link rel="stylesheet" href="/assets/css/phone.css?v=7e56f329" media="(max-width: 767px)">
+<link rel="stylesheet" href="/assets/css/responsive.css?v=17f43e06">
+<link rel="stylesheet" href="/assets/css/phone.css?v=b80e06be" media="screen and (max-width: 767px)">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -379,6 +379,10 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
     <div class="container">
       <h1>About Nour Aldeen Tofi</h1>
       <p class="hero__headline">I build the interface people use and the AI behind it, in Arabic and English.</p>
+      <div class="hero__actions only-phone">
+        <a class="btn" href="/assets/cv/Nour_Aldeen_Tofi.pdf?v=8d336618" download>Download CV</a>
+        <a class="btn btn--ghost" href="/en/contact">Contact me</a>
+      </div>
     </div>
   </section>
 
@@ -413,7 +417,10 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
 <article data-reveal class="card card--row">
   <div class="card__main">
     <h3 class="card__title">Agree the contract before the first line of code</h3>
-    <p class="card__body">The worst bug I have shipped was not in anyone&#39;s code. Two systems each behaved perfectly and disagreed about what a payload meant, so data deleted itself silently, with no error, no log, nothing broken. Now every shared boundary gets a written agreement first: the shape of the data, the required fields, the strange cases, and who owns what. It lets two people build in parallel and still fit together on the first try.</p>
+    <details class="fold fold--title" open>
+<summary><span>Details</span><span class="visually-hidden">: Agree the contract before the first line of code</span></summary>
+<p class="card__body">The worst bug I have shipped was not in anyone&#39;s code. Two systems each behaved perfectly and disagreed about what a payload meant, so data deleted itself silently, with no error, no log, nothing broken. Now every shared boundary gets a written agreement first: the shape of the data, the required fields, the strange cases, and who owns what. It lets two people build in parallel and still fit together on the first try.</p>
+</details>
   </div>
   <aside class="card__aside card__aside--index">
     <span class="card__index" aria-hidden="true">01</span>
@@ -422,7 +429,10 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
 <article data-reveal class="card card--row">
   <div class="card__main">
     <h3 class="card__title">Accuracy before speed</h3>
-    <p class="card__body">A workflow that saves nothing is better than one that saves the wrong thing. My extraction pipelines refuse to persist anything until the essential fields are present and plausible. When something is missing, they say so and explain why. A confident wrong answer is worse than a slow right one.</p>
+    <details class="fold fold--title" open>
+<summary><span>Details</span><span class="visually-hidden">: Accuracy before speed</span></summary>
+<p class="card__body">A workflow that saves nothing is better than one that saves the wrong thing. My extraction pipelines refuse to persist anything until the essential fields are present and plausible. When something is missing, they say so and explain why. A confident wrong answer is worse than a slow right one.</p>
+</details>
   </div>
   <aside class="card__aside card__aside--index">
     <span class="card__index" aria-hidden="true">02</span>
@@ -431,7 +441,10 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
 <article data-reveal class="card card--row">
   <div class="card__main">
     <h3 class="card__title">Route by cost, not by habit</h3>
-    <p class="card__body">My first workflow sent every incoming file to a vision model. But a PDF usually carries extractable text, and a text model reads it for a fraction of the price. One branching decision cut the per-document cost by three quarters, with a fallback to vision when extraction comes back empty. The branch is free; the saving compounds every month.</p>
+    <details class="fold fold--title" open>
+<summary><span>Details</span><span class="visually-hidden">: Route by cost, not by habit</span></summary>
+<p class="card__body">My first workflow sent every incoming file to a vision model. But a PDF usually carries extractable text, and a text model reads it for a fraction of the price. One branching decision cut the per-document cost by three quarters, with a fallback to vision when extraction comes back empty. The branch is free; the saving compounds every month.</p>
+</details>
   </div>
   <aside class="card__aside card__aside--index">
     <span class="card__index" aria-hidden="true">03</span>
@@ -440,7 +453,10 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
 <article data-reveal class="card card--row">
   <div class="card__main">
     <h3 class="card__title">Build the thing people will actually open</h3>
-    <p class="card__body">An automation nobody trusts gets bypassed. A dashboard nobody understands gets exported to a spreadsheet. So I care about the interface as much as the pipeline: clear states, honest errors, and no dead ends.</p>
+    <details class="fold fold--title" open>
+<summary><span>Details</span><span class="visually-hidden">: Build the thing people will actually open</span></summary>
+<p class="card__body">An automation nobody trusts gets bypassed. A dashboard nobody understands gets exported to a spreadsheet. So I care about the interface as much as the pipeline: clear states, honest errors, and no dead ends.</p>
+</details>
   </div>
   <aside class="card__aside card__aside--index">
     <span class="card__index" aria-hidden="true">04</span>
@@ -632,6 +648,11 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
     </div>
   </section>
 </main>
+<script>
+(function(){if(typeof matchMedia!=='function'||!matchMedia('(max-width: 767px)').matches)return;
+var t=null;try{t=document.getElementById(decodeURIComponent(location.hash.slice(1)));}catch(e){}
+document.querySelectorAll('.fold').forEach(function(d){if(!(t&&(t.contains(d)||d.contains(t))))d.open=false;});})();
+</script>
   <footer class="site-footer">
     <div class="container site-footer__label"><p>Companies and clients I have worked with</p><button class="logos__pause" type="button" data-logos-pause aria-pressed="false" aria-label="Pause the moving logos" hidden></button></div>
 <div class="logos logos--quiet" data-logos>
@@ -727,6 +748,6 @@ else if(L==='ar'&&en){location.replace((p==='/en'?'/':(p.slice(3)||'/'))+q);}}ca
     </form>
     <img src="/assets/img/nour.jpg" alt="Nour Aldeen Tofi" width="720" height="720" loading="lazy" decoding="async">
   </dialog>
-<script src="/assets/js/main.js?v=db65187d" type="module" onerror="document.documentElement.classList.remove('js')"></script>
+<script src="/assets/js/main.js?v=f78df932" type="module" onerror="document.documentElement.classList.remove('js')"></script>
 </body>
 </html>

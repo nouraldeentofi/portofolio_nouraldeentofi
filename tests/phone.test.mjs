@@ -34,7 +34,8 @@ test('the phone has a stylesheet of its own, loaded last and for a phone only', 
     const links = [...doc.matchAll(/<link rel="stylesheet" href="([^"]+)"([^>]*)>/g)];
     const [last] = links.slice(-1);
     assert.match(last[1], /^\/assets\/css\/phone\.css\?v=[0-9a-f]{8}$/, `${at}: the last stylesheet is ${last[1]}`);
-    assert.equal(last[2], ' media="(max-width: 767px)"', at);
+    // For a screen only: a sheet of paper is as narrow as a phone, and was laid out as one.
+    assert.equal(last[2], ' media="screen and (max-width: 767px)"', at);
     assert.equal(links.filter((l) => l[1].includes('phone.css')).length, 1, at);
   }
 });
@@ -266,19 +267,23 @@ test('a phone starts with its folds closed, but for the one the address asks for
 });
 
 /* An employer scrolls through the jobs first: what each was, where and when is
-   always in view. The two newest are told in full, and so are the two newest
-   recommendations. */
-test('on the experience page only the older jobs and recommendations fold, never whose they are', () => {
+   always in view, and so are the first two things he did in the two newest.
+   The two newest recommendations are told in full. */
+test('on the experience page a fold never hides whose a job or a recommendation is, nor how the newest jobs begin', () => {
   for (const lang of LANGS) {
     const doc = files.get(pageFile('work', lang));
     const jobs = doc.split('<li id="').slice(1).map((part) => part.split('\n  </li>')[0]).filter((part) => part.includes('timeline__'));
     assert.equal(jobs.length, db.experience.length, lang);
+    const { jobMore, jobRest } = db.copy[lang].work;
+    const lines = (html) => html.match(/<ul class="timeline__bullets">([\s\S]*?)<\/ul>/)?.[1].match(/<li>/g).length ?? 0;
     jobs.forEach((job, i) => {
-      const [fold] = foldsOf(job);
-      assert.equal(Boolean(fold), i >= 2, `${lang}: ${db.experience[i].id}`);
+      const { id, bullets } = db.experience[i];
+      const [[label, inside]] = foldsOf(job);
       const outside = job.split('<details')[0];
-      assert.ok(outside.includes('timeline__period') && outside.includes('timeline__role') && outside.includes('timeline__org'), `${lang}: ${db.experience[i].id} hides what it was`);
-      if (fold) assert.ok(fold[1].includes('timeline__bullets') && fold[1].includes('class="badges"'), `${lang}: ${db.experience[i].id}`);
+      assert.ok(label.startsWith(i < 2 ? jobRest : jobMore), `${lang}: ${id}: "${label}"`);
+      assert.ok(outside.includes('timeline__period') && outside.includes('timeline__role') && outside.includes('timeline__org'), `${lang}: ${id} hides what it was`);
+      assert.deepEqual([lines(outside), lines(inside)], i < 2 ? [2, bullets[lang].length - 2] : [0, bullets[lang].length], `${lang}: ${id}`);
+      assert.ok(inside.includes('class="badges"'), `${lang}: ${id}`);
     });
 
     const quotes = doc.split('<figure data-reveal class="quote"').slice(1).map((part) => part.split('</figure>')[0]);
@@ -292,11 +297,120 @@ test('on the experience page only the older jobs and recommendations fold, never
   }
 });
 
+/* The words of a job are told in two lists where a part of them folds, and on
+   a laptop, where nothing folds, they read as one. */
+test('the two halves of what he did in a job stand as one list on a laptop', () => {
+  const css = sheet('components');
+  assert.match(css.split('\n.timeline__bullets {')[1].split('}')[0], /gap: var\(--space-2\);/);
+  assert.match(css, /\n\.timeline__bullets \+ \.fold > \.timeline__bullets \{ margin-block-start: var\(--space-2\); \}/);
+});
+
+/* Said three times over, "freelance" was a line of its own under the title,
+   and "remote" stood twice in one line. */
+test('the line under the title of a job repeats nothing, and no dot opens a row of it', () => {
+  for (const lang of LANGS) {
+    const jobs = pageOf('work', lang).split('<li id="').slice(1).map((part) => part.split('\n  </li>')[0]).filter((part) => part.includes('timeline__'));
+    jobs.forEach((job, i) => {
+      const x = db.experience[i];
+      const line = unescape(job.match(/<p class="timeline__org">([\s\S]*?)<\/p>/)[1]);
+      const parts = [...line.matchAll(/<span class="timeline__fact">([\s\S]*?)<\/span>(?=<span class="timeline__fact">|$)/g)].map((m) => m[1].replace(/<span class="visually-hidden">[\s\S]*?<\/span>/g, '').replace(/<[^>]+>/g, '').replace(/^ · /, '').trim());
+      assert.ok(parts.length >= 2 && parts.length <= 4, `${lang}: ${x.id}: ${parts}`);
+      assert.ok(parts.includes(x.location[lang]), `${lang}: ${x.id} does not say where`);
+      const said = [x.role[lang], ...parts].map((p) => p.toLowerCase());
+      said.forEach((p, n) => said.forEach((q, m) => assert.ok(n === m || !q.includes(p), `${lang}: ${x.id} says "${p}" and "${q}"`)));
+      // Nothing is lost: what the line leaves out is in the title or in the place.
+      for (const p of x.type[lang].split(' \u00b7 ')) assert.ok(said.some((q) => q.includes(p.toLowerCase())), `${lang}: ${x.id} lost "${p}"`);
+    });
+  }
+});
+
+/** The control under a long list: a phone shows its first rows until it is tapped. */
+const restOf = (html) => [...html.matchAll(/<\/ul>\s*<details class="more-rows only-phone"><summary><span>([^<]+)<\/span><\/summary><\/details>/g)].map((m) => m[1]);
+
+/* Thirteen certificates and nineteen accounts stood between a reader and what
+   comes after them. Every row is in the list, in the HTML, on a laptop and for
+   a browser that does not know the rule: the control only says how many rows
+   a phone shows. */
+test('a phone shows the newest certificates and the first accounts, and the rest on a tap', () => {
+  assert.match(phone, /\n\.creds--grid:has\(\+ \.more-rows:not\(\[open\]\)\) > :nth-child\(n \+ 5\),\n/);
+  assert.match(phone, /\n\.linklist--grid:has\(\+ \.more-rows:not\(\[open\]\)\) > :nth-child\(n \+ 5 of :not\(\.linklist__direct\)\) \{ display: none; \}/);
+  for (const lang of LANGS) {
+    const { work, contact } = db.copy[lang];
+    const certificates = sectionOf(pageOf('work', lang), 'credentials');
+    assert.deepEqual(restOf(certificates), [work.allCertificates], lang);
+    assert.equal(certificates.match(/<li class="cred"/g).length, db.credentials.filter((x) => x.kind === 'certification').length, lang);
+
+    const links = sectionOf(pageOf('contact', lang), 'links');
+    assert.deepEqual(restOf(links), [contact.allProfiles, contact.allPlatforms], lang);
+    // The ways that reach him himself are never among what waits for a tap.
+    const direct = [...links.matchAll(/<li class="linklist__direct"><a href="([^"]+)"/g)].map((m) => unescape(m[1]).split(/[:?]/)[0]);
+    assert.deepEqual([...direct].sort(), ['https', 'mailto', 'tel'], lang);
+  }
+});
+
+test('a phone can call him from the top of the contact page', () => {
+  for (const lang of LANGS) {
+    const hero = pageOf('contact', lang).split('<section class="hero">')[1].split('</section>')[0];
+    assert.ok(hero.includes(`<a class="btn btn--ghost only-phone" href="tel:${db.profile.phone}">${db.copy[lang].ui.callMe}</a>`), lang);
+  }
+});
+
+/* Whoever opens the about page or the page of a system on a phone met no
+   button before its very end, five screens down. */
+test('the pages that opened with no button have one on a phone', () => {
+  const systems = detailPages(db).filter((d) => d.kind === 'system').map((d) => d.page);
+  assert.ok(systems.length > 5);
+  for (const lang of LANGS) {
+    for (const page of ['about', ...systems]) {
+      const hero = pageOf(page, lang).split('<section class="hero">')[1].split('</section>')[0];
+      const row = unescape(hero.split('<div class="hero__actions only-phone">')[1] ?? '');
+      const wanted = page === 'about' ? [db.profile.cv[0].file, pagePath('contact', lang)] : [whatsappUrl(db.profile, db.copy[lang].contact.whatsappText), pagePath('contact', lang)];
+      for (const to of wanted) assert.ok(row.includes(to), `${lang}/${page}: no way to ${to}`);
+    }
+  }
+});
+
+/* A shop owner passed two and a half screens of drawings to learn what a
+   system changes. The result follows what the system does, the steps stay in
+   the open, and each drawing waits for a tap. */
+test('on the page of a system the result comes before how it is built, and the drawings fold', () => {
+  assert.match(phone, /\n\.detail__part:has\(> \.detail__steps\), \.detail__part:has\(\.canvas-shot\) \{ order: 1; \}/);
+  for (const lang of LANGS) {
+    const { detail, ui } = db.copy[lang];
+    for (const d of detailPages(db)) {
+      const doc = pageOf(d.page, lang);
+      const steps = doc.includes('detail__steps');
+      const folds = foldsOf(doc);
+      const drawn = folds.filter(([, inside]) => /<svg class="wf"|<figure class="canvas-shot/.test(inside));
+      const pictures = (doc.match(/<svg class="wf"/g) ?? []).length + (doc.match(/<figure class="canvas-shot/g) ?? []).length;
+      assert.equal(drawn.length, pictures, `${lang}/${d.page}: a drawing that is always open`);
+      if (!steps) continue;
+      assert.equal(folds[0][0], detail.seeDiagram, `${lang}/${d.page}`);
+      assert.ok(folds[0][1].includes(unescape(detail.diagramNote)) || folds[0][1].includes('detail__note'), `${lang}/${d.page}: the note is with the drawing`);
+      assert.ok(!folds.some(([, inside]) => inside.includes('detail__steps') || inside.includes('detail__outcome')), `${lang}/${d.page}: the steps or the result fold`);
+      assert.equal(folds[1][0], `${ui.details}: ${ui.canvasCaption}`, `${lang}/${d.page}`);
+    }
+  }
+});
+
+test('a principle of the about page is its title on a phone, and its words on a tap', () => {
+  for (const lang of LANGS) {
+    const cards = articles(sectionOf(pageOf('about', lang), 'principles'));
+    cards.forEach((card, i) => {
+      const { title, body } = db.copy[lang].about.principles[i];
+      const [[label, inside]] = foldsOf(card);
+      assert.ok(unescape(card.split('<details')[0]).includes(`>${title}</h3>`), `${lang}: ${title}`);
+      assert.equal(unescape(label), `${db.copy[lang].ui.details}: ${title}`);
+      assert.ok(unescape(inside.replace(/<[^>]+>/g, '')).includes(body.slice(0, 40)), `${lang}: ${title}`);
+    });
+  }
+});
+
 /* A window that was a phone and is wide now (a tablet turned on its side)
    keeps the label of a fold that is closed: it is the only way to open it. */
 test('a wide window shows no trace of a fold, unless the fold is closed', () => {
   const layout = sheet('layout');
-  const wide = layout.split('@media (min-width: 768px) {').slice(1).map((part) => part.split('\n}')[0]).join('\n');
+  const wide = layout.split('@media (min-width: 768px), print {').slice(1).map((part) => part.split('\n}')[0]).join('\n');
   assert.match(wide, /\.fold\[open\] > summary \{ display: none; \}/);
   assert.match(sheet('components'), /\.quote__author:first-child \{ order: 1; \}/);
 });
@@ -470,10 +584,39 @@ test('the parts of the title of a recommender keep their order in both languages
   assert.ok(split > 0, 'no title has two parts, so this proves nothing');
 });
 
+/* A recruiter who printed the experience page got blank sheets: what appears
+   on scroll had not appeared, a heading painted with a gradient has no colour
+   of its own on paper, and the tab bar lay over the text of every sheet. */
+test('a printed page holds the words of the page', () => {
+  const paper = sheet('responsive').split('@media print {')[1]?.split('\n}')[0] ?? '';
+  assert.match(paper, /\[data-reveal\] \{ opacity: 1 !important; transform: none !important; \}/);
+  assert.match(paper, /:is\(h1, \.proof__value, \.figure__value, \.card__index\) \{ background: none !important; color: inherit !important; \}/);
+  for (const part of ['.site-header', '.mobile-tabs', '.consent', '.site-bg']) assert.ok(paper.split(' { display: none !important; }')[0].includes(part), `${part} is printed`);
+  // The night is for a screen: on paper its light words would have no ground, and its dark ground takes the ink.
+  assert.match(sheet('tokens'), /\n@media screen \{\n {2}:root\[data-theme='dark'\] \{/);
+  assert.match(sheet('logos'), /\n@media screen \{\n(?: {2}:root\[data-theme='dark'\] \.logos__img--(?:light|dark) \{[^}]*\}\n){2}\}/);
+  // The logos pass by on a screen, and stand in a list on paper.
+  assert.match(sheet('logos'), /\n@media screen and \(prefers-reduced-motion: no-preference\) \{\n {2}@supports \(inline-size: 1cqi\)/);
+  // A fold is laid out as on a wide screen, where there is none.
+  assert.equal([...sheet('layout').matchAll(/\n@media ([^{]+) \{\n(?=(?:[^}]*\}){0,3}[^}]*\.fold)/g)].filter((m) => m[1] === '(min-width: 768px), print').length, 2);
+  // What is closed is not printed, neither a fold of the phone nor the answer to a question.
+  const listeners = {};
+  const folds = [{ open: false }, { open: true }];
+  const page = { querySelectorAll: (of) => { assert.equal(of, 'main details:not([open])'); return folds.filter((f) => !f.open); } };
+  new Function('window', 'document', printing())({ addEventListener: (name, fn) => { listeners[name] = fn; } }, page);
+  listeners.beforeprint();
+  assert.deepEqual(folds.map((f) => f.open), [true, true]);
+  listeners.afterprint();
+  assert.deepEqual(folds.map((f) => f.open), [false, true]);
+});
+
+/** The few lines of main.js that open the folds of a page while it is printed. */
+const printing = () => readFileSync('assets/js/main.js', 'utf8').replace(/\r\n/g, '\n').match(/\nfunction initPrint\(\) \{\n([\s\S]*?)\n\}/)?.[1] ?? '';
+
 /* What is written into a page for a phone must never appear on a laptop. */
 test('what only a phone shows is out of the layout of every wider window', () => {
   const layout = sheet('layout');
   const hidden = layout.match(/\n((?:\.[\w-]+,\n)+\.sheet) \{ display: none; \}/)[1].split(',\n');
   assert.deepEqual(hidden, ['.only-phone', '.header__chat', '.offer__icon', '.system__line', '.glyph', '.cover', '.sheet']);
-  assert.match(layout, /@media \(min-width: 768px\) \{\n[^}]*\.only-phone \{ display: none !important; \}/);
+  assert.match(layout, /@media \(min-width: 768px\), print \{\n[^}]*\.only-phone \{ display: none !important; \}/);
 });

@@ -97,6 +97,7 @@
     "did": "What I did",
     "credentialId": "Credential ID",
     "emailMe": "Email me",
+    "callMe": "Call me",
     "whatsappMe": "Message me on WhatsApp",
     "opensInNewTab": "opens in a new tab",
     "openToWork": "Open to work",
@@ -274,6 +275,8 @@
     "quoteTranslated": "Translated from Arabic",
     "testimonialsSource": "All recommendations on LinkedIn",
     "jobMore": "What I did there",
+    "jobRest": "The rest of what I did",
+    "allCertificates": "All certificates",
     "quoteMore": "Read the recommendation",
     "ctaTitle": "Hiring a frontend and AI engineer?",
     "ctaBody": "The CV has all of this in one file, and the contact page lists the role and the places I am open to."
@@ -378,6 +381,7 @@
     "how": "How it works",
     "howNote": "The steps are listed in the order the graph reaches them, so where the diagram splits, its branches follow one another in the list. A step that ends in a question mark is a fork: a run takes a single branch after it, as the diagram shows.",
     "diagramNote": "The diagram is drawn from the real node graph, with names simplified and nothing sensitive in it.",
+    "seeDiagram": "See the diagram",
     "wantOne": "Want something like this?",
     "moreProjects": "More projects",
     "moreSystems": "More systems",
@@ -414,7 +418,8 @@
         "faq": [
           {
             "q": "How much does a personal website cost?",
-            "a": "Both options are printed further down this page, each with its price and what it includes."
+            "a": "Both options are printed further down this page, each with its price and what it includes.",
+            "to": "pricing"
           },
           {
             "q": "How long does it take?",
@@ -527,6 +532,9 @@
             "a": "No. I meet business owners in person in Al Khobar, Dammam and Dhahran; with businesses elsewhere in Saudi Arabia and abroad, the whole project runs remotely."
           }
         ],
+        "pricing": [
+          "Meta's fees for messages and the cost of using the AI model are paid by your business directly."
+        ],
         "ctaTitle": "Answering the same WhatsApp questions every day?",
         "ctaBody": "Send me the questions your customers repeat, and tell me what your business does. I will tell you what the assistant can answer and what it should hand to your staff.",
         "whatsappText": "Hello Nour, I am writing from your website about a WhatsApp assistant for my business. My business is: "
@@ -550,7 +558,8 @@
         "faq": [
           {
             "q": "How much does a restaurant or shop website cost?",
-            "a": "Both options are printed further down this page, each with its price and what it includes."
+            "a": "Both options are printed further down this page, each with its price and what it includes.",
+            "to": "pricing"
           },
           {
             "q": "What do I need to send?",
@@ -651,6 +660,8 @@
     "cvNote": "Everything in one file: frontend, AI engineering, automation and delivery.",
     "linksTitle": "Contact details and profiles",
     "freelanceTitle": "Freelance platforms",
+    "allProfiles": "All profiles",
+    "allPlatforms": "All platforms",
     "emailLabel": "Email",
     "phoneLabel": "Phone",
     "whatsappLabel": "WhatsApp",

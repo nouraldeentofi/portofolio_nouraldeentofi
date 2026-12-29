@@ -180,7 +180,7 @@ function serviceSection(db, lang, d) {
   if (d.entry.pricing === 'plans') {
     for (const p of websitePrices(db, lang)) L.push(`- **${p.label}: ${p.price}.** ${[p.opens, ...p.includes].filter(Boolean).join(' ')}`);
   } else if (d.entry.pricing === 'automation') {
-    L.push(c.automation.pricing);
+    L.push(c.automation.pricing, ...(t.pricing ?? []));
   } else {
     L.push(...t.pricing);
     // "words" is priced in its own sentences alone; "link" also leads to the prices.

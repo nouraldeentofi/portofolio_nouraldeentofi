@@ -1,8 +1,8 @@
 /* ============================================================
    The phone, up to 767px wide.
 
-   Loaded last, with media="(max-width: 767px)" on its link, so no rule here
-   can reach a tablet or a laptop.
+   Loaded last, with media="screen and (max-width: 767px)" on its link, so no
+   rule here can reach a tablet, a laptop or a printed page.
    ============================================================ */
 
 /* ---------- the scale ---------- */
@@ -69,6 +69,7 @@ h2 { font-size: min(var(--t-head), 10vw); }
 h3 { font-size: var(--t-name); }
 :lang(ar) h1 { line-height: 1.28; }
 li, summary, .cred__name, .proof__label { text-wrap: pretty; }
+.badge, .cred__date, .cred__id, .steps__service, .system__count, .browser__url { font-size: var(--t-note); }
 
 /* Words for a screen reader stand after the words of a link. Where a link
    fills its line they stood past the edge, and the page could be dragged. */
@@ -435,7 +436,7 @@ html:has(.sheet:popover-open) { overflow: hidden; }
 
 /* One panel, a row for each: what was a card each. The rows come together,
    not one after the other. */
-:is(.creds--grid, .systems, #services .grid, #skills .stack, #faq .stack, #questions .stack, #more .grid, #more-systems .grid, #work .grid, [data-page='home'] #automation .grid) {
+:is(.creds--grid, .systems, #services .grid, #principles .stack, #skills .stack, #faq .stack, #questions .stack, #more .grid, #more-systems .grid, #work .grid, [data-page='home'] #automation .grid) {
   container-type: inline-size;
   grid-template-columns: minmax(0, 1fr);
   gap: 0;
@@ -446,7 +447,7 @@ html:has(.sheet:popover-open) { overflow: hidden; }
   box-shadow: var(--lift);
 }
 
-:is(.creds--grid, .systems, #services .grid, #skills .stack, #faq .stack, #questions .stack, #more .grid, #more-systems .grid, #work .grid, [data-page='home'] #automation .grid) > * {
+:is(.creds--grid, .systems, #services .grid, #principles .stack, #skills .stack, #faq .stack, #questions .stack, #more .grid, #more-systems .grid, #work .grid, [data-page='home'] #automation .grid) > * {
   margin-block-start: -1px;
   padding: var(--space-3) var(--pad);
   border: 0;
@@ -459,7 +460,7 @@ html:has(.sheet:popover-open) { overflow: hidden; }
   transition: none;
 }
 
-:is(.creds--grid, .systems, #services .grid, #skills .stack, #faq .stack, #questions .stack, #more .grid, #more-systems .grid, #work .grid, [data-page='home'] #automation .grid) > :has(a, summary):active { background: var(--raised); }
+:is(.creds--grid, .systems, #services .grid, #principles .stack, #skills .stack, #faq .stack, #questions .stack, #more .grid, #more-systems .grid, #work .grid, [data-page='home'] #automation .grid) > :has(a, summary):active { background: var(--raised); }
 
 /* A row of three or four cards that goes sideways: it runs to both edges of
    the screen, stops on a card, and the next one is always cut by the edge. */
@@ -510,6 +511,13 @@ html:has(.sheet:popover-open) { overflow: hidden; }
   opacity: 0.55;
 }
 
+/* The line under the title of a job, cut the same way. */
+.timeline__org { display: flex; flex-wrap: wrap; margin-inline-start: -15px; clip-path: inset(0 0 0 15px); }
+[dir='rtl'] .timeline__org { clip-path: inset(0 15px 0 0); }
+.timeline__org:has(:focus-visible) { clip-path: none; }
+.timeline__fact { position: relative; padding-inline-start: 15px; }
+.timeline__dot { position: absolute; inset-inline-start: 5px; }
+
 /* What a system's status is: the sign of its node, then the word. */
 .status { gap: 0.5rem; padding: 0; border: 0; font-family: inherit; font-size: var(--t-note); font-weight: 600; letter-spacing: 0; white-space: normal; }
 .status::before { flex: none; inline-size: 9px; block-size: 9px; }
@@ -529,8 +537,33 @@ html:has(.sheet:popover-open) { overflow: hidden; }
 .section__more .section__more-arrow { font-size: 0; transform: none; }
 
 /* A name that is a link and stands alone is 44px high to the finger. */
-:is(.section__titlelink, .offer .card__title a, .lab .card__title a, .quote .entity) { position: relative; }
-:is(.section__titlelink, .offer .card__title a, .lab .card__title a, .quote .entity)::before { content: ''; position: absolute; inset: -10px 0; }
+:is(.section__titlelink, .offer .card__title a, .lab .card__title a, :is(.quote, .timeline, .cred) .entity) { position: relative; }
+:is(.section__titlelink, .offer .card__title a, .lab .card__title a, :is(.quote, .timeline, .cred) .entity)::before { content: ''; position: absolute; inset: -10px 0; }
+
+/* A long list shows its first rows, and all of them once the line under it is
+   open. A browser that does not know the rule shows every row and no line. */
+.creds--grid:has(+ .more-rows:not([open])) > :nth-child(n + 5),
+.linklist--grid:has(+ .more-rows:not([open])) > :nth-child(n + 5 of :not(.linklist__direct)) { display: none; }
+
+@supports selector(:has(a)) and selector(:nth-child(1 of a)) {
+  .more-rows { display: block; overflow-anchor: none; }
+}
+
+.more-rows > summary { display: flex; align-items: center; gap: 10px; min-block-size: 48px; font-size: var(--t-text); font-weight: 700; color: var(--mint); list-style: none; cursor: pointer; }
+.more-rows > summary::-webkit-details-marker { display: none; }
+:is(.more-rows > summary, .js .transcript__toggle)::after { content: ''; flex: none; inline-size: 8px; block-size: 8px; margin-block-start: -5px; border: solid currentColor; border-width: 0 2px 2px 0; border-radius: 1px; rotate: 45deg; }
+:is(.more-rows[open] > summary, .js .transcript__toggle[aria-expanded='true'])::after { content: ''; margin-block-start: 4px; rotate: 225deg; }
+
+/* A title that opens what stands under it, in place. The line that opens it
+   lies over the title, so the whole row is the target. */
+:is(#services .grid, #principles .stack) > .card { display: block; padding: 0 var(--pad); }
+:is(#services, #principles) .card__title,
+.detail__part:has(> .fold--title) :is(h2, h3) { display: flex; align-items: center; min-block-size: 54px; margin: 0; padding-block: var(--space-2); padding-inline-end: var(--space-6); font-size: var(--t-read); }
+.fold--title > summary { position: absolute; inset-block-start: 0; inset-inline: 0; min-block-size: 54px; padding-inline: var(--pad); justify-content: flex-end; }
+.fold--title > summary > span:first-child { position: absolute; clip-path: inset(50%); inline-size: 1px; block-size: 1px; overflow: hidden; }
+.fold--title > summary::after { color: var(--faint); }
+.fold--title > summary:focus-visible { outline-offset: -3px; }
+.fold--title[open] { padding-block-end: var(--space-3); }
 
 /* ---------- the head of a page ---------- */
 
@@ -667,7 +700,7 @@ body:not([data-page='home'], [data-page='service']) .hero__eyebrow { display: no
 #worked-with .section__head { margin-block-end: var(--space-2); }
 #worked-with h2 { padding: 0; font-size: var(--t-read); }
 #worked-with h2::after { display: none; }
-.logos__name { font-size: 0.78rem; }
+.logos__name { font-size: var(--t-note); }
 
 /* What he offers: the job in the open, then every way on as a row. */
 #offers .grid { gap: var(--gap); }
@@ -782,15 +815,7 @@ body:not([data-page='home'], [data-page='service']) .hero__eyebrow { display: no
 
 /* ---------- automation ---------- */
 
-/* What can be automated: a list of names, each opens in place. The line that
-   opens it lies over the name, so the row is the target. */
-#services .grid > .card { display: block; padding: 0 var(--pad); }
-#services .card__title { display: flex; align-items: center; min-block-size: 54px; padding-block: var(--space-2); padding-inline-end: var(--space-6); font-size: var(--t-read); }
-.fold--title > summary { position: absolute; inset-block-start: 0; inset-inline: 0; min-block-size: 54px; padding-inline: var(--pad); justify-content: flex-end; }
-.fold--title > summary > span:first-child { position: absolute; clip-path: inset(50%); inline-size: 1px; block-size: 1px; overflow: hidden; }
-.fold--title > summary::after { color: var(--faint); }
-.fold--title > summary:focus-visible { outline-offset: -3px; }
-.fold--title[open] { padding-block-end: var(--space-3); }
+/* The systems behind each thing he automates, under its words. */
 .card__links { display: block; padding-block-start: var(--space-2); font-size: var(--t-text); }
 .card__links a { display: flex; align-items: center; min-block-size: 44px; }
 .card__links a::before { content: none; }
@@ -889,6 +914,9 @@ body:not([data-page='home'], [data-page='service']) .hero__eyebrow { display: no
 :is(#faq, #questions) .card > summary::after { content: ''; flex: none; inline-size: 7px; block-size: 7px; margin-block-start: -4px; margin-inline-end: 2px; border: solid var(--mint); border-width: 0 2px 2px 0; rotate: 45deg; }
 :is(#faq, #questions) .card[open] > summary::after { margin-block-start: 4px; rotate: 225deg; }
 
+/* Its link to the part of the page that answers in full. */
+.card__go a { display: inline-flex; align-items: center; min-block-size: 44px; font-size: var(--t-text); }
+
 /* ---------- the experience page ---------- */
 
 .timeline { gap: var(--gap); }
@@ -898,8 +926,7 @@ body:not([data-page='home'], [data-page='service']) .hero__eyebrow { display: no
 .timeline__role { font-size: var(--t-name); }
 .timeline__org { margin-block-end: var(--space-2); font-size: var(--t-text); }
 .timeline__bullets { gap: 6px; font-size: var(--t-text); }
-.timeline__item .badges { margin-block-start: var(--space-3); }
-.timeline__item > .fold { margin-block-end: calc(-1 * var(--space-3)); }
+.timeline__item > .fold { margin-block: var(--space-1) calc(-1 * var(--space-3)); }
 .timeline__item > .fold[open] { margin-block-end: 0; }
 
 /* Who wrote it, then the words. */
@@ -912,7 +939,7 @@ body:not([data-page='home'], [data-page='service']) .hero__eyebrow { display: no
    the reader's text needs. */
 .creds--grid .cred { display: flex; flex-flow: row wrap; align-items: baseline; gap: 2px var(--space-3); }
 .creds--grid .cred__name { flex: 1 0 100%; order: -1; font-size: var(--t-text); }
-.creds--grid .cred__issuer { flex: 1 1 auto; font-size: var(--t-note); font-weight: 600; letter-spacing: 0; text-transform: none; }
+.creds--grid .cred__issuer { flex: 1 0 100%; font-size: var(--t-note); font-weight: 600; letter-spacing: 0; text-transform: none; }
 .creds--grid .cred__foot { flex: 0 1 auto; margin: 0; padding: 0; gap: 2px var(--space-2); }
 .creds--feature { gap: var(--gap); }
 .cred--feature { padding: var(--pad); }
@@ -926,16 +953,10 @@ body:not([data-page='home'], [data-page='service']) .hero__eyebrow { display: no
 .narrative__step { font-size: var(--t-read); }
 .narrative__step--lead { font-size: 1.08rem; }
 
-/* The number of a principle stands at the end of its title. */
-#principles .stack { gap: var(--gap); }
-#principles .card { grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--space-3); }
-#principles .card__main { display: contents; }
-#principles .card__title { grid-column: 1; grid-row: 1; align-self: center; }
-#principles .card__aside { grid-column: 2; grid-row: 1; order: 0; padding: 0; border: 0; }
-#principles .card__body { grid-column: 1 / -1; margin-block-start: var(--space-2); }
-#principles .card__index { font-size: 1.35rem; }
-
-#skills .card__aside { display: none; } /* the count repeats the list under the name */
+/* The number of a principle, the count of a list of skills and three words
+   of the paragraph beside them say nothing more on a phone. */
+:is(#principles, #skills, #personal) .card__aside { display: none; }
+#principles .card__main { display: block; }
 #skills .card__main { gap: 2px; }
 
 /* ---------- the contact page ---------- */
@@ -947,16 +968,30 @@ body:not([data-page='home'], [data-page='service']) .hero__eyebrow { display: no
 .linklist .platform { font-size: var(--t-text); }
 .linklist .value { overflow: visible; overflow-wrap: anywhere; white-space: normal; font-size: var(--t-note); }
 .linklist--grid { grid-template-columns: repeat(auto-fill, minmax(min(8.75rem, 100%), 1fr)); }
-.linklist--grid li:has(a:is([href^='mailto:'], [href^='tel:'], [href*='wa.me'])) { grid-column: 1 / -1; }
-.linklist--grid li:not(:has(a:is([href^='mailto:'], [href^='tel:'], [href*='wa.me']))) .value { display: none; }
-.linklist--grid li:not(:has(a:is([href^='mailto:'], [href^='tel:'], [href*='wa.me']))) a { min-block-size: 48px; padding-block: var(--space-2); }
-.linklist--grid li:not(:has(a:is([href^='mailto:'], [href^='tel:'], [href*='wa.me']))) a::after { content: none; }
-.linklist__title { margin-block: var(--space-5) var(--space-3); }
+.linklist__direct { grid-column: 1 / -1; }
+.linklist--grid > :not(.linklist__direct) .value { display: none; }
+.linklist--grid > :not(.linklist__direct) a { min-block-size: 48px; padding-block: var(--space-2); }
+.linklist--grid > :not(.linklist__direct) a::after { content: none; }
+.linklist__title { margin-block: var(--space-4) var(--space-3); }
+
+/* The CV is one row: its card said the same words three times. */
+#details .card:has(> .linklist) { padding: 0; border: 0; background: none; box-shadow: none; }
+#details .card:has(> .linklist) > :not(.linklist) { display: none; }
 
 /* ---------- the pages of one thing ---------- */
 
 .detail { gap: var(--space-6); }
 .section__head + .detail { gap: var(--space-5); }
+
+/* What a system changes comes before how it is built. */
+.detail__part:has(> .detail__steps), .detail__part:has(.canvas-shot) { order: 1; }
+.detail__steps { margin-block-end: 0; }
+.detail__steps + .fold > summary { color: var(--mint); font-weight: 700; }
+.detail__note { font-size: var(--t-note); }
+.wf { min-inline-size: calc(var(--wf-w) * 1.1); max-inline-size: none; } /* it scrolls in its frame, and its smallest word is read */
+.detail__part:has(> .fold--title) { position: relative; padding: 0 var(--pad); background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--lift); }
+.detail__part:has(> .fold--title) .section__head { margin: 0; }
+.detail__part:has(> .fold--title) h2::after { display: none; }
 
 :is(#more, #more-systems, #work) .card { gap: 2px; }
 :is(#more, #more-systems, #work) .card__body { line-height: 1.55; }
@@ -995,14 +1030,37 @@ body:not([data-page='home'], [data-page='service']) .hero__eyebrow { display: no
 [data-page='chat'] .hero__headline { margin-block-end: 0; font-size: var(--t-text); line-height: 1.55; }
 .hero + .section:has(.chat) { padding-block-start: var(--space-3); }
 .chat { block-size: clamp(23rem, calc(100svh - 17rem), 38rem); background: var(--panel); }
+
+/* Once a question is asked the conversation takes the room between the header
+   and the tabs (engine.js brings it there). */
+.chat:has(.chat__msg--user) { block-size: max(15rem, calc(100svh - var(--filter) - var(--tabs) - env(safe-area-inset-bottom, 0px) - var(--consent-space, 0px) - 1.5rem)); }
 .chat__head { padding: var(--space-2) var(--space-4); gap: var(--space-3); }
 .chat__head .brand__mark { inline-size: 34px; block-size: 34px; box-shadow: none; }
 .chat__who { line-height: 1.5; }
 .chat__who b { font-size: var(--t-text); }
-.chat__who span { font-size: 0.76rem; }
+.chat__who span { font-size: var(--t-note); }
 .chat__thread { padding: var(--space-3); }
 .chat__msg { padding: var(--space-2) var(--space-3); font-size: var(--t-text); line-height: 1.55; }
 .chat__time { margin-block-start: 0; }
+
+/* The transcript: a row for each question, and its answer opens under it. */
+.transcript { padding: 0; }
+.transcript > summary { min-block-size: 52px; padding-inline: var(--pad); font-size: var(--t-text); }
+.transcript[open] > summary { margin: 0; }
+.table-wrap { max-block-size: none; overflow: visible; border: 0; border-radius: 0; background: none; }
+.transcript__table { min-inline-size: 0; font-size: var(--t-text); }
+.transcript__table, .transcript__table :is(tbody, tr, th, td) { display: block; }
+.transcript__table thead { display: none; }
+.transcript__row:nth-child(odd):not(:target) { background: none; }
+.transcript__table .transcript__row :is(th, td) { inline-size: auto; padding: 0 var(--pad); white-space: normal; }
+.transcript__table .transcript__row th::before { display: none; }
+.transcript__toggle { justify-content: space-between; align-items: center; inline-size: 100%; min-block-size: 48px; padding-block: var(--space-2); font-size: var(--t-text); }
+.transcript__table .transcript__row td { padding-block-end: var(--space-4); }
+.js .transcript__table .transcript__row td { display: block; overflow: visible; -webkit-line-clamp: none; line-clamp: none; }
+.js .transcript__table .transcript__row:not(.is-open, :target) td { display: none; }
+.transcript__table .transcript__row td p { display: block; }
+.transcript__table .transcript__row td p + p { margin-block-start: var(--space-2); }
+.transcript__table .transcript__row td p + p::before { content: none; }
 
 /* ==================== the end of every page ==================== */
 
